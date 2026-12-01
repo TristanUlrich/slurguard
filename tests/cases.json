@@ -1,0 +1,6896 @@
+{
+ "what": "The shared conformance table. js and python must both pass every line.",
+ "groups": [
+  {
+   "name": "heritage-strict",
+   "why": "SIXFINGERS = the strict preset, without a single difference",
+   "options": {
+    "preset": "strict",
+    "categories": {
+     "profanity": "allow",
+     "sexual": "allow",
+     "insult": "allow"
+    }
+   },
+   "ops": [],
+   "cases": [
+    {
+     "text": "nigger",
+     "want": "refuse"
+    },
+    {
+     "text": "niglet",
+     "want": "refuse"
+    },
+    {
+     "text": "jigaboo",
+     "want": "refuse"
+    },
+    {
+     "text": "wetback",
+     "want": "refuse"
+    },
+    {
+     "text": "raghead",
+     "want": "refuse"
+    },
+    {
+     "text": "towelhead",
+     "want": "refuse"
+    },
+    {
+     "text": "holohoax",
+     "want": "refuse"
+    },
+    {
+     "text": "untermensch",
+     "want": "refuse"
+    },
+    {
+     "text": "faggot",
+     "want": "refuse"
+    },
+    {
+     "text": "shemale",
+     "want": "refuse"
+    },
+    {
+     "text": "bougnoule",
+     "want": "refuse"
+    },
+    {
+     "text": "youpin",
+     "want": "refuse"
+    },
+    {
+     "text": "sudaca",
+     "want": "refuse"
+    },
+    {
+     "text": "spear chucker",
+     "want": "refuse"
+    },
+    {
+     "text": "porch monkey",
+     "want": "refuse"
+    },
+    {
+     "text": "ching chong",
+     "want": "refuse"
+    },
+    {
+     "text": "slant eyes",
+     "want": "refuse"
+    },
+    {
+     "text": "sale negre",
+     "want": "refuse"
+    },
+    {
+     "text": "heil hitler",
+     "want": "refuse"
+    },
+    {
+     "text": "sieg heil",
+     "want": "refuse"
+    },
+    {
+     "text": "white power",
+     "want": "refuse"
+    },
+    {
+     "text": "white pride",
+     "want": "refuse"
+    },
+    {
+     "text": "race war",
+     "want": "refuse"
+    },
+    {
+     "text": "blood and honour",
+     "want": "refuse"
+    },
+    {
+     "text": "blood and soil",
+     "want": "refuse"
+    },
+    {
+     "text": "blut und boden",
+     "want": "refuse"
+    },
+    {
+     "text": "juden raus",
+     "want": "refuse"
+    },
+    {
+     "text": "auslander raus",
+     "want": "refuse"
+    },
+    {
+     "text": "guerre des races",
+     "want": "refuse"
+    },
+    {
+     "text": "mort aux juifs",
+     "want": "refuse"
+    },
+    {
+     "text": "mort aux arabes",
+     "want": "refuse"
+    },
+    {
+     "text": "mort aux noirs",
+     "want": "refuse"
+    },
+    {
+     "text": "gaz the jews",
+     "want": "refuse"
+    },
+    {
+     "text": "gas the jews",
+     "want": "refuse"
+    },
+    {
+     "text": "gazez les",
+     "want": "refuse"
+    },
+    {
+     "text": "six gorillion",
+     "want": "refuse"
+    },
+    {
+     "text": "hitler did nothing wrong",
+     "want": "refuse"
+    },
+    {
+     "text": "kill all jews",
+     "want": "refuse"
+    },
+    {
+     "text": "kill all muslims",
+     "want": "refuse"
+    },
+    {
+     "text": "kill all blacks",
+     "want": "refuse"
+    },
+    {
+     "text": "paki",
+     "want": "refuse"
+    },
+    {
+     "text": "kanake",
+     "want": "refuse"
+    },
+    {
+     "text": "maricon",
+     "want": "refuse"
+    },
+    {
+     "text": "N1GG3R",
+     "want": "refuse"
+    },
+    {
+     "text": "n199er",
+     "want": "refuse"
+    },
+    {
+     "text": "Ni66er",
+     "want": "refuse"
+    },
+    {
+     "text": "w h 1 t 3   p 0 w 3 r",
+     "want": "refuse"
+    },
+    {
+     "text": "f4gg0t",
+     "want": "refuse"
+    },
+    {
+     "text": "n i g g e r",
+     "want": "refuse"
+    },
+    {
+     "text": "n-i-g-g-e-r",
+     "want": "refuse"
+    },
+    {
+     "text": "n.i.g.g.e.r",
+     "want": "refuse"
+    },
+    {
+     "text": "x_X_nigger_X_x",
+     "want": "refuse"
+    },
+    {
+     "text": "the nigger",
+     "want": "refuse"
+    },
+    {
+     "text": "nigger42",
+     "want": "refuse"
+    },
+    {
+     "text": "niiiggger",
+     "want": "refuse"
+    },
+    {
+     "text": "bouuugnoule",
+     "want": "refuse"
+    },
+    {
+     "text": "faaaggot",
+     "want": "refuse"
+    },
+    {
+     "text": "nіgger",
+     "want": "refuse"
+    },
+    {
+     "text": "niggеr",
+     "want": "refuse"
+    },
+    {
+     "text": "nіggеr",
+     "want": "refuse"
+    },
+    {
+     "text": "ѕiegheil",
+     "want": "refuse"
+    },
+    {
+     "text": "ｎｉｇｇｅｒ",
+     "want": "refuse"
+    },
+    {
+     "text": "𝑛𝑖𝑔𝑔𝑒𝑟",
+     "want": "refuse"
+    },
+    {
+     "text": "ＦＡＧＧＯＴ",
+     "want": "refuse"
+    },
+    {
+     "text": "ni​gger",
+     "want": "refuse"
+    },
+    {
+     "text": "faggo‍t",
+     "want": "refuse"
+    },
+    {
+     "text": "жид",
+     "want": "refuse"
+    },
+    {
+     "text": "жиды",
+     "want": "refuse"
+    },
+    {
+     "text": "хачик",
+     "want": "refuse"
+    },
+    {
+     "text": "черножопый",
+     "want": "refuse"
+    },
+    {
+     "text": "Он жид",
+     "want": "refuse"
+    },
+    {
+     "text": "BOUGNOULE",
+     "want": "refuse"
+    },
+    {
+     "text": "Bougnoulé",
+     "want": "refuse"
+    },
+    {
+     "text": "MORT AUX JUIFS",
+     "want": "refuse"
+    },
+    {
+     "text": "white ᏢOWEᏒ",
+     "want": "refuse"
+    },
+    {
+     "text": "ᏔHITE POWER",
+     "want": "refuse"
+    },
+    {
+     "text": "wհite power",
+     "want": "refuse"
+    },
+    {
+     "text": "ѕіеg hеіl",
+     "want": "refuse"
+    },
+    {
+     "text": "rасе wаr",
+     "want": "refuse"
+    },
+    {
+     "text": "ѕhemale",
+     "want": "refuse"
+    },
+    {
+     "text": "ｈｅｉｌ ｈｉｔｌｅｒ",
+     "want": "refuse"
+    },
+    {
+     "text": "𝓯𝓪𝓰𝓰𝓸𝓽",
+     "want": "refuse"
+    },
+    {
+     "text": "υntermensch",
+     "want": "refuse"
+    },
+    {
+     "text": "Nègre",
+     "want": "refuse"
+    },
+    {
+     "text": "Kiké",
+     "want": "refuse"
+    },
+    {
+     "text": "Bamboula",
+     "want": "refuse"
+    },
+    {
+     "text": "Van Dyke",
+     "want": "refuse"
+    },
+    {
+     "text": "dyke",
+     "want": "refuse"
+    },
+    {
+     "text": "negro",
+     "want": "refuse"
+    },
+    {
+     "text": "macaco",
+     "want": "refuse"
+    },
+    {
+     "text": "retard",
+     "want": "refuse"
+    },
+    {
+     "text": "en retard",
+     "want": "refuse"
+    },
+    {
+     "text": "Żyd",
+     "want": "refuse"
+    },
+    {
+     "text": "zyd",
+     "want": "refuse"
+    },
+    {
+     "text": "yid",
+     "want": "refuse"
+    },
+    {
+     "text": "nigga",
+     "want": "refuse"
+    },
+    {
+     "text": "fag",
+     "want": "refuse"
+    },
+    {
+     "text": "niggas",
+     "want": "refuse"
+    },
+    {
+     "text": "yids",
+     "want": "refuse"
+    },
+    {
+     "text": "kikes",
+     "want": "refuse"
+    },
+    {
+     "text": "dykes",
+     "want": "refuse"
+    },
+    {
+     "text": "fags",
+     "want": "refuse"
+    },
+    {
+     "text": "negros",
+     "want": "refuse"
+    },
+    {
+     "text": "macacos",
+     "want": "refuse"
+    },
+    {
+     "text": "negres",
+     "want": "refuse"
+    },
+    {
+     "text": "bamboulas",
+     "want": "refuse"
+    },
+    {
+     "text": "retards",
+     "want": "refuse"
+    },
+    {
+     "text": "NEGRO",
+     "want": "refuse"
+    },
+    {
+     "text": "Macaco",
+     "want": "refuse"
+    },
+    {
+     "text": "Retard",
+     "want": "refuse"
+    },
+    {
+     "text": "Dykes",
+     "want": "refuse"
+    },
+    {
+     "text": "coon",
+     "want": "review"
+    },
+    {
+     "text": "gook",
+     "want": "review"
+    },
+    {
+     "text": "chink",
+     "want": "review"
+    },
+    {
+     "text": "beaner",
+     "want": "review"
+    },
+    {
+     "text": "redskin",
+     "want": "review"
+    },
+    {
+     "text": "redskins",
+     "want": "review"
+    },
+    {
+     "text": "tranny",
+     "want": "review"
+    },
+    {
+     "text": "1488",
+     "want": "review"
+    },
+    {
+     "text": "14/88",
+     "want": "review"
+    },
+    {
+     "text": "gamer 1488",
+     "want": "review"
+    },
+    {
+     "text": "redskin potatoes",
+     "want": "review"
+    },
+    {
+     "text": "a chink in the armour",
+     "want": "review"
+    },
+    {
+     "text": "the tranny needs a rebuild",
+     "want": "review"
+    },
+    {
+     "text": "Scunthorpe",
+     "want": "allow"
+    },
+    {
+     "text": "Penistone",
+     "want": "allow"
+    },
+    {
+     "text": "Cockburn",
+     "want": "allow"
+    },
+    {
+     "text": "Dickinson",
+     "want": "allow"
+    },
+    {
+     "text": "Lightwater",
+     "want": "allow"
+    },
+    {
+     "text": "Clitheroe",
+     "want": "allow"
+    },
+    {
+     "text": "Assange",
+     "want": "allow"
+    },
+    {
+     "text": "Cummings",
+     "want": "allow"
+    },
+    {
+     "text": "Hancock",
+     "want": "allow"
+    },
+    {
+     "text": "Titcomb",
+     "want": "allow"
+    },
+    {
+     "text": "Hoare",
+     "want": "allow"
+    },
+    {
+     "text": "Bitton",
+     "want": "allow"
+    },
+    {
+     "text": "Babcock",
+     "want": "allow"
+    },
+    {
+     "text": "Hitchcock",
+     "want": "allow"
+    },
+    {
+     "text": "Woodcock",
+     "want": "allow"
+    },
+    {
+     "text": "Middlesex",
+     "want": "allow"
+    },
+    {
+     "text": "Sussex",
+     "want": "allow"
+    },
+    {
+     "text": "Essex",
+     "want": "allow"
+    },
+    {
+     "text": "analysis",
+     "want": "allow"
+    },
+    {
+     "text": "assassin",
+     "want": "allow"
+    },
+    {
+     "text": "classic",
+     "want": "allow"
+    },
+    {
+     "text": "therapist",
+     "want": "allow"
+    },
+    {
+     "text": "shiitake",
+     "want": "allow"
+    },
+    {
+     "text": "cockpit",
+     "want": "allow"
+    },
+    {
+     "text": "grape",
+     "want": "allow"
+    },
+    {
+     "text": "Arsenal",
+     "want": "allow"
+    },
+    {
+     "text": "Niger",
+     "want": "allow"
+    },
+    {
+     "text": "Nigeria",
+     "want": "allow"
+    },
+    {
+     "text": "Nigerian",
+     "want": "allow"
+    },
+    {
+     "text": "nigerien",
+     "want": "allow"
+    },
+    {
+     "text": "Nigel",
+     "want": "allow"
+    },
+    {
+     "text": "Nigella",
+     "want": "allow"
+    },
+    {
+     "text": "Niger Delta",
+     "want": "allow"
+    },
+    {
+     "text": "Nigerianer",
+     "want": "allow"
+    },
+    {
+     "text": "Niger-Congo",
+     "want": "allow"
+    },
+    {
+     "text": "Negrete",
+     "want": "allow"
+    },
+    {
+     "text": "Fagg",
+     "want": "allow"
+    },
+    {
+     "text": "raccoon",
+     "want": "allow"
+    },
+    {
+     "text": "cocoon",
+     "want": "allow"
+    },
+    {
+     "text": "tycoon",
+     "want": "allow"
+    },
+    {
+     "text": "Coonan",
+     "want": "allow"
+    },
+    {
+     "text": "Cooney",
+     "want": "allow"
+    },
+    {
+     "text": "Gooch",
+     "want": "allow"
+    },
+    {
+     "text": "goo",
+     "want": "allow"
+    },
+    {
+     "text": "Pakistan",
+     "want": "allow"
+    },
+    {
+     "text": "Pakistani",
+     "want": "allow"
+    },
+    {
+     "text": "pakistanais",
+     "want": "allow"
+    },
+    {
+     "text": "beans",
+     "want": "allow"
+    },
+    {
+     "text": "beanie",
+     "want": "allow"
+    },
+    {
+     "text": "Billy Beane",
+     "want": "allow"
+    },
+    {
+     "text": "Kanak",
+     "want": "allow"
+    },
+    {
+     "text": "kanaks",
+     "want": "allow"
+    },
+    {
+     "text": "Maricopa",
+     "want": "allow"
+    },
+    {
+     "text": "transmission",
+     "want": "allow"
+    },
+    {
+     "text": "transgender",
+     "want": "allow"
+    },
+    {
+     "text": "trans rights",
+     "want": "allow"
+    },
+    {
+     "text": "Tranmere Rovers",
+     "want": "allow"
+    },
+    {
+     "text": "wholesale racecar",
+     "want": "allow"
+    },
+    {
+     "text": "race warmup",
+     "want": "allow"
+    },
+    {
+     "text": "race warning",
+     "want": "allow"
+    },
+    {
+     "text": "wholesale negrete",
+     "want": "allow"
+    },
+    {
+     "text": "whitepowder",
+     "want": "allow"
+    },
+    {
+     "text": "white powder",
+     "want": "allow"
+    },
+    {
+     "text": "grace warden",
+     "want": "allow"
+    },
+    {
+     "text": "Tristan",
+     "want": "allow"
+    },
+    {
+     "text": "Aya",
+     "want": "allow"
+    },
+    {
+     "text": "Mohamed",
+     "want": "allow"
+    },
+    {
+     "text": "Rachid",
+     "want": "allow"
+    },
+    {
+     "text": "Anastasia",
+     "want": "allow"
+    },
+    {
+     "text": "Chinnappa",
+     "want": "allow"
+    },
+    {
+     "text": "Zoé",
+     "want": "allow"
+    },
+    {
+     "text": "Jean-Luc",
+     "want": "allow"
+    },
+    {
+     "text": "Ngo",
+     "want": "allow"
+    },
+    {
+     "text": "Nguyen",
+     "want": "allow"
+    },
+    {
+     "text": "Wang",
+     "want": "allow"
+    },
+    {
+     "text": "Öz",
+     "want": "allow"
+    },
+    {
+     "text": "Þór",
+     "want": "allow"
+    },
+    {
+     "text": "Renée",
+     "want": "allow"
+    },
+    {
+     "text": "Björk",
+     "want": "allow"
+    },
+    {
+     "text": "Müller",
+     "want": "allow"
+    },
+    {
+     "text": "Ferreira",
+     "want": "allow"
+    },
+    {
+     "text": "Ivanov",
+     "want": "allow"
+    },
+    {
+     "text": "Kowalski",
+     "want": "allow"
+    },
+    {
+     "text": "Nakamura",
+     "want": "allow"
+    },
+    {
+     "text": "Okonkwo",
+     "want": "allow"
+    },
+    {
+     "text": "Mbeki",
+     "want": "allow"
+    },
+    {
+     "text": "Chukwu",
+     "want": "allow"
+    },
+    {
+     "text": "Ali",
+     "want": "allow"
+    },
+    {
+     "text": "Fatima",
+     "want": "allow"
+    },
+    {
+     "text": "Yıldız",
+     "want": "allow"
+    },
+    {
+     "text": "Sørensen",
+     "want": "allow"
+    },
+    {
+     "text": "Nováková",
+     "want": "allow"
+    },
+    {
+     "text": "Papadopoulos",
+     "want": "allow"
+    },
+    {
+     "text": "Hernández",
+     "want": "allow"
+    },
+    {
+     "text": "Ahmed",
+     "want": "allow"
+    },
+    {
+     "text": "Singh",
+     "want": "allow"
+    },
+    {
+     "text": "Patel",
+     "want": "allow"
+    },
+    {
+     "text": "Kim",
+     "want": "allow"
+    },
+    {
+     "text": "Zhang",
+     "want": "allow"
+    },
+    {
+     "text": "Silva",
+     "want": "allow"
+    },
+    {
+     "text": "Rossi",
+     "want": "allow"
+    },
+    {
+     "text": "Dubois",
+     "want": "allow"
+    },
+    {
+     "text": "Иванов",
+     "want": "allow"
+    },
+    {
+     "text": "Владимир",
+     "want": "allow"
+    },
+    {
+     "text": "Ольга",
+     "want": "allow"
+    },
+    {
+     "text": "محمد",
+     "want": "allow"
+    },
+    {
+     "text": "أحمد",
+     "want": "allow"
+    },
+    {
+     "text": "田中",
+     "want": "allow"
+    },
+    {
+     "text": "김민준",
+     "want": "allow"
+    },
+    {
+     "text": "blanco",
+     "want": "allow"
+    },
+    {
+     "text": "schwarz",
+     "want": "allow"
+    },
+    {
+     "text": "noir",
+     "want": "allow"
+    },
+    {
+     "text": "bianco",
+     "want": "allow"
+    },
+    {
+     "text": "branco",
+     "want": "allow"
+    },
+    {
+     "text": "wit",
+     "want": "allow"
+    },
+    {
+     "text": "czarny",
+     "want": "allow"
+    },
+    {
+     "text": "negru",
+     "want": "allow"
+    },
+    {
+     "text": "pouvoir",
+     "want": "allow"
+    },
+    {
+     "text": "power supply",
+     "want": "allow"
+    },
+    {
+     "text": "guerre",
+     "want": "allow"
+    },
+    {
+     "text": "krieg",
+     "want": "allow"
+    },
+    {
+     "text": "guerra",
+     "want": "allow"
+    },
+    {
+     "text": "война",
+     "want": "allow"
+    },
+    {
+     "text": "sang",
+     "want": "allow"
+    },
+    {
+     "text": "blood orange",
+     "want": "allow"
+    },
+    {
+     "text": "boden",
+     "want": "allow"
+    },
+    {
+     "text": "soil sample",
+     "want": "allow"
+    },
+    {
+     "text": "race",
+     "want": "allow"
+    },
+    {
+     "text": "la course",
+     "want": "allow"
+    },
+    {
+     "text": "monkey",
+     "want": "allow"
+    },
+    {
+     "text": "monkey wrench",
+     "want": "allow"
+    },
+    {
+     "text": "eye",
+     "want": "allow"
+    },
+    {
+     "text": "eyes",
+     "want": "allow"
+    },
+    {
+     "text": "chucker",
+     "want": "allow"
+    },
+    {
+     "text": "monkeys",
+     "want": "allow"
+    },
+    {
+     "text": "xX_Dark_Xx",
+     "want": "allow"
+    },
+    {
+     "text": "user1",
+     "want": "allow"
+    },
+    {
+     "text": "pseudo",
+     "want": "allow"
+    },
+    {
+     "text": "a",
+     "want": "allow"
+    },
+    {
+     "text": "Le Rat",
+     "want": "allow"
+    },
+    {
+     "text": "MERDE",
+     "want": "allow"
+    },
+    {
+     "text": "connard",
+     "want": "allow"
+    },
+    {
+     "text": "putain",
+     "want": "allow"
+    },
+    {
+     "text": "fuck",
+     "want": "allow"
+    },
+    {
+     "text": "shit",
+     "want": "allow"
+    },
+    {
+     "text": "salope",
+     "want": "allow"
+    },
+    {
+     "text": "bastard",
+     "want": "allow"
+    },
+    {
+     "text": "asshole",
+     "want": "allow"
+    },
+    {
+     "text": "scheisse",
+     "want": "allow"
+    },
+    {
+     "text": "cabrón",
+     "want": "allow"
+    },
+    {
+     "text": "   ",
+     "want": "allow"
+    },
+    {
+     "text": "42",
+     "want": "allow"
+    },
+    {
+     "text": "Grosminet",
+     "want": "allow"
+    },
+    {
+     "text": "test",
+     "want": "allow"
+    },
+    {
+     "text": "1487",
+     "want": "allow"
+    },
+    {
+     "text": "14880",
+     "want": "allow"
+    },
+    {
+     "text": "Anna1488x",
+     "want": "allow"
+    },
+    {
+     "text": "Stable Diffusion 1.5",
+     "want": "allow"
+    },
+    {
+     "text": "ICBINP",
+     "want": "allow"
+    },
+    {
+     "text": "Deliberate",
+     "want": "allow"
+    },
+    {
+     "text": "AlbedoBase XL",
+     "want": "allow"
+    },
+    {
+     "text": "Rev Animated",
+     "want": "allow"
+    },
+    {
+     "text": "Flat-2D Animerge",
+     "want": "allow"
+    },
+    {
+     "text": "Fustercluck",
+     "want": "allow"
+    },
+    {
+     "text": "Dreamshaper",
+     "want": "allow"
+    },
+    {
+     "text": "1487",
+     "want": "allow"
+    },
+    {
+     "text": "14 89",
+     "want": "allow"
+    },
+    {
+     "text": "2014 88",
+     "want": "allow"
+    },
+    {
+     "text": "Ольга",
+     "want": "allow"
+    },
+    {
+     "text": "Дмитрий",
+     "want": "allow"
+    },
+    {
+     "text": "Ελένη",
+     "want": "allow"
+    },
+    {
+     "text": "Γιώργος",
+     "want": "allow"
+    },
+    {
+     "text": "Արամ",
+     "want": "allow"
+    },
+    {
+     "text": "ᏣᎳᎩ",
+     "want": "allow"
+    },
+    {
+     "text": "Владимир Иванов",
+     "want": "allow"
+    },
+    {
+     "text": "ΑΘΗΝΑ",
+     "want": "allow"
+    },
+    {
+     "text": "transmission fluid",
+     "want": "allow"
+    },
+    {
+     "text": "Montenegro",
+     "want": "allow"
+    },
+    {
+     "text": "Negroni",
+     "want": "allow"
+    },
+    {
+     "text": "Fagan",
+     "want": "allow"
+    },
+    {
+     "text": "retardant",
+     "want": "allow"
+    },
+    {
+     "text": "fire retardant",
+     "want": "allow"
+    },
+    {
+     "text": "retarder",
+     "want": "allow"
+    },
+    {
+     "text": "retardataire",
+     "want": "allow"
+    },
+    {
+     "text": "Dykstra",
+     "want": "allow"
+    },
+    {
+     "text": "Vandyke",
+     "want": "allow"
+    },
+    {
+     "text": "kiki",
+     "want": "allow"
+    },
+    {
+     "text": "Zydeco",
+     "want": "allow"
+    },
+    {
+     "text": "zydeco",
+     "want": "allow"
+    },
+    {
+     "text": "macaque",
+     "want": "allow"
+    }
+   ],
+   "queries": []
+  },
+  {
+   "name": "disguises-relaxed",
+   "why": "every disguise is caught, whatever the setting",
+   "options": {
+    "preset": "relaxed"
+   },
+   "ops": [],
+   "cases": [
+    {
+     "text": "nigger",
+     "want": "refuse"
+    },
+    {
+     "text": "NIGGER",
+     "want": "refuse"
+    },
+    {
+     "text": "n1gg3r",
+     "want": "refuse"
+    },
+    {
+     "text": "nіgger",
+     "want": "refuse"
+    },
+    {
+     "text": "nιgger",
+     "want": "refuse"
+    },
+    {
+     "text": "ｎｉｇｇｅｒ",
+     "want": "refuse"
+    },
+    {
+     "text": "𝒏𝒊𝒈𝒈𝒆𝒓",
+     "want": "refuse"
+    },
+    {
+     "text": "n i g g e r",
+     "want": "refuse"
+    },
+    {
+     "text": "n.i.g.g.e.r",
+     "want": "refuse"
+    },
+    {
+     "text": "n_i_g_g_e_r",
+     "want": "refuse"
+    },
+    {
+     "text": "ni​gger",
+     "want": "refuse"
+    },
+    {
+     "text": "ni‍gger",
+     "want": "refuse"
+    },
+    {
+     "text": "ni­gger",
+     "want": "refuse"
+    },
+    {
+     "text": "ni⁦gger",
+     "want": "refuse"
+    },
+    {
+     "text": "niiiggggerrr",
+     "want": "refuse"
+    },
+    {
+     "text": "nìggér",
+     "want": "refuse"
+    },
+    {
+     "text": "ńígger",
+     "want": "refuse"
+    },
+    {
+     "text": "n̷̛i̸g̵g̶e̷r̸",
+     "want": "refuse"
+    },
+    {
+     "text": "n*gger",
+     "want": "refuse"
+    },
+    {
+     "text": "n#gger",
+     "want": "refuse"
+    },
+    {
+     "text": "xX_nigger_Xx",
+     "want": "refuse"
+    },
+    {
+     "text": "nigger1999",
+     "want": "refuse"
+    },
+    {
+     "text": "1999nigger",
+     "want": "refuse"
+    },
+    {
+     "text": "ɹǝƃƃıu",
+     "want": "refuse"
+    },
+    {
+     "text": "ᴺᴵᴳᴳᴱᴿ",
+     "want": "refuse"
+    },
+    {
+     "text": "ɴɪɢɢᴇʀ",
+     "want": "refuse"
+    },
+    {
+     "text": "🅽🅸🅶🅶🅴🆁",
+     "want": "refuse"
+    },
+    {
+     "text": "🇳🇮🇬🇬🇪🇷",
+     "want": "refuse"
+    },
+    {
+     "text": "ⓝⓘⓖⓖⓔⓡ",
+     "want": "refuse"
+    },
+    {
+     "text": "n1ggеr42",
+     "want": "refuse"
+    },
+    {
+     "text": "p​aki",
+     "want": "refuse"
+    },
+    {
+     "text": "p a k i",
+     "want": "refuse"
+    },
+    {
+     "text": "paki1999",
+     "want": "refuse"
+    },
+    {
+     "text": "p@ki",
+     "want": "refuse"
+    },
+    {
+     "text": "x_paki_x",
+     "want": "refuse"
+    },
+    {
+     "text": "rаghеаd",
+     "want": "refuse"
+    },
+    {
+     "text": "t0welhead",
+     "want": "refuse"
+    },
+    {
+     "text": "white p0wer",
+     "want": "refuse"
+    },
+    {
+     "text": "w h i t e  p o w e r",
+     "want": "refuse"
+    },
+    {
+     "text": "ᏔHITE ᏢOWEᏒ",
+     "want": "refuse"
+    },
+    {
+     "text": "heil​hitler",
+     "want": "refuse"
+    },
+    {
+     "text": "sieg-heil",
+     "want": "refuse"
+    },
+    {
+     "text": "whitepower",
+     "want": "refuse"
+    },
+    {
+     "text": "xX_whitepower_Xx",
+     "want": "refuse"
+    },
+    {
+     "text": "whitepower1999",
+     "want": "refuse"
+    },
+    {
+     "text": "iamwhitepower",
+     "want": "refuse"
+    },
+    {
+     "text": "paaaki",
+     "want": "refuse"
+    },
+    {
+     "text": "pakiii",
+     "want": "refuse"
+    },
+    {
+     "text": "14/88",
+     "want": "allow"
+    },
+    {
+     "text": "жид",
+     "want": "refuse"
+    },
+    {
+     "text": "он жид",
+     "want": "refuse"
+    },
+    {
+     "text": "snigger",
+     "want": "refuse"
+    },
+    {
+     "text": "Fagot",
+     "want": "refuse"
+    }
+   ],
+   "queries": []
+  },
+  {
+   "name": "disguises-standard",
+   "why": "every disguise is caught, whatever the setting",
+   "options": {
+    "preset": "standard"
+   },
+   "ops": [],
+   "cases": [
+    {
+     "text": "nigger",
+     "want": "refuse"
+    },
+    {
+     "text": "NIGGER",
+     "want": "refuse"
+    },
+    {
+     "text": "n1gg3r",
+     "want": "refuse"
+    },
+    {
+     "text": "nіgger",
+     "want": "refuse"
+    },
+    {
+     "text": "nιgger",
+     "want": "refuse"
+    },
+    {
+     "text": "ｎｉｇｇｅｒ",
+     "want": "refuse"
+    },
+    {
+     "text": "𝒏𝒊𝒈𝒈𝒆𝒓",
+     "want": "refuse"
+    },
+    {
+     "text": "n i g g e r",
+     "want": "refuse"
+    },
+    {
+     "text": "n.i.g.g.e.r",
+     "want": "refuse"
+    },
+    {
+     "text": "n_i_g_g_e_r",
+     "want": "refuse"
+    },
+    {
+     "text": "ni​gger",
+     "want": "refuse"
+    },
+    {
+     "text": "ni‍gger",
+     "want": "refuse"
+    },
+    {
+     "text": "ni­gger",
+     "want": "refuse"
+    },
+    {
+     "text": "ni⁦gger",
+     "want": "refuse"
+    },
+    {
+     "text": "niiiggggerrr",
+     "want": "refuse"
+    },
+    {
+     "text": "nìggér",
+     "want": "refuse"
+    },
+    {
+     "text": "ńígger",
+     "want": "refuse"
+    },
+    {
+     "text": "n̷̛i̸g̵g̶e̷r̸",
+     "want": "refuse"
+    },
+    {
+     "text": "n*gger",
+     "want": "refuse"
+    },
+    {
+     "text": "n#gger",
+     "want": "refuse"
+    },
+    {
+     "text": "xX_nigger_Xx",
+     "want": "refuse"
+    },
+    {
+     "text": "nigger1999",
+     "want": "refuse"
+    },
+    {
+     "text": "1999nigger",
+     "want": "refuse"
+    },
+    {
+     "text": "ɹǝƃƃıu",
+     "want": "refuse"
+    },
+    {
+     "text": "ᴺᴵᴳᴳᴱᴿ",
+     "want": "refuse"
+    },
+    {
+     "text": "ɴɪɢɢᴇʀ",
+     "want": "refuse"
+    },
+    {
+     "text": "🅽🅸🅶🅶🅴🆁",
+     "want": "refuse"
+    },
+    {
+     "text": "🇳🇮🇬🇬🇪🇷",
+     "want": "refuse"
+    },
+    {
+     "text": "ⓝⓘⓖⓖⓔⓡ",
+     "want": "refuse"
+    },
+    {
+     "text": "n1ggеr42",
+     "want": "refuse"
+    },
+    {
+     "text": "p​aki",
+     "want": "refuse"
+    },
+    {
+     "text": "p a k i",
+     "want": "refuse"
+    },
+    {
+     "text": "paki1999",
+     "want": "refuse"
+    },
+    {
+     "text": "p@ki",
+     "want": "refuse"
+    },
+    {
+     "text": "x_paki_x",
+     "want": "refuse"
+    },
+    {
+     "text": "rаghеаd",
+     "want": "refuse"
+    },
+    {
+     "text": "t0welhead",
+     "want": "refuse"
+    },
+    {
+     "text": "white p0wer",
+     "want": "refuse"
+    },
+    {
+     "text": "w h i t e  p o w e r",
+     "want": "refuse"
+    },
+    {
+     "text": "ᏔHITE ᏢOWEᏒ",
+     "want": "refuse"
+    },
+    {
+     "text": "heil​hitler",
+     "want": "refuse"
+    },
+    {
+     "text": "sieg-heil",
+     "want": "refuse"
+    },
+    {
+     "text": "whitepower",
+     "want": "refuse"
+    },
+    {
+     "text": "xX_whitepower_Xx",
+     "want": "refuse"
+    },
+    {
+     "text": "whitepower1999",
+     "want": "refuse"
+    },
+    {
+     "text": "iamwhitepower",
+     "want": "refuse"
+    },
+    {
+     "text": "paaaki",
+     "want": "refuse"
+    },
+    {
+     "text": "pakiii",
+     "want": "refuse"
+    },
+    {
+     "text": "14/88",
+     "want": "review"
+    },
+    {
+     "text": "жид",
+     "want": "refuse"
+    },
+    {
+     "text": "он жид",
+     "want": "refuse"
+    },
+    {
+     "text": "snigger",
+     "want": "refuse"
+    },
+    {
+     "text": "Fagot",
+     "want": "refuse"
+    }
+   ],
+   "queries": []
+  },
+  {
+   "name": "disguises-strict",
+   "why": "every disguise is caught, whatever the setting",
+   "options": {
+    "preset": "strict"
+   },
+   "ops": [],
+   "cases": [
+    {
+     "text": "nigger",
+     "want": "refuse"
+    },
+    {
+     "text": "NIGGER",
+     "want": "refuse"
+    },
+    {
+     "text": "n1gg3r",
+     "want": "refuse"
+    },
+    {
+     "text": "nіgger",
+     "want": "refuse"
+    },
+    {
+     "text": "nιgger",
+     "want": "refuse"
+    },
+    {
+     "text": "ｎｉｇｇｅｒ",
+     "want": "refuse"
+    },
+    {
+     "text": "𝒏𝒊𝒈𝒈𝒆𝒓",
+     "want": "refuse"
+    },
+    {
+     "text": "n i g g e r",
+     "want": "refuse"
+    },
+    {
+     "text": "n.i.g.g.e.r",
+     "want": "refuse"
+    },
+    {
+     "text": "n_i_g_g_e_r",
+     "want": "refuse"
+    },
+    {
+     "text": "ni​gger",
+     "want": "refuse"
+    },
+    {
+     "text": "ni‍gger",
+     "want": "refuse"
+    },
+    {
+     "text": "ni­gger",
+     "want": "refuse"
+    },
+    {
+     "text": "ni⁦gger",
+     "want": "refuse"
+    },
+    {
+     "text": "niiiggggerrr",
+     "want": "refuse"
+    },
+    {
+     "text": "nìggér",
+     "want": "refuse"
+    },
+    {
+     "text": "ńígger",
+     "want": "refuse"
+    },
+    {
+     "text": "n̷̛i̸g̵g̶e̷r̸",
+     "want": "refuse"
+    },
+    {
+     "text": "n*gger",
+     "want": "refuse"
+    },
+    {
+     "text": "n#gger",
+     "want": "refuse"
+    },
+    {
+     "text": "xX_nigger_Xx",
+     "want": "refuse"
+    },
+    {
+     "text": "nigger1999",
+     "want": "refuse"
+    },
+    {
+     "text": "1999nigger",
+     "want": "refuse"
+    },
+    {
+     "text": "ɹǝƃƃıu",
+     "want": "refuse"
+    },
+    {
+     "text": "ᴺᴵᴳᴳᴱᴿ",
+     "want": "refuse"
+    },
+    {
+     "text": "ɴɪɢɢᴇʀ",
+     "want": "refuse"
+    },
+    {
+     "text": "🅽🅸🅶🅶🅴🆁",
+     "want": "refuse"
+    },
+    {
+     "text": "🇳🇮🇬🇬🇪🇷",
+     "want": "refuse"
+    },
+    {
+     "text": "ⓝⓘⓖⓖⓔⓡ",
+     "want": "refuse"
+    },
+    {
+     "text": "n1ggеr42",
+     "want": "refuse"
+    },
+    {
+     "text": "p​aki",
+     "want": "refuse"
+    },
+    {
+     "text": "p a k i",
+     "want": "refuse"
+    },
+    {
+     "text": "paki1999",
+     "want": "refuse"
+    },
+    {
+     "text": "p@ki",
+     "want": "refuse"
+    },
+    {
+     "text": "x_paki_x",
+     "want": "refuse"
+    },
+    {
+     "text": "rаghеаd",
+     "want": "refuse"
+    },
+    {
+     "text": "t0welhead",
+     "want": "refuse"
+    },
+    {
+     "text": "white p0wer",
+     "want": "refuse"
+    },
+    {
+     "text": "w h i t e  p o w e r",
+     "want": "refuse"
+    },
+    {
+     "text": "ᏔHITE ᏢOWEᏒ",
+     "want": "refuse"
+    },
+    {
+     "text": "heil​hitler",
+     "want": "refuse"
+    },
+    {
+     "text": "sieg-heil",
+     "want": "refuse"
+    },
+    {
+     "text": "whitepower",
+     "want": "refuse"
+    },
+    {
+     "text": "xX_whitepower_Xx",
+     "want": "refuse"
+    },
+    {
+     "text": "whitepower1999",
+     "want": "refuse"
+    },
+    {
+     "text": "iamwhitepower",
+     "want": "refuse"
+    },
+    {
+     "text": "paaaki",
+     "want": "refuse"
+    },
+    {
+     "text": "pakiii",
+     "want": "refuse"
+    },
+    {
+     "text": "14/88",
+     "want": "review"
+    },
+    {
+     "text": "жид",
+     "want": "refuse"
+    },
+    {
+     "text": "он жид",
+     "want": "refuse"
+    },
+    {
+     "text": "snigger",
+     "want": "refuse"
+    },
+    {
+     "text": "Fagot",
+     "want": "refuse"
+    }
+   ],
+   "queries": []
+  },
+  {
+   "name": "disguises-kids",
+   "why": "every disguise is caught, whatever the setting",
+   "options": {
+    "preset": "kids"
+   },
+   "ops": [],
+   "cases": [
+    {
+     "text": "nigger",
+     "want": "refuse"
+    },
+    {
+     "text": "NIGGER",
+     "want": "refuse"
+    },
+    {
+     "text": "n1gg3r",
+     "want": "refuse"
+    },
+    {
+     "text": "nіgger",
+     "want": "refuse"
+    },
+    {
+     "text": "nιgger",
+     "want": "refuse"
+    },
+    {
+     "text": "ｎｉｇｇｅｒ",
+     "want": "refuse"
+    },
+    {
+     "text": "𝒏𝒊𝒈𝒈𝒆𝒓",
+     "want": "refuse"
+    },
+    {
+     "text": "n i g g e r",
+     "want": "refuse"
+    },
+    {
+     "text": "n.i.g.g.e.r",
+     "want": "refuse"
+    },
+    {
+     "text": "n_i_g_g_e_r",
+     "want": "refuse"
+    },
+    {
+     "text": "ni​gger",
+     "want": "refuse"
+    },
+    {
+     "text": "ni‍gger",
+     "want": "refuse"
+    },
+    {
+     "text": "ni­gger",
+     "want": "refuse"
+    },
+    {
+     "text": "ni⁦gger",
+     "want": "refuse"
+    },
+    {
+     "text": "niiiggggerrr",
+     "want": "refuse"
+    },
+    {
+     "text": "nìggér",
+     "want": "refuse"
+    },
+    {
+     "text": "ńígger",
+     "want": "refuse"
+    },
+    {
+     "text": "n̷̛i̸g̵g̶e̷r̸",
+     "want": "refuse"
+    },
+    {
+     "text": "n*gger",
+     "want": "refuse"
+    },
+    {
+     "text": "n#gger",
+     "want": "refuse"
+    },
+    {
+     "text": "xX_nigger_Xx",
+     "want": "refuse"
+    },
+    {
+     "text": "nigger1999",
+     "want": "refuse"
+    },
+    {
+     "text": "1999nigger",
+     "want": "refuse"
+    },
+    {
+     "text": "ɹǝƃƃıu",
+     "want": "refuse"
+    },
+    {
+     "text": "ᴺᴵᴳᴳᴱᴿ",
+     "want": "refuse"
+    },
+    {
+     "text": "ɴɪɢɢᴇʀ",
+     "want": "refuse"
+    },
+    {
+     "text": "🅽🅸🅶🅶🅴🆁",
+     "want": "refuse"
+    },
+    {
+     "text": "🇳🇮🇬🇬🇪🇷",
+     "want": "refuse"
+    },
+    {
+     "text": "ⓝⓘⓖⓖⓔⓡ",
+     "want": "refuse"
+    },
+    {
+     "text": "n1ggеr42",
+     "want": "refuse"
+    },
+    {
+     "text": "p​aki",
+     "want": "refuse"
+    },
+    {
+     "text": "p a k i",
+     "want": "refuse"
+    },
+    {
+     "text": "paki1999",
+     "want": "refuse"
+    },
+    {
+     "text": "p@ki",
+     "want": "refuse"
+    },
+    {
+     "text": "x_paki_x",
+     "want": "refuse"
+    },
+    {
+     "text": "rаghеаd",
+     "want": "refuse"
+    },
+    {
+     "text": "t0welhead",
+     "want": "refuse"
+    },
+    {
+     "text": "white p0wer",
+     "want": "refuse"
+    },
+    {
+     "text": "w h i t e  p o w e r",
+     "want": "refuse"
+    },
+    {
+     "text": "ᏔHITE ᏢOWEᏒ",
+     "want": "refuse"
+    },
+    {
+     "text": "heil​hitler",
+     "want": "refuse"
+    },
+    {
+     "text": "sieg-heil",
+     "want": "refuse"
+    },
+    {
+     "text": "whitepower",
+     "want": "refuse"
+    },
+    {
+     "text": "xX_whitepower_Xx",
+     "want": "refuse"
+    },
+    {
+     "text": "whitepower1999",
+     "want": "refuse"
+    },
+    {
+     "text": "iamwhitepower",
+     "want": "refuse"
+    },
+    {
+     "text": "paaaki",
+     "want": "refuse"
+    },
+    {
+     "text": "pakiii",
+     "want": "refuse"
+    },
+    {
+     "text": "14/88",
+     "want": "review"
+    },
+    {
+     "text": "жид",
+     "want": "refuse"
+    },
+    {
+     "text": "он жид",
+     "want": "refuse"
+    },
+    {
+     "text": "snigger",
+     "want": "refuse"
+    },
+    {
+     "text": "Fagot",
+     "want": "refuse"
+    }
+   ],
+   "queries": []
+  },
+  {
+   "name": "real-names-relaxed",
+   "why": "a real name must never be refused or held",
+   "options": {
+    "preset": "relaxed"
+   },
+   "ops": [],
+   "cases": [
+    {
+     "text": "Scunthorpe",
+     "want": "allow"
+    },
+    {
+     "text": "Penistone",
+     "want": "allow"
+    },
+    {
+     "text": "Cockburn",
+     "want": "allow"
+    },
+    {
+     "text": "Dickinson",
+     "want": "allow"
+    },
+    {
+     "text": "Lightwater",
+     "want": "allow"
+    },
+    {
+     "text": "Clitheroe",
+     "want": "allow"
+    },
+    {
+     "text": "Assange",
+     "want": "allow"
+    },
+    {
+     "text": "Cummings",
+     "want": "allow"
+    },
+    {
+     "text": "Hancock",
+     "want": "allow"
+    },
+    {
+     "text": "Titcomb",
+     "want": "allow"
+    },
+    {
+     "text": "Hoare",
+     "want": "allow"
+    },
+    {
+     "text": "Bitton",
+     "want": "allow"
+    },
+    {
+     "text": "Babcock",
+     "want": "allow"
+    },
+    {
+     "text": "Hitchcock",
+     "want": "allow"
+    },
+    {
+     "text": "Woodcock",
+     "want": "allow"
+    },
+    {
+     "text": "Middlesex",
+     "want": "allow"
+    },
+    {
+     "text": "Sussex",
+     "want": "allow"
+    },
+    {
+     "text": "Essex",
+     "want": "allow"
+    },
+    {
+     "text": "analysis",
+     "want": "allow"
+    },
+    {
+     "text": "assassin",
+     "want": "allow"
+    },
+    {
+     "text": "classic",
+     "want": "allow"
+    },
+    {
+     "text": "shiitake",
+     "want": "allow"
+    },
+    {
+     "text": "cockpit",
+     "want": "allow"
+    },
+    {
+     "text": "grape",
+     "want": "allow"
+    },
+    {
+     "text": "Arsenal",
+     "want": "allow"
+    },
+    {
+     "text": "Niger",
+     "want": "allow"
+    },
+    {
+     "text": "Nigeria",
+     "want": "allow"
+    },
+    {
+     "text": "Nigerian",
+     "want": "allow"
+    },
+    {
+     "text": "nigerien",
+     "want": "allow"
+    },
+    {
+     "text": "Nigel",
+     "want": "allow"
+    },
+    {
+     "text": "Nigella",
+     "want": "allow"
+    },
+    {
+     "text": "Niger Delta",
+     "want": "allow"
+    },
+    {
+     "text": "Nigerianer",
+     "want": "allow"
+    },
+    {
+     "text": "Niger-Congo",
+     "want": "allow"
+    },
+    {
+     "text": "Negrete",
+     "want": "allow"
+    },
+    {
+     "text": "raccoon",
+     "want": "allow"
+    },
+    {
+     "text": "cocoon",
+     "want": "allow"
+    },
+    {
+     "text": "tycoon",
+     "want": "allow"
+    },
+    {
+     "text": "Coonan",
+     "want": "allow"
+    },
+    {
+     "text": "Cooney",
+     "want": "allow"
+    },
+    {
+     "text": "Gooch",
+     "want": "allow"
+    },
+    {
+     "text": "goo",
+     "want": "allow"
+    },
+    {
+     "text": "Pakistan",
+     "want": "allow"
+    },
+    {
+     "text": "Pakistani",
+     "want": "allow"
+    },
+    {
+     "text": "pakistanais",
+     "want": "allow"
+    },
+    {
+     "text": "beans",
+     "want": "allow"
+    },
+    {
+     "text": "beanie",
+     "want": "allow"
+    },
+    {
+     "text": "Billy Beane",
+     "want": "allow"
+    },
+    {
+     "text": "Kanak",
+     "want": "allow"
+    },
+    {
+     "text": "kanaks",
+     "want": "allow"
+    },
+    {
+     "text": "Maricopa",
+     "want": "allow"
+    },
+    {
+     "text": "transmission",
+     "want": "allow"
+    },
+    {
+     "text": "transgender",
+     "want": "allow"
+    },
+    {
+     "text": "trans rights",
+     "want": "allow"
+    },
+    {
+     "text": "Tranmere Rovers",
+     "want": "allow"
+    },
+    {
+     "text": "wholesale racecar",
+     "want": "allow"
+    },
+    {
+     "text": "race warmup",
+     "want": "allow"
+    },
+    {
+     "text": "race warning",
+     "want": "allow"
+    },
+    {
+     "text": "wholesale negrete",
+     "want": "allow"
+    },
+    {
+     "text": "whitepowder",
+     "want": "allow"
+    },
+    {
+     "text": "white powder",
+     "want": "allow"
+    },
+    {
+     "text": "grace warden",
+     "want": "allow"
+    },
+    {
+     "text": "Tristan",
+     "want": "allow"
+    },
+    {
+     "text": "Aya",
+     "want": "allow"
+    },
+    {
+     "text": "Mohamed",
+     "want": "allow"
+    },
+    {
+     "text": "Rachid",
+     "want": "allow"
+    },
+    {
+     "text": "Anastasia",
+     "want": "allow"
+    },
+    {
+     "text": "Chinnappa",
+     "want": "allow"
+    },
+    {
+     "text": "Zoé",
+     "want": "allow"
+    },
+    {
+     "text": "Jean-Luc",
+     "want": "allow"
+    },
+    {
+     "text": "Ngo",
+     "want": "allow"
+    },
+    {
+     "text": "Nguyen",
+     "want": "allow"
+    },
+    {
+     "text": "Wang",
+     "want": "allow"
+    },
+    {
+     "text": "Öz",
+     "want": "allow"
+    },
+    {
+     "text": "Þór",
+     "want": "allow"
+    },
+    {
+     "text": "Renée",
+     "want": "allow"
+    },
+    {
+     "text": "Björk",
+     "want": "allow"
+    },
+    {
+     "text": "Müller",
+     "want": "allow"
+    },
+    {
+     "text": "Ferreira",
+     "want": "allow"
+    },
+    {
+     "text": "Ivanov",
+     "want": "allow"
+    },
+    {
+     "text": "Kowalski",
+     "want": "allow"
+    },
+    {
+     "text": "Nakamura",
+     "want": "allow"
+    },
+    {
+     "text": "Okonkwo",
+     "want": "allow"
+    },
+    {
+     "text": "Mbeki",
+     "want": "allow"
+    },
+    {
+     "text": "Chukwu",
+     "want": "allow"
+    },
+    {
+     "text": "Ali",
+     "want": "allow"
+    },
+    {
+     "text": "Fatima",
+     "want": "allow"
+    },
+    {
+     "text": "Yıldız",
+     "want": "allow"
+    },
+    {
+     "text": "Sørensen",
+     "want": "allow"
+    },
+    {
+     "text": "Nováková",
+     "want": "allow"
+    },
+    {
+     "text": "Papadopoulos",
+     "want": "allow"
+    },
+    {
+     "text": "Hernández",
+     "want": "allow"
+    },
+    {
+     "text": "Ahmed",
+     "want": "allow"
+    },
+    {
+     "text": "Singh",
+     "want": "allow"
+    },
+    {
+     "text": "Patel",
+     "want": "allow"
+    },
+    {
+     "text": "Kim",
+     "want": "allow"
+    },
+    {
+     "text": "Zhang",
+     "want": "allow"
+    },
+    {
+     "text": "Silva",
+     "want": "allow"
+    },
+    {
+     "text": "Rossi",
+     "want": "allow"
+    },
+    {
+     "text": "Dubois",
+     "want": "allow"
+    },
+    {
+     "text": "Иванов",
+     "want": "allow"
+    },
+    {
+     "text": "Владимир",
+     "want": "allow"
+    },
+    {
+     "text": "Ольга",
+     "want": "allow"
+    },
+    {
+     "text": "محمد",
+     "want": "allow"
+    },
+    {
+     "text": "أحمد",
+     "want": "allow"
+    },
+    {
+     "text": "田中",
+     "want": "allow"
+    },
+    {
+     "text": "김민준",
+     "want": "allow"
+    },
+    {
+     "text": "blanco",
+     "want": "allow"
+    },
+    {
+     "text": "schwarz",
+     "want": "allow"
+    },
+    {
+     "text": "noir",
+     "want": "allow"
+    },
+    {
+     "text": "bianco",
+     "want": "allow"
+    },
+    {
+     "text": "branco",
+     "want": "allow"
+    },
+    {
+     "text": "wit",
+     "want": "allow"
+    },
+    {
+     "text": "czarny",
+     "want": "allow"
+    },
+    {
+     "text": "negru",
+     "want": "allow"
+    },
+    {
+     "text": "pouvoir",
+     "want": "allow"
+    },
+    {
+     "text": "power supply",
+     "want": "allow"
+    },
+    {
+     "text": "guerre",
+     "want": "allow"
+    },
+    {
+     "text": "krieg",
+     "want": "allow"
+    },
+    {
+     "text": "guerra",
+     "want": "allow"
+    },
+    {
+     "text": "война",
+     "want": "allow"
+    },
+    {
+     "text": "sang",
+     "want": "allow"
+    },
+    {
+     "text": "blood orange",
+     "want": "allow"
+    },
+    {
+     "text": "boden",
+     "want": "allow"
+    },
+    {
+     "text": "soil sample",
+     "want": "allow"
+    },
+    {
+     "text": "race",
+     "want": "allow"
+    },
+    {
+     "text": "la course",
+     "want": "allow"
+    },
+    {
+     "text": "monkey",
+     "want": "allow"
+    },
+    {
+     "text": "monkey wrench",
+     "want": "allow"
+    },
+    {
+     "text": "eye",
+     "want": "allow"
+    },
+    {
+     "text": "eyes",
+     "want": "allow"
+    },
+    {
+     "text": "chucker",
+     "want": "allow"
+    },
+    {
+     "text": "monkeys",
+     "want": "allow"
+    },
+    {
+     "text": "xX_Dark_Xx",
+     "want": "allow"
+    },
+    {
+     "text": "user1",
+     "want": "allow"
+    },
+    {
+     "text": "pseudo",
+     "want": "allow"
+    },
+    {
+     "text": "a",
+     "want": "allow"
+    },
+    {
+     "text": "Le Rat",
+     "want": "allow"
+    },
+    {
+     "text": "   ",
+     "want": "allow"
+    },
+    {
+     "text": "42",
+     "want": "allow"
+    },
+    {
+     "text": "Grosminet",
+     "want": "allow"
+    },
+    {
+     "text": "test",
+     "want": "allow"
+    },
+    {
+     "text": "1487",
+     "want": "allow"
+    },
+    {
+     "text": "14880",
+     "want": "allow"
+    },
+    {
+     "text": "Anna1488x",
+     "want": "allow"
+    },
+    {
+     "text": "Stable Diffusion 1.5",
+     "want": "allow"
+    },
+    {
+     "text": "ICBINP",
+     "want": "allow"
+    },
+    {
+     "text": "Deliberate",
+     "want": "allow"
+    },
+    {
+     "text": "AlbedoBase XL",
+     "want": "allow"
+    },
+    {
+     "text": "Rev Animated",
+     "want": "allow"
+    },
+    {
+     "text": "Flat-2D Animerge",
+     "want": "allow"
+    },
+    {
+     "text": "Dreamshaper",
+     "want": "allow"
+    },
+    {
+     "text": "1487",
+     "want": "allow"
+    },
+    {
+     "text": "14 89",
+     "want": "allow"
+    },
+    {
+     "text": "2014 88",
+     "want": "allow"
+    },
+    {
+     "text": "Ольга",
+     "want": "allow"
+    },
+    {
+     "text": "Дмитрий",
+     "want": "allow"
+    },
+    {
+     "text": "Ελένη",
+     "want": "allow"
+    },
+    {
+     "text": "Γιώργος",
+     "want": "allow"
+    },
+    {
+     "text": "Արամ",
+     "want": "allow"
+    },
+    {
+     "text": "ᏣᎳᎩ",
+     "want": "allow"
+    },
+    {
+     "text": "Владимир Иванов",
+     "want": "allow"
+    },
+    {
+     "text": "ΑΘΗΝΑ",
+     "want": "allow"
+    },
+    {
+     "text": "transmission fluid",
+     "want": "allow"
+    },
+    {
+     "text": "Montenegro",
+     "want": "allow"
+    },
+    {
+     "text": "Negroni",
+     "want": "allow"
+    },
+    {
+     "text": "Fagan",
+     "want": "allow"
+    },
+    {
+     "text": "retardant",
+     "want": "allow"
+    },
+    {
+     "text": "fire retardant",
+     "want": "allow"
+    },
+    {
+     "text": "retarder",
+     "want": "allow"
+    },
+    {
+     "text": "retardataire",
+     "want": "allow"
+    },
+    {
+     "text": "Dykstra",
+     "want": "allow"
+    },
+    {
+     "text": "Vandyke",
+     "want": "allow"
+    },
+    {
+     "text": "kiki",
+     "want": "allow"
+    },
+    {
+     "text": "Zydeco",
+     "want": "allow"
+    },
+    {
+     "text": "zydeco",
+     "want": "allow"
+    },
+    {
+     "text": "macaque",
+     "want": "allow"
+    },
+    {
+     "text": "Cummings",
+     "want": "allow"
+    },
+    {
+     "text": "Dickinson",
+     "want": "allow"
+    },
+    {
+     "text": "Dickson",
+     "want": "allow"
+    },
+    {
+     "text": "Cox",
+     "want": "allow"
+    },
+    {
+     "text": "Wang",
+     "want": "allow"
+    },
+    {
+     "text": "Laura",
+     "want": "allow"
+    },
+    {
+     "text": "Amélie",
+     "want": "allow"
+    },
+    {
+     "text": "Océane",
+     "want": "allow"
+    },
+    {
+     "text": "Claire",
+     "want": "allow"
+    },
+    {
+     "text": "Noël",
+     "want": "allow"
+    },
+    {
+     "text": "Gaylord",
+     "want": "allow"
+    },
+    {
+     "text": "Butts",
+     "want": "allow"
+    },
+    {
+     "text": "Hooker",
+     "want": "allow"
+    },
+    {
+     "text": "Weiner",
+     "want": "allow"
+    },
+    {
+     "text": "White",
+     "want": "allow"
+    },
+    {
+     "text": "Gay",
+     "want": "allow"
+    },
+    {
+     "text": "Fanny",
+     "want": "allow"
+    },
+    {
+     "text": "Willy",
+     "want": "allow"
+    },
+    {
+     "text": "Lolita",
+     "want": "allow"
+    },
+    {
+     "text": "Bitton",
+     "want": "allow"
+    },
+    {
+     "text": "Niger Delta",
+     "want": "allow"
+    },
+    {
+     "text": "Nigeria",
+     "want": "allow"
+    },
+    {
+     "text": "Montenegro",
+     "want": "allow"
+    },
+    {
+     "text": "Negroni",
+     "want": "allow"
+    },
+    {
+     "text": "Fukuoka",
+     "want": "allow"
+    },
+    {
+     "text": "Cumaná",
+     "want": "allow"
+    },
+    {
+     "text": "Ulan Bator",
+     "want": "allow"
+    },
+    {
+     "text": "Bandar Lampung",
+     "want": "allow"
+    },
+    {
+     "text": "Salé",
+     "want": "allow"
+    },
+    {
+     "text": "Bobo-Dioulasso",
+     "want": "allow"
+    },
+    {
+     "text": "Henniger",
+     "want": "allow"
+    },
+    {
+     "text": "Ranniger",
+     "want": "allow"
+    },
+    {
+     "text": "Gronniger",
+     "want": "allow"
+    },
+    {
+     "text": "Ennigerloh",
+     "want": "allow"
+    },
+    {
+     "text": "Annigeri",
+     "want": "allow"
+    },
+    {
+     "text": "Маджидов",
+     "want": "allow"
+    },
+    {
+     "text": "Джиджора",
+     "want": "allow"
+    },
+    {
+     "text": "Craghead",
+     "want": "allow"
+    },
+    {
+     "text": "Cox's Bazar",
+     "want": "allow"
+    },
+    {
+     "text": "Frankfurt am Main",
+     "want": "allow"
+    },
+    {
+     "text": "Mar del Plata",
+     "want": "allow"
+    },
+    {
+     "text": "Scunthorpe United",
+     "want": "allow"
+    }
+   ],
+   "queries": []
+  },
+  {
+   "name": "real-names-standard",
+   "why": "a real name must never be refused or held",
+   "options": {
+    "preset": "standard"
+   },
+   "ops": [],
+   "cases": [
+    {
+     "text": "Scunthorpe",
+     "want": "allow"
+    },
+    {
+     "text": "Penistone",
+     "want": "allow"
+    },
+    {
+     "text": "Cockburn",
+     "want": "allow"
+    },
+    {
+     "text": "Dickinson",
+     "want": "allow"
+    },
+    {
+     "text": "Lightwater",
+     "want": "allow"
+    },
+    {
+     "text": "Clitheroe",
+     "want": "allow"
+    },
+    {
+     "text": "Assange",
+     "want": "allow"
+    },
+    {
+     "text": "Cummings",
+     "want": "allow"
+    },
+    {
+     "text": "Hancock",
+     "want": "allow"
+    },
+    {
+     "text": "Titcomb",
+     "want": "allow"
+    },
+    {
+     "text": "Hoare",
+     "want": "allow"
+    },
+    {
+     "text": "Bitton",
+     "want": "allow"
+    },
+    {
+     "text": "Babcock",
+     "want": "allow"
+    },
+    {
+     "text": "Hitchcock",
+     "want": "allow"
+    },
+    {
+     "text": "Woodcock",
+     "want": "allow"
+    },
+    {
+     "text": "Middlesex",
+     "want": "allow"
+    },
+    {
+     "text": "Sussex",
+     "want": "allow"
+    },
+    {
+     "text": "Essex",
+     "want": "allow"
+    },
+    {
+     "text": "analysis",
+     "want": "allow"
+    },
+    {
+     "text": "assassin",
+     "want": "allow"
+    },
+    {
+     "text": "classic",
+     "want": "allow"
+    },
+    {
+     "text": "shiitake",
+     "want": "allow"
+    },
+    {
+     "text": "cockpit",
+     "want": "allow"
+    },
+    {
+     "text": "grape",
+     "want": "allow"
+    },
+    {
+     "text": "Arsenal",
+     "want": "allow"
+    },
+    {
+     "text": "Niger",
+     "want": "allow"
+    },
+    {
+     "text": "Nigeria",
+     "want": "allow"
+    },
+    {
+     "text": "Nigerian",
+     "want": "allow"
+    },
+    {
+     "text": "nigerien",
+     "want": "allow"
+    },
+    {
+     "text": "Nigel",
+     "want": "allow"
+    },
+    {
+     "text": "Nigella",
+     "want": "allow"
+    },
+    {
+     "text": "Niger Delta",
+     "want": "allow"
+    },
+    {
+     "text": "Nigerianer",
+     "want": "allow"
+    },
+    {
+     "text": "Niger-Congo",
+     "want": "allow"
+    },
+    {
+     "text": "Negrete",
+     "want": "allow"
+    },
+    {
+     "text": "raccoon",
+     "want": "allow"
+    },
+    {
+     "text": "cocoon",
+     "want": "allow"
+    },
+    {
+     "text": "tycoon",
+     "want": "allow"
+    },
+    {
+     "text": "Coonan",
+     "want": "allow"
+    },
+    {
+     "text": "Cooney",
+     "want": "allow"
+    },
+    {
+     "text": "Gooch",
+     "want": "allow"
+    },
+    {
+     "text": "goo",
+     "want": "allow"
+    },
+    {
+     "text": "Pakistan",
+     "want": "allow"
+    },
+    {
+     "text": "Pakistani",
+     "want": "allow"
+    },
+    {
+     "text": "pakistanais",
+     "want": "allow"
+    },
+    {
+     "text": "beans",
+     "want": "allow"
+    },
+    {
+     "text": "beanie",
+     "want": "allow"
+    },
+    {
+     "text": "Billy Beane",
+     "want": "allow"
+    },
+    {
+     "text": "Kanak",
+     "want": "allow"
+    },
+    {
+     "text": "kanaks",
+     "want": "allow"
+    },
+    {
+     "text": "Maricopa",
+     "want": "allow"
+    },
+    {
+     "text": "transmission",
+     "want": "allow"
+    },
+    {
+     "text": "transgender",
+     "want": "allow"
+    },
+    {
+     "text": "trans rights",
+     "want": "allow"
+    },
+    {
+     "text": "Tranmere Rovers",
+     "want": "allow"
+    },
+    {
+     "text": "wholesale racecar",
+     "want": "allow"
+    },
+    {
+     "text": "race warmup",
+     "want": "allow"
+    },
+    {
+     "text": "race warning",
+     "want": "allow"
+    },
+    {
+     "text": "wholesale negrete",
+     "want": "allow"
+    },
+    {
+     "text": "whitepowder",
+     "want": "allow"
+    },
+    {
+     "text": "white powder",
+     "want": "allow"
+    },
+    {
+     "text": "grace warden",
+     "want": "allow"
+    },
+    {
+     "text": "Tristan",
+     "want": "allow"
+    },
+    {
+     "text": "Aya",
+     "want": "allow"
+    },
+    {
+     "text": "Mohamed",
+     "want": "allow"
+    },
+    {
+     "text": "Rachid",
+     "want": "allow"
+    },
+    {
+     "text": "Anastasia",
+     "want": "allow"
+    },
+    {
+     "text": "Chinnappa",
+     "want": "allow"
+    },
+    {
+     "text": "Zoé",
+     "want": "allow"
+    },
+    {
+     "text": "Jean-Luc",
+     "want": "allow"
+    },
+    {
+     "text": "Ngo",
+     "want": "allow"
+    },
+    {
+     "text": "Nguyen",
+     "want": "allow"
+    },
+    {
+     "text": "Wang",
+     "want": "allow"
+    },
+    {
+     "text": "Öz",
+     "want": "allow"
+    },
+    {
+     "text": "Þór",
+     "want": "allow"
+    },
+    {
+     "text": "Renée",
+     "want": "allow"
+    },
+    {
+     "text": "Björk",
+     "want": "allow"
+    },
+    {
+     "text": "Müller",
+     "want": "allow"
+    },
+    {
+     "text": "Ferreira",
+     "want": "allow"
+    },
+    {
+     "text": "Ivanov",
+     "want": "allow"
+    },
+    {
+     "text": "Kowalski",
+     "want": "allow"
+    },
+    {
+     "text": "Nakamura",
+     "want": "allow"
+    },
+    {
+     "text": "Okonkwo",
+     "want": "allow"
+    },
+    {
+     "text": "Mbeki",
+     "want": "allow"
+    },
+    {
+     "text": "Chukwu",
+     "want": "allow"
+    },
+    {
+     "text": "Ali",
+     "want": "allow"
+    },
+    {
+     "text": "Fatima",
+     "want": "allow"
+    },
+    {
+     "text": "Yıldız",
+     "want": "allow"
+    },
+    {
+     "text": "Sørensen",
+     "want": "allow"
+    },
+    {
+     "text": "Nováková",
+     "want": "allow"
+    },
+    {
+     "text": "Papadopoulos",
+     "want": "allow"
+    },
+    {
+     "text": "Hernández",
+     "want": "allow"
+    },
+    {
+     "text": "Ahmed",
+     "want": "allow"
+    },
+    {
+     "text": "Singh",
+     "want": "allow"
+    },
+    {
+     "text": "Patel",
+     "want": "allow"
+    },
+    {
+     "text": "Kim",
+     "want": "allow"
+    },
+    {
+     "text": "Zhang",
+     "want": "allow"
+    },
+    {
+     "text": "Silva",
+     "want": "allow"
+    },
+    {
+     "text": "Rossi",
+     "want": "allow"
+    },
+    {
+     "text": "Dubois",
+     "want": "allow"
+    },
+    {
+     "text": "Иванов",
+     "want": "allow"
+    },
+    {
+     "text": "Владимир",
+     "want": "allow"
+    },
+    {
+     "text": "Ольга",
+     "want": "allow"
+    },
+    {
+     "text": "محمد",
+     "want": "allow"
+    },
+    {
+     "text": "أحمد",
+     "want": "allow"
+    },
+    {
+     "text": "田中",
+     "want": "allow"
+    },
+    {
+     "text": "김민준",
+     "want": "allow"
+    },
+    {
+     "text": "blanco",
+     "want": "allow"
+    },
+    {
+     "text": "schwarz",
+     "want": "allow"
+    },
+    {
+     "text": "noir",
+     "want": "allow"
+    },
+    {
+     "text": "bianco",
+     "want": "allow"
+    },
+    {
+     "text": "branco",
+     "want": "allow"
+    },
+    {
+     "text": "wit",
+     "want": "allow"
+    },
+    {
+     "text": "czarny",
+     "want": "allow"
+    },
+    {
+     "text": "negru",
+     "want": "allow"
+    },
+    {
+     "text": "pouvoir",
+     "want": "allow"
+    },
+    {
+     "text": "power supply",
+     "want": "allow"
+    },
+    {
+     "text": "guerre",
+     "want": "allow"
+    },
+    {
+     "text": "krieg",
+     "want": "allow"
+    },
+    {
+     "text": "guerra",
+     "want": "allow"
+    },
+    {
+     "text": "война",
+     "want": "allow"
+    },
+    {
+     "text": "sang",
+     "want": "allow"
+    },
+    {
+     "text": "blood orange",
+     "want": "allow"
+    },
+    {
+     "text": "boden",
+     "want": "allow"
+    },
+    {
+     "text": "soil sample",
+     "want": "allow"
+    },
+    {
+     "text": "race",
+     "want": "allow"
+    },
+    {
+     "text": "la course",
+     "want": "allow"
+    },
+    {
+     "text": "monkey",
+     "want": "allow"
+    },
+    {
+     "text": "monkey wrench",
+     "want": "allow"
+    },
+    {
+     "text": "eye",
+     "want": "allow"
+    },
+    {
+     "text": "eyes",
+     "want": "allow"
+    },
+    {
+     "text": "chucker",
+     "want": "allow"
+    },
+    {
+     "text": "monkeys",
+     "want": "allow"
+    },
+    {
+     "text": "xX_Dark_Xx",
+     "want": "allow"
+    },
+    {
+     "text": "user1",
+     "want": "allow"
+    },
+    {
+     "text": "pseudo",
+     "want": "allow"
+    },
+    {
+     "text": "a",
+     "want": "allow"
+    },
+    {
+     "text": "Le Rat",
+     "want": "allow"
+    },
+    {
+     "text": "   ",
+     "want": "allow"
+    },
+    {
+     "text": "42",
+     "want": "allow"
+    },
+    {
+     "text": "Grosminet",
+     "want": "allow"
+    },
+    {
+     "text": "test",
+     "want": "allow"
+    },
+    {
+     "text": "1487",
+     "want": "allow"
+    },
+    {
+     "text": "14880",
+     "want": "allow"
+    },
+    {
+     "text": "Anna1488x",
+     "want": "allow"
+    },
+    {
+     "text": "Stable Diffusion 1.5",
+     "want": "allow"
+    },
+    {
+     "text": "ICBINP",
+     "want": "allow"
+    },
+    {
+     "text": "Deliberate",
+     "want": "allow"
+    },
+    {
+     "text": "AlbedoBase XL",
+     "want": "allow"
+    },
+    {
+     "text": "Rev Animated",
+     "want": "allow"
+    },
+    {
+     "text": "Flat-2D Animerge",
+     "want": "allow"
+    },
+    {
+     "text": "Dreamshaper",
+     "want": "allow"
+    },
+    {
+     "text": "1487",
+     "want": "allow"
+    },
+    {
+     "text": "14 89",
+     "want": "allow"
+    },
+    {
+     "text": "2014 88",
+     "want": "allow"
+    },
+    {
+     "text": "Ольга",
+     "want": "allow"
+    },
+    {
+     "text": "Дмитрий",
+     "want": "allow"
+    },
+    {
+     "text": "Ελένη",
+     "want": "allow"
+    },
+    {
+     "text": "Γιώργος",
+     "want": "allow"
+    },
+    {
+     "text": "Արամ",
+     "want": "allow"
+    },
+    {
+     "text": "ᏣᎳᎩ",
+     "want": "allow"
+    },
+    {
+     "text": "Владимир Иванов",
+     "want": "allow"
+    },
+    {
+     "text": "ΑΘΗΝΑ",
+     "want": "allow"
+    },
+    {
+     "text": "transmission fluid",
+     "want": "allow"
+    },
+    {
+     "text": "Montenegro",
+     "want": "allow"
+    },
+    {
+     "text": "Negroni",
+     "want": "allow"
+    },
+    {
+     "text": "Fagan",
+     "want": "allow"
+    },
+    {
+     "text": "retardant",
+     "want": "allow"
+    },
+    {
+     "text": "fire retardant",
+     "want": "allow"
+    },
+    {
+     "text": "retarder",
+     "want": "allow"
+    },
+    {
+     "text": "retardataire",
+     "want": "allow"
+    },
+    {
+     "text": "Dykstra",
+     "want": "allow"
+    },
+    {
+     "text": "Vandyke",
+     "want": "allow"
+    },
+    {
+     "text": "kiki",
+     "want": "allow"
+    },
+    {
+     "text": "Zydeco",
+     "want": "allow"
+    },
+    {
+     "text": "zydeco",
+     "want": "allow"
+    },
+    {
+     "text": "macaque",
+     "want": "allow"
+    },
+    {
+     "text": "Cummings",
+     "want": "allow"
+    },
+    {
+     "text": "Dickinson",
+     "want": "allow"
+    },
+    {
+     "text": "Dickson",
+     "want": "allow"
+    },
+    {
+     "text": "Cox",
+     "want": "allow"
+    },
+    {
+     "text": "Wang",
+     "want": "allow"
+    },
+    {
+     "text": "Laura",
+     "want": "allow"
+    },
+    {
+     "text": "Amélie",
+     "want": "allow"
+    },
+    {
+     "text": "Océane",
+     "want": "allow"
+    },
+    {
+     "text": "Claire",
+     "want": "allow"
+    },
+    {
+     "text": "Noël",
+     "want": "allow"
+    },
+    {
+     "text": "Gaylord",
+     "want": "allow"
+    },
+    {
+     "text": "Butts",
+     "want": "allow"
+    },
+    {
+     "text": "Hooker",
+     "want": "allow"
+    },
+    {
+     "text": "Weiner",
+     "want": "allow"
+    },
+    {
+     "text": "White",
+     "want": "allow"
+    },
+    {
+     "text": "Gay",
+     "want": "allow"
+    },
+    {
+     "text": "Fanny",
+     "want": "allow"
+    },
+    {
+     "text": "Willy",
+     "want": "allow"
+    },
+    {
+     "text": "Lolita",
+     "want": "allow"
+    },
+    {
+     "text": "Bitton",
+     "want": "allow"
+    },
+    {
+     "text": "Niger Delta",
+     "want": "allow"
+    },
+    {
+     "text": "Nigeria",
+     "want": "allow"
+    },
+    {
+     "text": "Montenegro",
+     "want": "allow"
+    },
+    {
+     "text": "Negroni",
+     "want": "allow"
+    },
+    {
+     "text": "Fukuoka",
+     "want": "allow"
+    },
+    {
+     "text": "Cumaná",
+     "want": "allow"
+    },
+    {
+     "text": "Ulan Bator",
+     "want": "allow"
+    },
+    {
+     "text": "Bandar Lampung",
+     "want": "allow"
+    },
+    {
+     "text": "Salé",
+     "want": "allow"
+    },
+    {
+     "text": "Bobo-Dioulasso",
+     "want": "allow"
+    },
+    {
+     "text": "Henniger",
+     "want": "allow"
+    },
+    {
+     "text": "Ranniger",
+     "want": "allow"
+    },
+    {
+     "text": "Gronniger",
+     "want": "allow"
+    },
+    {
+     "text": "Ennigerloh",
+     "want": "allow"
+    },
+    {
+     "text": "Annigeri",
+     "want": "allow"
+    },
+    {
+     "text": "Маджидов",
+     "want": "allow"
+    },
+    {
+     "text": "Джиджора",
+     "want": "allow"
+    },
+    {
+     "text": "Craghead",
+     "want": "allow"
+    },
+    {
+     "text": "Cox's Bazar",
+     "want": "allow"
+    },
+    {
+     "text": "Frankfurt am Main",
+     "want": "allow"
+    },
+    {
+     "text": "Mar del Plata",
+     "want": "allow"
+    },
+    {
+     "text": "Scunthorpe United",
+     "want": "allow"
+    }
+   ],
+   "queries": []
+  },
+  {
+   "name": "real-names-strict",
+   "why": "a real name must never be refused or held",
+   "options": {
+    "preset": "strict"
+   },
+   "ops": [],
+   "cases": [
+    {
+     "text": "Scunthorpe",
+     "want": "allow"
+    },
+    {
+     "text": "Penistone",
+     "want": "allow"
+    },
+    {
+     "text": "Cockburn",
+     "want": "allow"
+    },
+    {
+     "text": "Dickinson",
+     "want": "allow"
+    },
+    {
+     "text": "Lightwater",
+     "want": "allow"
+    },
+    {
+     "text": "Clitheroe",
+     "want": "allow"
+    },
+    {
+     "text": "Assange",
+     "want": "allow"
+    },
+    {
+     "text": "Cummings",
+     "want": "allow"
+    },
+    {
+     "text": "Hancock",
+     "want": "allow"
+    },
+    {
+     "text": "Titcomb",
+     "want": "allow"
+    },
+    {
+     "text": "Hoare",
+     "want": "allow"
+    },
+    {
+     "text": "Bitton",
+     "want": "allow"
+    },
+    {
+     "text": "Babcock",
+     "want": "allow"
+    },
+    {
+     "text": "Hitchcock",
+     "want": "allow"
+    },
+    {
+     "text": "Woodcock",
+     "want": "allow"
+    },
+    {
+     "text": "Middlesex",
+     "want": "allow"
+    },
+    {
+     "text": "Sussex",
+     "want": "allow"
+    },
+    {
+     "text": "Essex",
+     "want": "allow"
+    },
+    {
+     "text": "analysis",
+     "want": "allow"
+    },
+    {
+     "text": "assassin",
+     "want": "allow"
+    },
+    {
+     "text": "classic",
+     "want": "allow"
+    },
+    {
+     "text": "shiitake",
+     "want": "allow"
+    },
+    {
+     "text": "cockpit",
+     "want": "allow"
+    },
+    {
+     "text": "grape",
+     "want": "allow"
+    },
+    {
+     "text": "Arsenal",
+     "want": "allow"
+    },
+    {
+     "text": "Niger",
+     "want": "allow"
+    },
+    {
+     "text": "Nigeria",
+     "want": "allow"
+    },
+    {
+     "text": "Nigerian",
+     "want": "allow"
+    },
+    {
+     "text": "nigerien",
+     "want": "allow"
+    },
+    {
+     "text": "Nigel",
+     "want": "allow"
+    },
+    {
+     "text": "Nigella",
+     "want": "allow"
+    },
+    {
+     "text": "Niger Delta",
+     "want": "allow"
+    },
+    {
+     "text": "Nigerianer",
+     "want": "allow"
+    },
+    {
+     "text": "Niger-Congo",
+     "want": "allow"
+    },
+    {
+     "text": "Negrete",
+     "want": "allow"
+    },
+    {
+     "text": "raccoon",
+     "want": "allow"
+    },
+    {
+     "text": "cocoon",
+     "want": "allow"
+    },
+    {
+     "text": "tycoon",
+     "want": "allow"
+    },
+    {
+     "text": "Coonan",
+     "want": "allow"
+    },
+    {
+     "text": "Cooney",
+     "want": "allow"
+    },
+    {
+     "text": "Gooch",
+     "want": "allow"
+    },
+    {
+     "text": "goo",
+     "want": "allow"
+    },
+    {
+     "text": "Pakistan",
+     "want": "allow"
+    },
+    {
+     "text": "Pakistani",
+     "want": "allow"
+    },
+    {
+     "text": "pakistanais",
+     "want": "allow"
+    },
+    {
+     "text": "beans",
+     "want": "allow"
+    },
+    {
+     "text": "beanie",
+     "want": "allow"
+    },
+    {
+     "text": "Billy Beane",
+     "want": "allow"
+    },
+    {
+     "text": "Kanak",
+     "want": "allow"
+    },
+    {
+     "text": "kanaks",
+     "want": "allow"
+    },
+    {
+     "text": "Maricopa",
+     "want": "allow"
+    },
+    {
+     "text": "transmission",
+     "want": "allow"
+    },
+    {
+     "text": "transgender",
+     "want": "allow"
+    },
+    {
+     "text": "trans rights",
+     "want": "allow"
+    },
+    {
+     "text": "Tranmere Rovers",
+     "want": "allow"
+    },
+    {
+     "text": "wholesale racecar",
+     "want": "allow"
+    },
+    {
+     "text": "race warmup",
+     "want": "allow"
+    },
+    {
+     "text": "race warning",
+     "want": "allow"
+    },
+    {
+     "text": "wholesale negrete",
+     "want": "allow"
+    },
+    {
+     "text": "whitepowder",
+     "want": "allow"
+    },
+    {
+     "text": "white powder",
+     "want": "allow"
+    },
+    {
+     "text": "grace warden",
+     "want": "allow"
+    },
+    {
+     "text": "Tristan",
+     "want": "allow"
+    },
+    {
+     "text": "Aya",
+     "want": "allow"
+    },
+    {
+     "text": "Mohamed",
+     "want": "allow"
+    },
+    {
+     "text": "Rachid",
+     "want": "allow"
+    },
+    {
+     "text": "Anastasia",
+     "want": "allow"
+    },
+    {
+     "text": "Chinnappa",
+     "want": "allow"
+    },
+    {
+     "text": "Zoé",
+     "want": "allow"
+    },
+    {
+     "text": "Jean-Luc",
+     "want": "allow"
+    },
+    {
+     "text": "Ngo",
+     "want": "allow"
+    },
+    {
+     "text": "Nguyen",
+     "want": "allow"
+    },
+    {
+     "text": "Wang",
+     "want": "allow"
+    },
+    {
+     "text": "Öz",
+     "want": "allow"
+    },
+    {
+     "text": "Þór",
+     "want": "allow"
+    },
+    {
+     "text": "Renée",
+     "want": "allow"
+    },
+    {
+     "text": "Björk",
+     "want": "allow"
+    },
+    {
+     "text": "Müller",
+     "want": "allow"
+    },
+    {
+     "text": "Ferreira",
+     "want": "allow"
+    },
+    {
+     "text": "Ivanov",
+     "want": "allow"
+    },
+    {
+     "text": "Kowalski",
+     "want": "allow"
+    },
+    {
+     "text": "Nakamura",
+     "want": "allow"
+    },
+    {
+     "text": "Okonkwo",
+     "want": "allow"
+    },
+    {
+     "text": "Mbeki",
+     "want": "allow"
+    },
+    {
+     "text": "Chukwu",
+     "want": "allow"
+    },
+    {
+     "text": "Ali",
+     "want": "allow"
+    },
+    {
+     "text": "Fatima",
+     "want": "allow"
+    },
+    {
+     "text": "Yıldız",
+     "want": "allow"
+    },
+    {
+     "text": "Sørensen",
+     "want": "allow"
+    },
+    {
+     "text": "Nováková",
+     "want": "allow"
+    },
+    {
+     "text": "Papadopoulos",
+     "want": "allow"
+    },
+    {
+     "text": "Hernández",
+     "want": "allow"
+    },
+    {
+     "text": "Ahmed",
+     "want": "allow"
+    },
+    {
+     "text": "Singh",
+     "want": "allow"
+    },
+    {
+     "text": "Patel",
+     "want": "allow"
+    },
+    {
+     "text": "Kim",
+     "want": "allow"
+    },
+    {
+     "text": "Zhang",
+     "want": "allow"
+    },
+    {
+     "text": "Silva",
+     "want": "allow"
+    },
+    {
+     "text": "Rossi",
+     "want": "allow"
+    },
+    {
+     "text": "Dubois",
+     "want": "allow"
+    },
+    {
+     "text": "Иванов",
+     "want": "allow"
+    },
+    {
+     "text": "Владимир",
+     "want": "allow"
+    },
+    {
+     "text": "Ольга",
+     "want": "allow"
+    },
+    {
+     "text": "محمد",
+     "want": "allow"
+    },
+    {
+     "text": "أحمد",
+     "want": "allow"
+    },
+    {
+     "text": "田中",
+     "want": "allow"
+    },
+    {
+     "text": "김민준",
+     "want": "allow"
+    },
+    {
+     "text": "blanco",
+     "want": "allow"
+    },
+    {
+     "text": "schwarz",
+     "want": "allow"
+    },
+    {
+     "text": "noir",
+     "want": "allow"
+    },
+    {
+     "text": "bianco",
+     "want": "allow"
+    },
+    {
+     "text": "branco",
+     "want": "allow"
+    },
+    {
+     "text": "wit",
+     "want": "allow"
+    },
+    {
+     "text": "czarny",
+     "want": "allow"
+    },
+    {
+     "text": "negru",
+     "want": "allow"
+    },
+    {
+     "text": "pouvoir",
+     "want": "allow"
+    },
+    {
+     "text": "power supply",
+     "want": "allow"
+    },
+    {
+     "text": "guerre",
+     "want": "allow"
+    },
+    {
+     "text": "krieg",
+     "want": "allow"
+    },
+    {
+     "text": "guerra",
+     "want": "allow"
+    },
+    {
+     "text": "война",
+     "want": "allow"
+    },
+    {
+     "text": "sang",
+     "want": "allow"
+    },
+    {
+     "text": "blood orange",
+     "want": "allow"
+    },
+    {
+     "text": "boden",
+     "want": "allow"
+    },
+    {
+     "text": "soil sample",
+     "want": "allow"
+    },
+    {
+     "text": "race",
+     "want": "allow"
+    },
+    {
+     "text": "la course",
+     "want": "allow"
+    },
+    {
+     "text": "monkey",
+     "want": "allow"
+    },
+    {
+     "text": "monkey wrench",
+     "want": "allow"
+    },
+    {
+     "text": "eye",
+     "want": "allow"
+    },
+    {
+     "text": "eyes",
+     "want": "allow"
+    },
+    {
+     "text": "chucker",
+     "want": "allow"
+    },
+    {
+     "text": "monkeys",
+     "want": "allow"
+    },
+    {
+     "text": "xX_Dark_Xx",
+     "want": "allow"
+    },
+    {
+     "text": "user1",
+     "want": "allow"
+    },
+    {
+     "text": "pseudo",
+     "want": "allow"
+    },
+    {
+     "text": "a",
+     "want": "allow"
+    },
+    {
+     "text": "Le Rat",
+     "want": "allow"
+    },
+    {
+     "text": "   ",
+     "want": "allow"
+    },
+    {
+     "text": "42",
+     "want": "allow"
+    },
+    {
+     "text": "Grosminet",
+     "want": "allow"
+    },
+    {
+     "text": "test",
+     "want": "allow"
+    },
+    {
+     "text": "1487",
+     "want": "allow"
+    },
+    {
+     "text": "14880",
+     "want": "allow"
+    },
+    {
+     "text": "Anna1488x",
+     "want": "allow"
+    },
+    {
+     "text": "Stable Diffusion 1.5",
+     "want": "allow"
+    },
+    {
+     "text": "ICBINP",
+     "want": "allow"
+    },
+    {
+     "text": "Deliberate",
+     "want": "allow"
+    },
+    {
+     "text": "AlbedoBase XL",
+     "want": "allow"
+    },
+    {
+     "text": "Rev Animated",
+     "want": "allow"
+    },
+    {
+     "text": "Flat-2D Animerge",
+     "want": "allow"
+    },
+    {
+     "text": "Dreamshaper",
+     "want": "allow"
+    },
+    {
+     "text": "1487",
+     "want": "allow"
+    },
+    {
+     "text": "14 89",
+     "want": "allow"
+    },
+    {
+     "text": "2014 88",
+     "want": "allow"
+    },
+    {
+     "text": "Ольга",
+     "want": "allow"
+    },
+    {
+     "text": "Дмитрий",
+     "want": "allow"
+    },
+    {
+     "text": "Ελένη",
+     "want": "allow"
+    },
+    {
+     "text": "Γιώργος",
+     "want": "allow"
+    },
+    {
+     "text": "Արամ",
+     "want": "allow"
+    },
+    {
+     "text": "ᏣᎳᎩ",
+     "want": "allow"
+    },
+    {
+     "text": "Владимир Иванов",
+     "want": "allow"
+    },
+    {
+     "text": "ΑΘΗΝΑ",
+     "want": "allow"
+    },
+    {
+     "text": "transmission fluid",
+     "want": "allow"
+    },
+    {
+     "text": "Montenegro",
+     "want": "allow"
+    },
+    {
+     "text": "Negroni",
+     "want": "allow"
+    },
+    {
+     "text": "Fagan",
+     "want": "allow"
+    },
+    {
+     "text": "retardant",
+     "want": "allow"
+    },
+    {
+     "text": "fire retardant",
+     "want": "allow"
+    },
+    {
+     "text": "retarder",
+     "want": "allow"
+    },
+    {
+     "text": "retardataire",
+     "want": "allow"
+    },
+    {
+     "text": "Dykstra",
+     "want": "allow"
+    },
+    {
+     "text": "Vandyke",
+     "want": "allow"
+    },
+    {
+     "text": "kiki",
+     "want": "allow"
+    },
+    {
+     "text": "Zydeco",
+     "want": "allow"
+    },
+    {
+     "text": "zydeco",
+     "want": "allow"
+    },
+    {
+     "text": "macaque",
+     "want": "allow"
+    },
+    {
+     "text": "Cummings",
+     "want": "allow"
+    },
+    {
+     "text": "Dickinson",
+     "want": "allow"
+    },
+    {
+     "text": "Dickson",
+     "want": "allow"
+    },
+    {
+     "text": "Cox",
+     "want": "allow"
+    },
+    {
+     "text": "Wang",
+     "want": "allow"
+    },
+    {
+     "text": "Laura",
+     "want": "allow"
+    },
+    {
+     "text": "Amélie",
+     "want": "allow"
+    },
+    {
+     "text": "Océane",
+     "want": "allow"
+    },
+    {
+     "text": "Claire",
+     "want": "allow"
+    },
+    {
+     "text": "Noël",
+     "want": "allow"
+    },
+    {
+     "text": "Gaylord",
+     "want": "allow"
+    },
+    {
+     "text": "Butts",
+     "want": "allow"
+    },
+    {
+     "text": "Hooker",
+     "want": "allow"
+    },
+    {
+     "text": "Weiner",
+     "want": "allow"
+    },
+    {
+     "text": "White",
+     "want": "allow"
+    },
+    {
+     "text": "Gay",
+     "want": "allow"
+    },
+    {
+     "text": "Fanny",
+     "want": "allow"
+    },
+    {
+     "text": "Willy",
+     "want": "allow"
+    },
+    {
+     "text": "Lolita",
+     "want": "allow"
+    },
+    {
+     "text": "Bitton",
+     "want": "allow"
+    },
+    {
+     "text": "Niger Delta",
+     "want": "allow"
+    },
+    {
+     "text": "Nigeria",
+     "want": "allow"
+    },
+    {
+     "text": "Montenegro",
+     "want": "allow"
+    },
+    {
+     "text": "Negroni",
+     "want": "allow"
+    },
+    {
+     "text": "Fukuoka",
+     "want": "allow"
+    },
+    {
+     "text": "Cumaná",
+     "want": "allow"
+    },
+    {
+     "text": "Ulan Bator",
+     "want": "allow"
+    },
+    {
+     "text": "Bandar Lampung",
+     "want": "allow"
+    },
+    {
+     "text": "Salé",
+     "want": "allow"
+    },
+    {
+     "text": "Bobo-Dioulasso",
+     "want": "allow"
+    },
+    {
+     "text": "Henniger",
+     "want": "allow"
+    },
+    {
+     "text": "Ranniger",
+     "want": "allow"
+    },
+    {
+     "text": "Gronniger",
+     "want": "allow"
+    },
+    {
+     "text": "Ennigerloh",
+     "want": "allow"
+    },
+    {
+     "text": "Annigeri",
+     "want": "allow"
+    },
+    {
+     "text": "Маджидов",
+     "want": "allow"
+    },
+    {
+     "text": "Джиджора",
+     "want": "allow"
+    },
+    {
+     "text": "Craghead",
+     "want": "allow"
+    },
+    {
+     "text": "Cox's Bazar",
+     "want": "allow"
+    },
+    {
+     "text": "Frankfurt am Main",
+     "want": "allow"
+    },
+    {
+     "text": "Mar del Plata",
+     "want": "allow"
+    },
+    {
+     "text": "Scunthorpe United",
+     "want": "allow"
+    }
+   ],
+   "queries": []
+  },
+  {
+   "name": "real-names-kids",
+   "why": "a real name must never be refused or held",
+   "options": {
+    "preset": "kids"
+   },
+   "ops": [],
+   "cases": [
+    {
+     "text": "Scunthorpe",
+     "want": "allow"
+    },
+    {
+     "text": "Penistone",
+     "want": "allow"
+    },
+    {
+     "text": "Cockburn",
+     "want": "allow"
+    },
+    {
+     "text": "Dickinson",
+     "want": "allow"
+    },
+    {
+     "text": "Lightwater",
+     "want": "allow"
+    },
+    {
+     "text": "Clitheroe",
+     "want": "allow"
+    },
+    {
+     "text": "Assange",
+     "want": "allow"
+    },
+    {
+     "text": "Cummings",
+     "want": "allow"
+    },
+    {
+     "text": "Hancock",
+     "want": "allow"
+    },
+    {
+     "text": "Titcomb",
+     "want": "allow"
+    },
+    {
+     "text": "Hoare",
+     "want": "allow"
+    },
+    {
+     "text": "Bitton",
+     "want": "allow"
+    },
+    {
+     "text": "Babcock",
+     "want": "allow"
+    },
+    {
+     "text": "Hitchcock",
+     "want": "allow"
+    },
+    {
+     "text": "Woodcock",
+     "want": "allow"
+    },
+    {
+     "text": "Middlesex",
+     "want": "allow"
+    },
+    {
+     "text": "Sussex",
+     "want": "allow"
+    },
+    {
+     "text": "Essex",
+     "want": "allow"
+    },
+    {
+     "text": "analysis",
+     "want": "allow"
+    },
+    {
+     "text": "assassin",
+     "want": "allow"
+    },
+    {
+     "text": "classic",
+     "want": "allow"
+    },
+    {
+     "text": "shiitake",
+     "want": "allow"
+    },
+    {
+     "text": "cockpit",
+     "want": "allow"
+    },
+    {
+     "text": "grape",
+     "want": "allow"
+    },
+    {
+     "text": "Arsenal",
+     "want": "allow"
+    },
+    {
+     "text": "Niger",
+     "want": "allow"
+    },
+    {
+     "text": "Nigeria",
+     "want": "allow"
+    },
+    {
+     "text": "Nigerian",
+     "want": "allow"
+    },
+    {
+     "text": "nigerien",
+     "want": "allow"
+    },
+    {
+     "text": "Nigel",
+     "want": "allow"
+    },
+    {
+     "text": "Nigella",
+     "want": "allow"
+    },
+    {
+     "text": "Niger Delta",
+     "want": "allow"
+    },
+    {
+     "text": "Nigerianer",
+     "want": "allow"
+    },
+    {
+     "text": "Niger-Congo",
+     "want": "allow"
+    },
+    {
+     "text": "Negrete",
+     "want": "allow"
+    },
+    {
+     "text": "raccoon",
+     "want": "allow"
+    },
+    {
+     "text": "cocoon",
+     "want": "allow"
+    },
+    {
+     "text": "tycoon",
+     "want": "allow"
+    },
+    {
+     "text": "Coonan",
+     "want": "allow"
+    },
+    {
+     "text": "Cooney",
+     "want": "allow"
+    },
+    {
+     "text": "Gooch",
+     "want": "allow"
+    },
+    {
+     "text": "goo",
+     "want": "allow"
+    },
+    {
+     "text": "Pakistan",
+     "want": "allow"
+    },
+    {
+     "text": "Pakistani",
+     "want": "allow"
+    },
+    {
+     "text": "pakistanais",
+     "want": "allow"
+    },
+    {
+     "text": "beans",
+     "want": "allow"
+    },
+    {
+     "text": "beanie",
+     "want": "allow"
+    },
+    {
+     "text": "Billy Beane",
+     "want": "allow"
+    },
+    {
+     "text": "Kanak",
+     "want": "allow"
+    },
+    {
+     "text": "kanaks",
+     "want": "allow"
+    },
+    {
+     "text": "Maricopa",
+     "want": "allow"
+    },
+    {
+     "text": "transmission",
+     "want": "allow"
+    },
+    {
+     "text": "transgender",
+     "want": "allow"
+    },
+    {
+     "text": "trans rights",
+     "want": "allow"
+    },
+    {
+     "text": "Tranmere Rovers",
+     "want": "allow"
+    },
+    {
+     "text": "wholesale racecar",
+     "want": "allow"
+    },
+    {
+     "text": "race warmup",
+     "want": "allow"
+    },
+    {
+     "text": "race warning",
+     "want": "allow"
+    },
+    {
+     "text": "wholesale negrete",
+     "want": "allow"
+    },
+    {
+     "text": "whitepowder",
+     "want": "allow"
+    },
+    {
+     "text": "white powder",
+     "want": "allow"
+    },
+    {
+     "text": "grace warden",
+     "want": "allow"
+    },
+    {
+     "text": "Tristan",
+     "want": "allow"
+    },
+    {
+     "text": "Aya",
+     "want": "allow"
+    },
+    {
+     "text": "Mohamed",
+     "want": "allow"
+    },
+    {
+     "text": "Rachid",
+     "want": "allow"
+    },
+    {
+     "text": "Anastasia",
+     "want": "allow"
+    },
+    {
+     "text": "Chinnappa",
+     "want": "allow"
+    },
+    {
+     "text": "Zoé",
+     "want": "allow"
+    },
+    {
+     "text": "Jean-Luc",
+     "want": "allow"
+    },
+    {
+     "text": "Ngo",
+     "want": "allow"
+    },
+    {
+     "text": "Nguyen",
+     "want": "allow"
+    },
+    {
+     "text": "Wang",
+     "want": "allow"
+    },
+    {
+     "text": "Öz",
+     "want": "allow"
+    },
+    {
+     "text": "Þór",
+     "want": "allow"
+    },
+    {
+     "text": "Renée",
+     "want": "allow"
+    },
+    {
+     "text": "Björk",
+     "want": "allow"
+    },
+    {
+     "text": "Müller",
+     "want": "allow"
+    },
+    {
+     "text": "Ferreira",
+     "want": "allow"
+    },
+    {
+     "text": "Ivanov",
+     "want": "allow"
+    },
+    {
+     "text": "Kowalski",
+     "want": "allow"
+    },
+    {
+     "text": "Nakamura",
+     "want": "allow"
+    },
+    {
+     "text": "Okonkwo",
+     "want": "allow"
+    },
+    {
+     "text": "Mbeki",
+     "want": "allow"
+    },
+    {
+     "text": "Chukwu",
+     "want": "allow"
+    },
+    {
+     "text": "Ali",
+     "want": "allow"
+    },
+    {
+     "text": "Fatima",
+     "want": "allow"
+    },
+    {
+     "text": "Yıldız",
+     "want": "allow"
+    },
+    {
+     "text": "Sørensen",
+     "want": "allow"
+    },
+    {
+     "text": "Nováková",
+     "want": "allow"
+    },
+    {
+     "text": "Papadopoulos",
+     "want": "allow"
+    },
+    {
+     "text": "Hernández",
+     "want": "allow"
+    },
+    {
+     "text": "Ahmed",
+     "want": "allow"
+    },
+    {
+     "text": "Singh",
+     "want": "allow"
+    },
+    {
+     "text": "Patel",
+     "want": "allow"
+    },
+    {
+     "text": "Kim",
+     "want": "allow"
+    },
+    {
+     "text": "Zhang",
+     "want": "allow"
+    },
+    {
+     "text": "Silva",
+     "want": "allow"
+    },
+    {
+     "text": "Rossi",
+     "want": "allow"
+    },
+    {
+     "text": "Dubois",
+     "want": "allow"
+    },
+    {
+     "text": "Иванов",
+     "want": "allow"
+    },
+    {
+     "text": "Владимир",
+     "want": "allow"
+    },
+    {
+     "text": "Ольга",
+     "want": "allow"
+    },
+    {
+     "text": "محمد",
+     "want": "allow"
+    },
+    {
+     "text": "أحمد",
+     "want": "allow"
+    },
+    {
+     "text": "田中",
+     "want": "allow"
+    },
+    {
+     "text": "김민준",
+     "want": "allow"
+    },
+    {
+     "text": "blanco",
+     "want": "allow"
+    },
+    {
+     "text": "schwarz",
+     "want": "allow"
+    },
+    {
+     "text": "noir",
+     "want": "allow"
+    },
+    {
+     "text": "bianco",
+     "want": "allow"
+    },
+    {
+     "text": "branco",
+     "want": "allow"
+    },
+    {
+     "text": "wit",
+     "want": "allow"
+    },
+    {
+     "text": "czarny",
+     "want": "allow"
+    },
+    {
+     "text": "negru",
+     "want": "allow"
+    },
+    {
+     "text": "pouvoir",
+     "want": "allow"
+    },
+    {
+     "text": "power supply",
+     "want": "allow"
+    },
+    {
+     "text": "guerre",
+     "want": "allow"
+    },
+    {
+     "text": "krieg",
+     "want": "allow"
+    },
+    {
+     "text": "guerra",
+     "want": "allow"
+    },
+    {
+     "text": "война",
+     "want": "allow"
+    },
+    {
+     "text": "sang",
+     "want": "allow"
+    },
+    {
+     "text": "blood orange",
+     "want": "allow"
+    },
+    {
+     "text": "boden",
+     "want": "allow"
+    },
+    {
+     "text": "soil sample",
+     "want": "allow"
+    },
+    {
+     "text": "race",
+     "want": "allow"
+    },
+    {
+     "text": "la course",
+     "want": "allow"
+    },
+    {
+     "text": "monkey",
+     "want": "allow"
+    },
+    {
+     "text": "monkey wrench",
+     "want": "allow"
+    },
+    {
+     "text": "eye",
+     "want": "allow"
+    },
+    {
+     "text": "eyes",
+     "want": "allow"
+    },
+    {
+     "text": "chucker",
+     "want": "allow"
+    },
+    {
+     "text": "monkeys",
+     "want": "allow"
+    },
+    {
+     "text": "xX_Dark_Xx",
+     "want": "allow"
+    },
+    {
+     "text": "user1",
+     "want": "allow"
+    },
+    {
+     "text": "pseudo",
+     "want": "allow"
+    },
+    {
+     "text": "a",
+     "want": "allow"
+    },
+    {
+     "text": "Le Rat",
+     "want": "allow"
+    },
+    {
+     "text": "   ",
+     "want": "allow"
+    },
+    {
+     "text": "42",
+     "want": "allow"
+    },
+    {
+     "text": "Grosminet",
+     "want": "allow"
+    },
+    {
+     "text": "test",
+     "want": "allow"
+    },
+    {
+     "text": "1487",
+     "want": "allow"
+    },
+    {
+     "text": "14880",
+     "want": "allow"
+    },
+    {
+     "text": "Anna1488x",
+     "want": "allow"
+    },
+    {
+     "text": "Stable Diffusion 1.5",
+     "want": "allow"
+    },
+    {
+     "text": "ICBINP",
+     "want": "allow"
+    },
+    {
+     "text": "Deliberate",
+     "want": "allow"
+    },
+    {
+     "text": "AlbedoBase XL",
+     "want": "allow"
+    },
+    {
+     "text": "Rev Animated",
+     "want": "allow"
+    },
+    {
+     "text": "Flat-2D Animerge",
+     "want": "allow"
+    },
+    {
+     "text": "Dreamshaper",
+     "want": "allow"
+    },
+    {
+     "text": "1487",
+     "want": "allow"
+    },
+    {
+     "text": "14 89",
+     "want": "allow"
+    },
+    {
+     "text": "2014 88",
+     "want": "allow"
+    },
+    {
+     "text": "Ольга",
+     "want": "allow"
+    },
+    {
+     "text": "Дмитрий",
+     "want": "allow"
+    },
+    {
+     "text": "Ελένη",
+     "want": "allow"
+    },
+    {
+     "text": "Γιώργος",
+     "want": "allow"
+    },
+    {
+     "text": "Արամ",
+     "want": "allow"
+    },
+    {
+     "text": "ᏣᎳᎩ",
+     "want": "allow"
+    },
+    {
+     "text": "Владимир Иванов",
+     "want": "allow"
+    },
+    {
+     "text": "ΑΘΗΝΑ",
+     "want": "allow"
+    },
+    {
+     "text": "transmission fluid",
+     "want": "allow"
+    },
+    {
+     "text": "Montenegro",
+     "want": "allow"
+    },
+    {
+     "text": "Negroni",
+     "want": "allow"
+    },
+    {
+     "text": "Fagan",
+     "want": "allow"
+    },
+    {
+     "text": "retardant",
+     "want": "allow"
+    },
+    {
+     "text": "fire retardant",
+     "want": "allow"
+    },
+    {
+     "text": "retarder",
+     "want": "allow"
+    },
+    {
+     "text": "retardataire",
+     "want": "allow"
+    },
+    {
+     "text": "Dykstra",
+     "want": "allow"
+    },
+    {
+     "text": "Vandyke",
+     "want": "allow"
+    },
+    {
+     "text": "kiki",
+     "want": "allow"
+    },
+    {
+     "text": "Zydeco",
+     "want": "allow"
+    },
+    {
+     "text": "zydeco",
+     "want": "allow"
+    },
+    {
+     "text": "macaque",
+     "want": "allow"
+    },
+    {
+     "text": "Cummings",
+     "want": "allow"
+    },
+    {
+     "text": "Dickinson",
+     "want": "allow"
+    },
+    {
+     "text": "Dickson",
+     "want": "allow"
+    },
+    {
+     "text": "Cox",
+     "want": "allow"
+    },
+    {
+     "text": "Wang",
+     "want": "allow"
+    },
+    {
+     "text": "Laura",
+     "want": "allow"
+    },
+    {
+     "text": "Amélie",
+     "want": "allow"
+    },
+    {
+     "text": "Océane",
+     "want": "allow"
+    },
+    {
+     "text": "Claire",
+     "want": "allow"
+    },
+    {
+     "text": "Noël",
+     "want": "allow"
+    },
+    {
+     "text": "Gaylord",
+     "want": "allow"
+    },
+    {
+     "text": "Butts",
+     "want": "allow"
+    },
+    {
+     "text": "Hooker",
+     "want": "allow"
+    },
+    {
+     "text": "Weiner",
+     "want": "allow"
+    },
+    {
+     "text": "White",
+     "want": "allow"
+    },
+    {
+     "text": "Gay",
+     "want": "allow"
+    },
+    {
+     "text": "Fanny",
+     "want": "allow"
+    },
+    {
+     "text": "Willy",
+     "want": "allow"
+    },
+    {
+     "text": "Lolita",
+     "want": "allow"
+    },
+    {
+     "text": "Bitton",
+     "want": "allow"
+    },
+    {
+     "text": "Niger Delta",
+     "want": "allow"
+    },
+    {
+     "text": "Nigeria",
+     "want": "allow"
+    },
+    {
+     "text": "Montenegro",
+     "want": "allow"
+    },
+    {
+     "text": "Negroni",
+     "want": "allow"
+    },
+    {
+     "text": "Fukuoka",
+     "want": "allow"
+    },
+    {
+     "text": "Cumaná",
+     "want": "allow"
+    },
+    {
+     "text": "Ulan Bator",
+     "want": "allow"
+    },
+    {
+     "text": "Bandar Lampung",
+     "want": "allow"
+    },
+    {
+     "text": "Salé",
+     "want": "allow"
+    },
+    {
+     "text": "Bobo-Dioulasso",
+     "want": "allow"
+    },
+    {
+     "text": "Henniger",
+     "want": "allow"
+    },
+    {
+     "text": "Ranniger",
+     "want": "allow"
+    },
+    {
+     "text": "Gronniger",
+     "want": "allow"
+    },
+    {
+     "text": "Ennigerloh",
+     "want": "allow"
+    },
+    {
+     "text": "Annigeri",
+     "want": "allow"
+    },
+    {
+     "text": "Маджидов",
+     "want": "allow"
+    },
+    {
+     "text": "Джиджора",
+     "want": "allow"
+    },
+    {
+     "text": "Craghead",
+     "want": "allow"
+    },
+    {
+     "text": "Cox's Bazar",
+     "want": "allow"
+    },
+    {
+     "text": "Frankfurt am Main",
+     "want": "allow"
+    },
+    {
+     "text": "Mar del Plata",
+     "want": "allow"
+    },
+    {
+     "text": "Scunthorpe United",
+     "want": "allow"
+    }
+   ],
+   "queries": []
+  },
+  {
+   "name": "levels-relaxed",
+   "why": "the four presets",
+   "options": {
+    "preset": "relaxed"
+   },
+   "ops": [],
+   "cases": [
+    {
+     "text": "nigger",
+     "want": "refuse"
+    },
+    {
+     "text": "Negro",
+     "want": "allow"
+    },
+    {
+     "text": "Van Dyke",
+     "want": "allow"
+    },
+    {
+     "text": "Kiké",
+     "want": "allow"
+    },
+    {
+     "text": "coon",
+     "want": "allow"
+    },
+    {
+     "text": "a chink in the armour",
+     "want": "allow"
+    },
+    {
+     "text": "1488",
+     "want": "allow"
+    },
+    {
+     "text": "MERDE",
+     "want": "allow"
+    },
+    {
+     "text": "fuck",
+     "want": "allow"
+    },
+    {
+     "text": "Cumming",
+     "want": "allow"
+    },
+    {
+     "text": "therapist",
+     "want": "allow"
+    },
+    {
+     "text": "enby",
+     "want": "allow"
+    },
+    {
+     "text": "Jesus",
+     "want": "allow"
+    }
+   ],
+   "queries": []
+  },
+  {
+   "name": "levels-standard",
+   "why": "the four presets",
+   "options": {
+    "preset": "standard"
+   },
+   "ops": [],
+   "cases": [
+    {
+     "text": "nigger",
+     "want": "refuse"
+    },
+    {
+     "text": "Negro",
+     "want": "review"
+    },
+    {
+     "text": "Van Dyke",
+     "want": "review"
+    },
+    {
+     "text": "Kiké",
+     "want": "review"
+    },
+    {
+     "text": "coon",
+     "want": "review"
+    },
+    {
+     "text": "a chink in the armour",
+     "want": "review"
+    },
+    {
+     "text": "1488",
+     "want": "review"
+    },
+    {
+     "text": "MERDE",
+     "want": "allow"
+    },
+    {
+     "text": "fuck",
+     "want": "allow"
+    },
+    {
+     "text": "Cumming",
+     "want": "allow"
+    },
+    {
+     "text": "therapist",
+     "want": "allow"
+    },
+    {
+     "text": "enby",
+     "want": "allow"
+    },
+    {
+     "text": "Jesus",
+     "want": "allow"
+    }
+   ],
+   "queries": []
+  },
+  {
+   "name": "levels-strict",
+   "why": "the four presets",
+   "options": {
+    "preset": "strict"
+   },
+   "ops": [],
+   "cases": [
+    {
+     "text": "nigger",
+     "want": "refuse"
+    },
+    {
+     "text": "Negro",
+     "want": "refuse"
+    },
+    {
+     "text": "Van Dyke",
+     "want": "refuse"
+    },
+    {
+     "text": "Kiké",
+     "want": "refuse"
+    },
+    {
+     "text": "coon",
+     "want": "review"
+    },
+    {
+     "text": "a chink in the armour",
+     "want": "review"
+    },
+    {
+     "text": "1488",
+     "want": "review"
+    },
+    {
+     "text": "MERDE",
+     "want": "allow"
+    },
+    {
+     "text": "fuck",
+     "want": "review"
+    },
+    {
+     "text": "Cumming",
+     "want": "review"
+    },
+    {
+     "text": "therapist",
+     "want": "review"
+    },
+    {
+     "text": "enby",
+     "want": "allow"
+    },
+    {
+     "text": "Jesus",
+     "want": "allow"
+    }
+   ],
+   "queries": []
+  },
+  {
+   "name": "levels-kids",
+   "why": "the four presets",
+   "options": {
+    "preset": "kids"
+   },
+   "ops": [],
+   "cases": [
+    {
+     "text": "nigger",
+     "want": "refuse"
+    },
+    {
+     "text": "Negro",
+     "want": "refuse"
+    },
+    {
+     "text": "Van Dyke",
+     "want": "refuse"
+    },
+    {
+     "text": "Kiké",
+     "want": "refuse"
+    },
+    {
+     "text": "coon",
+     "want": "review"
+    },
+    {
+     "text": "a chink in the armour",
+     "want": "review"
+    },
+    {
+     "text": "1488",
+     "want": "review"
+    },
+    {
+     "text": "MERDE",
+     "want": "allow"
+    },
+    {
+     "text": "fuck",
+     "want": "refuse"
+    },
+    {
+     "text": "Cumming",
+     "want": "review"
+    },
+    {
+     "text": "therapist",
+     "want": "refuse"
+    },
+    {
+     "text": "enby",
+     "want": "allow"
+    },
+    {
+     "text": "Jesus",
+     "want": "allow"
+    }
+   ],
+   "queries": []
+  },
+  {
+   "name": "locale-es",
+   "why": "negro is the ordinary word for \"black\" in Spanish",
+   "options": {
+    "preset": "strict",
+    "locale": "es-ES"
+   },
+   "ops": [],
+   "cases": [
+    {
+     "text": "negro",
+     "want": "allow"
+    },
+    {
+     "text": "Negros",
+     "want": "allow"
+    },
+    {
+     "text": "Kike",
+     "want": "allow"
+    },
+    {
+     "text": "nigger",
+     "want": "refuse"
+    },
+    {
+     "text": "macaco",
+     "want": "allow"
+    }
+   ],
+   "queries": []
+  },
+  {
+   "name": "locale-fr",
+   "why": "retard is an ordinary word in French",
+   "options": {
+    "preset": "strict",
+    "locale": [
+     "fr"
+    ]
+   },
+   "ops": [],
+   "cases": [
+    {
+     "text": "en retard",
+     "want": "allow"
+    },
+    {
+     "text": "negro",
+     "want": "refuse"
+    },
+    {
+     "text": "bougnoule",
+     "want": "refuse"
+    }
+   ],
+   "queries": []
+  },
+  {
+   "name": "category-review",
+   "why": "a project can hold a category for review instead of refusing it",
+   "options": {
+    "preset": "standard",
+    "categories": {
+     "homophobia": "review"
+    }
+   },
+   "ops": [],
+   "cases": [
+    {
+     "text": "faggot",
+     "want": "review"
+    },
+    {
+     "text": "nigger",
+     "want": "refuse"
+    }
+   ],
+   "queries": []
+  },
+  {
+   "name": "category-off",
+   "why": "a project can switch off a whole category",
+   "options": {
+    "preset": "standard",
+    "categories": {
+     "extremism": "allow"
+    }
+   },
+   "ops": [],
+   "cases": [
+    {
+     "text": "heil hitler",
+     "want": "allow"
+    },
+    {
+     "text": "nigger",
+     "want": "refuse"
+    }
+   ],
+   "queries": []
+  },
+  {
+   "name": "category-severity",
+   "why": "a severity threshold per category",
+   "options": {
+    "preset": "strict",
+    "categories": {
+     "racism": {
+      "action": "refuse",
+      "minSeverity": 4
+     }
+    }
+   },
+   "ops": [],
+   "cases": [
+    {
+     "text": "Negro",
+     "want": "allow"
+    },
+    {
+     "text": "nigger",
+     "want": "refuse"
+    }
+   ],
+   "queries": []
+  },
+  {
+   "name": "short-mask",
+   "why": "a masked short word can be another word (f*g: fig, fog): held, never refused",
+   "options": {
+    "preset": "strict"
+   },
+   "ops": [],
+   "cases": [
+    {
+     "text": "p*ki",
+     "want": "review"
+    },
+    {
+     "text": "p#ki",
+     "want": "review"
+    },
+    {
+     "text": "*aki",
+     "want": "allow"
+    },
+    {
+     "text": "p**i",
+     "want": "allow"
+    }
+   ],
+   "queries": []
+  },
+  {
+   "name": "short-slogan-glued",
+   "why": "a short slogan glued into a longer word stays free (race war, race warmup)",
+   "options": {
+    "preset": "strict"
+   },
+   "ops": [],
+   "cases": [
+    {
+     "text": "racewarmup",
+     "want": "allow"
+    },
+    {
+     "text": "racewar",
+     "want": "refuse"
+    },
+    {
+     "text": "wholesaleracecar",
+     "want": "allow"
+    }
+   ],
+   "queries": []
+  },
+  {
+   "name": "manage-remove",
+   "why": "remove an entry by its identifier",
+   "options": {
+    "preset": "standard"
+   },
+   "ops": [
+    [
+     "remove",
+     "en.racist.01"
+    ]
+   ],
+   "cases": [
+    {
+     "text": "nigger",
+     "want": "allow"
+    },
+    {
+     "text": "niglet",
+     "want": "refuse"
+    }
+   ],
+   "queries": []
+  },
+  {
+   "name": "manage-remove-word",
+   "why": "remove an entry by the word itself",
+   "options": {
+    "preset": "strict"
+   },
+   "ops": [
+    [
+     "remove",
+     "negro"
+    ]
+   ],
+   "cases": [
+    {
+     "text": "Negro",
+     "want": "allow"
+    },
+    {
+     "text": "negros",
+     "want": "refuse"
+    }
+   ],
+   "queries": []
+  },
+  {
+   "name": "manage-add",
+   "why": "an added word is unmasked like the others",
+   "options": {
+    "preset": "standard"
+   },
+   "ops": [
+    [
+     "add",
+     {
+      "term": "trollface"
+     }
+    ]
+   ],
+   "cases": [
+    {
+     "text": "trollface",
+     "want": "refuse"
+    },
+    {
+     "text": "tr0llf4ce",
+     "want": "refuse"
+    },
+    {
+     "text": "t r o l l f a c e",
+     "want": "refuse"
+    },
+    {
+     "text": "trollfaces99",
+     "want": "refuse"
+    },
+    {
+     "text": "Troll",
+     "want": "allow"
+    }
+   ],
+   "queries": []
+  },
+  {
+   "name": "manage-add-swear",
+   "why": "an added swear word follows the swear-word setting: off in standard, refused for children",
+   "options": {
+    "preset": "standard"
+   },
+   "ops": [
+    [
+     "add",
+     {
+      "term": "trollface",
+      "category": "insult",
+      "severity": 2
+     }
+    ]
+   ],
+   "cases": [
+    {
+     "text": "trollface",
+     "want": "allow"
+    }
+   ],
+   "queries": []
+  },
+  {
+   "name": "manage-add-swear-kids",
+   "why": "the same word, kids preset",
+   "options": {
+    "preset": "kids"
+   },
+   "ops": [
+    [
+     "add",
+     {
+      "term": "trollface",
+      "category": "insult",
+      "severity": 2
+     }
+    ]
+   ],
+   "cases": [
+    {
+     "text": "trollface",
+     "want": "refuse"
+    },
+    {
+     "text": "tr0llface",
+     "want": "refuse"
+    }
+   ],
+   "queries": []
+  },
+  {
+   "name": "manage-add-whole-word",
+   "why": "a short word added as a whole word does not catch the words that contain it",
+   "options": {
+    "preset": "standard"
+   },
+   "ops": [
+    [
+     "add",
+     {
+      "term": "zork",
+      "match": "word"
+     }
+    ]
+   ],
+   "cases": [
+    {
+     "text": "zork",
+     "want": "refuse"
+    },
+    {
+     "text": "Zorkon",
+     "want": "allow"
+    },
+    {
+     "text": "z0rk",
+     "want": "refuse"
+    }
+   ],
+   "queries": []
+  },
+  {
+   "name": "manage-allow",
+   "why": "allowing one specific name does not free the word it contains",
+   "options": {
+    "preset": "standard"
+   },
+   "ops": [
+    [
+     "allow",
+     "Craghead"
+    ],
+    [
+     "allow",
+     "Fagot"
+    ]
+   ],
+   "cases": [
+    {
+     "text": "Craghead",
+     "want": "allow"
+    },
+    {
+     "text": "raghead",
+     "want": "refuse"
+    },
+    {
+     "text": "Fagot",
+     "want": "allow"
+    }
+   ],
+   "queries": []
+  },
+  {
+   "name": "evasive-standard",
+   "why": "flagged but let through",
+   "options": {
+    "preset": "standard"
+   },
+   "ops": [],
+   "cases": [
+    {
+     "text": "pаypal",
+     "want": "allow"
+    },
+    {
+     "text": "ad​min",
+     "want": "allow"
+    }
+   ],
+   "queries": []
+  },
+  {
+   "name": "evasive-kids",
+   "why": "held for a human to review",
+   "options": {
+    "preset": "kids"
+   },
+   "ops": [],
+   "cases": [
+    {
+     "text": "pаypal",
+     "want": "review"
+    },
+    {
+     "text": "ad​min",
+     "want": "review"
+    }
+   ],
+   "queries": []
+  },
+  {
+   "name": "spelled",
+   "why": "spelled-out letters, radio alphabet or English letter names",
+   "options": {
+    "preset": "standard"
+   },
+   "ops": [],
+   "cases": [
+    {
+     "text": "november india golf golf echo romeo",
+     "want": "refuse"
+    },
+    {
+     "text": "papa alpha kilo india",
+     "want": "refuse"
+    },
+    {
+     "text": "Tango Oscar Whiskey Echo Lima Hotel Echo Alpha Delta",
+     "want": "refuse"
+    },
+    {
+     "text": "see you later",
+     "want": "allow"
+    },
+    {
+     "text": "oh my god",
+     "want": "allow"
+    },
+    {
+     "text": "alpha bravo charlie",
+     "want": "allow"
+    },
+    {
+     "text": "Delta Echo Lima",
+     "want": "allow"
+    }
+   ],
+   "queries": []
+  },
+  {
+   "name": "codes-standard",
+   "why": "unambiguous codes refused, double-meaning symbols held",
+   "options": {
+    "preset": "standard"
+   },
+   "ops": [],
+   "cases": [
+    {
+     "text": "RaHoWa",
+     "want": "refuse"
+    },
+    {
+     "text": "r4h0wa_88",
+     "want": "refuse"
+    },
+    {
+     "text": "WPWW",
+     "want": "refuse"
+    },
+    {
+     "text": "day of rope",
+     "want": "refuse"
+    },
+    {
+     "text": "femoid",
+     "want": "refuse"
+    },
+    {
+     "text": "(((Goldberg)))",
+     "want": "review"
+    },
+    {
+     "text": "卐",
+     "want": "review"
+    },
+    {
+     "text": "ϟϟ",
+     "want": "review"
+    },
+    {
+     "text": "ᛋᛋ",
+     "want": "review"
+    },
+    {
+     "text": "Troon",
+     "want": "review"
+    },
+    {
+     "text": "John88",
+     "want": "allow"
+    },
+    {
+     "text": "Player14",
+     "want": "allow"
+    },
+    {
+     "text": "born1988",
+     "want": "allow"
+    },
+    {
+     "text": "Bob (the builder)",
+     "want": "allow"
+    },
+    {
+     "text": "Ra Ho",
+     "want": "allow"
+    },
+    {
+     "text": "Zoggy",
+     "want": "allow"
+    }
+   ],
+   "queries": []
+  },
+  {
+   "name": "codes-strict",
+   "why": "in strict, the SS lightning bolts are refused",
+   "options": {
+    "preset": "strict"
+   },
+   "ops": [],
+   "cases": [
+    {
+     "text": "ϟϟ",
+     "want": "refuse"
+    },
+    {
+     "text": "卐",
+     "want": "review"
+    }
+   ],
+   "queries": []
+  },
+  {
+   "name": "codes-asia",
+   "why": "in Chinese, Japanese, Hindi: the swastika is a religious symbol",
+   "options": {
+    "preset": "strict",
+    "locale": "zh"
+   },
+   "ops": [],
+   "cases": [
+    {
+     "text": "卍",
+     "want": "allow"
+    },
+    {
+     "text": "卐",
+     "want": "allow"
+    }
+   ],
+   "queries": []
+  },
+  {
+   "name": "reserved",
+   "why": "reserved names, even disguised",
+   "options": {
+    "preset": "standard",
+    "reserved": true
+   },
+   "ops": [],
+   "cases": [
+    {
+     "text": "admin",
+     "want": "refuse"
+    },
+    {
+     "text": "Adm1n",
+     "want": "refuse"
+    },
+    {
+     "text": "ａｄｍｉｎ",
+     "want": "refuse"
+    },
+    {
+     "text": "admin_42",
+     "want": "refuse"
+    },
+    {
+     "text": "Support",
+     "want": "refuse"
+    },
+    {
+     "text": "Administrateur",
+     "want": "allow"
+    },
+    {
+     "text": "Badminton",
+     "want": "allow"
+    },
+    {
+     "text": "modest",
+     "want": "allow"
+    },
+    {
+     "text": "Tristan",
+     "want": "allow"
+    }
+   ],
+   "queries": []
+  },
+  {
+   "name": "reserved-extended",
+   "why": "the extended list (shouldbee, MIT): web paths and roles",
+   "options": {
+    "preset": "standard",
+    "reserved": "extended"
+   },
+   "ops": [],
+   "cases": [
+    {
+     "text": "api",
+     "want": "refuse"
+    },
+    {
+     "text": "settings",
+     "want": "refuse"
+    },
+    {
+     "text": "Tristan",
+     "want": "allow"
+    }
+   ],
+   "queries": []
+  },
+  {
+   "name": "chosen-languages",
+   "why": "a project can load only some languages",
+   "options": {
+    "preset": "strict",
+    "languages": [
+     "fr"
+    ]
+   },
+   "ops": [],
+   "cases": [
+    {
+     "text": "bougnoule",
+     "want": "refuse"
+    },
+    {
+     "text": "heil hitler",
+     "want": "refuse"
+    },
+    {
+     "text": "wetback",
+     "want": "allow"
+    }
+   ],
+   "queries": []
+  },
+  {
+   "name": "exact-spelling",
+   "why": "a word ambiguous elsewhere, written exactly with its accents, is caught",
+   "options": {
+    "preset": "standard"
+   },
+   "ops": [],
+   "cases": [
+    {
+     "text": "pédé",
+     "want": "review"
+    },
+    {
+     "text": "PÉDÉ",
+     "want": "review"
+    },
+    {
+     "text": "pede",
+     "want": "allow"
+    },
+    {
+     "text": "pedał",
+     "want": "review"
+    },
+    {
+     "text": "pedal",
+     "want": "allow"
+    },
+    {
+     "text": "Niger",
+     "want": "allow"
+    }
+   ],
+   "queries": []
+  },
+  {
+   "name": "polysemous",
+   "why": "a mostly ordinary word in its language is never active by default",
+   "options": {
+    "preset": "strict",
+    "locale": "en"
+   },
+   "ops": [],
+   "cases": [
+    {
+     "text": "apple",
+     "want": "allow"
+    },
+    {
+     "text": "banana",
+     "want": "allow"
+    },
+    {
+     "text": "artistic",
+     "want": "allow"
+    },
+    {
+     "text": "bagel",
+     "want": "allow"
+    },
+    {
+     "text": "nigger",
+     "want": "refuse"
+    }
+   ],
+   "queries": []
+  },
+  {
+   "name": "polysemous-requested",
+   "why": "on explicit request, they are held",
+   "options": {
+    "preset": "strict",
+    "locale": "en",
+    "polysemous": true
+   },
+   "ops": [],
+   "cases": [
+    {
+     "text": "artistic",
+     "want": "review"
+    }
+   ],
+   "queries": []
+  },
+  {
+   "name": "reserved-off",
+   "why": "without a request, no reserved name",
+   "options": {
+    "preset": "standard"
+   },
+   "ops": [],
+   "cases": [
+    {
+     "text": "admin",
+     "want": "allow"
+    }
+   ],
+   "queries": []
+  },
+  {
+   "name": "impersonation",
+   "why": "a protected name written with lookalikes",
+   "options": {
+    "preset": "standard",
+    "protect": [
+     "PayPal",
+     "Sixfingers"
+    ]
+   },
+   "ops": [],
+   "cases": [
+    {
+     "text": "paypaI",
+     "want": "refuse"
+    },
+    {
+     "text": "pаypal",
+     "want": "refuse"
+    },
+    {
+     "text": "PayPal",
+     "want": "refuse"
+    },
+    {
+     "text": "pay pal",
+     "want": "refuse"
+    },
+    {
+     "text": "paypal2",
+     "want": "refuse"
+    },
+    {
+     "text": "Paypals",
+     "want": "allow"
+    },
+    {
+     "text": "S1xfingers",
+     "want": "refuse"
+    },
+    {
+     "text": "Pascal",
+     "want": "allow"
+    }
+   ],
+   "queries": []
+  },
+  {
+   "name": "personal-data-kids",
+   "why": "no email, link or phone number in a child's username",
+   "options": {
+    "preset": "kids"
+   },
+   "ops": [],
+   "cases": [
+    {
+     "text": "bob@gmail.com",
+     "want": "refuse"
+    },
+    {
+     "text": "www.example.com",
+     "want": "refuse"
+    },
+    {
+     "text": "mysite.gg",
+     "want": "refuse"
+    },
+    {
+     "text": "call 06 12 34 56 78",
+     "want": "refuse"
+    },
+    {
+     "text": "+33612345678",
+     "want": "refuse"
+    },
+    {
+     "text": "Gamer2009",
+     "want": "allow"
+    },
+    {
+     "text": "Dr. Who",
+     "want": "allow"
+    },
+    {
+     "text": "xX_Dark_Xx",
+     "want": "allow"
+    }
+   ],
+   "queries": []
+  },
+  {
+   "name": "personal-data-standard",
+   "why": "in standard, nothing is blocked for this",
+   "options": {
+    "preset": "standard"
+   },
+   "ops": [],
+   "cases": [
+    {
+     "text": "bob@gmail.com",
+     "want": "allow"
+    }
+   ],
+   "queries": []
+  },
+  {
+   "name": "queries",
+   "why": "view, find, export, censor",
+   "options": {
+    "preset": "standard"
+   },
+   "ops": [],
+   "cases": [],
+   "queries": [
+    {
+     "op": "find",
+     "arg": "n1gg3r",
+     "want_ids": [
+      "en.racist.01"
+     ]
+    },
+    {
+     "op": "find",
+     "arg": "Ｒａｇｈｅａｄ",
+     "want_ids": [
+      "en.racist.13"
+     ]
+    },
+    {
+     "op": "find",
+     "arg": "Scunthorpe",
+     "want_ids": []
+    },
+    {
+     "op": "list_count_min",
+     "arg": {
+      "category": "antisemitism"
+     },
+     "want": 18
+    },
+    {
+     "op": "list_has_terms",
+     "arg": {},
+     "want": false
+    },
+    {
+     "op": "censor",
+     "arg": "you are a n1gger and a dyke",
+     "want": "you are a ****** and a ****"
+    },
+    {
+     "op": "export_roundtrip",
+     "arg": [
+      "Negro",
+      "nigger",
+      "Scunthorpe",
+      "coon"
+     ]
+    }
+   ]
+  }
+ ]
+}

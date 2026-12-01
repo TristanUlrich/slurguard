@@ -1,0 +1,15 @@
+// Writes, for each text and each preset, the full JavaScript verdict:
+// verdict, identifiers, passes and the matched piece of text. tests/parity.py compares.
+import { createGuard, PRESETS } from '../js/src/index.mjs';
+import { readFileSync, writeFileSync } from 'node:fs';
+const [, , input, output] = process.argv;
+const texts = JSON.parse(readFileSync(input, 'utf8'));
+const out = {};
+for (const p of PRESETS) {
+  const g = createGuard({ preset: p });
+  out[p] = texts.map((t) => {
+    const r = g.check(t);
+    return [r.verdict, r.evasive, r.reasons.join(','), r.matches.map((m) => [m.id, m.pass, t.slice(m.start, m.end)].join('|')).join(' ')];
+  });
+}
+writeFileSync(output, JSON.stringify(out));

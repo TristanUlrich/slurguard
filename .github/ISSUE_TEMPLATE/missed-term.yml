@@ -1,0 +1,21 @@
+name: A slur or a disguise got through
+description: Something hateful passed. Please do not paste more of it than needed.
+labels: [missed-term]
+body:
+  - type: input
+    id: text
+    attributes:
+      label: The text
+      description: As typed. If it is a disguise, keep the disguise.
+    validations: { required: true }
+  - type: input
+    id: language
+    attributes:
+      label: Language and meaning
+      description: Which language, which group it targets. A source helps (a dictionary entry).
+    validations: { required: true }
+  - type: textarea
+    id: collisions
+    attributes:
+      label: Is it also an ordinary word or a real name somewhere?
+      description: This decides whether it is refused or only held for a person.

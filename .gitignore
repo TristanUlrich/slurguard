@@ -1,0 +1,15 @@
+# built data: python3 tools/build_data.py writes it from data/sources/
+js/data/
+python/slurguard/data/
+dist/
+node_modules/
+bench/competitors/node_modules/
+bench/.venv/
+bench/data/raw/
+bench/data/cases.json
+bench/results/verdicts-*.json
+bench/results/texts.json
+__pycache__/
+*.pyc
+*.egg-info/
+.DS_Store

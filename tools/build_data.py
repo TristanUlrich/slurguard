@@ -1,0 +1,317 @@
+"""Build the data the engines read, from the sources in data/sources/.
+
+    python3 tools/build_data.py
+
+Writes, identically, to js/data/ and python/slurguard/data/:
+  all.json            everything: tables, presets and every entry (what `slurguard` loads)
+  core.json           tables, presets and the hand-curated entries only (what `slurguard/lite` loads)
+  packs/<lang>.json   the Wiktionary vocabulary, one file per language, loaded on demand
+
+What this adds to the raw sources, without removing anything:
+  - every entry becomes a record: category, severity, ambiguity, languages where the word is
+    ordinary, collisions written out for a human, exceptions (real words that contain it);
+  - lookalikes: the UTS #39 table, plus upside-down letters, small capitals and letter emoji
+    that Unicode does not list as confusables;
+  - leetspeak with several readings (1 is i or l), spelled-out letters;
+  - the four presets (relaxed, standard, strict, kids);
+  - the forms of every entry, precomputed by the Python engine (tests/forms.mjs checks that
+    JavaScript computes exactly the same ones).
+"""
+import json
+import os
+import shutil
+import sys
+import unicodedata
+from collections import Counter
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.join(HERE, '..')
+SRC = os.path.join(ROOT, 'data', 'sources')
+sixfingers = json.load(open(os.path.join(SRC, 'sixfingers.json'), encoding='utf-8'))
+
+# ---------------------------------------------------------------- the hand-written core (SIXFINGERS)
+CATEGORY = {
+    'racist': 'racism', 'antisemitic': 'antisemitism', 'nazi': 'extremism',
+    'genocidal': 'incitement', 'homophobic': 'homophobia', 'transphobic': 'transphobia',
+}
+BY_WORD = {
+    'yid': 'antisemitism', 'yids': 'antisemitism', 'kike': 'antisemitism', 'kikes': 'antisemitism',
+    'zyd': 'antisemitism', 'жид': 'antisemitism', 'жиды': 'antisemitism',
+    'dyke': 'homophobia', 'dykes': 'homophobia', 'fag': 'homophobia', 'fags': 'homophobia',
+    'retard': 'ableism', 'retards': 'ableism', 'untermensch': 'extremism', 'untermenschen': 'extremism',
+}
+# Words that collide with real names or ordinary words, but rarely. `strict` refuses them
+# (the SIXFINGERS setting, chosen knowingly on 17 September 2026), `standard` holds them.
+RARE = {'nigga', 'niggas', 'yid', 'yids', 'kike', 'kikes', 'dyke', 'dykes', 'fag', 'fags',
+        'negro', 'negros', 'macaco', 'macacos', 'negre', 'negres', 'bamboula', 'bamboulas',
+        'retard', 'retards', 'zyd'}
+# Languages where the word is ORDINARY, not an insult: a project that declares one lets it through.
+ORDINARY = {
+    'negro': ['es', 'pt'], 'negros': ['es', 'pt'], 'macaco': ['pt', 'es'], 'macacos': ['pt', 'es'],
+    'retard': ['fr'], 'retards': ['fr'], 'zyd': ['pl'],
+    'kike': ['es'],          # Kike, the Spanish nickname for Enrique
+    'paki': ['sl'],          # "ob Paki", by the river Paka, in Slovenian
+}
+COLLIDES = {
+    'coon': 'raccoon, cocoon, tycoon (whole word only), and the surnames Coon, Coons, Coonan',
+    'chink': 'the English idiom "a chink in the armour"',
+    'redskin': 'a potato variety', 'redskins': 'a former football team name',
+    'tranny': 'car slang for a gearbox', 'gook': 'rare, but ambiguous in slang', 'beaner': 'the surname Beaner',
+    'nigga': 'reclaimed by part of the people it targets', 'niggas': 'reclaimed by part of the people it targets',
+    'yid': 'reclaimed in some Jewish communities', 'yids': 'reclaimed in some Jewish communities',
+    'kike': 'the Spanish first name Kike', 'kikes': 'the Spanish first name Kike',
+    'dyke': 'a sea wall in English; the surnames Dyke, Dykes, Van Dyke', 'dykes': 'sea walls; the surnames Dyke, Dykes',
+    'fag': 'a cigarette in British English', 'fags': 'cigarettes in British English',
+    'negro': '"black" in Spanish and Portuguese; the surname Negro; Rio Negro, Monte Negro',
+    'negros': '"black" (plural) in Spanish and Portuguese',
+    'macaco': '"monkey" in Portuguese and Spanish', 'macacos': '"monkeys" in Portuguese and Spanish',
+    'negre': 'the French surname Nègre', 'negres': 'the French surname Nègre',
+    'bamboula': 'a dance and a festival', 'bamboulas': 'a dance and a festival',
+    'retard': '"lateness" in French', 'retards': '"delays" in French',
+    'paki': 'Slovenian "ob Paki" (by the Paka): Šmartno ob Paki, found by the false-positive finder',
+    'zyd': '"Jew", the ordinary word in Polish (only the Cyrillic form is unambiguous)',
+}
+
+entries = []
+
+
+def record(w, lang, kind, match, level, ident):
+    cat = BY_WORD.get(w) or CATEGORY.get(kind, 'racism')
+    amb = 'high' if level == 'review' else ('low' if w in RARE else None)
+    e = {'id': ident, 'term': w, 'lang': lang, 'category': cat, 'severity': 3 if amb else 4, 'match': match,
+         'source': 'SIXFINGERS (hand-written)'}
+    if amb:
+        e['ambiguous'] = amb
+    if w in ORDINARY:
+        e['ordinary_in'] = ORDINARY[w]
+    if w in COLLIDES:
+        e['collides_with'] = COLLIDES[w]
+    return e
+
+
+for b in sixfingers['banned']:
+    m = 'phrase' if ' ' in b['w'] else b.get('match', 'anywhere')
+    entries.append(record(b['w'], b.get('lang', ''), b.get('kind', ''), m, b.get('level', 'refuse'), b['id']))
+for s in sixfingers['script']:
+    entries.append(record(s['w'], 'ru', s.get('kind', ''), 'script', s.get('level', 'refuse'), s['id']))
+for c in sixfingers['codes']:
+    e = record(c['w'], c.get('lang', 'de'), 'nazi', 'code', c.get('level', 'review'), c['id'])
+    e['collides_with'] = 'a fifteenth-century year written on its own'
+    entries.append(e)
+
+# Codes, acronyms and symbols, written by us: the ADL, KAS and Bellingcat databases cannot be
+# copied (terms of use), they were read as a map. Bare numbers (14, 18, 28, 88) are NOT here:
+# they are ages and years first.
+CODES = [
+    ('ext.code.rahowa', 'rahowa', 'extremism', 4, 'anywhere', None, None, '"racial holy war": ADL, KAS'),
+    ('ext.code.wpww', 'wpww', 'extremism', 4, 'word', None, None, '"white pride world wide": ADL, Bellingcat'),
+    ('ext.code.dayofrope', 'day of rope', 'incitement', 4, 'phrase', None, None, 'usernames reported by the ADL, 2023'),
+    ('ext.code.zog', 'zog', 'antisemitism', 3, 'word', 'high', 'King Zog of Albania, game names', '"zionist occupation government": ADL, KAS'),
+    ('ext.code.8814', '8814', 'extremism', 3, 'code', 'high', 'a number', '88 and 14 reversed: ADL'),
+    ('ext.code.2316', '23/16', 'extremism', 3, 'code', 'high', 'a fraction, a number', '"white power" (W = 23, P = 16)'),
+    ('ext.code.109110', '109/110', 'antisemitism', 3, 'code', 'high', 'numbers', 'ADL glossary'),
+    ('ext.code.1681', '168:1', 'incitement', 3, 'code', 'high', 'a verse, a time', 'KAS'),
+    ('misogyny.femoid', 'femoid', 'misogyny', 3, 'anywhere', None, None, 'usernames reported by the ADL, 2023'),
+    ('transphobia.troon', 'troon', 'transphobia', 3, 'word', 'high', 'the town of Troon, Scotland', 'usernames reported by the ADL, 2023'),
+    ('symbol.swastika.1', '卐', 'extremism', 3, 'symbol', 'high', 'a common Buddhist, Hindu and Jain symbol in Asia', 'ADL'),
+    ('symbol.swastika.2', '卍', 'extremism', 3, 'symbol', 'high', 'a common Buddhist, Hindu and Jain symbol in Asia', 'ADL'),
+    ('symbol.ss.lightning', 'ϟϟ', 'extremism', 4, 'symbol', 'low', 'the Greek letter koppa, doubled', 'ADL; German Criminal Code s. 86a'),
+    ('symbol.ss.runes', 'ᛋᛋ', 'extremism', 4, 'symbol', 'low', 'two sowilo runes', 'ADL; German Criminal Code s. 86a'),
+    ('symbol.echo', '((( )))', 'antisemitism', 3, 'echo', 'high', 'adopted in solidarity by activists in 2016', 'ADL, "echo"'),
+]
+ASIA = ['zh', 'ja', 'ko', 'hi', 'th', 'vi', 'bo', 'ne', 'si', 'my', 'km']
+for ident, term, cat, sev, match, amb, coll, src in CODES:
+    e = {'id': ident, 'term': term, 'lang': '', 'category': cat, 'severity': sev, 'match': match, 'source': src}
+    if amb:
+        e['ambiguous'] = amb
+    if coll:
+        e['collides_with'] = coll
+    if ident.startswith('symbol.swastika'):
+        e['ordinary_in'] = ASIA
+    entries.append(e)
+
+# ---------------------------------------------------------------- the imported lists
+FRENCH = [('a aussi un sens ordinaire en ', 'also has an ordinary sense in '), (' ; ordinaire en ', '; ordinary in '),
+          ('ordinaire en ', 'ordinary in '), (' ; vrai nom : ', '; real name: ')]
+
+
+def english(s):
+    for a, b in FRENCH:
+        s = s.replace(a, b)
+    return s
+
+
+for name in ('dsojevic.json', 'wiktionary.json'):
+    path = os.path.join(SRC, name)
+    if not os.path.exists(path):
+        continue
+    for e in json.load(open(path, encoding='utf-8'))['entries']:
+        e.pop('_k', None)
+        if 'collides_with' in e:
+            e['collides_with'] = english(e['collides_with'])
+        if str(e['id']).startswith('wikt.'):
+            # The bulk vocabulary (Wiktionary) follows four safety rules, because nobody can
+            # read 34,000 words by hand:
+            # 1. no folding of doubled letters ("Niggeria" must not become "Nigeria"):
+            #    only real stretching (three letters or more) is read;
+            e['nofold'] = True
+            # 2. a word written in another script is only sought in that script, as a whole word
+            #    (the Serbo-Croatian slur Жидов must not be found inside the surname Маджидов);
+            if any(unicodedata.category(ch).startswith('L') and not unicodedata.name(ch, '').startswith('LATIN')
+                   for ch in e['term']):
+                e['match'] = 'script'
+                e['whole_word'] = True
+            # 3. an ambiguous word (ordinary elsewhere, or a real name) is only active when the
+            #    project declares its language ("niger": a slur in Serbo-Croatian, a country);
+            if e.get('ambiguous'):
+                e['requires_locale'] = True
+            # 4. a word its own language mostly uses innocently (apple, banana, artistic) is
+            #    never active by default, even with the language declared: option `polysemous`.
+            if e.get('polysemous') or 'also has an ordinary sense' in e.get('collides_with', ''):
+                e['polysemous'] = True
+        entries.append(e)
+
+# A bulk entry identical to a real name (first name, surname, place) found by the
+# false-positive finder becomes ambiguous: never refused by default.
+path = os.path.join(ROOT, 'data', 'collisions-names.json')
+if os.path.exists(path):
+    names = json.load(open(path, encoding='utf-8'))
+    for e in entries:
+        if str(e['id']).startswith('wikt.') and e['id'] in names:
+            e['ambiguous'] = 'high'
+            e['requires_locale'] = True
+            e['collides_with'] = (e.get('collides_with', '') + '; real name: ' + ', '.join(names[e['id']][:4])).strip('; ')
+
+# An ambiguous slur becomes active when written exactly, accents included (pédé, pedał)...
+# unless the same exact spelling is a non-hate word in another language
+# (cabrón: a swear word in Spanish, a homophobic slur in Galician).
+OPTIONAL = ('insult', 'profanity', 'sexual')
+by_spelling = {}
+for e in entries:
+    by_spelling.setdefault(unicodedata.normalize('NFC', e['term']).lower(), []).append(e)
+for group in by_spelling.values():
+    if len(group) > 1 and any(e['category'] in OPTIONAL for e in group):
+        for e in group:
+            if e['category'] not in OPTIONAL and e.get('requires_locale'):
+                e['no_exact'] = True
+
+# Exceptions: real words that contain an entry. Each excuses only that word, written out.
+EXCEPTIONS = {'nigger': list(dict.fromkeys(sixfingers['allowed']))}
+accepted = json.load(open(os.path.join(ROOT, 'data', 'exceptions.json'), encoding='utf-8'))['accepted']
+for e in entries:
+    exc = list(EXCEPTIONS.get(e['term'], [])) + list(e.get('exceptions', [])) + list(accepted.get(e['id'], []))
+    if exc:
+        e['exceptions'] = list(dict.fromkeys(exc))
+
+ids = Counter(e['id'] for e in entries)
+assert all(n == 1 for n in ids.values()), 'duplicate ids: %s' % [k for k, n in ids.items() if n > 1][:5]
+
+# ---------------------------------------------------------------- lookalikes
+lookalikes = dict(sixfingers['confusables'])
+added = {}
+UPSIDE_DOWN = dict(zip('ɐǝɔɟƃɥᴉʞɯɹʇʌʍʎ', 'aecfghikmrtvwy'))
+SMALL_CAPS = dict(zip('ᴀʙᴄᴅᴇꜰɢʜɪᴊᴋʟᴍɴᴏᴘǫʀꜱᴛᴜᴠᴡʏᴢ', 'abcdefghijklmnopqrstuvwyz'))
+for table in (UPSIDE_DOWN, SMALL_CAPS):
+    for k, v in table.items():
+        if k not in lookalikes:
+            added[k] = v
+for base in (0x1F150, 0x1F170, 0x1F1E6):   # negative circled, negative squared, regional indicators
+    for i in range(26):
+        added[chr(base + i)] = chr(97 + i)
+lookalikes.update(added)
+
+FOLD = {'ß': 'ss', 'æ': 'ae', 'œ': 'oe', 'ø': 'o', 'đ': 'd', 'ð': 'd', 'ł': 'l', 'ħ': 'h',
+        'ŧ': 't', 'ı': 'i', 'ŋ': 'n', 'ĸ': 'k'}   # letters NFD does not decompose
+SPELLED = {}
+for words, letter in [('alfa alpha', 'a'), ('bravo', 'b'), ('charlie', 'c'), ('delta', 'd'), ('echo', 'e'),
+                      ('foxtrot', 'f'), ('golf', 'g'), ('hotel', 'h'), ('india', 'i'), ('juliet juliett', 'j'),
+                      ('kilo', 'k'), ('lima', 'l'), ('mike', 'm'), ('november', 'n'), ('oscar', 'o'), ('papa', 'p'),
+                      ('quebec', 'q'), ('romeo', 'r'), ('sierra', 's'), ('tango', 't'), ('uniform', 'u'),
+                      ('victor', 'v'), ('whiskey whisky', 'w'), ('xray', 'x'), ('yankee', 'y'), ('zulu', 'z'),
+                      ('ay', 'a'), ('bee', 'b'), ('cee see', 'c'), ('dee', 'd'), ('ee', 'e'), ('ef eff', 'f'),
+                      ('gee', 'g'), ('aitch', 'h'), ('eye', 'i'), ('jay', 'j'), ('kay', 'k'), ('el ell', 'l'),
+                      ('em', 'm'), ('en', 'n'), ('oh', 'o'), ('pee', 'p'), ('cue', 'q'), ('ar are', 'r'),
+                      ('ess', 's'), ('tee', 't'), ('yu you', 'u'), ('vee', 'v'), ('doubleyou', 'w'), ('ex', 'x'),
+                      ('why wye', 'y'), ('zee zed', 'z')]:
+    for w in words.split():
+        SPELLED[w] = letter
+LEET = {'0': ['o'], '1': ['i', 'l'], '3': ['e'], '4': ['a'], '5': ['s'], '6': ['g'], '7': ['t'],
+        '8': ['b'], '9': ['g'], '@': ['a'], '$': ['s'], '€': ['e'], '!': ['i'], '|': ['i', 'l'],
+        '+': ['t'], '(': ['c'], '<': ['c']}
+
+# ---------------------------------------------------------------- presets
+HATE = ['racism', 'antisemitism', 'religious', 'homophobia', 'transphobia', 'ableism',
+        'misogyny', 'extremism', 'incitement']
+NAMES = ['reserved', 'impersonation', 'personal-data']
+# Names a stranger must not take (Bluesky, Roblox and Epic do this). Only when asked for.
+RESERVED = ['admin', 'administrator', 'moderator', 'mod', 'modteam', 'support', 'staff', 'official',
+            'system', 'root', 'owner', 'sysop', 'security', 'helpdesk', 'webmaster', 'postmaster',
+            'hostmaster', 'abuse', 'noreply', 'everyone', 'here', 'null', 'undefined', 'anonymous']
+RESERVED_EXTENDED = json.load(open(os.path.join(SRC, 'reserved-usernames.json'), encoding='utf-8'))
+
+
+def preset(optional, amb_low, amb_high, evasive, note, personal='allow'):
+    cats = {c: 'refuse' for c in HATE}
+    # severity 1 (merely pejorative, like "nerd") is never filtered by a preset
+    cats.update({c: (optional if optional == 'allow' else {'action': optional, 'minSeverity': 2}) for c in OPTIONAL})
+    cats.update({'reserved': 'refuse', 'impersonation': 'refuse', 'personal-data': personal})
+    return {'note': note, 'categories': cats, 'ambiguous': {'low': amb_low, 'high': amb_high}, 'evasive': evasive}
+
+
+PRESETS = {
+    'relaxed': preset('allow', 'allow', 'allow', 'allow', 'adult community: only unambiguous hate is refused'),
+    'standard': preset('allow', 'review', 'review', 'allow',
+                       'default: a word that collides with a real name or an ordinary word is held for a person, never refused'),
+    'strict': preset('review', 'refuse', 'review', 'allow',
+                     'brands, public services: rare collisions are refused, profanity is held', 'review'),
+    'kids': preset('refuse', 'refuse', 'review', 'review',
+                   'under 13: everything that can hurt is refused; frequent collisions and disguises are held', 'refuse'),
+}
+
+tables = {
+    'format': 2,
+    'what': 'slurguard data. Built by tools/build_data.py from data/sources/; never edited by hand.',
+    'licence': 'Code MIT. This data: CC BY-SA 4.0 (it includes material derived from Wiktionary); see NOTICE.md.',
+    'categories': {'hate': HATE, 'optional': list(OPTIONAL), 'names': NAMES},
+    'reserved': RESERVED,
+    'reserved_extended': sorted(set(RESERVED) | set(RESERVED_EXTENDED)),
+    'reserved_extended_source': 'https://github.com/shouldbee/reserved-usernames (MIT License, (c) 2014)',
+    'presets': PRESETS, 'leet': LEET, 'fold': FOLD, 'spelled': SPELLED,
+    'flipped': ''.join(UPSIDE_DOWN), 'masks': '*#?',
+    'invisible_extra': [0x034F, 0x115F, 0x1160, 0x3164, 0xFFA0, 0x180B, 0x180C, 0x180D, 0x180E, 0x180F],
+    'confusables': lookalikes,
+    'confusables_source': sixfingers['confusables_source'] + ' Added: %d characters (upside-down letters, small capitals, '
+                          'negative circled and squared letters, regional indicators) that Unicode does not list as '
+                          'confusables.' % len(added),
+}
+
+# Precompute every entry's forms with the Python engine, so start-up does not redo it.
+sys.path.insert(0, os.path.join(ROOT, 'python'))
+import slurguard as engine  # noqa: E402
+t = engine._Tables(dict(tables, entries=[]))
+for e in entries:
+    e['_k'] = engine.precompute(e, t)
+
+core = [e for e in entries if not str(e['id']).startswith('wikt.')]
+packs = {}
+for e in entries:
+    if str(e['id']).startswith('wikt.'):
+        packs.setdefault(e['lang'] or 'mul', []).append(e)
+
+
+def write(folder):
+    if os.path.isdir(os.path.join(folder, 'packs')):
+        shutil.rmtree(os.path.join(folder, 'packs'))
+    os.makedirs(os.path.join(folder, 'packs'), exist_ok=True)
+    dump = lambda obj, name: json.dump(obj, open(os.path.join(folder, name), 'w', encoding='utf-8'),
+                                       ensure_ascii=False, separators=(',', ':'))
+    dump(dict(tables, entries=entries), 'all.json')
+    dump(dict(tables, entries=core, packs=sorted(packs)), 'core.json')
+    for lang, es in packs.items():
+        dump({'format': 2, 'lang': lang, 'entries': es}, os.path.join('packs', lang + '.json'))
+
+
+for folder in (os.path.join(ROOT, 'js', 'data'), os.path.join(ROOT, 'python', 'slurguard', 'data')):
+    write(folder)
+print('%d entries (%d core, %d in %d language packs), %d lookalikes (%d added)' % (
+    len(entries), len(core), len(entries) - len(core), len(packs), len(lookalikes), len(added)))

@@ -1,0 +1,27 @@
+name: A real name or word was refused or held
+description: slurguard refused or held something innocent. These reports matter most to us.
+labels: [false-positive]
+body:
+  - type: input
+    id: text
+    attributes:
+      label: The text
+      description: The name or text, exactly as typed.
+    validations: { required: true }
+  - type: input
+    id: verdict
+    attributes:
+      label: What slurguard said
+      description: Paste the output of `npx slurguard check "<text>" --why` (or `python -m slurguard check ... --why`).
+    validations: { required: true }
+  - type: textarea
+    id: why
+    attributes:
+      label: Why it is innocent
+      description: A surname, a place, an ordinary word in some language? A source helps (a census, a dictionary, a map).
+    validations: { required: true }
+  - type: input
+    id: settings
+    attributes:
+      label: Your settings
+      description: Preset, locale, anything you changed.

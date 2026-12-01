@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "slurguard"
+version = "0.1.0"
+description = "Keeps slurs out of usernames and short public text, sees through disguised letters, and never refuses a real name."
+readme = "README.md"
+requires-python = ">=3.8"
+license = { text = "MIT AND CC-BY-SA-4.0" }
+authors = [{ name = "Tristan Ulrich" }]
+keywords = ["profanity", "slur", "username", "moderation", "filter", "scunthorpe", "unicode", "homoglyph", "leetspeak"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Topic :: Text Processing :: Filters",
+  "Intended Audience :: Developers",
+]
+dependencies = []
+
+[project.scripts]
+slurguard = "slurguard.__main__:main"
+
+[tool.setuptools]
+packages = ["slurguard"]
+
+[tool.setuptools.package-data]
+slurguard = ["data/*.json", "data/packs/*.json"]

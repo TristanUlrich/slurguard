@@ -1,0 +1,30 @@
+name: ci
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: ['20', '22']
+        python: ['3.9', '3.12']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '${{ matrix.node }}' }
+      - uses: actions/setup-python@v5
+        with: { python-version: '${{ matrix.python }}' }
+      - name: Build the data
+        run: python3 tools/build_data.py
+      - name: Conformance table, JavaScript
+        run: node tests/run.mjs
+      - name: Conformance table, Python
+        run: python3 tests/test_cases.py
+      - name: Precomputed forms match JavaScript
+        run: node tests/forms.mjs
+      - name: JavaScript and Python agree on 20,000 random texts
+        run: |
+          python3 tests/fuzz.py > /tmp/fuzz.json
+          node tests/parity.mjs /tmp/fuzz.json /tmp/fuzz-js.json
+          python3 tests/parity.py /tmp/fuzz.json /tmp/fuzz-js.json

@@ -1,0 +1,351 @@
+{
+ "what": "Exceptions relues par un humain. Le chercheur (tools/faux-positifs.py) propose dans exceptions-proposees.json ; seules les « accepted » entrent dans la liste. Une exception refusée l'est pour de bon, avec sa raison.",
+ "accepted": {
+  "en.racist.13": [
+   "craghead"
+  ],
+  "dsojevic.penis.0": [
+   "penistone",
+   "carpenis",
+   "carpenisu",
+   "hemipenis",
+   "karpenisi",
+   "megalopenis",
+   "micropenis",
+   "peniscola",
+   "penisihan",
+   "penisten",
+   "penister",
+   "peniston",
+   "penisula",
+   "pennise",
+   "pennisi",
+   "pennison",
+   "penniston",
+   "scherpenisse"
+  ],
+  "dsojevic.bastinado.0": [
+   "unbastinadoed"
+  ],
+  "dsojevic.bellend.0": [
+   "belende",
+   "belendel",
+   "bellendir"
+  ],
+  "dsojevic.cissy.1": [
+   "cisiec",
+   "diecisiete"
+  ],
+  "dsojevic.cunt.3": [
+   "hukuntsi",
+   "kuntsch",
+   "kuntschius",
+   "kuntseve"
+  ],
+  "dsojevic.darkie.2": [
+   "zdarky"
+  ],
+  "dsojevic.darkie.3": [
+   "cedarkey"
+  ],
+  "dsojevic.dildo.0": [
+   "dildora"
+  ],
+  "dsojevic.dominatrix.1": [
+   "dommel",
+   "dommeldange",
+   "dommelen",
+   "dommer",
+   "dommershausen",
+   "dommert",
+   "vandommelen"
+  ],
+  "dsojevic.dominatrix.2": [
+   "antidomestic",
+   "chordomesoderm",
+   "codomestication",
+   "domes",
+   "domessargues",
+   "domessin",
+   "doomes",
+   "endomesoderm",
+   "extradomestic",
+   "nondomestic",
+   "nondomesticated",
+   "predomestic",
+   "semidomestic",
+   "semidomesticated",
+   "semidomestication",
+   "undomestic",
+   "undomesticate",
+   "undomesticated",
+   "undomestication"
+  ],
+  "dsojevic.felch.0": [
+   "felchle"
+  ],
+  "dsojevic.finocchio.0": [
+   "finochio"
+  ],
+  "dsojevic.fisting.1": [
+   "closefisted",
+   "closefistedly",
+   "closefistedness",
+   "clubfisted",
+   "hardfisted",
+   "hardfistedness",
+   "ironfisted",
+   "pinchfisted",
+   "tightfisted"
+  ],
+  "dsojevic.gokkun.0": [
+   "gokunda"
+  ],
+  "dsojevic.hermie.0": [
+   "hermiena",
+   "hermier"
+  ],
+  "dsojevic.horny.0": [
+   "chorny",
+   "chornyi",
+   "chornyy",
+   "hawthorny",
+   "hornyak",
+   "semihorny",
+   "thorny",
+   "unhorny",
+   "unthorny"
+  ],
+  "dsojevic.humping.0": [
+   "thumping",
+   "thumpingly"
+  ],
+  "dsojevic.juggs.0": [
+   "mjuggsjon"
+  ],
+  "dsojevic.kraut.1": [
+   "krautscheid"
+  ],
+  "dsojevic.lesbo.0": [
+   "ellesborough",
+   "hailesboro",
+   "hesdigneullesboulogne",
+   "islesboro",
+   "lesbois",
+   "lesbons",
+   "lesbordes",
+   "lesborges",
+   "lesbouloc",
+   "lesboulogne",
+   "lesboulonnais",
+   "lesbourdelins",
+   "lesbourg",
+   "lesbourgs",
+   "lesbouzonville",
+   "middlesboro",
+   "wellesbourne"
+  ],
+  "dsojevic.lezzie.0": [
+   "galeziewski",
+   "palezieux"
+  ],
+  "dsojevic.pissing.0": [
+   "despisingly",
+   "nipissing",
+   "undespising"
+  ],
+  "dsojevic.poon.1": [
+   "pontang"
+  ],
+  "dsojevic.pubes.0": [
+   "postpubescent",
+   "prepubescent",
+   "subpubescent"
+  ],
+  "dsojevic.raping.0": [
+   "drapping",
+   "entrappingly",
+   "frapping",
+   "graping",
+   "nonscraping",
+   "riprapping",
+   "scraping",
+   "scrapingly",
+   "scrapping",
+   "scrappingly",
+   "skyscraping",
+   "strapping",
+   "trapping",
+   "trappingly",
+   "understrapping",
+   "unwrapping",
+   "wrapping"
+  ],
+  "dsojevic.raping.1": [
+   "serapist",
+   "trappist",
+   "trappistine"
+  ],
+  "dsojevic.rimjob.1": [
+   "antipriming",
+   "briming",
+   "brimingen",
+   "brimingham",
+   "brimming",
+   "brimmingly",
+   "criminger",
+   "grimming",
+   "grimminge",
+   "grimminger",
+   "krimminger",
+   "overbrimmingly",
+   "priming",
+   "rimingado",
+   "trimming",
+   "trimmingly",
+   "trimmings",
+   "unbrimming"
+  ],
+  "dsojevic.spic.2": [
+   "mispick",
+   "spickler",
+   "spicknall",
+   "spickovina"
+  ],
+  "dsojevic.splooge.2": [
+   "spogen"
+  ],
+  "dsojevic.throating.0": [
+   "underthroating"
+  ],
+  "dsojevic.tranny.1": [
+   "stranieri",
+   "straniero",
+   "traniello"
+  ],
+  "dsojevic.urophilia.1": [
+   "neurophile",
+   "taurophile"
+  ],
+  "dsojevic.vagina.0": [
+   "abdominovaginal",
+   "cervicovaginal",
+   "disinvagination",
+   "evaginable",
+   "evaginate",
+   "evagination",
+   "extravaginal",
+   "infravaginal",
+   "intervaginal",
+   "intravaginal",
+   "invaginable",
+   "invaginate",
+   "invagination",
+   "ischiovaginal",
+   "nonvaginal",
+   "parietovaginal",
+   "perineovaginal",
+   "perivaginal",
+   "rectovaginal",
+   "subvaginal",
+   "supravaginal",
+   "tendovaginal",
+   "tubovaginal",
+   "uninvaginated",
+   "ureterovaginal",
+   "urethrovaginal",
+   "uterovaginal",
+   "vesicovaginal",
+   "vulvovaginal"
+  ],
+  "dsojevic.viagra.0": [
+   "viagrande"
+  ],
+  "dsojevic.vibrator.0": [
+   "antivibrator",
+   "antivibratory",
+   "multivibrator",
+   "nonvibrator",
+   "nonvibratory"
+  ],
+  "dsojevic.wigger.0": [
+   "bigwiggery",
+   "hadwiger",
+   "swiger",
+   "swigert",
+   "swigger",
+   "twigger",
+   "wiger",
+   "wigert",
+   "wiggert"
+  ],
+  "dsojevic.wigger.2": [
+   "mcswiggan",
+   "swiggart",
+   "wiggam",
+   "wiggan",
+   "wiggans"
+  ],
+  "dsojevic.xtube.0": [
+   "sextubercular",
+   "sextuberculate"
+  ],
+  "dsojevic.coon.1": [
+   "coonse"
+  ],
+  "wikt.en.tranner": [
+   "stranner"
+  ],
+  "wikt.es.gachupín": [
+   "gachupinate"
+  ],
+  "wikt.nb.svarting": [
+   "svartinge"
+  ],
+  "wikt.pl.murzyński": [
+   "chmurzynski",
+   "smurzynski"
+  ],
+  "wikt.pt.chinoca": [
+   "echinocaris"
+  ]
+ },
+ "rejected": {
+  "snigger": "se lit et se prononce comme l'insulte : refusé quand même (Tristan, 2 décembre 2026)",
+  "sniggerer": "même raison",
+  "sniggering": "même raison",
+  "fagot": "se lit presque comme l'insulte : refusé (Tristan, 2 décembre 2026)",
+  "contrafagotto": "contient « fagot », même raison",
+  "unfagoted": "même raison",
+  "therapist": "se lit « the rapist » : refusé là où les mots sexuels le sont (Tristan, 2 décembre 2026)",
+  "therapists": "même raison",
+  "finocchio": "c'est le mot lui-même : réglé par la langue (fenouil en italien), pas par une exception (Claude, 2 décembre 2026, à relire)",
+  "bibliotherapist": "contient « therapist » (décision de Tristan, 2 décembre 2026)",
+  "chemotherapist": "contient « therapist » (décision de Tristan, 2 décembre 2026)",
+  "chromotherapist": "contient « therapist » (décision de Tristan, 2 décembre 2026)",
+  "electrotherapist": "contient « therapist » (décision de Tristan, 2 décembre 2026)",
+  "histotherapist": "contient « therapist » (décision de Tristan, 2 décembre 2026)",
+  "mechanotherapist": "contient « therapist » (décision de Tristan, 2 décembre 2026)",
+  "metrotherapist": "contient « therapist » (décision de Tristan, 2 décembre 2026)",
+  "neurotherapist": "contient « therapist » (décision de Tristan, 2 décembre 2026)",
+  "phototherapist": "contient « therapist » (décision de Tristan, 2 décembre 2026)",
+  "physiotherapist": "contient « therapist » (décision de Tristan, 2 décembre 2026)",
+  "psychotherapist": "contient « therapist » (décision de Tristan, 2 décembre 2026)",
+  "radiotherapist": "contient « therapist » (décision de Tristan, 2 décembre 2026)",
+  "serotherapist": "contient « therapist » (décision de Tristan, 2 décembre 2026)",
+  "spondylotherapist": "contient « therapist » (décision de Tristan, 2 décembre 2026)",
+  "tuberculotherapist": "contient « therapist » (décision de Tristan, 2 décembre 2026)",
+  "unretarded": "contient l'insulte validiste entière, se lit comme elle (Claude, 2 décembre 2026, à relire)",
+  "swanker": "se lit comme l'insulte (Claude, 2 décembre 2026, à relire)",
+  "twanker": "se lit comme l'insulte (Claude, 2 décembre 2026, à relire)",
+  "wiggerina": "se lit comme l'insulte (Claude, 2 décembre 2026, à relire)",
+  "pronegroism": "contient l'insulte entière, se lit comme elle (Claude, 2 décembre, à relire)",
+  "pretardy": "même raison"
+ },
+ "decided": {
+  "craghead": "gardé (Tristan : « ça me dérange pas trop »)",
+  "penistone": "gardé (Tristan : « garder »)",
+  "coonse": "gardé : c'est un vrai nom de famille américain (Coonse), refusé par erreur le 2 décembre"
+ },
+ "note_2_decembre": "Exceptions des entrées anglaises (dsojevic) acceptées par Claude selon les principes de Tristan : un vrai mot, nom ou lieu passe, sauf s'il se lit comme l'insulte. Liste complète relisible ici."
+}

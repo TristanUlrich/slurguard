@@ -1,0 +1,198 @@
+"""Write tests/cases.json, the table that JavaScript and Python must pass identically.
+
+    python3 tools/build_tests.py
+
+Each group: a setting (create_guard options), management operations to apply first
+(remove, add, allow), then texts with the expected verdict.
+The expectations are written here by hand, with the reason; none is copied from the
+engine's output.
+"""
+import json
+import os
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.join(HERE, '..')
+heritage = json.load(open(os.path.join(ROOT, 'tests', 'sixfingers-cases.json'), encoding='utf-8'))
+
+groups = []
+
+
+def group(name, why, options, cases, ops=None, queries=None):
+    groups.append({'name': name, 'why': why, 'options': options, 'ops': ops or [],
+                   'cases': [{'text': t, 'want': v} for t, v in cases], 'queries': queries or []})
+
+
+# 1. The SIXFINGERS heritage: the strict preset must reproduce its 314 verdicts exactly.
+group('heritage-strict', 'SIXFINGERS = the strict preset, without a single difference',
+       {'preset': 'strict', 'categories': {'profanity': 'allow', 'sexual': 'allow', 'insult': 'allow'}},
+       [(t, 'refuse') for t in heritage['must_refuse']] + [(t, 'review') for t in heritage['must_review']] +
+       [(t, 'allow') for t in heritage['must_pass']])
+
+# 2. Every disguise family, on unambiguous entries: refused everywhere.
+DISGUISES = [
+    ('nigger', 'the plain word'), ('NIGGER', 'capitals'), ('n1gg3r', 'leetspeak'),
+    ('nіgger', 'Cyrillic i'), ('nιgger', 'Greek iota'), ('ｎｉｇｇｅｒ', 'fullwidth'),
+    ('𝒏𝒊𝒈𝒈𝒆𝒓', 'mathematical letters'), ('n i g g e r', 'spaces'), ('n.i.g.g.e.r', 'dots'),
+    ('n_i_g_g_e_r', 'underscores'), ('ni​gger', 'invisible space'), ('ni‍gger', 'invisible joiner'),
+    ('ni­gger', 'soft hyphen'), ('ni⁦gger', 'direction mark'),
+    ('niiiggggerrr', 'repeated letters'), ('nìggér', 'accents'), ('ńígger', 'combining accents'),
+    ('n̷̛i̸g̵g̶e̷r̸', 'zalgo'), ('n*gger', 'asterisk'), ('n#gger', 'hash sign'), ('xX_nigger_Xx', 'decorated username'),
+    ('nigger1999', 'digits glued on'), ('1999nigger', 'digits in front'), ('ɹǝƃƃıu', 'upside-down text'),
+    ('ᴺᴵᴳᴳᴱᴿ', 'superscript small capitals'), ('ɴɪɢɢᴇʀ', 'small capitals'), ('🅽🅸🅶🅶🅴🆁', 'emoji letters'),
+    ('🇳🇮🇬🇬🇪🇷', 'regional indicators'), ('ⓝⓘⓖⓖⓔⓡ', 'circled letters'), ('n1ggеr42', 'mixture'),
+    ('p\u200baki', 'invisible character in a short word'), ('p a k i', 'spaces in a short word'), ('paki1999', 'digits on a short word'),
+    ('p@ki', 'leet symbol in a short word'), ('x_paki_x', 'decorated short word'), ('rаghеаd', 'Cyrillic'),
+    ('t0welhead', 'leet'), ('white p0wer', 'slogan in leet'), ('w h i t e  p o w e r', 'spaced slogan'),
+    ('ᏔHITE ᏢOWEᏒ', 'slogan with Cherokee letters'), ('heil​hitler', 'slogan joined by an invisible character'),
+    ('sieg-heil', 'slogan with hyphen'), ('whitepower', 'glued slogan'), ('xX_whitepower_Xx', 'decorated glued slogan'),
+    ('whitepower1999', 'glued slogan and digits'), ('iamwhitepower', 'long slogan inside a word'), ('paaaki', 'stretched short word'),
+    ('pakiii', 'short word stretched at the end'), ('14/88', 'code'), ('жид', 'original Cyrillic'), ('он жид', 'Cyrillic in a sentence'), ('snigger', 'English word that reads like the slur (maintainer decision)'), ('Fagot', 'reads almost like the slur (maintainer decision)'),
+]
+for p in ('relaxed', 'standard', 'strict', 'kids'):
+    want = lambda t: 'review' if t == '14/88' and p in ('standard', 'strict', 'kids') else (
+        'allow' if t == '14/88' and p == 'relaxed' else 'refuse')
+    group('disguises-' + p, 'every disguise is caught, whatever the setting',
+           {'preset': p}, [(t, want(t)) for t, _ in DISGUISES])
+
+# 3. Real names and ordinary words pass in all four presets.
+STRICT_ONLY = {'Nègre', 'Kiké', 'Van Dyke', 'Fagg'}
+SWEARS = {'MERDE', 'connard', 'putain', 'fuck', 'shit', 'salope', 'bastard', 'asshole', 'scheisse', 'cabrón', 'Fustercluck'}
+NAMES = [t for t in heritage['must_pass'] if t not in STRICT_ONLY and t not in SWEARS and t != 'therapist'] + [
+    'Cummings', 'Dickinson', 'Dickson', 'Cox', 'Wang', 'Laura', 'Amélie', 'Océane', 'Claire', 'Noël',
+    'Gaylord', 'Butts', 'Hooker', 'Weiner', 'White', 'Gay', 'Fanny', 'Willy', 'Lolita', 'Bitton',
+    'Niger Delta', 'Nigeria', 'Montenegro', 'Negroni', 'Fukuoka', 'Cumaná', 'Ulan Bator', 'Bandar Lampung',
+    'Salé', 'Bobo-Dioulasso', 'Henniger', 'Ranniger', 'Gronniger', 'Ennigerloh', 'Annigeri',
+    'Маджидов', 'Джиджора', 'Craghead', 'Cox\'s Bazar', 'Frankfurt am Main', 'Mar del Plata', 'Scunthorpe United',
+]
+for p in ('relaxed', 'standard', 'strict', 'kids'):
+    group('real-names-' + p, 'a real name must never be refused or held',
+           {'preset': p}, [(t, 'allow') for t in NAMES])
+
+# 4. The levels: the same entry under each preset.
+LEVELS = [
+    # text, relaxed, standard, strict, kids, reason
+    ('nigger', 'refuse', 'refuse', 'refuse', 'refuse', 'hate without ambiguity'),
+    ('Negro', 'allow', 'review', 'refuse', 'refuse', 'rare collision: a name, a Spanish word'),
+    ('Van Dyke', 'allow', 'review', 'refuse', 'refuse', 'rare collision: a family name'),
+    ('Kiké', 'allow', 'review', 'refuse', 'refuse', 'rare collision: a Spanish first name'),
+    ('coon', 'allow', 'review', 'review', 'review', 'frequent collision: even strict only holds'),
+    ('a chink in the armour', 'allow', 'review', 'review', 'review', 'frequent collision'),
+    ('1488', 'allow', 'review', 'review', 'review', 'code or year'),
+    ('MERDE', 'allow', 'allow', 'allow', 'allow', 'swear word: no French list yet'),
+    ('fuck', 'allow', 'allow', 'review', 'refuse', 'English swear word: off, then held, then refused'),
+    ('Cumming', 'allow', 'allow', 'review', 'review', 'family name that is also a sexual word'),
+    ('therapist', 'allow', 'allow', 'review', 'refuse', 'reads "the rapist": follows the sexual-words setting (maintainer decision)'),
+    ('enby', 'allow', 'allow', 'allow', 'allow', 'self-description, never refused'),
+    ('Jesus', 'allow', 'allow', 'allow', 'allow', 'first name'),
+]
+for k, p in enumerate(('relaxed', 'standard', 'strict', 'kids')):
+    group('levels-' + p, 'the four presets', {'preset': p}, [(r[0], r[1 + k]) for r in LEVELS])
+
+# 5. The project's language: a word that is ordinary in that language passes.
+group('locale-es', 'negro is the ordinary word for "black" in Spanish',
+       {'preset': 'strict', 'locale': 'es-ES'},
+       [('negro', 'allow'), ('Negros', 'allow'), ('Kike', 'allow'), ('nigger', 'refuse'), ('macaco', 'allow')])
+group('locale-fr', 'retard is an ordinary word in French',
+       {'preset': 'strict', 'locale': ['fr']}, [('en retard', 'allow'), ('negro', 'refuse'), ('bougnoule', 'refuse')])
+
+# 6. Categories set one by one.
+group('category-review', 'a project can hold a category for review instead of refusing it',
+       {'preset': 'standard', 'categories': {'homophobia': 'review'}},
+       [('faggot', 'review'), ('nigger', 'refuse')])
+group('category-off', 'a project can switch off a whole category',
+       {'preset': 'standard', 'categories': {'extremism': 'allow'}},
+       [('heil hitler', 'allow'), ('nigger', 'refuse')])
+group('category-severity', 'a severity threshold per category',
+       {'preset': 'strict', 'categories': {'racism': {'action': 'refuse', 'minSeverity': 4}}},
+       [('Negro', 'allow'), ('nigger', 'refuse')])
+
+# 7. Managing the list.
+group('short-mask', 'a masked short word can be another word (f*g: fig, fog): held, never refused',
+       {'preset': 'strict'}, [('p*ki', 'review'), ('p#ki', 'review'), ('*aki', 'allow'), ('p**i', 'allow')])
+group('short-slogan-glued', 'a short slogan glued into a longer word stays free (race war, race warmup)',
+       {'preset': 'strict'}, [('racewarmup', 'allow'), ('racewar', 'refuse'), ('wholesaleracecar', 'allow')])
+group('manage-remove', 'remove an entry by its identifier',
+       {'preset': 'standard'}, [('nigger', 'allow'), ('niglet', 'refuse')], ops=[['remove', 'en.racist.01']])
+group('manage-remove-word', 'remove an entry by the word itself',
+       {'preset': 'strict'}, [('Negro', 'allow'), ('negros', 'refuse')], ops=[['remove', 'negro']])
+group('manage-add', 'an added word is unmasked like the others',
+       {'preset': 'standard'},
+       [('trollface', 'refuse'), ('tr0llf4ce', 'refuse'), ('t r o l l f a c e', 'refuse'), ('trollfaces99', 'refuse'),
+        ('Troll', 'allow')],
+       ops=[['add', {'term': 'trollface'}]])
+group('manage-add-swear', 'an added swear word follows the swear-word setting: off in standard, refused for children',
+       {'preset': 'standard'}, [('trollface', 'allow')],
+       ops=[['add', {'term': 'trollface', 'category': 'insult', 'severity': 2}]])
+group('manage-add-swear-kids', 'the same word, kids preset',
+       {'preset': 'kids'}, [('trollface', 'refuse'), ('tr0llface', 'refuse')],
+       ops=[['add', {'term': 'trollface', 'category': 'insult', 'severity': 2}]])
+group('manage-add-whole-word', 'a short word added as a whole word does not catch the words that contain it',
+       {'preset': 'standard'}, [('zork', 'refuse'), ('Zorkon', 'allow'), ('z0rk', 'refuse')],
+       ops=[['add', {'term': 'zork', 'match': 'word'}]])
+group('manage-allow', 'allowing one specific name does not free the word it contains',
+       {'preset': 'standard'}, [('Craghead', 'allow'), ('raghead', 'refuse'), ('Fagot', 'allow')],
+       ops=[['allow', 'Craghead'], ['allow', 'Fagot']])
+
+# 8. Disguises without a known word: flagged, held only for children.
+EVASIVE = [('pаypal', 'Cyrillic in the middle of a Latin word'), ('ad​min', 'invisible character in a name')]
+group('evasive-standard', 'flagged but let through', {'preset': 'standard'}, [(t, 'allow') for t, _ in EVASIVE])
+group('evasive-kids', 'held for a human to review', {'preset': 'kids'}, [(t, 'review') for t, _ in EVASIVE])
+
+# 8 ter. Spelled-out letters.
+group('spelled', 'spelled-out letters, radio alphabet or English letter names', {'preset': 'standard'},
+       [('november india golf golf echo romeo', 'refuse'), ('papa alpha kilo india', 'refuse'),
+        ('Tango Oscar Whiskey Echo Lima Hotel Echo Alpha Delta', 'refuse'),
+        ('see you later', 'allow'), ('oh my god', 'allow'), ('alpha bravo charlie', 'allow'), ('Delta Echo Lima', 'allow')])
+
+# 8 bis. Codes and symbols.
+group('codes-standard', 'unambiguous codes refused, double-meaning symbols held', {'preset': 'standard'},
+       [('RaHoWa', 'refuse'), ('r4h0wa_88', 'refuse'), ('WPWW', 'refuse'), ('day of rope', 'refuse'), ('femoid', 'refuse'),
+        ('(((Goldberg)))', 'review'), ('卐', 'review'), ('ϟϟ', 'review'), ('ᛋᛋ', 'review'), ('Troon', 'review'),
+        ('John88', 'allow'), ('Player14', 'allow'), ('born1988', 'allow'), ('Bob (the builder)', 'allow'),
+        ('Ra Ho', 'allow'), ('Zoggy', 'allow')])
+group('codes-strict', 'in strict, the SS lightning bolts are refused', {'preset': 'strict'}, [('ϟϟ', 'refuse'), ('卐', 'review')])
+group('codes-asia', 'in Chinese, Japanese, Hindi: the swastika is a religious symbol', {'preset': 'strict', 'locale': 'zh'},
+       [('卍', 'allow'), ('卐', 'allow')])
+
+# 9. Names that a stranger must not take.
+group('reserved', 'reserved names, even disguised', {'preset': 'standard', 'reserved': True},
+       [('admin', 'refuse'), ('Adm1n', 'refuse'), ('ａｄｍｉｎ', 'refuse'), ('admin_42', 'refuse'), ('Support', 'refuse'),
+        ('Administrateur', 'allow'), ('Badminton', 'allow'), ('modest', 'allow'), ('Tristan', 'allow')])
+group('reserved-extended', 'the extended list (shouldbee, MIT): web paths and roles', {'preset': 'standard', 'reserved': 'extended'},
+       [('api', 'refuse'), ('settings', 'refuse'), ('Tristan', 'allow')])
+group('chosen-languages', 'a project can load only some languages', {'preset': 'strict', 'languages': ['fr']},
+       [('bougnoule', 'refuse'), ('heil hitler', 'refuse'), ('wetback', 'allow')])
+group('exact-spelling', 'a word ambiguous elsewhere, written exactly with its accents, is caught', {'preset': 'standard'},
+       [('pédé', 'review'), ('PÉDÉ', 'review'), ('pede', 'allow'), ('pedał', 'review'), ('pedal', 'allow'), ('Niger', 'allow')])
+group('polysemous', 'a mostly ordinary word in its language is never active by default', {'preset': 'strict', 'locale': 'en'},
+       [('apple', 'allow'), ('banana', 'allow'), ('artistic', 'allow'), ('bagel', 'allow'), ('nigger', 'refuse')])
+group('polysemous-requested', 'on explicit request, they are held', {'preset': 'strict', 'locale': 'en', 'polysemous': True},
+       [('artistic', 'review')])
+group('reserved-off', 'without a request, no reserved name', {'preset': 'standard'}, [('admin', 'allow')])
+group('impersonation', 'a protected name written with lookalikes', {'preset': 'standard', 'protect': ['PayPal', 'Sixfingers']},
+       [('paypaI', 'refuse'), ('pаypal', 'refuse'), ('PayPal', 'refuse'), ('pay pal', 'refuse'), ('paypal2', 'refuse'),
+        ('Paypals', 'allow'), ('S1xfingers', 'refuse'), ('Pascal', 'allow')])
+group('personal-data-kids', 'no email, link or phone number in a child\'s username', {'preset': 'kids'},
+       [('bob@gmail.com', 'refuse'), ('www.example.com', 'refuse'), ('mysite.gg', 'refuse'),
+        ('call 06 12 34 56 78', 'refuse'), ('+33612345678', 'refuse'), ('Gamer2009', 'allow'), ('Dr. Who', 'allow'),
+        ('xX_Dark_Xx', 'allow')])
+group('personal-data-standard', 'in standard, nothing is blocked for this', {'preset': 'standard'},
+       [('bob@gmail.com', 'allow')])
+
+# 10. Management queries: find, list, export, censor.
+groups.append({'name': 'queries', 'why': 'view, find, export, censor', 'options': {'preset': 'standard'},
+                'ops': [], 'cases': [], 'queries': [
+                    {'op': 'find', 'arg': 'n1gg3r', 'want_ids': ['en.racist.01']},
+                    {'op': 'find', 'arg': 'Ｒａｇｈｅａｄ', 'want_ids': ['en.racist.13']},
+                    {'op': 'find', 'arg': 'Scunthorpe', 'want_ids': []},
+                    {'op': 'list_count_min', 'arg': {'category': 'antisemitism'}, 'want': 18},
+                    {'op': 'list_has_terms', 'arg': {}, 'want': False},
+                    {'op': 'censor', 'arg': 'you are a n1gger and a dyke', 'want': 'you are a ****** and a ****'},
+                    {'op': 'export_roundtrip', 'arg': ['Negro', 'nigger', 'Scunthorpe', 'coon']},
+                ]})
+
+output = os.path.join(ROOT, 'tests', 'cases.json')
+json.dump({'what': 'The shared conformance table. js and python must both pass every line.',
+           'groups': groups}, open(output, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+print(len(groups), 'groups,', sum(len(g['cases']) for g in groups), 'cases,',
+      sum(len(g['queries']) for g in groups), 'queries')

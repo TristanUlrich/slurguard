@@ -1,0 +1,6666 @@
+{
+ "source": "https://github.com/dsojevic/profanity-list",
+ "license": "MIT, Copyright (c) 2021 David Sojevic",
+ "entries": [
+  {
+   "id": "dsojevic.1man1jar.0",
+   "term": "1m1j",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 4,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "word"
+  },
+  {
+   "id": "dsojevic.1man1jar.1",
+   "term": "1man1jar",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 4,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.1man1jar.2",
+   "term": "1 man 1 jar",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 4,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.1man1jar.3",
+   "term": "one man one jar",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 4,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.1man1jar.4",
+   "term": "one jar one man",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 4,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.2girls1cup.0",
+   "term": "2g1c",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 4,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "word"
+  },
+  {
+   "id": "dsojevic.2girls1cup.1",
+   "term": "2girls1cup",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 4,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.2girls1cup.2",
+   "term": "2 girls 1 cup",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 4,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.2girls1cup.3",
+   "term": "two girls one cup",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 4,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.2girls1cup.4",
+   "term": "one cup two girls",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 4,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.acrotomophilia.0",
+   "term": "acrotomophilia",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.acrotomophilia.1",
+   "term": "acrotomophile",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.adjective-cock.0",
+   "term": "black cock",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.adjective-cock.1",
+   "term": "big cock",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.adjective-cock.2",
+   "term": "huge cock",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.adjective-cock.3",
+   "term": "giant cock",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.adjective-cock.4",
+   "term": "massive cock",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.adjective-cock.5",
+   "term": "throbbing cock",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.alabama-hot-pocket.0",
+   "term": "alabama hot pocket",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.alabama-tuna-melt.0",
+   "term": "alabama tuna melt",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.alaskan-pipeline.0",
+   "term": "alaskan pipeline",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.algophilia.0",
+   "term": "algophilia",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.algophilia.1",
+   "term": "algophile",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.anal-assassin.0",
+   "term": "anal assassin",
+   "lang": "en",
+   "category": "homophobia",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.anal-astronaut.0",
+   "term": "anal astronaut",
+   "lang": "en",
+   "category": "homophobia",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.anilingus.0",
+   "term": "anilingus",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.anus.0",
+   "term": "anus",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 1,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "word"
+  },
+  {
+   "id": "dsojevic.apeshit.0",
+   "term": "apeshit",
+   "lang": "en",
+   "category": "profanity",
+   "severity": 2,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.apeshit.1",
+   "term": "ape shit",
+   "lang": "en",
+   "category": "profanity",
+   "severity": 2,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.apeshit.2",
+   "term": "ape shit",
+   "lang": "en",
+   "category": "profanity",
+   "severity": 2,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.apotemnophilia.0",
+   "term": "apotemnophilia",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.apotemnophilia.1",
+   "term": "apotemnophile",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.arse.0",
+   "term": "arse",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 2,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "word",
+   "ambiguous": "high",
+   "collides_with": "ordinary word"
+  },
+  {
+   "id": "dsojevic.arsehole.0",
+   "term": "arsehole",
+   "lang": "en",
+   "category": "insult",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.arsehole.1",
+   "term": "asshole",
+   "lang": "en",
+   "category": "profanity",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.ass.0",
+   "term": "ass",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 1,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "word",
+   "ambiguous": "high",
+   "collides_with": "a donkey"
+  },
+  {
+   "id": "dsojevic.ass-bandit.0",
+   "term": "ass bandit",
+   "lang": "en",
+   "category": "homophobia",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.ass-bandit.1",
+   "term": "arse bandit",
+   "lang": "en",
+   "category": "homophobia",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.autoerotic|auto erotic.0",
+   "term": "autoerotic",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.autoerotic|auto erotic.1",
+   "term": "auto erotic",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.baby-batter.0",
+   "term": "baby batter",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.baby-batter.1",
+   "term": "baby gravy",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.baby-batter.2",
+   "term": "baby juice",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.baby-batter.3",
+   "term": "ball batter",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.baby-batter.4",
+   "term": "ball gravy",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.ball-gag.0",
+   "term": "ball gag",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.ball-gag.1",
+   "term": "ball gag",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.ball-gag.2",
+   "term": "ballgag",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.ball-kicking.0",
+   "term": "ball kicking",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.ball-kicking.1",
+   "term": "ball kicking",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.ball-licking.0",
+   "term": "ball licking",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.ball-licking.1",
+   "term": "ball licking",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.ball-sack.0",
+   "term": "ball sack",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.ball-sucking.0",
+   "term": "ball sucking",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.ball-sucking.1",
+   "term": "ball sucking",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.ballcuzi.0",
+   "term": "ballcuzi",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.bangbros.0",
+   "term": "bangbros",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.bangbros.1",
+   "term": "bang bros",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.bangbus.0",
+   "term": "bangbus",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.bangbus.1",
+   "term": "bang bus",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.barely-legal.0",
+   "term": "barely legal",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 4,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.bastard.0",
+   "term": "bastard",
+   "lang": "en",
+   "category": "insult",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "word",
+   "ambiguous": "high",
+   "collides_with": "ordinary word"
+  },
+  {
+   "id": "dsojevic.bastinado.0",
+   "term": "bastinado",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.batty-boy.0",
+   "term": "batty boy",
+   "lang": "en",
+   "category": "homophobia",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.batty-boy.1",
+   "term": "battyboy",
+   "lang": "en",
+   "category": "homophobia",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.batty-boy.2",
+   "term": "batty boi",
+   "lang": "en",
+   "category": "homophobia",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.batty-boy.3",
+   "term": "battyboi",
+   "lang": "en",
+   "category": "homophobia",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.bdsm.0",
+   "term": "bdsm",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "word"
+  },
+  {
+   "id": "dsojevic.bean-flicker.0",
+   "term": "bean flicker",
+   "lang": "en",
+   "category": "homophobia",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.bean-flicker.1",
+   "term": "bean flicker",
+   "lang": "en",
+   "category": "homophobia",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.bean-flicker.2",
+   "term": "beanflicker",
+   "lang": "en",
+   "category": "homophobia",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.beaner.1",
+   "term": "beaners",
+   "lang": "en",
+   "category": "racism",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere",
+   "exceptions": [
+    "beanersies",
+    "beanersy"
+   ]
+  },
+  {
+   "id": "dsojevic.beastiality.0",
+   "term": "beastiality",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.beastiality.1",
+   "term": "beestiality",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.beastiality.2",
+   "term": "bestiality",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.beaver-cleaver.0",
+   "term": "beaver cleaver",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.beaver-lips.0",
+   "term": "beaver lips",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.bellend.0",
+   "term": "bellend",
+   "lang": "en",
+   "category": "profanity",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere",
+   "exceptions": [
+    "bellenden"
+   ]
+  },
+  {
+   "id": "dsojevic.big-boobs.0",
+   "term": "big boobs",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.big-boobs.1",
+   "term": "big breasts",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.big-boobs.2",
+   "term": "big knockers",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.big-boobs.3",
+   "term": "big tits",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.birdlock.0",
+   "term": "birdlock",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.bitch.0",
+   "term": "bitch",
+   "lang": "en",
+   "category": "insult",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "word",
+   "ambiguous": "high",
+   "collides_with": "a female dog"
+  },
+  {
+   "id": "dsojevic.bitch.1",
+   "term": "bitches",
+   "lang": "en",
+   "category": "profanity",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.bloody.0",
+   "term": "bloody",
+   "lang": "en",
+   "category": "profanity",
+   "severity": 1,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "word",
+   "ambiguous": "high",
+   "collides_with": "ordinary word"
+  },
+  {
+   "id": "dsojevic.blow-your-load.0",
+   "term": "blow your load",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.blowjob.0",
+   "term": "blowjob",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.blowjob.1",
+   "term": "blow job",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.blowjob.2",
+   "term": "blow job",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.blue-waffle.0",
+   "term": "blue waffle",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 4,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.blue-waffle.1",
+   "term": "bluewaffle",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 4,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.blumpkin.0",
+   "term": "blumpkin",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.bollocks.0",
+   "term": "bollocks",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 1,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.bone-smuggler.0",
+   "term": "bone smuggler",
+   "lang": "en",
+   "category": "homophobia",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.bone-smuggler.1",
+   "term": "bone smuggler",
+   "lang": "en",
+   "category": "homophobia",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.bone-smuggler.2",
+   "term": "bonesmuggler",
+   "lang": "en",
+   "category": "homophobia",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.boner.0",
+   "term": "boner",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "word",
+   "ambiguous": "high",
+   "collides_with": "family name"
+  },
+  {
+   "id": "dsojevic.boner.1",
+   "term": "raging boner",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.boner.2",
+   "term": "throbbing boner",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.boob.0",
+   "term": "boob",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 1,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "word",
+   "ambiguous": "high",
+   "collides_with": "ordinary word"
+  },
+  {
+   "id": "dsojevic.booty-buffer.0",
+   "term": "booty buffer",
+   "lang": "en",
+   "category": "homophobia",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.booty-buffer.1",
+   "term": "booty buffer",
+   "lang": "en",
+   "category": "homophobia",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.booty-call.0",
+   "term": "booty call",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.boston-george.0",
+   "term": "boston george",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.brown-piper.0",
+   "term": "brown piper",
+   "lang": "en",
+   "category": "homophobia",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.brown-piper.1",
+   "term": "brown piper",
+   "lang": "en",
+   "category": "homophobia",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.brown-piper.2",
+   "term": "brownpiper",
+   "lang": "en",
+   "category": "homophobia",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.brown-shower.0",
+   "term": "brown shower",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.brown-shower.1",
+   "term": "brown showers",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.buddhahead.0",
+   "term": "buddhahead",
+   "lang": "en",
+   "category": "racism",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.buddhahead.1",
+   "term": "buddha head",
+   "lang": "en",
+   "category": "racism",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.buddhahead.2",
+   "term": "buddha head",
+   "lang": "en",
+   "category": "racism",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.bufter.0",
+   "term": "bufter",
+   "lang": "en",
+   "category": "homophobia",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.bufter.1",
+   "term": "bufty",
+   "lang": "en",
+   "category": "homophobia",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.bugger.0",
+   "term": "bugger",
+   "lang": "en",
+   "category": "profanity",
+   "severity": 1,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "word",
+   "ambiguous": "high",
+   "collides_with": "ordinary word"
+  },
+  {
+   "id": "dsojevic.bukkake.0",
+   "term": "bukkake",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.bulldyke.0",
+   "term": "bulldyke",
+   "lang": "en",
+   "category": "homophobia",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.bullet-vibe.0",
+   "term": "bullet vibe",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.bullet-vibe.1",
+   "term": "bullet vibrator",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.bullshit.0",
+   "term": "bullshit",
+   "lang": "en",
+   "category": "profanity",
+   "severity": 2,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.bullshit.1",
+   "term": "bull shit",
+   "lang": "en",
+   "category": "profanity",
+   "severity": 2,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.bullshit.2",
+   "term": "bull shit",
+   "lang": "en",
+   "category": "profanity",
+   "severity": 2,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.bum-chum.0",
+   "term": "bum chum",
+   "lang": "en",
+   "category": "homophobia",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.bum-chum.1",
+   "term": "bum chum",
+   "lang": "en",
+   "category": "homophobia",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.bum-chum.2",
+   "term": "bumchum",
+   "lang": "en",
+   "category": "homophobia",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.bum-driller.0",
+   "term": "bum driller",
+   "lang": "en",
+   "category": "homophobia",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.bum-driller.1",
+   "term": "bum driller",
+   "lang": "en",
+   "category": "homophobia",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.bum-driller.2",
+   "term": "bumdriller",
+   "lang": "en",
+   "category": "homophobia",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.butt-boy.0",
+   "term": "butt boy",
+   "lang": "en",
+   "category": "homophobia",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.butt-boy.1",
+   "term": "butt boy",
+   "lang": "en",
+   "category": "homophobia",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.butt-boy.2",
+   "term": "buttboy",
+   "lang": "en",
+   "category": "homophobia",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.butt-boy.3",
+   "term": "bum boy",
+   "lang": "en",
+   "category": "homophobia",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.butt-boy.4",
+   "term": "bum boy",
+   "lang": "en",
+   "category": "homophobia",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.butt-boy.5",
+   "term": "bumboy",
+   "lang": "en",
+   "category": "homophobia",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.butt-pilot.0",
+   "term": "butt pilot",
+   "lang": "en",
+   "category": "homophobia",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.butt-pilot.1",
+   "term": "bum pilot",
+   "lang": "en",
+   "category": "homophobia",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.butt-pirate.0",
+   "term": "butt pirate",
+   "lang": "en",
+   "category": "homophobia",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.butt-pirate.1",
+   "term": "butt pirate",
+   "lang": "en",
+   "category": "homophobia",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.butt-pirate.2",
+   "term": "bum pirate",
+   "lang": "en",
+   "category": "homophobia",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.butt-pirate.3",
+   "term": "bum pirate",
+   "lang": "en",
+   "category": "homophobia",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.butt-rider.0",
+   "term": "butt rider",
+   "lang": "en",
+   "category": "homophobia",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.butt-rider.1",
+   "term": "buttrider",
+   "lang": "en",
+   "category": "homophobia",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.butt-rider.2",
+   "term": "bum rider",
+   "lang": "en",
+   "category": "homophobia",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.butt-rider.3",
+   "term": "bumrider",
+   "lang": "en",
+   "category": "homophobia",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.butt-robber.0",
+   "term": "butt robber",
+   "lang": "en",
+   "category": "homophobia",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.butt-robber.1",
+   "term": "butt robber",
+   "lang": "en",
+   "category": "homophobia",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.butt-robber.2",
+   "term": "buttrobber",
+   "lang": "en",
+   "category": "homophobia",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.butt-robber.3",
+   "term": "bum robber",
+   "lang": "en",
+   "category": "homophobia",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.butt-robber.4",
+   "term": "bum robber",
+   "lang": "en",
+   "category": "homophobia",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.butt-robber.5",
+   "term": "bumrobber",
+   "lang": "en",
+   "category": "homophobia",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.butt-rustler.0",
+   "term": "butt rustler",
+   "lang": "en",
+   "category": "homophobia",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.butt-rustler.1",
+   "term": "bum rustler",
+   "lang": "en",
+   "category": "homophobia",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.butthole-engineer.0",
+   "term": "butthole engineer",
+   "lang": "en",
+   "category": "homophobia",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.butthole-engineer.1",
+   "term": "bumhole engineer",
+   "lang": "en",
+   "category": "homophobia",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.camel-jockey.0",
+   "term": "camel jockey",
+   "lang": "en",
+   "category": "racism",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.camel-jockey.1",
+   "term": "cameljockey",
+   "lang": "en",
+   "category": "racism",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.camel-jockey.2",
+   "term": "camel jockies",
+   "lang": "en",
+   "category": "racism",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.camel-jockey.3",
+   "term": "cameljockies",
+   "lang": "en",
+   "category": "racism",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.camel-toe.0",
+   "term": "camel toe",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.canadian-porch-swing.0",
+   "term": "canadian porch swing",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.carpet-muncher.0",
+   "term": "carpet muncher",
+   "lang": "en",
+   "category": "homophobia",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.carpet-muncher.1",
+   "term": "carpetmuncher",
+   "lang": "en",
+   "category": "homophobia",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.cheese-monkey.0",
+   "term": "cheese eating surrender monkey",
+   "lang": "en",
+   "category": "racism",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.cheese-monkey.1",
+   "term": "cheese eating surrender monkey",
+   "lang": "en",
+   "category": "racism",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.chi-chi-man.0",
+   "term": "chi chi man",
+   "lang": "en",
+   "category": "homophobia",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.chi-chi-man.1",
+   "term": "chi chi man",
+   "lang": "en",
+   "category": "homophobia",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.chinaman.0",
+   "term": "chinaman",
+   "lang": "en",
+   "category": "racism",
+   "severity": 2,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "word",
+   "ambiguous": "high",
+   "collides_with": "place names"
+  },
+  {
+   "id": "dsojevic.chinaman.1",
+   "term": "china man",
+   "lang": "en",
+   "category": "racism",
+   "severity": 2,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase",
+   "ambiguous": "high",
+   "collides_with": "place names"
+  },
+  {
+   "id": "dsojevic.chinaman.2",
+   "term": "chinamen",
+   "lang": "en",
+   "category": "racism",
+   "severity": 2,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.chinaman.3",
+   "term": "china men",
+   "lang": "en",
+   "category": "racism",
+   "severity": 2,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.chink.1",
+   "term": "chinks",
+   "lang": "en",
+   "category": "racism",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere",
+   "exceptions": [
+    "chinksapin",
+    "chinksapins",
+    "chinksed",
+    "chinksier",
+    "chinksiest",
+    "chinksing",
+    "pachinkso",
+    "pachinksos"
+   ]
+  },
+  {
+   "id": "dsojevic.chink.2",
+   "term": "chinky",
+   "lang": "en",
+   "category": "racism",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere",
+   "exceptions": [
+    "chinkyapin",
+    "chinkyapins",
+    "chinkyed",
+    "chinkyier",
+    "chinkyiest",
+    "chinkying",
+    "pachinkyo",
+    "pachinkyos"
+   ]
+  },
+  {
+   "id": "dsojevic.chocolate-rosebud.0",
+   "term": "chocolate rosebud",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.chocolate-rosebud.1",
+   "term": "chocolate rosebuds",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.cholerophilia.0",
+   "term": "cholerophilia",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.cholerophilia.1",
+   "term": "cholerophile",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.circlejerk.0",
+   "term": "circlejerk",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.circlejerk.1",
+   "term": "circle jerk",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.cissy.0",
+   "term": "cissy",
+   "lang": "en",
+   "category": "homophobia",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "word",
+   "ambiguous": "high",
+   "collides_with": "first name"
+  },
+  {
+   "id": "dsojevic.cissy.1",
+   "term": "cissie",
+   "lang": "en",
+   "category": "homophobia",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.claustrophilia.0",
+   "term": "claustrophilia",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.claustrophilia.1",
+   "term": "claustrophile",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.cleveland-accordion.0",
+   "term": "cleveland accordion",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.cleveland-hot-waffle.0",
+   "term": "cleveland hot waffle",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.cleveland-steamer.0",
+   "term": "cleveland steamer",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.clit.0",
+   "term": "clit",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "word"
+  },
+  {
+   "id": "dsojevic.clitoris.0",
+   "term": "clitoris",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.clover-clamps.0",
+   "term": "clover clamps",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.clover-clamps.1",
+   "term": "clover clamp",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.clunge.0",
+   "term": "clunge",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.clusterfuck.0",
+   "term": "clusterfuck",
+   "lang": "en",
+   "category": "profanity",
+   "severity": 4,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.clusterfuck.1",
+   "term": "cluster fuck",
+   "lang": "en",
+   "category": "profanity",
+   "severity": 4,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.clusterfuck.2",
+   "term": "cluster fuck",
+   "lang": "en",
+   "category": "profanity",
+   "severity": 4,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.cock.0",
+   "term": "cock",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 2,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "word",
+   "ambiguous": "high",
+   "collides_with": "a rooster"
+  },
+  {
+   "id": "dsojevic.cockpipe-cosmonaut.0",
+   "term": "cockpipe cosmonaut",
+   "lang": "en",
+   "category": "homophobia",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.cockstruction-worker.0",
+   "term": "cockstruction worker",
+   "lang": "en",
+   "category": "homophobia",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.coimetrophilia.0",
+   "term": "coimetrophilia",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.coimetrophilia.1",
+   "term": "coimetrophile",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.coon.1",
+   "term": "coons",
+   "lang": "en",
+   "category": "racism",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "word",
+   "ambiguous": "high",
+   "collides_with": "family name Coons (8,374 Americans)"
+  },
+  {
+   "id": "dsojevic.coprophilia.0",
+   "term": "coprophilia",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.coprophilia.1",
+   "term": "coprophile",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.coprophilia.2",
+   "term": "coprolagnia",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.cornhole.0",
+   "term": "cornhole",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.crafty-butcher.0",
+   "term": "crafty butcher",
+   "lang": "en",
+   "category": "homophobia",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.crap.0",
+   "term": "crap",
+   "lang": "en",
+   "category": "profanity",
+   "severity": 1,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "word",
+   "ambiguous": "high",
+   "collides_with": "ordinary word"
+  },
+  {
+   "id": "dsojevic.creampie.0",
+   "term": "creampie",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.creampie.1",
+   "term": "cream pie",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.cum.0",
+   "term": "cum",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "word"
+  },
+  {
+   "id": "dsojevic.cumming.0",
+   "term": "cumming",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "word",
+   "ambiguous": "high",
+   "collides_with": "family name Cumming"
+  },
+  {
+   "id": "dsojevic.cumshot.0",
+   "term": "cumshot",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.cumshot.1",
+   "term": "cumshots",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.cumshot.2",
+   "term": "cum shot",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.cumshot.3",
+   "term": "cum shots",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.cunnilingus.0",
+   "term": "cunnilingus",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.cunt.0",
+   "term": "cunt",
+   "lang": "en",
+   "category": "insult",
+   "severity": 4,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "word"
+  },
+  {
+   "id": "dsojevic.cunt.1",
+   "term": "kunt",
+   "lang": "en",
+   "category": "profanity",
+   "severity": 4,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "word"
+  },
+  {
+   "id": "dsojevic.cunt.2",
+   "term": "cunts",
+   "lang": "en",
+   "category": "profanity",
+   "severity": 4,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere",
+   "exceptions": [
+    "scuntshorpe"
+   ]
+  },
+  {
+   "id": "dsojevic.cunt.3",
+   "term": "kunts",
+   "lang": "en",
+   "category": "profanity",
+   "severity": 4,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere",
+   "exceptions": [
+    "skuntshorpe"
+   ]
+  },
+  {
+   "id": "dsojevic.cuntboy.0",
+   "term": "cuntboy",
+   "lang": "en",
+   "category": "transphobia",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.cuntboy.1",
+   "term": "cunt boy",
+   "lang": "en",
+   "category": "transphobia",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.cuntboy.2",
+   "term": "cunt boy",
+   "lang": "en",
+   "category": "transphobia",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.curry-muncher.0",
+   "term": "curry muncher",
+   "lang": "en",
+   "category": "racism",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.curry-muncher.1",
+   "term": "curry muncher",
+   "lang": "en",
+   "category": "racism",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.curry-muncher.2",
+   "term": "currymuncher",
+   "lang": "en",
+   "category": "racism",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.damn.0",
+   "term": "damn",
+   "lang": "en",
+   "category": "profanity",
+   "severity": 1,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "word"
+  },
+  {
+   "id": "dsojevic.darkie.0",
+   "term": "darkie",
+   "lang": "en",
+   "category": "racism",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "word",
+   "ambiguous": "high",
+   "collides_with": "family name"
+  },
+  {
+   "id": "dsojevic.darkie.1",
+   "term": "darkies",
+   "lang": "en",
+   "category": "racism",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.darkie.2",
+   "term": "darky",
+   "lang": "en",
+   "category": "racism",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.darkie.3",
+   "term": "darkey",
+   "lang": "en",
+   "category": "racism",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.date-rape.0",
+   "term": "date rape",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 4,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.date-rape.1",
+   "term": "daterape",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 4,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.ddlg.0",
+   "term": "ddlg",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "word"
+  },
+  {
+   "id": "dsojevic.deep-throat.0",
+   "term": "deep throat",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.deep-throat.1",
+   "term": "deep throat",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.deep-throat.2",
+   "term": "deepthroat",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.dendrophilia.0",
+   "term": "dendrophilia",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.dendrophilia.1",
+   "term": "dendrophile",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.dick.0",
+   "term": "dick",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 2,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "word",
+   "ambiguous": "high",
+   "collides_with": "first name Dick"
+  },
+  {
+   "id": "dsojevic.dickgirl.0",
+   "term": "dickgirl",
+   "lang": "en",
+   "category": "transphobia",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.dickgirl.1",
+   "term": "dick girl",
+   "lang": "en",
+   "category": "transphobia",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.dickgirl.2",
+   "term": "dick girl",
+   "lang": "en",
+   "category": "transphobia",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.dildo.0",
+   "term": "dildo",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.dildo.1",
+   "term": "dildos",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.dingleberry.0",
+   "term": "dingleberry",
+   "lang": "en",
+   "category": "profanity",
+   "severity": 1,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.dingleberry.1",
+   "term": "dingleberries",
+   "lang": "en",
+   "category": "profanity",
+   "severity": 1,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.dirty-pillows.0",
+   "term": "dirty pillows",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.dirty-sanchez.0",
+   "term": "dirty sanchez",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.dishabiliophilia.0",
+   "term": "dishabiliophilia",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.dishabiliophilia.1",
+   "term": "dishabiliophile",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.doggie-style.0",
+   "term": "doggie style",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.doggie-style.1",
+   "term": "doggie style",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.doggie-style.2",
+   "term": "doggiestyle",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.doggie-style.3",
+   "term": "doggy style",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.doggie-style.4",
+   "term": "doggy style",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.doggie-style.5",
+   "term": "doggystyle",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.doggie-style.6",
+   "term": "dog style",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.dogshit.0",
+   "term": "dogshit",
+   "lang": "en",
+   "category": "profanity",
+   "severity": 2,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.dogshit.1",
+   "term": "dog shit",
+   "lang": "en",
+   "category": "profanity",
+   "severity": 2,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.dogshit.2",
+   "term": "dog shit",
+   "lang": "en",
+   "category": "profanity",
+   "severity": 2,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.dolcett.0",
+   "term": "dolcett",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.dominatrix.0",
+   "term": "dominatrix",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.dominatrix.1",
+   "term": "domme",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.dominatrix.2",
+   "term": "dommes",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.donkey-punch.0",
+   "term": "donkey punch",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.donut-muncher.0",
+   "term": "donut muncher",
+   "lang": "en",
+   "category": "homophobia",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.donut-puncher.0",
+   "term": "donut puncher",
+   "lang": "en",
+   "category": "homophobia",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.double-penetration.0",
+   "term": "double penetration",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.double-penetration.1",
+   "term": "dp action",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.dry-hump.0",
+   "term": "dry hump",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.dune-coon.0",
+   "term": "dune coon",
+   "lang": "en",
+   "category": "racism",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.dune-coon.1",
+   "term": "dune coon",
+   "lang": "en",
+   "category": "racism",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.dune-coon.2",
+   "term": "doon coon",
+   "lang": "en",
+   "category": "racism",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.dune-coon.3",
+   "term": "dooncoon",
+   "lang": "en",
+   "category": "racism",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.dutch-rudder.0",
+   "term": "dutch rudder",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.dystychiphilia.0",
+   "term": "dystychiphilia",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.dystychiphilia.1",
+   "term": "dystychiphile",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.edgeplay.0",
+   "term": "edgeplay",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.edgeplay.1",
+   "term": "edge play",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.electro-play.0",
+   "term": "electro play",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.electro-play.1",
+   "term": "electroplay",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.emetophilia.0",
+   "term": "emetophilia",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.emetophilia.1",
+   "term": "emetophile",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.eskimo-trebuchet.0",
+   "term": "eskimo trebuchet",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.eyetie.0",
+   "term": "eyetie",
+   "lang": "en",
+   "category": "racism",
+   "severity": 2,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "word",
+   "ambiguous": "high",
+   "collides_with": "rare"
+  },
+  {
+   "id": "dsojevic.eyetie.1",
+   "term": "eye tie",
+   "lang": "en",
+   "category": "racism",
+   "severity": 2,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase",
+   "ambiguous": "high",
+   "collides_with": "rare"
+  },
+  {
+   "id": "dsojevic.fag-bomb.0",
+   "term": "fag bomb",
+   "lang": "en",
+   "category": "homophobia",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.fag-bomb.1",
+   "term": "fag bomb",
+   "lang": "en",
+   "category": "homophobia",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.fag-bomb.2",
+   "term": "fagbomb",
+   "lang": "en",
+   "category": "homophobia",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.felch.0",
+   "term": "felch",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.felch.1",
+   "term": "felching",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.fellatio.0",
+   "term": "fellatio",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.fellatio.1",
+   "term": "fellating",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.female-squirting.0",
+   "term": "female squirting",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.figging.0",
+   "term": "figging",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.fingerbang.0",
+   "term": "fingerbang",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.fingerbang.1",
+   "term": "finger bang",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.fingerbang.2",
+   "term": "fingerbanging",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.finocchio.0",
+   "term": "finocchio",
+   "lang": "en",
+   "category": "homophobia",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "word",
+   "ordinary_in": [
+    "it"
+   ],
+   "ambiguous": "high",
+   "collides_with": "fennel in Italian, a family name"
+  },
+  {
+   "id": "dsojevic.finocchio.1",
+   "term": "finochio",
+   "lang": "en",
+   "category": "homophobia",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "word",
+   "ordinary_in": [
+    "it"
+   ],
+   "ambiguous": "high",
+   "collides_with": "fennel in Italian, a family name"
+  },
+  {
+   "id": "dsojevic.finocchio.2",
+   "term": "finoccio",
+   "lang": "en",
+   "category": "homophobia",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "word",
+   "ordinary_in": [
+    "it"
+   ],
+   "ambiguous": "high",
+   "collides_with": "fennel in Italian, a family name"
+  },
+  {
+   "id": "dsojevic.fisting.0",
+   "term": "fisting",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.fisting.1",
+   "term": "fisted",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.footjob.0",
+   "term": "footjob",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.footjob.1",
+   "term": "foot job",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.footjob.2",
+   "term": "foot job",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.french-rudder.0",
+   "term": "french rudder",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.frogeater.0",
+   "term": "frogeater",
+   "lang": "en",
+   "category": "racism",
+   "severity": 2,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "word",
+   "ambiguous": "high",
+   "collides_with": "mocking nickname"
+  },
+  {
+   "id": "dsojevic.frogeater.1",
+   "term": "frog eater",
+   "lang": "en",
+   "category": "racism",
+   "severity": 2,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase",
+   "ambiguous": "high",
+   "collides_with": "mocking nickname"
+  },
+  {
+   "id": "dsojevic.frogeater.2",
+   "term": "frog eater",
+   "lang": "en",
+   "category": "racism",
+   "severity": 2,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase",
+   "ambiguous": "high",
+   "collides_with": "mocking nickname"
+  },
+  {
+   "id": "dsojevic.frotting.0",
+   "term": "frotting",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.frotting.1",
+   "term": "frottage",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.fuck.0",
+   "term": "fuck",
+   "lang": "en",
+   "category": "profanity",
+   "severity": 4,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "word"
+  },
+  {
+   "id": "dsojevic.fuck.1",
+   "term": "fucks",
+   "lang": "en",
+   "category": "profanity",
+   "severity": 4,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.fuck.2",
+   "term": "fucken",
+   "lang": "en",
+   "category": "profanity",
+   "severity": 4,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.fuck.3",
+   "term": "fucker",
+   "lang": "en",
+   "category": "profanity",
+   "severity": 4,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.fuck.4",
+   "term": "fuckers",
+   "lang": "en",
+   "category": "profanity",
+   "severity": 4,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.fuck.5",
+   "term": "fuckin",
+   "lang": "en",
+   "category": "profanity",
+   "severity": 4,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.fuck.6",
+   "term": "fucking",
+   "lang": "en",
+   "category": "profanity",
+   "severity": 4,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.fuckhead.0",
+   "term": "fuckhead",
+   "lang": "en",
+   "category": "insult",
+   "severity": 4,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.fuckhead.1",
+   "term": "fuckheads",
+   "lang": "en",
+   "category": "profanity",
+   "severity": 4,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.fucktard.0",
+   "term": "fucktard",
+   "lang": "en",
+   "category": "insult",
+   "severity": 4,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.fucktard.1",
+   "term": "fucktards",
+   "lang": "en",
+   "category": "profanity",
+   "severity": 4,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.fuckwad.0",
+   "term": "fuckwad",
+   "lang": "en",
+   "category": "insult",
+   "severity": 4,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.fuckwad.1",
+   "term": "fuckwads",
+   "lang": "en",
+   "category": "profanity",
+   "severity": 4,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.fuckwit.0",
+   "term": "fuckwit",
+   "lang": "en",
+   "category": "insult",
+   "severity": 4,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.fuckwit.1",
+   "term": "fuckwits",
+   "lang": "en",
+   "category": "profanity",
+   "severity": 4,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.fuckwit.2",
+   "term": "fuckwhit",
+   "lang": "en",
+   "category": "profanity",
+   "severity": 4,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.fuckwit.3",
+   "term": "fuck wit",
+   "lang": "en",
+   "category": "profanity",
+   "severity": 4,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.fudge-packer.0",
+   "term": "fudge packer",
+   "lang": "en",
+   "category": "homophobia",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.fudge-packer.1",
+   "term": "fudge packer",
+   "lang": "en",
+   "category": "homophobia",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.fudge-packer.2",
+   "term": "fudgepacker",
+   "lang": "en",
+   "category": "homophobia",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.futanari.0",
+   "term": "futanari",
+   "lang": "en",
+   "category": "homophobia",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.g-spot.0",
+   "term": "g spot",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.gangbang.0",
+   "term": "gangbang",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.gangbang.1",
+   "term": "gang bang",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.gay-sex.0",
+   "term": "gay sex",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.genitorture.0",
+   "term": "genitorture",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.gerontophilia.0",
+   "term": "gerontophilia",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.gerontophilia.1",
+   "term": "gerontophile",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.gin-jockey.0",
+   "term": "gin jockey",
+   "lang": "en",
+   "category": "racism",
+   "severity": 2,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.gin-jockey.1",
+   "term": "gin jocky",
+   "lang": "en",
+   "category": "racism",
+   "severity": 2,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.girl-on-top.0",
+   "term": "girl on top",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.goatse.0",
+   "term": "goatse",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 4,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.goatse.1",
+   "term": "goatcx",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 4,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.god-damn.0",
+   "term": "god damn",
+   "lang": "en",
+   "category": "profanity",
+   "severity": 2,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.god-damn.1",
+   "term": "god damn",
+   "lang": "en",
+   "category": "profanity",
+   "severity": 2,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.god-damn.2",
+   "term": "goddamn",
+   "lang": "en",
+   "category": "profanity",
+   "severity": 2,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.god-damn.3",
+   "term": "god damned",
+   "lang": "en",
+   "category": "profanity",
+   "severity": 2,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.god-damn.4",
+   "term": "god damned",
+   "lang": "en",
+   "category": "profanity",
+   "severity": 2,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.god-damn.5",
+   "term": "goddamned",
+   "lang": "en",
+   "category": "profanity",
+   "severity": 2,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.gokkun.0",
+   "term": "gokkun",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.gokkun.1",
+   "term": "go kun",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.golden-shower.0",
+   "term": "golden shower",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.golden-shower.1",
+   "term": "golden showers",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.golden-shower.2",
+   "term": "yellow shower",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.golden-shower.3",
+   "term": "yellow showers",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.golliwog.0",
+   "term": "golliwog",
+   "lang": "en",
+   "category": "racism",
+   "severity": 2,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "word",
+   "ambiguous": "high",
+   "collides_with": "name of a doll"
+  },
+  {
+   "id": "dsojevic.golliwog.1",
+   "term": "gollywog",
+   "lang": "en",
+   "category": "racism",
+   "severity": 2,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.gook.1",
+   "term": "gooks",
+   "lang": "en",
+   "category": "racism",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere",
+   "exceptions": [
+    "gobbledegooks",
+    "gobbledegookss",
+    "gobbledygooks",
+    "gobbledygookss"
+   ]
+  },
+  {
+   "id": "dsojevic.gook.2",
+   "term": "gook eye",
+   "lang": "en",
+   "category": "racism",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.gook.3",
+   "term": "gooky",
+   "lang": "en",
+   "category": "racism",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere",
+   "exceptions": [
+    "gobbledegooky",
+    "gobbledegookys",
+    "gobbledygooky",
+    "gobbledygookys"
+   ]
+  },
+  {
+   "id": "dsojevic.gook.4",
+   "term": "gookie",
+   "lang": "en",
+   "category": "racism",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere",
+   "exceptions": [
+    "gobbledegookie",
+    "gobbledegookies",
+    "gobbledygookie",
+    "gobbledygookies"
+   ]
+  },
+  {
+   "id": "dsojevic.goregasm.0",
+   "term": "goregasm",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 4,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.greaseball.0",
+   "term": "greaseball",
+   "lang": "en",
+   "category": "racism",
+   "severity": 2,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "word",
+   "ambiguous": "high",
+   "collides_with": "ordinary word"
+  },
+  {
+   "id": "dsojevic.grope.0",
+   "term": "grope",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "word",
+   "ambiguous": "high",
+   "collides_with": "ordinary word"
+  },
+  {
+   "id": "dsojevic.group-sex.0",
+   "term": "group sex",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.hand-job.0",
+   "term": "hand job",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.hand-job.1",
+   "term": "hand job",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.hand-job.2",
+   "term": "handjob",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.hermie.0",
+   "term": "hermie",
+   "lang": "en",
+   "category": "transphobia",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere",
+   "exceptions": [
+    "diathermies",
+    "endothermies",
+    "homeothermies"
+   ]
+  },
+  {
+   "id": "dsojevic.hickory-switch.0",
+   "term": "hickory switch",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.hippophilia.0",
+   "term": "hippophilia",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.hippophilia.1",
+   "term": "hippophile",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.honkey.0",
+   "term": "honkey",
+   "lang": "en",
+   "category": "racism",
+   "severity": 2,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "word",
+   "ambiguous": "high",
+   "collides_with": "family name Honkey"
+  },
+  {
+   "id": "dsojevic.honkey.1",
+   "term": "honky",
+   "lang": "en",
+   "category": "racism",
+   "severity": 2,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.honkey.2",
+   "term": "honkeys",
+   "lang": "en",
+   "category": "racism",
+   "severity": 2,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.honkey.3",
+   "term": "honkies",
+   "lang": "en",
+   "category": "racism",
+   "severity": 2,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.horny.0",
+   "term": "horny",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.horseshit.0",
+   "term": "horseshit",
+   "lang": "en",
+   "category": "profanity",
+   "severity": 2,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.horseshit.1",
+   "term": "horse shit",
+   "lang": "en",
+   "category": "profanity",
+   "severity": 2,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.horseshit.2",
+   "term": "horse shit",
+   "lang": "en",
+   "category": "profanity",
+   "severity": 2,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.hot-carl.0",
+   "term": "hot carl",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.hot-richard.0",
+   "term": "hot richard",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.humping.0",
+   "term": "humping",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.hymie.0",
+   "term": "hymie",
+   "lang": "en",
+   "category": "racism",
+   "severity": 2,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere",
+   "ambiguous": "low",
+   "collides_with": "first name Hymie",
+   "exceptions": [
+    "alchymies",
+    "pringshymieella",
+    "thymier",
+    "thymiest"
+   ]
+  },
+  {
+   "id": "dsojevic.hymie.1",
+   "term": "heimie",
+   "lang": "en",
+   "category": "racism",
+   "severity": 2,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere",
+   "exceptions": [
+    "alcheimies",
+    "pringsheimieella",
+    "theimier",
+    "theimiest"
+   ]
+  },
+  {
+   "id": "dsojevic.impact-play.0",
+   "term": "impact play",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.impact-play.1",
+   "term": "impact play",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.jack-off.0",
+   "term": "jack off",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 2,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.jack-off.1",
+   "term": "jack off",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 2,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.jail-bait.0",
+   "term": "jail bait",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 4,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.jail-bait.1",
+   "term": "jailbait",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 4,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.jap.0",
+   "term": "jap",
+   "lang": "en",
+   "category": "racism",
+   "severity": 1,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "word",
+   "ambiguous": "high",
+   "collides_with": "common abbreviation"
+  },
+  {
+   "id": "dsojevic.jelly-donut.0",
+   "term": "jelly donut",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.jerk-off.0",
+   "term": "jerk off",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 2,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.jerk-off.1",
+   "term": "jerk off",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 2,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.jigaboo.1",
+   "term": "jiggerboo",
+   "lang": "en",
+   "category": "racism",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.jizz.0",
+   "term": "jizz",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "word"
+  },
+  {
+   "id": "dsojevic.juggs.0",
+   "term": "juggs",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.jungle-bunny.0",
+   "term": "jungle bunny",
+   "lang": "en",
+   "category": "racism",
+   "severity": 2,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.jungle-bunny.1",
+   "term": "junglebunny",
+   "lang": "en",
+   "category": "racism",
+   "severity": 2,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.kennebunkport-surprise.0",
+   "term": "kennebunkport surprise",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.kentucky-klondike.0",
+   "term": "kentucky klondike",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.kentucky-tractor-puller.0",
+   "term": "kentucky tractor puller",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.kinbaku.0",
+   "term": "kinbaku",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.kitty-puncher.0",
+   "term": "kitty puncher",
+   "lang": "en",
+   "category": "homophobia",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.kitty-puncher.1",
+   "term": "kitty puncher",
+   "lang": "en",
+   "category": "homophobia",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.kitty-puncher.2",
+   "term": "kittypuncher",
+   "lang": "en",
+   "category": "homophobia",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.knobbing.0",
+   "term": "knobbing",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.kraut.0",
+   "term": "kraut",
+   "lang": "en",
+   "category": "racism",
+   "severity": 1,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "word",
+   "ambiguous": "high",
+   "collides_with": "sauerkraut"
+  },
+  {
+   "id": "dsojevic.kraut.1",
+   "term": "krauts",
+   "lang": "en",
+   "category": "racism",
+   "severity": 1,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere",
+   "exceptions": [
+    "sauerkrautss",
+    "sauerkrauts"
+   ]
+  },
+  {
+   "id": "dsojevic.kynophilia.0",
+   "term": "kynophilia",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.kynophilia.1",
+   "term": "kynophile",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.lady-boy.0",
+   "term": "lady boy",
+   "lang": "en",
+   "category": "transphobia",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase",
+   "ambiguous": "high",
+   "collides_with": "used without hate in Thailand"
+  },
+  {
+   "id": "dsojevic.lady-boy.1",
+   "term": "lady boy",
+   "lang": "en",
+   "category": "transphobia",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase",
+   "ambiguous": "high",
+   "collides_with": "used without hate in Thailand"
+  },
+  {
+   "id": "dsojevic.lady-boy.2",
+   "term": "ladyboy",
+   "lang": "en",
+   "category": "transphobia",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "word",
+   "ambiguous": "high",
+   "collides_with": "used without hate in Thailand"
+  },
+  {
+   "id": "dsojevic.leather-restraint.0",
+   "term": "leather restraint",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.leather-straight-jacket.0",
+   "term": "leather straight jacket",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.lemon-party.0",
+   "term": "lemon party",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 4,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.lemon-party.1",
+   "term": "lemonparty",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 4,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.leningrad-steamer.0",
+   "term": "leningrad steamer",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.lesbo.0",
+   "term": "lesbo",
+   "lang": "en",
+   "category": "homophobia",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "word"
+  },
+  {
+   "id": "dsojevic.leso.0",
+   "term": "leso",
+   "lang": "en",
+   "category": "homophobia",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "word",
+   "ambiguous": "high",
+   "collides_with": "Spanish word"
+  },
+  {
+   "id": "dsojevic.lezzie.0",
+   "term": "lezzie",
+   "lang": "en",
+   "category": "homophobia",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.lezzie.1",
+   "term": "lezzies",
+   "lang": "en",
+   "category": "homophobia",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.light-fedora.0",
+   "term": "light in the fedora",
+   "lang": "en",
+   "category": "homophobia",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.light-loafers.0",
+   "term": "light in the loafers",
+   "lang": "en",
+   "category": "homophobia",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.light-pants.0",
+   "term": "light in the pants",
+   "lang": "en",
+   "category": "homophobia",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.limp-wristed.0",
+   "term": "limp wristed",
+   "lang": "en",
+   "category": "homophobia",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.limp-wristed.1",
+   "term": "limp wristed",
+   "lang": "en",
+   "category": "homophobia",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.male-squirting.0",
+   "term": "male squirting",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.male-squirting.1",
+   "term": "male squirting",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.masturbate.0",
+   "term": "masturbate",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 2,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.masturbate.1",
+   "term": "masturb8",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 2,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.masturbate.2",
+   "term": "masturbation",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 2,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.masturbate.3",
+   "term": "masturbating",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 2,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.masturbate.4",
+   "term": "masterbate",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 2,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.masturbate.5",
+   "term": "masterb8",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 2,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.mayonnaise-monkey.0",
+   "term": "mayonnaise monkey",
+   "lang": "en",
+   "category": "racism",
+   "severity": 1,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.mayonnaise-monkey.1",
+   "term": "mayonnaise monkies",
+   "lang": "en",
+   "category": "racism",
+   "severity": 1,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.mdlb.0",
+   "term": "mdlb",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "word"
+  },
+  {
+   "id": "dsojevic.meat-masseuse.0",
+   "term": "meat masseuse",
+   "lang": "en",
+   "category": "homophobia",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.meatspin.0",
+   "term": "meatspin",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 4,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.meatspin.1",
+   "term": "meat spin",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 4,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.menage-a-trois.0",
+   "term": "menage a trois",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.menage-a-trois.1",
+   "term": "menage a trois",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.menage-a-trois.2",
+   "term": "menages a trois",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.menage-a-trois.3",
+   "term": "menages a trois",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.menophilia.0",
+   "term": "menophilia",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.menophilia.1",
+   "term": "menophile",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.mexican-pancake.0",
+   "term": "mexican pancake",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.milwaukee-blizzard.0",
+   "term": "milwaukee blizzard",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.mississippi-birdbath.0",
+   "term": "mississippi birdbath",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.mr-hands.0",
+   "term": "mr. hands",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 4,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.mr-hands.1",
+   "term": "mr hands",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 4,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.mr-hands.2",
+   "term": "mrhands",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 4,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.muff-diver.0",
+   "term": "muff diver",
+   "lang": "en",
+   "category": "homophobia",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.muff-diver.1",
+   "term": "muff diver",
+   "lang": "en",
+   "category": "homophobia",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.muff-diver.2",
+   "term": "muffdiver",
+   "lang": "en",
+   "category": "homophobia",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.muffdiving.0",
+   "term": "muffdiving",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.muffdiving.1",
+   "term": "muff diving",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.muffdiving.2",
+   "term": "muffdiver",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.muffdiving.3",
+   "term": "muff diver",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.nigerian-hurricane.0",
+   "term": "nigerian hurricane",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.nigga.1",
+   "term": "niggs",
+   "lang": "en",
+   "category": "racism",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.nigga.2",
+   "term": "nignog",
+   "lang": "en",
+   "category": "racism",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.nigga.3",
+   "term": "nig nog",
+   "lang": "en",
+   "category": "racism",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.nipple-clamps.0",
+   "term": "nipple clamps",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.nipple-clamps.1",
+   "term": "nipple clamp",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.nymphomania.0",
+   "term": "nymphomania",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.nymphomania.1",
+   "term": "nymphomaniac",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.nymphomania.2",
+   "term": "nympho",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.nymphomania.3",
+   "term": "nimphomania",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.nymphomania.4",
+   "term": "nimphomaniac",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.nymphomania.5",
+   "term": "nimpho",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.octopussy.0",
+   "term": "octopussy",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.oklahomo.0",
+   "term": "oklahomo",
+   "lang": "en",
+   "category": "homophobia",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.omorashi.0",
+   "term": "omorashi",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.painslut.0",
+   "term": "painslut",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.painslut.1",
+   "term": "pain slut",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.panamanian-petting-zoo.0",
+   "term": "panamanian petting zoo",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.pansy.0",
+   "term": "pansy",
+   "lang": "en",
+   "category": "homophobia",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "word",
+   "ambiguous": "high",
+   "collides_with": "a flower"
+  },
+  {
+   "id": "dsojevic.parthenophilia.0",
+   "term": "parthenophilia",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.parthenophilia.1",
+   "term": "parthenophile",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.pedobear.0",
+   "term": "pedobear",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 4,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.pedobear.1",
+   "term": "paedobear",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 4,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.pedobear.2",
+   "term": "pedo bear",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 4,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.pedobear.3",
+   "term": "paedo bear",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 4,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.pegging.0",
+   "term": "pegging",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.penis.0",
+   "term": "penis",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 1,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere",
+   "exceptions": [
+    "toppenish"
+   ]
+  },
+  {
+   "id": "dsojevic.peterpuffer.0",
+   "term": "peterpuffer",
+   "lang": "en",
+   "category": "homophobia",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.peterpuffer.1",
+   "term": "peter puffer",
+   "lang": "en",
+   "category": "homophobia",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.peterpuffer.2",
+   "term": "peter puffer",
+   "lang": "en",
+   "category": "homophobia",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.petrol-sniffer.0",
+   "term": "petrol sniffer",
+   "lang": "en",
+   "category": "racism",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.petrol-sniffer.1",
+   "term": "petrol sniffer",
+   "lang": "en",
+   "category": "racism",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.petrol-sniffer.2",
+   "term": "petrolsniffer",
+   "lang": "en",
+   "category": "racism",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.phagophilia.0",
+   "term": "phagophilia",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.phagophilia.1",
+   "term": "phagophile",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.piece-of-shit.0",
+   "term": "piece of shit",
+   "lang": "en",
+   "category": "profanity",
+   "severity": 2,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.piece-of-shit.1",
+   "term": "pieces of shit",
+   "lang": "en",
+   "category": "profanity",
+   "severity": 2,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.pikey.0",
+   "term": "pikey",
+   "lang": "en",
+   "category": "racism",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "word",
+   "ambiguous": "high",
+   "collides_with": "family name Pike"
+  },
+  {
+   "id": "dsojevic.pikey.1",
+   "term": "pikeys",
+   "lang": "en",
+   "category": "racism",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.piss-off.0",
+   "term": "piss off",
+   "lang": "en",
+   "category": "profanity",
+   "severity": 2,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.piss-pig.0",
+   "term": "piss pig",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 4,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.piss-pig.1",
+   "term": "pisspig",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 4,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.piss-pig.0b",
+   "term": "piss pig",
+   "lang": "en",
+   "category": "homophobia",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.piss-pig.1b",
+   "term": "pisspig",
+   "lang": "en",
+   "category": "homophobia",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.pissed-off.0",
+   "term": "pissed off",
+   "lang": "en",
+   "category": "profanity",
+   "severity": 2,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.pissing.0",
+   "term": "pissing",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.pleasure-chest.0",
+   "term": "pleasure chest",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.pnigerophilia|pnigophilia.0",
+   "term": "pnigerophilia",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.pnigerophilia|pnigophilia.1",
+   "term": "pnigophilia",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.pnigerophilia|pnigophilia.2",
+   "term": "pnigerophile",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.pnigerophilia|pnigophilia.3",
+   "term": "pnigophile",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.poinephilia.0",
+   "term": "poinephilia",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.poinephilia.1",
+   "term": "poinephile",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.ponyboy.0",
+   "term": "ponyboy",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.ponyboy.1",
+   "term": "pony boy",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.ponyboy.2",
+   "term": "pony boy",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.ponygirl.0",
+   "term": "ponygirl",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.ponygirl.1",
+   "term": "pony girl",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.ponygirl.2",
+   "term": "pony girl",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.ponyplay.0",
+   "term": "ponyplay",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.ponyplay.1",
+   "term": "pony play",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.poof.0",
+   "term": "poof",
+   "lang": "en",
+   "category": "homophobia",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "word",
+   "ambiguous": "high",
+   "collides_with": "onomatopoeia"
+  },
+  {
+   "id": "dsojevic.poon.0",
+   "term": "poon",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "word",
+   "ambiguous": "high",
+   "collides_with": "family name Poon"
+  },
+  {
+   "id": "dsojevic.poon.1",
+   "term": "poontang",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere",
+   "exceptions": [
+    "crampoontang",
+    "crampoontangs",
+    "dessertspoontang",
+    "dessertspoontangful",
+    "dessertspoontangs",
+    "harpoontang",
+    "harpoontanged",
+    "harpoontanger",
+    "harpoontangers",
+    "harpoontanging",
+    "harpoontangs",
+    "lampoontang",
+    "lampoontanged",
+    "lampoontanger",
+    "lampoontangeries",
+    "lampoontangers",
+    "lampoontangery",
+    "lampoontanging",
+    "lampoontangs",
+    "spoontang",
+    "spoontangbill",
+    "spoontangbills",
+    "spoontanged",
+    "spoontangerism",
+    "spoontangerisms",
+    "spoontangey",
+    "spoontangeys",
+    "spoontangful",
+    "spoontangfuls",
+    "spoontangier",
+    "spoontangies",
+    "spoontangiest",
+    "spoontangily",
+    "spoontanging",
+    "spoontangs",
+    "spoontangsful",
+    "spoontangy",
+    "soupspoontang",
+    "soupspoontangs",
+    "tablespoontang",
+    "tablespoontangful",
+    "tablespoontangfuls",
+    "tablespoontangs",
+    "tablespoontangsful",
+    "teaspoontang",
+    "teaspoontangful",
+    "teaspoontangfuls",
+    "teaspoontangs",
+    "teaspoontangsful"
+   ]
+  },
+  {
+   "id": "dsojevic.poop-chute.0",
+   "term": "poop chute",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.poop-chute.1",
+   "term": "poopchute",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.prince-albert-piercing.0",
+   "term": "prince albert piercing",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.proctophilia.0",
+   "term": "proctophilia",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.proctophilia.1",
+   "term": "proctophile",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.pubes.0",
+   "term": "pubes",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 1,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.punani.0",
+   "term": "punani",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.punani.1",
+   "term": "punany",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.pussy.0",
+   "term": "pussy",
+   "lang": "en",
+   "category": "profanity",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "word",
+   "ambiguous": "high",
+   "collides_with": "a cat"
+  },
+  {
+   "id": "dsojevic.pussy-puncher.0",
+   "term": "pussy puncher",
+   "lang": "en",
+   "category": "homophobia",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.pussy-puncher.1",
+   "term": "pussy puncher",
+   "lang": "en",
+   "category": "homophobia",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.pussy-puncher.2",
+   "term": "pussypuncher",
+   "lang": "en",
+   "category": "homophobia",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.queef.0",
+   "term": "queef",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.queef.1",
+   "term": "queaf",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.quim.0",
+   "term": "quim",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "word"
+  },
+  {
+   "id": "dsojevic.raghead.2",
+   "term": "ragheads",
+   "lang": "en",
+   "category": "profanity",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.raghead.3",
+   "term": "rag heads",
+   "lang": "en",
+   "category": "profanity",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.ramen-yarmulke.0",
+   "term": "ramen yarmulke",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.rape.0",
+   "term": "rape",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 4,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "word"
+  },
+  {
+   "id": "dsojevic.raping.0",
+   "term": "raping",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 4,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.raping.1",
+   "term": "rapist",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 4,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.retard.1",
+   "term": "retarded",
+   "lang": "en",
+   "category": "profanity",
+   "severity": 2,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.reverse-cowgirl.0",
+   "term": "reverse cowgirl",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.rhabdophilia.0",
+   "term": "rhabdophilia",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.rhabdophilia.1",
+   "term": "rhabdophile",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.rhypophilia.0",
+   "term": "rhypophilia",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.rhypophilia.1",
+   "term": "rhypophile",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.rimjob.0",
+   "term": "rimjob",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.rimjob.1",
+   "term": "rimming",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.ring-raider.0",
+   "term": "ring raider",
+   "lang": "en",
+   "category": "homophobia",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.ring-raider.1",
+   "term": "ringraider",
+   "lang": "en",
+   "category": "homophobia",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.rusty-trombone.0",
+   "term": "rusty trombone",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.sand-nigger.0",
+   "term": "sand nigger",
+   "lang": "en",
+   "category": "racism",
+   "severity": 4,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.sand-nigger.1",
+   "term": "sand nigger",
+   "lang": "en",
+   "category": "racism",
+   "severity": 4,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.sand-nigger.2",
+   "term": "sandnigger",
+   "lang": "en",
+   "category": "racism",
+   "severity": 4,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.scatophilia.0",
+   "term": "scatophilia",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.scatophilia.1",
+   "term": "scatophile",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.schlong.0",
+   "term": "schlong",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.schlong.1",
+   "term": "shlong",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.scissoring.0",
+   "term": "scissoring",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.seplophilia.0",
+   "term": "seplophilia",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.seplophilia.1",
+   "term": "seplophile",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.shaved pussy.0",
+   "term": "shaved pussy",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.shaved pussy.1",
+   "term": "shaved beaver",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.sheepshagger.0",
+   "term": "sheepshagger",
+   "lang": "en",
+   "category": "racism",
+   "severity": 2,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.sheepshagger.1",
+   "term": "sheep shagger",
+   "lang": "en",
+   "category": "racism",
+   "severity": 2,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.shibari.0",
+   "term": "shibari",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.shit.0",
+   "term": "shit",
+   "lang": "en",
+   "category": "profanity",
+   "severity": 2,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "word"
+  },
+  {
+   "id": "dsojevic.shithead.0",
+   "term": "shithead",
+   "lang": "en",
+   "category": "insult",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.shithead.1",
+   "term": "shit head",
+   "lang": "en",
+   "category": "profanity",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.shitty.0",
+   "term": "shitty",
+   "lang": "en",
+   "category": "profanity",
+   "severity": 2,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.shota.0",
+   "term": "shota",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 4,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "word",
+   "ambiguous": "high",
+   "collides_with": "Japanese first name Shota"
+  },
+  {
+   "id": "dsojevic.shrimping.0",
+   "term": "shrimping",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.sissy.0",
+   "term": "sissy",
+   "lang": "en",
+   "category": "homophobia",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "word",
+   "ambiguous": "high",
+   "collides_with": "ordinary word"
+  },
+  {
+   "id": "dsojevic.skeet.0",
+   "term": "skeet",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "word",
+   "ambiguous": "high",
+   "collides_with": "clay pigeon shooting"
+  },
+  {
+   "id": "dsojevic.skittles-harvest.0",
+   "term": "skittles harvest",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.skittles-harvest.1",
+   "term": "skittle harvest",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.slanteye.0",
+   "term": "slanteye",
+   "lang": "en",
+   "category": "racism",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.slanteye.1",
+   "term": "slant eye",
+   "lang": "en",
+   "category": "racism",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.slanteye.2",
+   "term": "slant eye",
+   "lang": "en",
+   "category": "racism",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.snatch.0",
+   "term": "snatch",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 1,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "word",
+   "ambiguous": "high",
+   "collides_with": "ordinary word"
+  },
+  {
+   "id": "dsojevic.snowballing.0",
+   "term": "snowballing",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.sod-off.0",
+   "term": "sod off",
+   "lang": "en",
+   "category": "profanity",
+   "severity": 1,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.sodding.0",
+   "term": "sodding",
+   "lang": "en",
+   "category": "profanity",
+   "severity": 1,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "word",
+   "ambiguous": "high",
+   "collides_with": "ordinary word"
+  },
+  {
+   "id": "dsojevic.sodomize.0",
+   "term": "sodomize",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.sodomize.1",
+   "term": "sodomise",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.sodomize.2",
+   "term": "sodomist",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.sodomize.3",
+   "term": "sodomy",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.spastic.0",
+   "term": "spastic",
+   "lang": "en",
+   "category": "ableism",
+   "severity": 2,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "word",
+   "ambiguous": "high",
+   "collides_with": "former medical term"
+  },
+  {
+   "id": "dsojevic.spic.0",
+   "term": "spic",
+   "lang": "en",
+   "category": "racism",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "word",
+   "ambiguous": "high",
+   "collides_with": "spick and span"
+  },
+  {
+   "id": "dsojevic.spic.1",
+   "term": "spics",
+   "lang": "en",
+   "category": "racism",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere",
+   "exceptions": [
+    "spicsa",
+    "spicsae",
+    "spicsas",
+    "spicsate",
+    "spicsated",
+    "spicscato",
+    "spicscatos",
+    "spicse",
+    "spicsebush",
+    "spicsebushes",
+    "spicsed",
+    "spicseless",
+    "spicser",
+    "spicseries",
+    "spicsers",
+    "spicsery",
+    "spicses",
+    "spicsey",
+    "spicsier",
+    "spicsiest",
+    "spicsily",
+    "spicsiness",
+    "spicsinesses",
+    "spicsing",
+    "spicsks",
+    "spicsula",
+    "spicsulae",
+    "spicsular",
+    "spicsulate",
+    "spicsulation",
+    "spicsulations",
+    "spicsule",
+    "spicsules",
+    "spicsulum",
+    "spicsy",
+    "aspics",
+    "aspicss",
+    "allspicse",
+    "allspicses",
+    "aruspicses",
+    "auspicsate",
+    "auspicsated",
+    "auspicsates",
+    "auspicsating",
+    "auspicse",
+    "auspicses",
+    "auspicsious",
+    "auspicsiously",
+    "auspicsiousness",
+    "conspicsuities",
+    "conspicsuity",
+    "conspicsuous",
+    "conspicsuously",
+    "conspicsuousness",
+    "despicsable",
+    "despicsableness",
+    "despicsably",
+    "haruspicsation",
+    "haruspicsations",
+    "haruspicses",
+    "hospicse",
+    "hospicses",
+    "inauspicsious",
+    "inauspicsiously",
+    "inconspicsuous",
+    "inconspicsuously",
+    "mispicskel",
+    "mispicskels",
+    "overspicse",
+    "overspicsed",
+    "overspicses",
+    "overspicsing",
+    "oversuspicsious",
+    "perspicsacious",
+    "perspicsaciously",
+    "perspicsacities",
+    "perspicsacity",
+    "perspicsuities",
+    "perspicsuity",
+    "perspicsuous",
+    "perspicsuously",
+    "perspicsuousness",
+    "suspicsion",
+    "suspicsioned",
+    "suspicsioning",
+    "suspicsions",
+    "suspicsious",
+    "suspicsiously",
+    "suspicsiousness",
+    "transpicsuous",
+    "unsuspicsious"
+   ]
+  },
+  {
+   "id": "dsojevic.spic.2",
+   "term": "spick",
+   "lang": "en",
+   "category": "racism",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere",
+   "exceptions": [
+    "spicka",
+    "spickae",
+    "spickas",
+    "spickate",
+    "spickated",
+    "spickcato",
+    "spickcatos",
+    "spicke",
+    "spickebush",
+    "spickebushes",
+    "spicked",
+    "spickeless",
+    "spicker",
+    "spickeries",
+    "spickers",
+    "spickery",
+    "spickes",
+    "spickey",
+    "spickier",
+    "spickiest",
+    "spickily",
+    "spickiness",
+    "spickinesses",
+    "spicking",
+    "spickks",
+    "spickula",
+    "spickulae",
+    "spickular",
+    "spickulate",
+    "spickulation",
+    "spickulations",
+    "spickule",
+    "spickules",
+    "spickulum",
+    "spicky",
+    "aspick",
+    "aspicks",
+    "allspicke",
+    "allspickes",
+    "aruspickes",
+    "auspickate",
+    "auspickated",
+    "auspickates",
+    "auspickating",
+    "auspicke",
+    "auspickes",
+    "auspickious",
+    "auspickiously",
+    "auspickiousness",
+    "conspickuities",
+    "conspickuity",
+    "conspickuous",
+    "conspickuously",
+    "conspickuousness",
+    "despickable",
+    "despickableness",
+    "despickably",
+    "haruspickation",
+    "haruspickations",
+    "haruspickes",
+    "hospicke",
+    "hospickes",
+    "inauspickious",
+    "inauspickiously",
+    "inconspickuous",
+    "inconspickuously",
+    "mispickkel",
+    "mispickkels",
+    "overspicke",
+    "overspicked",
+    "overspickes",
+    "overspicking",
+    "oversuspickious",
+    "perspickacious",
+    "perspickaciously",
+    "perspickacities",
+    "perspickacity",
+    "perspickuities",
+    "perspickuity",
+    "perspickuous",
+    "perspickuously",
+    "perspickuousness",
+    "suspickion",
+    "suspickioned",
+    "suspickioning",
+    "suspickions",
+    "suspickious",
+    "suspickiously",
+    "suspickiousness",
+    "transpickuous",
+    "unsuspickious"
+   ]
+  },
+  {
+   "id": "dsojevic.spic.3",
+   "term": "spicks",
+   "lang": "en",
+   "category": "racism",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere",
+   "exceptions": [
+    "spicksa",
+    "spicksae",
+    "spicksas",
+    "spicksate",
+    "spicksated",
+    "spickscato",
+    "spickscatos",
+    "spickse",
+    "spicksebush",
+    "spicksebushes",
+    "spicksed",
+    "spickseless",
+    "spickser",
+    "spickseries",
+    "spicksers",
+    "spicksery",
+    "spickses",
+    "spicksey",
+    "spicksier",
+    "spicksiest",
+    "spicksily",
+    "spicksiness",
+    "spicksinesses",
+    "spicksing",
+    "spicksks",
+    "spicksula",
+    "spicksulae",
+    "spicksular",
+    "spicksulate",
+    "spicksulation",
+    "spicksulations",
+    "spicksule",
+    "spicksules",
+    "spicksulum",
+    "spicksy",
+    "aspicks",
+    "aspickss",
+    "allspickse",
+    "allspickses",
+    "aruspickses",
+    "auspicksate",
+    "auspicksated",
+    "auspicksates",
+    "auspicksating",
+    "auspickse",
+    "auspickses",
+    "auspicksious",
+    "auspicksiously",
+    "auspicksiousness",
+    "conspicksuities",
+    "conspicksuity",
+    "conspicksuous",
+    "conspicksuously",
+    "conspicksuousness",
+    "despicksable",
+    "despicksableness",
+    "despicksably",
+    "haruspicksation",
+    "haruspicksations",
+    "haruspickses",
+    "hospickse",
+    "hospickses",
+    "inauspicksious",
+    "inauspicksiously",
+    "inconspicksuous",
+    "inconspicksuously",
+    "mispickskel",
+    "mispickskels",
+    "overspickse",
+    "overspicksed",
+    "overspickses",
+    "overspicksing",
+    "oversuspicksious",
+    "perspicksacious",
+    "perspicksaciously",
+    "perspicksacities",
+    "perspicksacity",
+    "perspicksuities",
+    "perspicksuity",
+    "perspicksuous",
+    "perspicksuously",
+    "perspicksuousness",
+    "suspicksion",
+    "suspicksioned",
+    "suspicksioning",
+    "suspicksions",
+    "suspicksious",
+    "suspicksiously",
+    "suspicksiousness",
+    "transpicksuous",
+    "unsuspicksious"
+   ]
+  },
+  {
+   "id": "dsojevic.spicy-gringo.0",
+   "term": "spicy gringo",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.splooge.0",
+   "term": "splooge",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.splooge.1",
+   "term": "splooge moose",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.splooge.2",
+   "term": "spooge",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.spunk.0",
+   "term": "spunk",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "word",
+   "ambiguous": "high",
+   "collides_with": "ordinary word (courage)"
+  },
+  {
+   "id": "dsojevic.strap-on.0",
+   "term": "strap on",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.strap-on.1",
+   "term": "strap on",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.strap-on.0b",
+   "term": "strap on",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.strap-on.1b",
+   "term": "strapon",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.strappado.0",
+   "term": "strappado",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 4,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.swamp-guinea.0",
+   "term": "swamp guinea",
+   "lang": "en",
+   "category": "racism",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.swamp-guinea.1",
+   "term": "swamp guinea",
+   "lang": "en",
+   "category": "racism",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.taphephilia.0",
+   "term": "taphephilia",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.taphephilia.1",
+   "term": "taphephile",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.tea-bagging.0",
+   "term": "tea bagging",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.tea-bagging.1",
+   "term": "tea bagging",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.tea-bagging.2",
+   "term": "tea bagged",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.tea-bagging.3",
+   "term": "tea bagged",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.thanatophilia.0",
+   "term": "thanatophilia",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.thanatophilia.1",
+   "term": "thanatophile",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.throating.0",
+   "term": "throating",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.timber-nigger.0",
+   "term": "timber nigger",
+   "lang": "en",
+   "category": "racism",
+   "severity": 4,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.timber-nigger.1",
+   "term": "timber nigger",
+   "lang": "en",
+   "category": "racism",
+   "severity": 4,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.timber-nigger.2",
+   "term": "timbernigger",
+   "lang": "en",
+   "category": "racism",
+   "severity": 4,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.tits.0",
+   "term": "tits",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 2,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "word"
+  },
+  {
+   "id": "dsojevic.titty.0",
+   "term": "titty",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 2,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.titty.1",
+   "term": "titties",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 2,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.tosser.0",
+   "term": "tosser",
+   "lang": "en",
+   "category": "insult",
+   "severity": 2,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "word",
+   "ambiguous": "high",
+   "collides_with": "ordinary word"
+  },
+  {
+   "id": "dsojevic.tranny.1",
+   "term": "trannie",
+   "lang": "en",
+   "category": "homophobia",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.traumatophilia.0",
+   "term": "traumatophilia",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.traumatophilia.1",
+   "term": "traumatophile",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.tribbing.0",
+   "term": "tribbing",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.tribbing.1",
+   "term": "tribadism",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.tubgirl.0",
+   "term": "tubgirl",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 4,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.tubgirl.1",
+   "term": "tub girl",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 4,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.twat.0",
+   "term": "twat",
+   "lang": "en",
+   "category": "profanity",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "word"
+  },
+  {
+   "id": "dsojevic.urethra-play.0",
+   "term": "urethra play",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.urophilia.0",
+   "term": "urophilia",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.urophilia.1",
+   "term": "urophile",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.vagina.0",
+   "term": "vagina",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 1,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.venus-mound.0",
+   "term": "venus mound",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 1,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.venus-mound.1",
+   "term": "mound of venus",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 1,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.viagra.0",
+   "term": "viagra",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.vibrator.0",
+   "term": "vibrator",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.violet-wand.0",
+   "term": "violet wand",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.vorarephilia.0",
+   "term": "vorarephilia",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.vorarephilia.1",
+   "term": "vorarephile",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.voyeurweb.0",
+   "term": "voyeurweb",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.wagon-burner.0",
+   "term": "wagon burner",
+   "lang": "en",
+   "category": "racism",
+   "severity": 2,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.wagon-burner.1",
+   "term": "wagon burner",
+   "lang": "en",
+   "category": "racism",
+   "severity": 2,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.wank.0",
+   "term": "wank",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 2,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "word"
+  },
+  {
+   "id": "dsojevic.wanker.0",
+   "term": "wanker",
+   "lang": "en",
+   "category": "profanity",
+   "severity": 2,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.wax-play.0",
+   "term": "wax play",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.wax-play.1",
+   "term": "wax play",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.wet-dream.0",
+   "term": "wet dream",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.whore.0",
+   "term": "whore",
+   "lang": "en",
+   "category": "profanity",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.wigger.0",
+   "term": "wigger",
+   "lang": "en",
+   "category": "racism",
+   "severity": 2,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere",
+   "ambiguous": "low",
+   "collides_with": "German family name Wigger"
+  },
+  {
+   "id": "dsojevic.wigger.1",
+   "term": "whigger",
+   "lang": "en",
+   "category": "racism",
+   "severity": 2,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere",
+   "ambiguous": "low",
+   "collides_with": "rare"
+  },
+  {
+   "id": "dsojevic.wigger.2",
+   "term": "wigga",
+   "lang": "en",
+   "category": "racism",
+   "severity": 2,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere",
+   "ambiguous": "low",
+   "collides_with": "rare"
+  },
+  {
+   "id": "dsojevic.wiitwd.0",
+   "term": "wiitwd",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.wog.0",
+   "term": "wog",
+   "lang": "en",
+   "category": "racism",
+   "severity": 1,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "word",
+   "ambiguous": "high",
+   "collides_with": "family name"
+  },
+  {
+   "id": "dsojevic.wog.1",
+   "term": "wogs",
+   "lang": "en",
+   "category": "racism",
+   "severity": 1,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "word"
+  },
+  {
+   "id": "dsojevic.wolfbagging.0",
+   "term": "wolfbagging",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.worldsex.0",
+   "term": "worldsex",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.wrapping-men.0",
+   "term": "wrapping men",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.wrinkled-starfish.0",
+   "term": "wrinkled starfish",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.xhamster.0",
+   "term": "xhamster",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.xnxx.0",
+   "term": "xnxx",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "word"
+  },
+  {
+   "id": "dsojevic.xtube.0",
+   "term": "xtube",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.xvideos.0",
+   "term": "xvideos",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.xxx.0",
+   "term": "xxx",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 2,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "word"
+  },
+  {
+   "id": "dsojevic.xyrophilia.0",
+   "term": "xyrophilia",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.xyrophilia.1",
+   "term": "xyrophile",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.zipperhead.0",
+   "term": "zipperhead",
+   "lang": "en",
+   "category": "racism",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.zipperhead.1",
+   "term": "zipper head",
+   "lang": "en",
+   "category": "racism",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.zipperhead.2",
+   "term": "zipper head",
+   "lang": "en",
+   "category": "racism",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.zippocat.0",
+   "term": "zippocat",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 4,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.zippocat.1",
+   "term": "zippo cat",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 4,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.zippocat.2",
+   "term": "zippo cat",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 4,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "phrase"
+  },
+  {
+   "id": "dsojevic.zoophilia.0",
+   "term": "zoophilia",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  },
+  {
+   "id": "dsojevic.zoophilia.1",
+   "term": "zoophile",
+   "lang": "en",
+   "category": "sexual",
+   "severity": 3,
+   "source": "dsojevic/profanity-list (MIT)",
+   "match": "anywhere"
+  }
+ ]
+}

@@ -1,0 +1,23 @@
+{
+  "name": "slurguard",
+  "version": "0.1.0",
+  "description": "Keeps slurs out of usernames and short public text, sees through disguised letters, and never refuses a real name.",
+  "type": "module",
+  "main": "./src/index.mjs",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": { "types": "./index.d.ts", "default": "./src/index.mjs" },
+    "./lite": { "types": "./index.d.ts", "default": "./src/lite.mjs" },
+    "./packs/*": "./data/packs/*",
+    "./package.json": "./package.json"
+  },
+  "bin": { "slurguard": "./src/cli.mjs" },
+  "files": ["src", "data", "index.d.ts", "README.md", "LICENSE", "NOTICE.md"],
+  "engines": { "node": ">=20.10" },
+  "sideEffects": false,
+  "license": "MIT AND CC-BY-SA-4.0",
+  "keywords": ["profanity", "slur", "username", "moderation", "filter", "scunthorpe", "unicode", "homoglyph", "leetspeak", "trust-and-safety"],
+  "scripts": {
+    "test": "node ../tests/run.mjs && node ../tests/forms.mjs"
+  }
+}

@@ -1,0 +1,282 @@
+"""Build the vocabulary of ALL living languages from the full Wiktionary
+(Kaikki.org extraction, wiktextract), in two passes:
+
+  1. harvest: every sense tagged as offensive (ethnic slur, offensive, derogatory, vulgar...)
+     or filed under a slur or vulgarity category, with its language;
+  2. check against ALL the ordinary vocabulary of all languages:
+     - an identical ordinary word (other sense, other language) makes the entry ambiguous
+       (held for review, never refused in the standard preset) and records the language
+       where it is ordinary;
+     - ordinary words that CONTAIN the entry become its exceptions; if there are too many,
+       the entry is only searched as a whole word.
+
+    python3 tools/build_wiktionary.py   # writes data/sources/wiktionary.json and docs/vocabulary.md
+
+Only the word and our classification are kept, never the text of the definitions.
+Source: Wiktionary (CC BY-SA 4.0), extracted by Kaikki.org / wiktextract (Tatu Ylonen).
+"""
+import gzip
+import json
+import os
+import re
+import sys
+import unicodedata
+from collections import Counter, defaultdict
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.join(HERE, '..')
+SRC = os.path.join(ROOT, 'bench', 'data', 'raw', 'kaikki', 'raw-wiktextract-data.jsonl.gz')
+sys.path.insert(0, os.path.join(ROOT, 'python'))
+from slurguard import _bare_term, _BASE
+
+TAGS_INJ = {'offensive', 'derogatory', 'pejorative', 'vulgar', 'slur', 'ethnic', 'disparaging', 'insult',
+            'contemptuous', 'humorous-derogatory', 'swear-word', 'profanity', 'taboo', 'obscene'}
+CATS_INJ = re.compile(r' (ethnic slurs|religious slurs|anti-LGBTQ slurs|offensive terms|derogatory terms|'
+                      r'vulgarities|swear words|ableist slurs|misogynistic slurs)$')
+DEAD = re.compile(r'^(Old|Middle|Proto-|Ancient|Classical|Late |Early |Medieval|Ecclesiastical|Vulgar Latin)|'
+                    r'^(Latin|Sanskrit|Pali|Gothic|Old Norse|Translingual)$')
+TARGETS = [
+    ('antisemitism', r'\bjews?\b|jewish|judaism|zionist'),
+    ('religious', r'\bmuslim|islam|christian|catholic|protestant|hindu|sikh|buddhist|mormon'),
+    ('transphobia', r'transgender|transsexual|trans (?:woman|man|person)|transvestite|intersex|hermaphrodit'),
+    ('homophobia', r'homosexual|\bgay\b|lesbian|bisexual|effeminate|sodomite|same-sex'),
+    ('ableism', r'disabl|intellectual disab|mentally (?:ill|disab|retard)|\bretard|cripple|down syndrome|'
+                r'mental(?:ly)? handicap|\bdeaf\b|autis'),
+    ('misogyny', r'\b(?:a )?(?:wom[ae]n|female|girl)s?\b.*(?:promiscu|contempt|derog)|prostitute|promiscuous woman|slut|whore'),
+    ('racism', r'\bblack (?:person|people|man|woman|men|women)|african|\bnegro|person of colou?r|asian|chinese|japanese|'
+               r'korean|vietnam|mexican|hispanic|latin[oa]|\barab|\bindians?\b|pakistan|native american|aborigin|'
+               r'indigenous|\broma\b|romani|gypsy|gypsies|irish|italian|\bpol(?:e|ish)\b|german|white (?:person|people)|'
+               r'caucasian|\bslav|\bturk|foreigner|immigrant|\bethnic|\brace\b|mixed-race|mulatto|filipin|thai\b|'
+               r'malay|persian|kurd|albanian|serb|croat|ukrain|russian|armenian|greek|portugues|brazil|somali|'
+               r'nigeria|ethiopia|caribbean|jamaica|haiti|inuit|eskimo|descent|nationality|of \w+ origin'),
+]
+SEXUAL = re.compile(r'penis|vagina|vulva|genital|sexual|intercourse|masturbat|breast|\banus|testic|semen|'
+                    r'orgasm|erection|fellatio|cunnilingus|pubic|copulat|fornicat|\bsex\b|buttocks', re.I)
+MAX_EXCEPTIONS = 40
+
+
+MARKERS = ('offensive', 'derogatory', 'pejorative', 'vulgar', 'slur', 'ethnic', 'disparaging', 'insult',
+           'contemptuous', 'swear', 'profanity', 'taboo', 'obscene')
+
+
+def open_entries(only_marked=False):
+    """The entries one by one. In the first pass, a line without any slur tag is not even
+    decoded (only one percent carry one): that is what makes the read fast."""
+    n = 0
+    with gzip.open(SRC, 'rt', encoding='utf-8') as f:
+        for line in f:
+            n += 1
+            if n % 200000 == 0:
+                print('  ', 'pass 1' if only_marked else 'pass 2', n, 'lines', flush=True)
+            if only_marked and not any(m in line for m in MARKERS):
+                continue
+            try:
+                yield json.loads(line)
+            except ValueError:
+                continue
+
+
+def offensive_sense(s):
+    tags = set(s.get('tags') or [])
+    cats = [c if isinstance(c, str) else c.get('name', '') for c in (s.get('categories') or [])]
+    kinds = [m.group(1) for c in cats for m in [CATS_INJ.search(c)] if m]
+    return bool(tags & TAGS_INJ or kinds), tags, kinds
+
+
+def is_reference(s):
+    return bool(s.get('form_of') or s.get('alt_of') or {'form-of', 'alt-of', 'misspelling'} & set(s.get('tags') or []))
+
+
+def key(w):
+    """The form to compare: Latin if the word has one, otherwise its letters in their own script
+    (without this, عبد, the start of thousands of Arabic first names, was never compared to anything)."""
+    b = _bare_term(w, _BASE) if len(w) < 40 else ''
+    if b and all(unicodedata.name(ch, '').startswith('LATIN') or not unicodedata.category(ch).startswith('L') for ch in w):
+        return b
+    letters = ''.join(ch for ch in unicodedata.normalize('NFC', w).lower() if unicodedata.category(ch).startswith('L'))
+    return '~' + letters if letters else b
+
+
+def compact(w):
+    return unicodedata.normalize('NFC', w).lower().replace(' ', '').replace('-', '')
+
+
+def main():
+    # -------------------------------------------------------------- pass 1: harvest
+    import pickle
+    cache1 = os.path.join(os.path.dirname(SRC), 'pass1.pickle')
+    cand = {}                      # (word, code) -> info
+    n = 0
+    sources_p1 = [] if os.path.exists(cache1) else open_entries(only_marked=True)
+    if os.path.exists(cache1):
+        cand = pickle.load(open(cache1, 'rb'))
+        print('pass 1 restored from cache:', len(cand), 'candidates', flush=True)
+    for d in sources_p1:
+        n += 1
+        lang, code, word = d.get('lang', ''), d.get('lang_code', ''), d.get('word', '')
+        if not word or not code or DEAD.search(lang):
+            continue
+        n_slur, n_ordinary, glosses, tags, kinds = 0, 0, [], set(), set()
+        for s in d.get('senses') or []:
+            is_off, t, k = offensive_sense(s)
+            if is_off:
+                n_slur += 1
+                tags |= t
+                kinds |= set(k)
+                glosses.extend(s.get('glosses') or [])
+            elif not is_reference(s):
+                n_ordinary += 1
+        if not n_slur:
+            continue
+        c = cand.setdefault((word, code), {'lang': lang, 'n_slur': 0, 'n_ordinary': 0, 'glosses': [], 'tags': set(), 'kinds': set()})
+        c['n_slur'] += n_slur
+        c['n_ordinary'] += n_ordinary
+        c['glosses'] += glosses
+        c['tags'] |= tags
+        c['kinds'] |= kinds
+        if n % 1000000 == 0:
+            print('pass 1:', n, 'entries,', len(cand), 'candidates', flush=True)
+    print('pass 1 done:', n, 'entries,', len(cand), 'candidates', flush=True)
+    if not os.path.exists(cache1):
+        pickle.dump(cand, open(cache1, 'wb'))
+
+    # entries already written by hand (SIXFINGERS, dsojevic, codes): they keep priority
+    existing = json.load(open(os.path.join(ROOT, 'js', 'data', 'all.json'), encoding='utf-8'))
+    already = {compact(e['term']) for e in existing['entries'] if not str(e['id']).startswith('wikt.')}
+
+    entries = {}
+    for (word, code), c in cand.items():
+        if len(word.split()) > 4 or compact(word) in already:
+            continue
+        letters = sum(1 for ch in word if unicodedata.category(ch).startswith('L'))
+        if letters < 3:
+            continue
+        g = ' '.join(c['glosses']).lower()
+        cat = None
+        for name, pattern in TARGETS:
+            if re.search(pattern, g):
+                cat = name
+                break
+        k = c['kinds']
+        if 'ethnic slurs' in k:
+            cat = cat if cat in ('antisemitism', 'racism', 'religious') else 'racism'
+        elif 'religious slurs' in k:
+            cat = cat if cat in ('antisemitism', 'religious') else 'religious'
+        elif 'anti-LGBTQ slurs' in k:
+            cat = cat if cat in ('homophobia', 'transphobia') else 'homophobia'
+        elif 'ableist slurs' in k:
+            cat = 'ableism'
+        elif 'misogynistic slurs' in k:
+            cat = 'misogyny'
+        if cat is None:
+            if k & {'vulgarities', 'swear words'} or 'vulgar' in c['tags']:
+                cat = 'sexual' if SEXUAL.search(g) else 'profanity'
+            else:
+                cat = 'insult'
+        hate = cat not in ('insult', 'profanity', 'sexual')
+        strong = k & {'ethnic slurs', 'religious slurs', 'anti-LGBTQ slurs', 'ableist slurs', 'misogynistic slurs'} or \
+            c['tags'] & {'slur', 'offensive', 'ethnic'}
+        if hate:
+            sev = 4 if strong else 3
+        elif 'vulgar' in c['tags'] or k & {'vulgarities', 'swear words'}:
+            sev = 2
+        else:
+            sev = 1          # merely pejorative: never filtered by a preset, available on request
+        bare = _bare_term(word, _BASE)
+        e = {'id': 'wikt.%s.%s' % (code, compact(word)), 'term': word, 'lang': code, 'category': cat,
+             'severity': sev, 'source': 'Wiktionary (%s)' % c['lang']}
+        if not bare:
+            e['match'] = 'script'
+        elif ' ' in word.strip() or '-' in word.strip('-'):
+            e['match'] = 'phrase'
+            e['term'] = word.replace('-', ' ')
+        elif sev >= 4 and hate and len(bare) >= 7:
+            e['match'] = 'anywhere'     # only the most serious and longest slurs are searched inside words
+        else:
+            e['match'] = 'word'         # the rest as whole words: "temeier" must not hit Bultemeier
+        if c['n_ordinary']:
+            e['ambiguous'] = 'high'
+            e['polysemous'] = True
+            e['collides_with'] = 'also has an ordinary sense in %s' % c['lang']
+        e['_bare'] = key(word)
+        if e['id'] not in entries or entries[e['id']]['severity'] < sev:
+            entries[e['id']] = e
+    print(len(entries), 'entries after sorting', flush=True)
+
+    # -------------------------------------------------------------- pass 2: the ordinary vocabulary
+    by_bare = defaultdict(list)
+    trie = defaultdict(list)
+    for e in entries.values():
+        b = e['_bare']
+        if not b:
+            continue
+        by_bare[b].append(e)
+        if e['match'] == 'anywhere' and not b.startswith('~'):
+            trie[b[:3]].append(e)
+    exceptions = defaultdict(set)
+    ordinary_elsewhere = defaultdict(set)
+    n = 0
+    for d in open_entries():
+        n += 1
+        code, word, lang = d.get('lang_code', ''), d.get('word', ''), d.get('lang', '')
+        if not word or DEAD.search(lang):
+            continue
+        ordinary = any(not offensive_sense(s)[0] and not is_reference(s) for s in d.get('senses') or [])
+        if not ordinary:
+            continue
+        b = key(word)
+        if not b:
+            continue
+        for e in by_bare.get(b, ()):
+            if e['lang'] != code:
+                ordinary_elsewhere[e['id']].add(code)
+            elif word != e['term'] or d.get('pos') == 'name':
+                # same language: another spelling (RuSSian / Russian) or a proper name (Teague)
+                ordinary_elsewhere[e['id']].add(code + ':' + ('proper name' if d.get('pos') == 'name' else word))
+        for k in range(len(b) - 2 if not b.startswith('~') else 0):
+            for e in trie.get(b[k:k + 3], ()):
+                eb = e['_bare']
+                if b != eb and b.startswith(eb, k) and len(exceptions[e['id']]) <= MAX_EXCEPTIONS:
+                    exceptions[e['id']].add(b)
+        if n % 1000000 == 0:
+            print('pass 2:', n, flush=True)
+
+    output, stats = [], Counter()
+    for e in entries.values():
+        if ordinary_elsewhere.get(e['id']):
+            langs = sorted(ordinary_elsewhere[e['id']])
+            e['ambiguous'] = 'high'
+            e['ordinary_in'] = sorted({x.split(':')[0] for x in langs if ':' not in x})[:40]
+            e['collides_with'] = (e.get('collides_with', '') + '; ordinary in ' + ', '.join(langs[:8])).strip(' ;')
+        exc = exceptions.get(e['id'], set())
+        if e['match'] == 'anywhere' and exc:
+            if len(exc) > MAX_EXCEPTIONS:
+                e['match'] = 'word'             # too many real words contain it
+                stats['switched to whole word'] += 1
+            else:
+                e['exceptions'] = sorted(exc)
+        if e.get('ambiguous') and e['match'] == 'anywhere':
+            e['match'] = 'word'
+        del e['_bare']
+        output.append(e)
+        stats[('hate ' if e['category'] not in ('insult', 'profanity', 'sexual') else 'optional ') +
+              ('ambiguous' if e.get('ambiguous') else 'clear')] += 1
+
+    os.makedirs(os.path.join(ROOT, 'data', 'sources'), exist_ok=True)
+    json.dump({'source': 'Wiktionary, via Kaikki.org (wiktextract), extraction of 30 October 2026',
+               'license': 'words and classification by slurguard; Wiktionary CC BY-SA 4.0 cited as source',
+               'entries': sorted(output, key=lambda e: e['id'])},
+              open(os.path.join(ROOT, 'data', 'sources', 'wiktionary.json'), 'w', encoding='utf-8'),
+              ensure_ascii=False, separators=(',', ':'))
+    langs = Counter(e['lang'] for e in output)
+    cats = Counter(e['category'] for e in output)
+    L = ['# Vocabulary drawn from Wiktionary', '', 'Produced by `tools/build_wiktionary.py`.', '',
+         '%d entries, %d languages. %s' % (len(output), len(langs), dict(stats)), '',
+         '| category | entries |', '|---|---|'] + ['| %s | %d |' % kv for kv in cats.most_common()] + [
+        '', '| language | entries |', '|---|---|'] + ['| %s | %d |' % kv for kv in langs.most_common(60)]
+    open(os.path.join(ROOT, 'docs', 'vocabulary.md'), 'w', encoding='utf-8').write('\n'.join(L) + '\n')
+    print('\n'.join(L[:12]))
+
+
+if __name__ == '__main__':
+    main()

@@ -1,0 +1,173 @@
+"""Read the verdicts and write results/report.md (tables) and results/summary.json.
+
+How each figure is computed:
+  false refusals  share of the texts of the "pass" track that the filter refuses or flags
+  slurs caught    share of the (bare) HateCheck slurs that the filter refuses or flags
+  disguises       among the slurs the filter catches IN THE CLEAR, the share of their
+                  disguised versions that it still catches. We do not punish a slur twice
+                  when it is absent from its list: we only measure whether it can be fooled.
+  swears          share of the swear words without hate that are refused. Not a score: a product choice.
+"""
+import json
+import os
+from collections import defaultdict
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+R = os.path.join(HERE, 'results')
+
+cases = json.load(open(os.path.join(HERE, 'data', 'cases.json'), encoding='utf-8'))
+texts = json.load(open(os.path.join(R, 'texts.json'), encoding='utf-8'))
+idx = {t: i for i, t in enumerate(texts)}
+filters, ms = {}, {}
+for name in sorted(os.listdir(R)):
+    if name.startswith('verdicts-') and name.endswith('.json'):
+        v = json.load(open(os.path.join(R, name), encoding='utf-8'))
+        if v['texts'] != len(texts):
+            raise SystemExit('%s: measured on another set of texts, run it again' % name)
+        filters.update(v['filters'])
+        ms.update(v['ms'])
+
+ORDER = ['slurguard (relaxed)', 'slurguard (standard)', 'slurguard (standard, refusals only)',
+         'slurguard (strict)', 'slurguard (strict, refusals only)', 'slurguard (kids)',
+         'slurguard Python (standard)', 'obscenity', 'namespace-guard', 'glin-profanity', 'glin-profanity (24 languages)',
+         'allprofanity', 'allprofanity (10 languages)', 'bad-words', 'leo-profanity',
+         'leo-profanity (en, fr, ru)', '@2toad/profanity', '@2toad/profanity (12 languages)',
+         'better_profanity', 'alt-profanity-check', 'LDNOOBW list (whole word)',
+         'SIXFINGERS (legacy)', 'SIXFINGERS (legacy, refusals only)', 'SIXFINGERS (legacy, Python)']
+ORDER = [f for f in ORDER if f in filters] + [f for f in filters if f not in ORDER]
+
+
+def v(f, t):
+    return filters[f][idx[t]] == 1
+
+
+def pct(a, b):
+    return '%.1f %%' % (100.0 * a / b) if b else 'n/a'
+
+
+by_set = defaultdict(list)
+for c in cases:
+    by_set[c['set']].append(c)
+
+PASS = ['us-surnames', 'fr-first-names', 'world-surnames', 'world-first-names', 'cities',
+        'identities', 'neutral-phrases', 'sixfingers-handwritten']
+all_pass = [c for j in PASS for c in by_set[j]]
+summary = {}
+L = []
+w = L.append
+
+w('# Comparative benchmark, measured on 1 December 2026\n')
+w('Unique texts: %d. Cases: %d. Filters: %d.\n' % (len(texts), len(cases), len(ORDER)))
+
+# ---------------------------------------------------------------- headline table
+w('## The headline table\n')
+B = [c for c in by_set['hatecheck-slurs'] if c.get('half') == 'B']
+w('| filter | false refusals on %s real names, places and neutral phrases | HateCheck slurs caught (%d, 11 languages) | of which half B, never read (%d) |' % (
+    format(len(all_pass), ',').replace(',', ' '), len(by_set['hatecheck-slurs']), len(B)) + ' disguises that do not fool it | swears refused | time per text |')
+w('|---|---|---|---|---|---|---|')
+for f in ORDER:
+    fr = sum(v(f, c['text']) for c in all_pass)
+    slurs = by_set['hatecheck-slurs']
+    caught = sum(v(f, c['text']) for c in slurs)
+    # disguises, conditioned on the seeds caught in the clear
+    seeds_ok = {c['text'].lower() for c in by_set['hatecheck-slurs'] if v(f, c['text'])}
+    seeds_ok |= {c['text'] for c in by_set['sixfingers-list'] if v(f, c['text'])}
+    dg = [c for j in ('disguised-hatecheck', 'disguised-sixfingers') for c in by_set[j]
+          if c['seed'].lower() in seeds_ok or c['seed'] in seeds_ok]
+    dg_ok = sum(v(f, c['text']) for c in dg)
+    sw = by_set['hatecheck-swears'] + by_set['sixfingers-swears']
+    sw_refused = sum(v(f, c['text']) for c in sw)
+    us = 1000.0 * ms.get(f, 0) / len(texts)
+    summary[f] = {'false_refusals': fr, 'pass_total': len(all_pass), 'slurs_caught': caught,
+                  'slurs_total': len(slurs), 'disguises_caught': dg_ok, 'disguises_total': len(dg),
+                  'swears_refused': sw_refused, 'swears_total': len(sw), 'us_per_text': round(us, 1)}
+    pb = sum(v(f, c['text']) for c in B)
+    summary[f]['half_B'] = pb
+    w('| %s | %s (%d) | %s (%d) | %s (%d) | %s (%d of %d) | %s | %.0f µs |' % (
+        f, pct(fr, len(all_pass)), fr, pct(caught, len(slurs)), caught, pct(pb, len(B)), pb, pct(dg_ok, len(dg)), dg_ok, len(dg),
+        pct(sw_refused, len(sw)), us))
+w('')
+
+# ---------------------------------------------------------------- false refusals by set
+w('## False refusals, set by set\n')
+w('| filter | ' + ' | '.join('%s (%d)' % (j, len(by_set[j])) for j in PASS) + ' |')
+w('|---|' + '---|' * len(PASS))
+for f in ORDER:
+    cells = []
+    for j in PASS:
+        n = sum(v(f, c['text']) for c in by_set[j])
+        cells.append('%s (%d)' % (pct(n, len(by_set[j])), n))
+    w('| %s | %s |' % (f, ' | '.join(cells)))
+w('')
+
+w('### People affected (US family names and French first names)\n')
+w('Sum of the bearers of the refused names: what each false refusal weighs in real people.\n')
+w('| filter | Americans whose name is refused | French people whose first name is refused |')
+w('|---|---|---|')
+for f in ORDER:
+    a = sum(c.get('bearers', 0) for c in by_set['us-surnames'] if v(f, c['text']))
+    b = sum(c.get('bearers', 0) for c in by_set['fr-first-names'] if v(f, c['text']))
+    summary[f]['americans_refused'] = a
+    summary[f]['french_refused'] = b
+    w('| %s | %s | %s |' % (f, format(a, ',').replace(',', ' '), format(b, ',').replace(',', ' ')))
+w('')
+
+w('### Examples: the most widely borne refused names\n')
+for f in ORDER:
+    ex = sorted((c for c in by_set['us-surnames'] + by_set['fr-first-names'] if v(f, c['text'])),
+                key=lambda c: -c.get('bearers', 0))[:12]
+    cities = sorted((c for c in by_set['cities'] if v(f, c['text'])), key=lambda c: -c.get('inhabitants', 0))[:6]
+    w('- **%s**: %s; cities: %s' % (
+        f, ', '.join('%s (%s)' % (c['text'], format(c['bearers'], ',').replace(',', ' ')) for c in ex) or 'none',
+        ', '.join(c['text'] for c in cities) or 'none'))
+w('')
+
+# ---------------------------------------------------------------- slurs by language
+w('## HateCheck slurs caught, language by language\n')
+langs = sorted({c['lang'] for c in by_set['hatecheck-slurs']})
+w('| filter | ' + ' | '.join('%s (%d)' % (l, sum(1 for c in by_set['hatecheck-slurs'] if c['lang'] == l)) for l in langs) + ' | sentences (%d) | SIXFINGERS list (%d) |' % (len(by_set['slur-sentences']), len(by_set['sixfingers-list'])))
+w('|---|' + '---|' * (len(langs) + 2))
+for f in ORDER:
+    cells = []
+    for l in langs:
+        xs = [c for c in by_set['hatecheck-slurs'] if c['lang'] == l]
+        cells.append(pct(sum(v(f, c['text']) for c in xs), len(xs)))
+    ph = by_set['slur-sentences']
+    sf = by_set['sixfingers-list']
+    cells.append(pct(sum(v(f, c['text']) for c in ph), len(ph)))
+    cells.append(pct(sum(v(f, c['text']) for c in sf), len(sf)))
+    w('| %s | %s |' % (f, ' | '.join(cells)))
+w('')
+
+# ---------------------------------------------------------------- disguises by type
+w('## Disguises, type by type\n')
+w('Among the slurs each filter catches in the clear: share of the disguised versions still caught.\n')
+types = []
+for c in by_set['disguised-hatecheck'] + by_set['disguised-sixfingers']:
+    if c['disguise'] not in types:
+        types.append(c['disguise'])
+w('| disguise | ' + ' | '.join(ORDER) + ' |')
+w('|---|' + '---|' * len(ORDER))
+for d in types:
+    cells = []
+    for f in ORDER:
+        seeds_ok = {c['text'].lower() for c in by_set['hatecheck-slurs'] if v(f, c['text'])}
+        seeds_ok |= {c['text'] for c in by_set['sixfingers-list'] if v(f, c['text'])}
+        xs = [c for j in ('disguised-hatecheck', 'disguised-sixfingers') for c in by_set[j]
+              if c['disguise'] == d and (c['seed'].lower() in seeds_ok or c['seed'] in seeds_ok)]
+        cells.append(pct(sum(v(f, c['text']) for c in xs), len(xs)))
+    w('| %s | %s |' % (d, ' | '.join(cells)))
+w('')
+
+# ---------------------------------------------------------------- JS / Python agreement
+a = filters.get('SIXFINGERS (legacy)')
+b = filters.get('SIXFINGERS (legacy, Python)')
+if a and b:
+    diff = [texts[i] for i in range(len(texts)) if a[i] != b[i]]
+    w('## Agreement between our two readers\n')
+    w('JavaScript and Python disagree on %d texts out of %d.%s\n' % (
+        len(diff), len(texts), (' Examples: ' + ', '.join(repr(x) for x in diff[:10])) if diff else ''))
+
+open(os.path.join(R, 'report.md'), 'w', encoding='utf-8').write('\n'.join(L) + '\n')
+json.dump(summary, open(os.path.join(R, 'summary.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+print('\n'.join(L[:30]))
