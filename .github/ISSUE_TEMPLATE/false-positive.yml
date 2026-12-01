@@ -6,7 +6,7 @@ body:
     id: text
     attributes:
       label: The text
-      description: The name or text, exactly as typed.
+      description: The name or text, exactly as typed. If it is a private person's name, prefer a public example of the same name (a census surname, a place).
     validations: { required: true }
   - type: input
     id: verdict

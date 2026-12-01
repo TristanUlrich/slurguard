@@ -14,6 +14,7 @@ An entry already present in our own list is not duplicated.
 """
 import json
 import os
+import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.join(HERE, '..')
@@ -61,7 +62,7 @@ CATS = {'general': 'profanity', 'sexual': 'sexual', 'shock': 'sexual'}
 INSULTS = {'bitch', 'bastard', 'cunt', 'fuckhead', 'fucktard', 'fuckwad', 'fuckwit', 'shithead', 'tosser', 'arsehole'}
 ABLEIST = {'spastic', 'retard'}
 
-existing = json.load(open(os.path.join(ROOT, 'js', 'data', 'all.json'), encoding='utf-8'))
+existing = (sys.path.insert(0, os.path.join(ROOT, 'tools')) or __import__('built_data').load_all())
 already = {e['term'].lower().replace(' ', '').replace('-', '') for e in existing['entries'] if not e['id'].startswith('dsojevic.')}
 already.add('fagot')     # already covered: the faggot entry reads doubled letters, and Fagot awaits a maintainer decision
 

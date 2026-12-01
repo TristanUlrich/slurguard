@@ -1,8 +1,10 @@
 // slurguard: keeps slurs out of usernames and short public text, sees through disguised
-// letters, and never refuses a real name because of the letters inside it.
-// This entry point loads every language. For browsers, see `slurguard/lite`.
-import DATA from '../data/all.json' with { type: 'json' };
+// letters, and does its utmost never to refuse a real name.
+// This entry point loads every language (the core plus all packs). For browsers, see `slurguard/lite`.
+import CORE from '../data/core.json' with { type: 'json' };
+import PACKS from '../data/packs/all.mjs';
 import { makeApi } from './engine.mjs';
 
+const DATA = { ...CORE, entries: [...CORE.entries, ...PACKS.flatMap((p) => p.entries)] };
 export const { createGuard, PRESETS, check, isAllowed, formsOf } = makeApi(DATA);
 export default createGuard;

@@ -1,6 +1,10 @@
 # slurguard
 
-**Keeps slurs out of usernames and public text. Lets every real name in.**
+**Keeps slurs out of usernames and public text, without refusing real names:
+6 refused out of 233,614 on our benchmark, where the most used filters refuse hundreds.**
+
+> Content warning: this repository's data lists slurs and hate symbols in 325 languages, so that
+> they can be detected and kept out. Examples below are kept to disguised, mild forms.
 
 In 1996, AOL would not let the people of Scunthorpe, a town in England, open an account: four
 letters in the middle of the town's name spell a word its filter refused. Thirty years later,
@@ -15,7 +19,7 @@ import { createGuard } from 'slurguard';
 const guard = createGuard();          // preset: 'standard'
 
 guard.check('Scunthorpe').verdict     // 'allow'
-guard.check('n1ggеr_99').verdict      // 'refuse' (leetspeak, a Cyrillic е, digits)
+guard.check('r4ghеad_99').verdict     // 'refuse' (leetspeak, a Cyrillic е, digits)
 guard.check('Van Dyke').verdict       // 'review' (a surname that is also a slur: a person decides)
 ```
 
@@ -71,7 +75,7 @@ guard.check('Nguyen')['verdict']            # 'allow'
 Lookalike letters from other alphabets (UTS #39, plus upside-down letters, small capitals and
 letter emoji like 🅰 🇦 ⓐ), fullwidth and mathematical letters, accents and zalgo, leetspeak with
 every reading (`1` is *i* and *l*), separators (`s l u r`, `s.l.u.r`), invisible characters,
-stretched letters, masked letters (`n*gger`), digits around a word (`slur1999`), glued slogans
+stretched letters, masked letters (`r*ghead`), digits around a word (`slur1999`), glued slogans
 (`whitepower`), spelled-out letters (`november india ...`), and upside-down text.
 
 What it does **not** do, on purpose: fuzzy matching. One letter away from a slur is also one
@@ -101,10 +105,10 @@ Words are placed on two axes, **severity** (a slur aimed at a group, down to a m
 Every verdict explains itself without repeating the word:
 
 ```js
-guard.check('n1gger')
+guard.check('wh1te_p0wer')
 // { verdict: 'refuse', evasive: false, reasons: ['leetspeak'],
-//   matches: [{ id: 'en.racist.01', category: 'racism', severity: 4, action: 'refuse',
-//               start: 0, end: 6, how: ['leetspeak'], pass: 'bare' }] }
+//   matches: [{ id: 'en.nazi.01', category: 'extremism', severity: 4, action: 'refuse',
+//               start: 0, end: 11, how: ['leetspeak'], pass: 'phrase' }] }
 ```
 
 ## Managing the list

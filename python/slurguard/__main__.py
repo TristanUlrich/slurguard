@@ -16,7 +16,7 @@ from . import Guard, PRESETS
 
 
 def main(argv=None):
-    p = argparse.ArgumentParser(prog='slurguard')
+    p = argparse.ArgumentParser(prog='slurguard', epilog='Note: --terms prints slurs and hate symbols; it exists for moderation only.')
     p.add_argument('command', choices=['check', 'find', 'list', 'audit', 'export'])
     p.add_argument('rest', nargs='*')
     p.add_argument('--preset', choices=PRESETS)

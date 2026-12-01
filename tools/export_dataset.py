@@ -13,6 +13,7 @@ under CC BY-SA 4.0 (see the datasheet). Hence two repositories.
 """
 import json
 import os
+import sys
 import sqlite3
 from collections import Counter, defaultdict
 
@@ -21,7 +22,7 @@ ROOT = os.path.join(HERE, '..')
 OUT = os.path.join(ROOT, 'dist', 'dataset')
 os.makedirs(os.path.join(OUT, 'entries'), exist_ok=True)
 
-d = json.load(open(os.path.join(ROOT, 'js', 'data', 'all.json'), encoding='utf-8'))
+d = (sys.path.insert(0, os.path.join(ROOT, 'tools')) or __import__('built_data').load_all())
 FIELDS = ['id', 'term', 'lang', 'category', 'severity', 'match', 'ambiguous', 'requires_locale',
           'ordinary_in', 'collides_with', 'exceptions', 'source']
 HATE = set(d['categories']['hate'])

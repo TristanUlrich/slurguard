@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 SIXFINGERS — the word guard, python side.
-Copyright (c) 2026 Tristan Ulrich. All rights reserved.
+Copyright (c) 2026 Tristan Ulrich. MIT licence (see LICENSE).
 
 This is the SECOND reader of `tools/words.json`. The first is `js/words.js` in the
 site. THE LIST ITSELF IS NOT IN THIS FILE, and that is the whole point: two lists

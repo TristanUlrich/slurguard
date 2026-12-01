@@ -44,12 +44,10 @@ def available_languages():
 
 
 def _entries_for(languages):
-    """Every entry (all.json), or the core plus only the packs of these languages."""
-    if not languages:
-        return _load('all.json')['entries']
+    """The core plus every pack, or plus only the packs of these languages."""
     core = _load('core.json')
     out = list(core['entries'])
-    for lang in languages:
+    for lang in (languages or core.get('packs', [])):
         if lang in core.get('packs', []):
             out += _load(os.path.join('packs', lang + '.json'))['entries']
     return out

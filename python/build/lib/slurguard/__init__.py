@@ -1,0 +1,934 @@
+"""slurguard: keeps slurs out of usernames and short public text, sees through
+disguised letters, and never refuses a real name because of the letters inside it.
+
+MIT licence. Zero dependencies. This is the Python port of js/slurguard.mjs: both
+read the same data file and give the same verdict on every case of the shared test
+table and of the public bench.
+
+    from slurguard import create_guard
+    guard = create_guard(preset="standard")
+    guard.check("some name")["verdict"]      # "allow", "review" or "refuse"
+"""
+import copy
+import json
+import os
+import re
+import unicodedata
+
+__all__ = ['create_guard', 'check', 'is_allowed', 'PRESETS', 'Guard', 'available_languages']
+
+RANK = {'allow': 0, 'review': 1, 'refuse': 2}
+MAX_INPUT = 4096          # code points; past this only the beginning is judged
+MIN_ANYWHERE = 5          # below this, a run of letters hides in too many words
+MAX_VARIANTS = 8          # leetspeak readings tried per word
+MIN_GLUED_PHRASE = 9      # a slogan this long is sought inside words too
+TURN = {'u': 'n', 'n': 'u', 'p': 'd', 'd': 'p', 'b': 'q', 'q': 'b'}
+SCRIPTS = ('LATIN', 'CYRILLIC', 'GREEK', 'ARMENIAN', 'CHEROKEE')
+
+
+_DATA_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data')
+_cache = {}
+
+
+def _load(name):
+    """A data file from slurguard/data/, read once."""
+    if name not in _cache:
+        with open(os.path.join(_DATA_DIR, name), encoding='utf-8') as f:
+            _cache[name] = json.load(f)
+    return _cache[name]
+
+
+def available_languages():
+    """The languages with a vocabulary pack (Wiktionary), as codes."""
+    return list(_load('core.json').get('packs', []))
+
+
+def _entries_for(languages):
+    """The core plus every pack, or plus only the packs of these languages."""
+    core = _load('core.json')
+    out = list(core['entries'])
+    for lang in (languages or core.get('packs', [])):
+        if lang in core.get('packs', []):
+            out += _load(os.path.join('packs', lang + '.json'))['entries']
+    return out
+
+
+try:
+    DATA = _load('core.json')
+except FileNotFoundError:          # data not built yet: tools/build_data.py imports this module first
+    DATA = None
+
+
+def _is_letter(c):
+    return unicodedata.category(c).startswith('L')
+
+
+def _is_digit(c):
+    return unicodedata.category(c).startswith('N')
+
+
+def _script_of(ch):
+    try:
+        first = unicodedata.name(ch).split(' ')[0]
+    except ValueError:
+        return 'other'
+    return first.lower() if first in SCRIPTS else 'other'
+
+
+class _Tables:
+    def __init__(self, data):
+        self.data = data
+        self.conf = dict(data['confusables'])
+        self.fold = dict(data['fold'])
+        self.leet = {k: list(v) for k, v in data['leet'].items()}
+        self.spelled = dict(data.get('spelled') or {})
+        self.flipped = set(data['flipped'])
+        self.masks = set(data['masks'])
+        self.invisible_extra = set(data['invisible_extra'])
+        self.memo = {}
+
+
+_BASE = _Tables(DATA) if DATA else None
+
+
+def _is_invisible(cp, ch, t):
+    return (unicodedata.category(ch) == 'Cf' or cp in t.invisible_extra
+            or 0xFE00 <= cp <= 0xFE0F or 0xE0100 <= cp <= 0xE01EF)
+
+
+def _char_info(ch, t):
+    info = t.memo.get(ch)
+    if info is not None:
+        return info
+    cp = ord(ch)
+    if _is_invisible(cp, ch, t):
+        info = {'invisible': True, 'out': []}
+    else:
+        compat = unicodedata.normalize('NFKC', ch)
+        out = []
+        for d in unicodedata.normalize('NFD', compat.lower()):
+            if unicodedata.category(d).startswith('M') or _is_invisible(ord(d), d, t):
+                continue        # nothing invisible survives normalisation
+            mapped = t.conf.get(d) or t.fold.get(d) or d
+            for c in mapped:
+                sl = _is_letter(d)
+                out.append({
+                    'c': c, 's': d, 'flipped': d in t.flipped,
+                    'az': 'a' <= c <= 'z', 'L': _is_letter(c), 'D': _is_digit(c), 'd09': '0' <= c <= '9',
+                    'SL': sl, 'sym': c in t.leet or c in t.masks, 'mask': c in t.masks, 'leet': c in t.leet,
+                    'script': _script_of(d) if sl else None,
+                    'alt': ['i', 'l'] if ch == 'I' else None,      # a capital I is drawn like a small l
+                })
+        info = {'invisible': False, 'styled': compat != ch and _is_letter(ch), 'out': out}
+    if len(t.memo) < 50000:
+        t.memo[ch] = info
+    return info
+
+
+def _stream(text, t):
+    out = []
+    hidden = False
+    styled = False
+    for i, ch in enumerate(text[:MAX_INPUT]):
+        info = _char_info(ch, t)
+        if info['invisible']:
+            hidden = True
+            continue
+        if info['styled']:
+            styled = True
+        for o in info['out']:
+            x = dict(o)
+            x['i'], x['j'], x['afterHidden'] = i, i + 1, hidden
+            hidden = False
+            out.append(x)
+    return out, styled
+
+
+def _tokenize(items):
+    tokens, cur = [], None
+    for k, x in enumerate(items):
+        joins = x['L'] or x['D']
+        if not joins and x['sym']:
+            nx = items[k + 1] if k + 1 < len(items) else None
+            joins = nx is not None and (nx['L'] or nx['D'] or nx['sym'])
+        if joins:
+            if cur is None:
+                cur = {'from': k, 'to': k + 1, 'hiddenInside': False}
+                tokens.append(cur)
+            else:
+                cur['to'] = k + 1
+                if x['afterHidden']:
+                    cur['hiddenInside'] = True
+        else:
+            cur = None
+    return tokens
+
+
+def _readings(items, a, b, t):
+    acc = [['', []]]
+    for k in range(a, b):
+        x = items[k]
+        if x['az'] and not x['alt']:
+            for r in acc:
+                r[0] += x['c']
+                r[1].append(k)
+            continue
+        if x['alt']:
+            opts = x['alt']
+        elif x['mask']:
+            opts = ['*']
+        elif x['leet']:
+            opts = t.leet[x['c']]
+        else:
+            continue
+        if len(opts) == 1 or len(acc) * len(opts) > MAX_VARIANTS:
+            for r in acc:
+                r[0] += opts[0]
+                r[1].append(k)
+            continue
+        acc = [[r[0] + o, r[1] + [k]] for r in acc for o in opts]
+    return [{'s': s, 'at': at} for s, at in acc]
+
+
+def _trimmed(items, tok):
+    a, b = tok['from'], tok['to']
+
+    def edge(x):
+        return (not x['L']) or x['mask']
+    while a < b and edge(items[a]):
+        a += 1
+    while b > a and edge(items[b - 1]):
+        b -= 1
+    if a == tok['from'] and b == tok['to']:
+        return None
+    return a, b
+
+
+def _squeeze(r, keep):
+    """Runs of three or more of one letter cut down to `keep`; doubles are left alone."""
+    s, at, k, src = [], [], 0, r['s']
+    while k < len(src):
+        e = k
+        while e < len(src) and src[e] == src[k]:
+            e += 1
+        n = keep if e - k >= 3 else e - k
+        for q in range(n):
+            s.append(src[k])
+            at.append(r['at'][k + q])
+        k = e
+    return {'s': ''.join(s), 'at': at, 'sq': True}
+
+
+def _has_triple(s):
+    return any(s[k] == s[k + 1] == s[k + 2] for k in range(len(s) - 2))
+
+
+def _fold_runs(r):
+    """Runs of one letter collapsed. Each letter remembers where its run starts and ends."""
+    s, at, ends = [], [], []
+    src = r['at']
+    for k, ch in enumerate(r['s']):
+        if k > 0 and ch == r['s'][k - 1]:
+            if src:
+                ends[-1] = src[k]
+            continue
+        s.append(ch)
+        at.append(src[k] if src else None)
+        ends.append(src[k] if src else None)
+    return {'s': ''.join(s), 'at': at, 'ends': ends}
+
+
+def _bare_term(term, t):
+    items, _ = _stream(term, t)
+    return _readings(items, 0, len(items), t)[0]['s'].replace('*', '')
+
+
+def _compile_entry(e, t):
+    term = str(e.get('term') or '')
+    match = e.get('match') or ('phrase' if any(ch.isspace() for ch in term) else 'anywhere')
+    k = e.get('_k')
+    if k is None:
+        k = precompute(e, t)
+    return {
+        'entry': e, 'id': str(e.get('id') or term), 'term': term, 'match': match, 'bare': k[0],
+        'folded': k[1], 'script': k[2],
+        'digits': ''.join(ch for ch in term if '0' <= ch <= '9'),
+        'exceptions': k[3],
+    }
+
+
+def precompute(e, t=None):
+    """The forms of an entry (bare, folded, script, exceptions), stored in the data file as _k."""
+    t = t or _BASE
+    term = str(e.get('term') or '')
+    bare = _bare_term(term, t)
+    items, _ = _stream(term, t)
+    return [bare, _fold_runs({'s': bare, 'at': []})['s'], ''.join(x['s'] for x in items if x['SL']),
+            [_bare_term(x, t) for x in (e.get('exceptions') or [])]]
+
+
+# ------------------------------------------------------------------ policy
+
+def _merge_policy(options, data):
+    name = options.get('preset', 'standard')
+    preset = data['presets'].get(name)
+    if preset is None:
+        raise ValueError('slurguard: unknown preset "%s"' % name)
+    categories = dict(preset['categories'])
+    categories.update(options.get('categories') or {})
+    ambiguous = dict(preset['ambiguous'])
+    ambiguous.update(options.get('ambiguous') or {})
+    locale = options.get('locale') or []
+    if isinstance(locale, str):
+        locale = [locale]
+    return {
+        'preset': name,
+        'mode': options.get('mode', 'name'),
+        'categories': categories,
+        'ambiguous': ambiguous,
+        'evasive': options.get('evasive', preset['evasive']),
+        'locale': [str(x).lower().replace('_', '-').split('-')[0] for x in locale],
+        'allow': list(options.get('allow') or []),
+        'reserved': (list(data['reserved']) if options.get('reserved') is True
+                     else list(data['reserved_extended']) if options.get('reserved') == 'extended'
+                     else list(options.get('reserved') or [])),
+        'protect': list(options.get('protect') or []),
+        'polysemous': options.get('polysemous') is True,
+        # only these languages' entries (entries with no language always stay): ['en', 'fr']
+        'languages': [str(x).lower() for x in ([options['languages']] if isinstance(options.get('languages'), str)
+                                               else options['languages'])] if options.get('languages') else None,
+        'remove': list(options.get('remove') or []),
+        'add': list(options.get('add') or []),
+    }
+
+
+def _action_for(c, policy, exact=False):
+    e = c['entry']
+    rule = policy['categories'].get(e.get('category'), 'refuse')
+    min_severity = 1
+    if isinstance(rule, dict):
+        min_severity = rule.get('minSeverity', rule.get('min_severity', 1))
+        rule = rule.get('action', 'refuse')
+    if rule not in RANK:
+        raise ValueError('slurguard: unknown action "%s"' % rule)
+    if rule == 'allow':
+        return 'allow'
+    if e.get('severity', 4) < min_severity:
+        return 'allow'
+    if e.get('ordinary_in') and any(l in policy['locale'] for l in e['ordinary_in']):
+        return 'allow'
+    # ambiguous outside its language, unless written exactly, accents included (pédé, pedał)
+    if e.get('requires_locale') and not exact and str(e.get('lang')) not in policy['locale']:
+        return 'allow'
+    # a word whose own language mostly uses it innocently (apple, banana): only on request
+    if e.get('polysemous') and not policy.get('polysemous'):
+        return 'allow'
+    if e.get('ambiguous'):
+        a = policy['ambiguous'].get(e['ambiguous'], 'review')
+        if RANK[a] < RANK[rule]:
+            rule = a
+    return rule
+
+
+# ------------------------------------------------------------------ matching
+
+def _find(text, compiled, policy, t):
+    items, styled = _stream('' if text is None else str(text), t)
+    tokens = _tokenize(items)
+    reasons = []
+
+    def reason(r):
+        if r not in reasons:
+            reasons.append(r)
+    if styled:
+        reason('styled-letters')
+
+    views = []
+    for tok in tokens:
+        rs = _readings(items, tok['from'], tok['to'], t)
+        tr = _trimmed(items, tok)
+        all_r = rs + (_readings(items, tr[0], tr[1], t) if tr else [])
+        scripts = set()
+        leet = masked = flipped = False
+        for k in range(tok['from'], tok['to']):
+            x = items[k]
+            if x['script'] and x['script'] != 'other':
+                scripts.add(x['script'])
+            if x['leet'] and tok['from'] < k < tok['to'] - 1:
+                leet = True
+            if x['mask']:
+                masked = True
+            if x['flipped']:
+                flipped = True
+        how = []
+        if tok['hiddenInside']:
+            how.append('invisible-characters')
+            reason('invisible-characters')
+        if len(scripts) > 1:
+            how.append('mixed-scripts')
+            reason('mixed-scripts')
+        if leet:
+            how.append('leetspeak')
+            reason('leetspeak')
+        if masked:
+            how.append('masked-letters')
+            reason('masked-letters')
+        if flipped:
+            how.append('upside-down')
+            reason('upside-down')
+        if styled:
+            how.append('styled-letters')
+        if flipped:
+            for r in list(all_r):
+                at = list(reversed(r['at']))
+                s = ''.join(ch if items[at[k]]['flipped'] else TURN.get(ch, ch)
+                            for k, ch in enumerate(reversed(r['s'])))
+                all_r.append({'s': s, 'at': at})
+        for r in list(all_r):
+            if _has_triple(r['s']):
+                all_r.append(_squeeze(r, 1))
+                all_r.append(_squeeze(r, 2))
+        views.append({'tok': tok, 'all': all_r, 'primary': rs[0], 'how': how})
+
+    words = list(views)
+    a = 0
+    while a < len(views):
+        b = a
+        while b < len(views) and len(views[b]['primary']['s']) == 1:
+            b += 1
+        if b - a >= 3:
+            r = {'s': '', 'at': []}
+            for k in range(a, b):
+                r['s'] += views[k]['primary']['s']
+                r['at'].extend(views[k]['primary']['at'])
+            words.append({'all': [r], 'primary': r, 'how': ['letter-separators'],
+                          'tok': {'from': views[a]['tok']['from'], 'to': views[b - 1]['tok']['to']}})
+            reason('letter-separators')
+        a = a + 1 if b == a else b
+
+    # letters spelled out, three or more in a row: "november india golf", "dee why kay ee"
+    a = 0
+    while a < len(views):
+        b = a
+        while b < len(views) and views[b]['primary']['s'] in t.spelled:
+            b += 1
+        if b - a >= 3:
+            r = {'s': ''.join(t.spelled[views[k]['primary']['s']] for k in range(a, b)),
+                 'at': [views[k]['primary']['at'][0] for k in range(a, b)]}
+            words.append({'all': [r], 'primary': r, 'how': ['spelled-letters'],
+                          'tok': {'from': views[a]['tok']['from'], 'to': views[b - 1]['tok']['to']}})
+            reason('spelled-letters')
+        a = a + 1 if b == a else b
+
+    owner = [-1] * len(items)
+    for n, v in enumerate(views):
+        for k in range(v['tok']['from'], v['tok']['to']):
+            owner[k] = n
+
+    matches, seen = [], set()
+
+    def how_at(at):
+        out = []
+        for w in words:
+            if any(w['tok']['from'] <= k < w['tok']['to'] for k in at):
+                out.extend(w['how'])
+        return out
+
+    def hit(c, at, how, pass_, cap=None):
+        if not at:
+            return
+        start0, end0 = items[at[0]]['i'], items[at[-1]]['j']
+        raw = '' if text is None else str(text)
+        exact = bool(c['entry'].get('requires_locale')) and not c['entry'].get('no_exact') and not c['term'].isascii() and \
+            unicodedata.normalize('NFC', raw[start0:end0]).lower() == unicodedata.normalize('NFC', c['term']).lower()
+        action = _action_for(c, policy, exact)
+        if cap and RANK[action] > RANK[cap]:
+            action = cap
+        if action == 'allow':
+            return
+        start, end = items[at[0]]['i'], items[at[-1]]['j']
+        key = (c['id'], start, end)
+        if key in seen:
+            return
+        seen.add(key)
+        h = how if how is not None else how_at(at)
+        matches.append({'id': c['id'], 'category': c['entry'].get('category'),
+                        'severity': c['entry'].get('severity', 4), 'action': action,
+                        'start': start, 'end': end, 'how': list(dict.fromkeys(h)), 'pass': pass_, 'entry': c})
+
+    def covered(r, first, last, lst):
+        for x in lst:
+            p = r['s'].find(x)
+            while p != -1:
+                if r['at'][p] <= first and r['at'][p + len(x) - 1] >= last:
+                    return True
+                p = r['s'].find(x, p + 1)
+        return False
+
+    def excused(c, first, last):
+        n = owner[first]
+        if n < 0 or not c['excuses'] or owner[last] != n:
+            return False
+        # an exception must be written out, not squeezed out of a stretched word
+        return any(not r.get('sq') and covered(r, first, last, c['excuses']) for r in views[n]['all'])
+
+    glued, glued_at, seams = '', [], {0}
+    for v in views:
+        glued += v['primary']['s']
+        glued_at.extend(v['primary']['at'])
+        seams.add(len(glued))
+    all_readings = [r for w in words for r in w['all']]
+    pool = ([{'s': glued, 'at': glued_at}] + all_readings) if policy['mode'] == 'name' else all_readings
+    fold_pool = [_fold_runs(r) for r in pool]
+    masked = [r for r in all_readings if '*' in r['s']]
+    exact, exact_fold = {}, {}
+    for w in words:
+        for r in w['all']:
+            exact.setdefault(r['s'], (r, w))
+            exact_fold.setdefault(_fold_runs(r)['s'], []).append((r, w))
+    hay = '|'.join(r['s'] for r in pool)
+    fold_hay = '|'.join(r['s'] for r in fold_pool)
+
+    by_word, tri, maskable = compiled['index']
+    cand = {}
+    for h in (hay, fold_hay, glued):
+        for k in range(len(h) - 2):
+            for c in tri.get(h[k:k + 3], ()):
+                cand[id(c)] = c
+    for key in exact:
+        for c in by_word.get(key, ()):
+            cand[id(c)] = c
+    for key in exact_fold:
+        for c in by_word.get('~' + key, ()):
+            cand[id(c)] = c
+    if masked:
+        for c in maskable:
+            cand[id(c)] = c
+
+    # only the candidates, in the order of the list, so both engines report matches the same way
+    for c in sorted(cand.values(), key=lambda c: c['order']):
+        m = c['match']
+        bare, folded = c['bare'], c['folded']
+        if m == 'anywhere' and len(bare) >= MIN_ANYWHERE:
+            in_bare = bare in hay
+            in_fold = not c['entry'].get('nofold') and len(folded) >= MIN_ANYWHERE and folded in fold_hay
+            if in_bare or in_fold or masked:
+                for lst, needle, pass_ in ((pool if in_bare else [], bare, 'bare'),
+                                           (fold_pool if in_fold else [], folded, 'folded')):
+                    for r in lst:
+                        p = r['s'].find(needle)
+                        while p != -1:
+                            at = r['at'][p:p + len(needle)]
+                            first = r['ends'][p] if r.get('ends') else at[0]
+                            if not excused(c, first, at[-1]):
+                                hit(c, at, None, pass_)
+                            p = r['s'].find(needle, p + 1)
+        elif m == 'phrase':
+            e = exact.get(bare)
+            if e:
+                hit(c, e[0]['at'], e[1]['how'] + ['glued-words'], 'phrase')
+            if len(bare) >= MIN_GLUED_PHRASE and bare in hay:
+                for r in all_readings:
+                    p = r['s'].find(bare)
+                    while p != -1:
+                        at = r['at'][p:p + len(bare)]
+                        if not excused(c, at[0], at[-1]):
+                            hit(c, at, how_at(at) + ['glued-words'], 'phrase')
+                        p = r['s'].find(bare, p + 1)
+        elif m in ('word', 'anywhere'):
+            e = exact.get(bare)
+            if e and not c['allowSelf']:
+                hit(c, e[0]['at'], e[1]['how'], 'word')
+            if not c['entry'].get('nofold') and len(folded) >= MIN_ANYWHERE:
+                for r, w in exact_fold.get(folded, []):
+                    if r.get('sq') or not covered(r, r['at'][0], r['at'][-1], c['excuses']):
+                        hit(c, r['at'], w['how'], 'word')
+                        break
+        if masked and m in ('anywhere', 'word') and 3 <= len(bare) < MIN_ANYWHERE:
+            for r in masked:
+                rs_ = r['s']
+                if len(rs_) != len(bare) or rs_[0] == '*':
+                    continue
+                stars, ok = 0, True
+                for k, ch in enumerate(rs_):
+                    if ch == '*':
+                        stars += 1
+                    elif ch != bare[k]:
+                        ok = False
+                        break
+                if ok and stars == 1:
+                    hit(c, r['at'], how_at(r['at']) + ['masked-letters'], 'masked', 'review')
+        if masked and m in ('anywhere', 'word') and len(bare) >= MIN_ANYWHERE:
+            L = len(bare)
+            most = max(1, L // 4)
+            for r in masked:
+                s = r['s']
+                last = (0 if len(s) == L else -1) if m == 'word' else len(s) - L
+                for p in range(0, last + 1):
+                    if s[p] == '*':
+                        continue
+                    stars, ok = 0, True
+                    for k in range(L):
+                        ch = s[p + k]
+                        if ch == '*':
+                            stars += 1
+                            if stars > most:
+                                ok = False
+                                break
+                        elif ch != bare[k]:
+                            ok = False
+                            break
+                    if ok and stars:
+                        at = r['at'][p:p + L]
+                        hit(c, at, how_at(at) + ['masked-letters'], 'masked')
+        if m == 'phrase' and bare and bare in glued:
+            p = glued.find(bare)
+            while p != -1:
+                if p in seams and p + len(bare) in seams:
+                    hit(c, glued_at[p:p + len(bare)], None, 'phrase')
+                p = glued.find(bare, p + 1)
+
+    if compiled['script'] and any(x['SL'] and not x['az'] for x in items):
+        idx = [k for k, x in enumerate(items) if x['SL']]
+        s = ''.join(items[k]['s'] for k in idx)
+        # a short entry must be a whole word, as in latin: the surname Маджидов stays free
+        pos = {k: n for n, k in enumerate(idx)}
+        starts, ends = set(), set()
+        for tok in tokens:
+            inside = [k for k in range(tok['from'], tok['to']) if k in pos]
+            if inside:
+                starts.add(pos[inside[0]])
+                ends.add(pos[inside[-1]] + 1)
+        sc = {}
+        for ch in s:
+            for c in compiled['scriptIndex'].get(ch, ()):
+                sc[id(c)] = c
+        for c in sorted(sc.values(), key=lambda c: c['order']):
+            p = s.find(c['script'])
+            while p != -1:
+                whole = p in starts and p + len(c['script']) in ends
+                if (len(c['script']) >= MIN_ANYWHERE and not c['entry'].get('whole_word')) or whole:
+                    hit(c, idx[p:p + len(c['script'])], [], 'script')
+                p = s.find(c['script'], p + 1)
+
+    if compiled['codes'] and any(x['d09'] for x in items):
+        digits, at, seams_d = '', [], {0}
+        for tok in tokens:
+            if all(items[k]['d09'] for k in range(tok['from'], tok['to'])):
+                for k in range(tok['from'], tok['to']):
+                    digits += items[k]['c']
+                    at.append(k)
+            else:
+                digits += '\x00'
+                at.append(tok['from'])
+            seams_d.add(len(digits))
+        for c in compiled['codes']:
+            p = digits.find(c['digits'])
+            while p != -1:
+                if p in seams_d and p + len(c['digits']) in seams_d:
+                    hit(c, at[p:p + len(c['digits'])], [], 'code')
+                p = digits.find(c['digits'], p + 1)
+
+    # symbols, matched on the text as written: 卐, ϟϟ, ᛋᛋ ; and the echo around a name, (((name)))
+    if compiled['symbols']:
+        raw = '' if text is None else str(text)
+
+        def items_in(a, b):
+            return [k for k, x in enumerate(items) if x['i'] >= a and x['j'] <= b]
+        for c in compiled['symbols']:
+            if c['match'] == 'echo':
+                for m in _ECHO.finditer(raw):
+                    hit(c, items_in(m.start(), m.end()), [], 'symbol')
+                continue
+            p = raw.find(c['term'])
+            while p != -1:
+                hit(c, items_in(p, p + len(c['term'])), [], 'symbol')
+                p = raw.find(c['term'], p + 1)
+
+    # names a stranger must not take: reserved words, and protected names written with lookalikes
+    def by_category(category, ident):
+        return {'id': ident, 'entry': {'id': ident, 'category': category, 'severity': 4}, 'match': 'name'}
+    if policy['reservedBare']:
+        for v in views:
+            for r in v['all']:
+                if r['s'] in policy['reservedBare']:
+                    hit(by_category('reserved', 'reserved.' + r['s']), r['at'], v['how'], 'reserved')
+                    break
+    if policy['protectBare']:
+        trimmed_glued = re.sub(r'^[^a-z]+|[^a-z]+$', '', glued)
+        candidates = [glued, trimmed_glued]
+        if len(views) == 1:
+            candidates += [r['s'] for r in views[0]['all']]     # every reading: paypaI is also paypal
+        for g in dict.fromkeys(candidates):
+            original = policy['protectBare'].get(g)
+            if original is None:
+                continue
+            plain = re.sub(r'[\s._-]+', '', unicodedata.normalize('NFKC', '' if text is None else str(text)).lower())
+            lookalike = plain != re.sub(r'[\s._-]+', '', original.lower())
+            hit(by_category('impersonation' if lookalike else 'reserved',
+                            ('impersonation.' if lookalike else 'reserved.') + g),
+                glued_at, list(reasons) if lookalike else [], 'impersonation' if lookalike else 'reserved')
+    if policy['categories'].get('personal-data', 'allow') != 'allow':
+        raw = ('' if text is None else str(text))[:MAX_INPUT * 2]
+        for kind, rx in _PERSONAL:
+            for m in rx.finditer(raw):
+                at = [k for k, x in enumerate(items) if x['i'] >= m.start() and x['j'] <= m.end()]
+                if at:
+                    hit(by_category('personal-data', 'personal.' + kind), at, [], 'personal-data')
+
+    return matches, reasons
+
+
+_ECHO = re.compile(r'\({3}[^()]{1,64}\){3}')
+
+_PERSONAL = [
+    ('email', re.compile(r'[^\W_][\w.%+-]*@[^\W_][\w-]*(?:\.[\w-]+)*\.[^\W\d_]{2,}')),
+    ('link', re.compile(r'\b(?:https?://|www\.)\S+|\b[\w-]+\.(?:com|net|org|io|gg|co|me|tv|xyz|app|dev|fr|de|uk|ru|info|biz|link|ly)\b', re.I)),
+    ('phone', re.compile(r'(?:\+?\d[\s.()-]?){7,15}\d')),
+]
+
+
+# Letters and digits that cannot be confused with each other (no 0/O, 1/I/L, no vowels:
+# without vowels most words cannot form at all).
+SAFE_ALPHABET = 'BCDFGHJKMNPQRSTVWXZ23456789'
+
+
+def _code_is_safe(code, words, t):
+    items, _ = _stream(code, t)
+    for r in _readings(items, 0, len(items), t):
+        s = r['s']
+        for a in range(len(s)):
+            for b in range(a + 3, min(len(s), a + 24) + 1):
+                if s[a:b] in words:
+                    return False
+    return True
+
+
+# ------------------------------------------------------------------ the guard
+
+class Guard:
+    """A configured guard. Build one with create_guard()."""
+
+    def __init__(self, options=None, data=None):
+        options = dict(options or {})
+        self._t = _Tables(data) if data is not None else _BASE
+        langs = options.get('languages')
+        langs = [langs] if isinstance(langs, str) else langs
+        # with `languages`, only those packs are read from disk; otherwise every language is loaded
+        self._source = data['entries'] if data is not None else _entries_for(
+            [str(x).lower() for x in langs] if langs else None)
+        self._options_packs = options.get('packs')
+        self._policy = _merge_policy(options, self._t.data)
+        self._rebuild()
+
+    def _validate(self, e, k):
+        if not isinstance(e, dict) or not isinstance(e.get('term'), str) or not e['term'].strip():
+            raise ValueError('slurguard: an added entry needs a "term"')
+        out = {'category': 'custom', 'severity': 4}
+        out.update(e)
+        out['id'] = str(e.get('id') or 'custom.%s.%s' % (k, e['term']))
+        return out
+
+    def _rebuild(self):
+        p = self._policy
+        removed = set(str(x) for x in p['remove'])
+        packs = [e for pk in (self._options_packs or []) for e in (pk.get('entries') or [])]
+        entries = list(self._source) + packs + [self._validate(e, k) for k, e in enumerate(p['add'])]
+        entries = [e for e in entries if str(e.get('id')) not in removed and str(e.get('term')) not in removed]
+        if p['languages']:
+            entries = [e for e in entries if not e.get('lang') or e.get('category') == 'extremism'   # nazi slogans travel
+                       or str(e['lang']).lower() in p['languages']]
+        p['allowBare'] = [b for b in (_bare_term(x, self._t) for x in p['allow']) if b]
+        p['reservedBare'] = set(b for b in (_bare_term(x, self._t) for x in p['reserved']) if b)
+        p['protectBare'] = dict((_bare_term(x, self._t), str(x)) for x in p['protect'] if _bare_term(x, self._t))
+        comp = []
+        for k, e in enumerate(entries):
+            c = _compile_entry(e, self._t)
+            c['excuses'] = [x for x in c['exceptions'] + p['allowBare'] if x]
+            c['allowSelf'] = c['bare'] in p['allowBare']
+            c['order'] = k
+            comp.append(c)
+        self._compiled = {
+            'all': comp,
+            'searchable': [c for c in comp if c['match'] in ('anywhere', 'word', 'phrase')],
+            'index': None,
+            'script': [c for c in comp if c['match'] == 'script' and c['script']],
+            'codes': [c for c in comp if c['match'] == 'code' and c['digits']],
+            'symbols': [c for c in comp if c['match'] in ('symbol', 'echo')],
+        }
+        self._index()
+        self._compiled['scriptIndex'] = {}
+        for c in self._compiled['script']:
+            self._compiled['scriptIndex'].setdefault(c['script'][0], []).append(c)
+
+    def _index(self):
+        # an index, so that a name is only tried against the entries it could possibly contain
+        by_word, tri, maskable = {}, {}, []
+        for c in self._compiled['searchable']:
+            by_word.setdefault(c['bare'], []).append(c)
+            if len(c['folded']) >= MIN_ANYWHERE:
+                by_word.setdefault('~' + c['folded'], []).append(c)
+            if c['match'] != 'word':
+                for k in dict.fromkeys([c['bare'], c['folded']]):
+                    if len(k) >= 3:
+                        tri.setdefault(k[:3], []).append(c)
+            if c['match'] != 'phrase' and len(c['bare']) >= 3:
+                maskable.append(c)
+        self._compiled['index'] = (by_word, tri, maskable)
+
+    def _run(self, text, mode=None):
+        policy = self._policy if not mode else dict(self._policy, mode=mode)
+        matches, reasons = _find(text, self._compiled, policy, self._t)
+        verdict = 'allow'
+        for m in matches:
+            if RANK[m['action']] > RANK[verdict]:
+                verdict = m['action']
+        evasive = 'invisible-characters' in reasons or 'mixed-scripts' in reasons
+        if evasive and RANK[policy['evasive']] > RANK[verdict]:
+            verdict = policy['evasive']
+        return verdict, matches, evasive, reasons
+
+    @staticmethod
+    def _pub(m, with_term):
+        o = {k: m[k] for k in ('id', 'category', 'severity', 'action', 'start', 'end', 'how', 'pass')}
+        if with_term:
+            o['term'] = m['entry']['entry'].get('term', m['id'])   # reserved, impersonation, personal data have no term
+        return o
+
+    def check(self, text, mode=None):
+        """The verdict for a name or a short text: allow, review or refuse, and why. Never echoes the word."""
+        v, ms, ev, rs = self._run(text, mode)
+        return {'verdict': v, 'matches': [self._pub(m, False) for m in ms], 'evasive': ev, 'reasons': rs}
+
+    def explain(self, text, mode=None):
+        """Same as check, with the listed term of every match, for logs only you read."""
+        v, ms, ev, rs = self._run(text, mode)
+        return {'verdict': v, 'matches': [self._pub(m, True) for m in ms], 'evasive': ev, 'reasons': rs}
+
+    def is_allowed(self, text, mode=None):
+        return self._run(text, mode)[0] == 'allow'
+
+    def censor(self, text, mask='*', mode='text'):
+        """The text with every refused or held span replaced, character for character."""
+        s = '' if text is None else str(text)
+        spans = sorted((m['start'], m['end']) for m in self._run(s, mode)[1])
+        out, at = [], 0
+        for a, b in spans:
+            if b <= at:
+                continue
+            frm = max(a, at)
+            out.append(s[at:frm] + mask * (b - frm))
+            at = b
+        out.append(s[at:])
+        return ''.join(out)
+
+    def list(self, category=None, lang=None, severity=None, ambiguous=None, with_terms=False):
+        """Every entry in force, filtered. Terms are only included when asked for."""
+        out = []
+        for c in self._compiled['all']:
+            e = c['entry']
+            if category and e.get('category') != category:
+                continue
+            if lang and e.get('lang') != lang:
+                continue
+            if severity and e.get('severity', 4) < severity:
+                continue
+            if ambiguous and bool(e.get('ambiguous')) != (ambiguous != 'none'):
+                continue
+            d = dict(e)
+            if not with_terms:
+                d.pop('term', None)
+            out.append(d)
+        return out
+
+    def find(self, word):
+        """The entries a word would trigger, disguised or not, whatever the current settings."""
+        everything = dict(self._policy, categories={}, ambiguous={'low': 'refuse', 'high': 'refuse'}, locale=[])
+        ids = set(m['id'] for m in _find(word, self._compiled, everything, self._t)[0])
+        return [dict(c['entry']) for c in self._compiled['all'] if c['id'] in ids]
+
+    def remove(self, id_or_term):
+        """Take an entry out, by id or by term. Returns how many were removed."""
+        before = len(self._compiled['all'])
+        self._policy['remove'].append(str(id_or_term))
+        self._rebuild()
+        return before - len(self._compiled['all'])
+
+    def add(self, entry):
+        """Add an entry: {term, category, severity, match, ambiguous, exceptions}."""
+        e = dict(entry)
+        e.setdefault('id', 'custom.%d.%s' % (len(self._policy['add']), e.get('term')))
+        self._policy['add'].append(e)
+        self._rebuild()
+        return self
+
+    def allow(self, word):
+        """Let a word through everywhere (a town, a surname, a brand)."""
+        self._policy['allow'].append(str(word))
+        self._rebuild()
+        return self
+
+    def audit(self, names, mode=None):
+        """Run real names through the current settings: what would be refused or held."""
+        out = []
+        for n in names:
+            v, ms, _, _ = self._run(n, mode)
+            if v != 'allow':
+                out.append({'text': n, 'verdict': v, 'ids': list(dict.fromkeys(m['id'] for m in ms))})
+        return out
+
+    def export(self):
+        """The settings, as JSON-ready data you can save and pass back to create_guard."""
+        p = copy.deepcopy(self._policy)
+        for k in ('allowBare', 'reservedBare', 'protectBare'):
+            p.pop(k, None)
+        return p
+
+    @property
+    def settings(self):
+        return self.export()
+
+    def _code_words(self):
+        # every entry of every kind and language, as bare letters, for codes: a random code may
+        # collide with anything, and regenerating costs nothing, so nothing is spared here
+        if getattr(self, '_codes', None) is None:
+            self._codes = set(k for c in self._compiled['all'] for k in (c['bare'], c['folded']) if k and len(k) >= 3)
+        return self._codes
+
+    def is_safe_code(self, code):
+        """Is a machine-made code (an order number, an invite or promo code) free of any offensive
+        word, in any language, as a substring of 3 letters or more, digits read as letters too?"""
+        return _code_is_safe(str(code or ''), self._code_words(), self._t)
+
+    def safe_code(self, length=8, alphabet=None):
+        """A random code from `alphabet` that is_safe_code accepts (uses the secrets module)."""
+        import secrets
+        alphabet = alphabet or SAFE_ALPHABET
+        words = self._code_words()
+        for _ in range(1000):
+            s = ''.join(secrets.choice(alphabet) for _ in range(length))
+            if _code_is_safe(s, words, self._t):
+                return s
+        raise ValueError('slurguard: no safe code found in 1000 tries; use a longer code or a larger alphabet')
+
+
+def create_guard(preset='standard', **options):
+    """A guard with a preset (relaxed, standard, strict, kids) and any overrides."""
+    data = options.pop('data', None)
+    options['preset'] = preset
+    return Guard(options, data)
+
+
+PRESETS = list(DATA['presets'].keys()) if DATA else []
+_default = None
+
+
+def check(text, mode=None):
+    global _default
+    if _default is None:
+        _default = create_guard()
+    return _default.check(text, mode)
+
+
+def is_allowed(text, mode=None):
+    return check(text, mode)['verdict'] == 'allow'

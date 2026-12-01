@@ -1,5 +1,8 @@
 # The data
 
+> Content warning: this data lists slurs and hate symbols in 325 languages. It is published to
+> detect them and keep them out of public spaces. Do not display it.
+
 A datasheet in the spirit of *Datasheets for Datasets* (Gebru et al.).
 
 ## Why it exists

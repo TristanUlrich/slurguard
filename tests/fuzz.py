@@ -5,11 +5,12 @@ mixed alphabets, invisible characters, digits, symbols, emoji, very long or trap
 """
 import json
 import os
+import sys
 import random
 
 r = random.Random(20261202)
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
-data = json.load(open(os.path.join(ROOT, 'js', 'data', 'all.json'), encoding='utf-8'))
+data = (sys.path.insert(0, os.path.join(ROOT, 'tools')) or __import__('built_data').load_all())
 terms = [e['term'] for e in data['entries']]
 lookalikes = list(data['confusables'].keys())
 POOL = (list('abcdefghijklmnopqrstuvwxyz ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@$!|+(<*#?._-/\'')

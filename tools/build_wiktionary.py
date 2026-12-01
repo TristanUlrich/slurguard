@@ -141,7 +141,7 @@ def main():
         pickle.dump(cand, open(cache1, 'wb'))
 
     # entries already written by hand (SIXFINGERS, dsojevic, codes): they keep priority
-    existing = json.load(open(os.path.join(ROOT, 'js', 'data', 'all.json'), encoding='utf-8'))
+    existing = (sys.path.insert(0, os.path.join(ROOT, 'tools')) or __import__('built_data').load_all())
     already = {compact(e['term']) for e in existing['entries'] if not str(e['id']).startswith('wikt.')}
 
     entries = {}

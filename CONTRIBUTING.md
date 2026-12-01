@@ -33,3 +33,15 @@ language. If you do, you can help more than anyone:
 - A real name refused is worse than a slur that gets through.
 - No fuzzy matching: one letter away from a slur is also one letter away from "bigger".
 - Nothing secret: every refusal can be explained, every list entry has a source.
+
+## Licence of contributions
+
+By contributing, you agree that your code is published under MIT and your data (entries,
+exceptions, decisions) under CC BY-SA 4.0, and that you have the right to give it: write entries
+yourself, or say exactly where they come from and under which licence. Lists under a
+non-commercial licence (HurtLex, for example) cannot be used.
+
+## Other people's personal data
+
+Do not put a real person's name in an issue or a test unless it is a public statistic (a census
+surname, a common first name, a place). Say "a surname in the US Census", not "my colleague".

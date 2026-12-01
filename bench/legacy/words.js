@@ -1,5 +1,5 @@
 /* Le garde-fou sur les mots. Court dans son intention, sérieux dans sa mécanique.
- * Copyright (c) 2026 Tristan Ulrich. All rights reserved.
+ * Copyright (c) 2026 Tristan Ulrich. MIT licence (see LICENSE).
  *
  * ===========================================================================
  * CE QUE C'EST, ET SURTOUT CE QUE CE N'EST PAS

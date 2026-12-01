@@ -1,22 +1,40 @@
-# Licences and attributions
+# Licences, attributions and content notice
 
-**The code** (`js/src`, `python/slurguard/*.py`, `tools`, `tests`, `bench`) is under the MIT licence (`LICENSE`).
+> **Content warning.** slurguard's data contains slurs, insults and hate symbols in 325
+> languages, including nazi codes and slogans. They are published for one purpose: to detect them
+> and keep them out of public spaces (moderation, defence against hate). Do not display the list.
 
-**The word data** (`data/`, and the built files in `js/data` and `python/slurguard/data`) is under
+## The code
+
+Everything under `js/src`, `python/slurguard/*.py`, `tools`, `tests`, `bench` and `examples` is under
+the MIT licence (`LICENSE`), copyright (c) 2026 Tristan Ulrich.
+
+## The data
+
+The word data (`data/`, and the built files in `js/data` and `python/slurguard/data`) is under
 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), because part of it is derived from
-Wiktionary. You may use it in commercial products; if you redistribute a modified version of the
-data itself, share it under the same licence and keep these attributions.
+Wiktionary.
 
-| part of the data | source | licence |
-|---|---|---|
-| Hand-written core (80 entries) | written for SIXFINGERS by Tristan Ulrich | CC BY-SA 4.0 here |
-| English list (682 entries, curated form by form) | [dsojevic/profanity-list](https://github.com/dsojevic/profanity-list), (c) 2021 David Sojevic | MIT |
-| Bulk vocabulary (33,935 entries, 325 languages) | [Wiktionary](https://en.wiktionary.org), extracted by [Kaikki.org / wiktextract](https://kaikki.org) (Tatu Ylonen); only the words and our own classification are kept, never the definitions | CC BY-SA 4.0 |
-| Codes and symbols (15 entries) | written by us; the ADL, KAS and Bellingcat glossaries were read as a map, not copied | CC BY-SA 4.0 here |
-| Lookalike letters | [Unicode UTS #39](https://www.unicode.org/reports/tr39/) confusables, version 17 | [Unicode licence](https://www.unicode.org/license.txt) |
-| Extended reserved names | [shouldbee/reserved-usernames](https://github.com/shouldbee/reserved-usernames) | MIT |
+**What this means for you.** Using slurguard in a product, commercial or not, is fine. Running it on
+a server is not a redistribution of the data. If you **redistribute the data itself** (in an app, a
+browser bundle, a modified list), keep this notice and the attributions below; if you **modify the
+data** and redistribute it, share your modified data under CC BY-SA 4.0 too. Your own code stays
+under your own licence.
 
-**The benchmark** downloads, and never redistributes, its sources: HateCheck and Multilingual
-HateCheck (Röttger et al., CC BY 4.0), US Census surnames via FiveThirtyEight (CC BY 4.0), INSEE
-first names (Licence Ouverte 2.0), GeoNames (CC BY 4.0), sigpwned/popular-names-by-country (CC0),
-and, for the false-positive finder only, Webster's Second International (public domain) and Wikidata (CC0).
+| part of the data | source | licence | changes made |
+|---|---|---|---|
+| Hand-written core (80 entries) | written for SIXFINGERS by Tristan Ulrich | CC BY-SA 4.0 here | |
+| English list (682 entries) | [dsojevic/profanity-list](https://github.com/dsojevic/profanity-list), (c) 2021 David Sojevic | MIT (full text in THIRD_PARTY_LICENSES.md) | curated form by form; some entries removed or recategorised (`docs/import-dsojevic.md`) |
+| Bulk vocabulary (33,935 entries, 325 languages) | [Wiktionary](https://en.wiktionary.org), the free dictionary, by its contributors; extracted by [Kaikki.org / wiktextract](https://kaikki.org) (Tatu Ylonen, *Wiktextract: Wiktionary as Machine-Readable Structured Data*, LREC 2022), extraction of 30 October 2026 | CC BY-SA 4.0 | only the headword and its language are kept; the category, severity, certainty and collisions are slurguard's own classification; definitions are never kept. The source page of an entry is `https://en.wiktionary.org/wiki/<term>`, whose history lists its authors |
+| Codes and symbols (15 entries) | written by us; the ADL, KAS and Bellingcat glossaries were read as a map, not copied | CC BY-SA 4.0 here | |
+| Lookalike letters | [Unicode UTS #39](https://www.unicode.org/reports/tr39/) confusables, version 17.0.0, © Unicode, Inc. | Unicode License v3 (full text in THIRD_PARTY_LICENSES.md) | reduced to single-letter Latin prototypes; letters added (upside-down, small capitals, letter emoji) |
+| Extended reserved names | [shouldbee/reserved-usernames](https://github.com/shouldbee/reserved-usernames) | MIT (full text in THIRD_PARTY_LICENSES.md) | merged with our own short list |
+| Exceptions (real words that contain an entry) | found by `tools/find_false_positives.py` in [GeoNames](https://www.geonames.org) place names (CC BY 4.0), [Wikidata](https://www.wikidata.org) names (CC0) and Webster's Second International Dictionary, 1934 (public domain) | as their sources | only the words, reviewed one by one where they look like the slur |
+
+## The benchmark
+
+The benchmark downloads its sources and never redistributes them: HateCheck and Multilingual
+HateCheck (Röttger et al. 2021, 2022; CC BY 4.0), US Census surnames via FiveThirtyEight (CC BY 4.0),
+INSEE *Fichier des prénoms* 2022 (Licence Ouverte 2.0), GeoNames `cities15000` (CC BY 4.0),
+sigpwned/popular-names-by-country-dataset (CC0). A few names from these sources appear as examples
+in `tests/cases.json` and `bench/results/report.md`.

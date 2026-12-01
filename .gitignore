@@ -13,3 +13,13 @@ __pycache__/
 *.pyc
 *.egg-info/
 .DS_Store
+
+# copied into each package by tools/build_data.py
+js/README.md
+js/LICENSE
+js/NOTICE.md
+js/THIRD_PARTY_LICENSES.md
+python/README.md
+python/LICENSE
+python/NOTICE.md
+python/THIRD_PARTY_LICENSES.md

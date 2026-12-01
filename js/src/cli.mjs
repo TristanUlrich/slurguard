@@ -58,6 +58,7 @@ switch (cmd) {
     show(guard.export());
     break;
   default:
-    console.error('usage: slurguard check|find|list|audit|export  (see the top of js/cli.mjs)');
+    console.error('usage: slurguard check|find|list|audit|export  (see the top of js/src/cli.mjs)\n' +
+      'Note: `list --terms` and `find --terms` print slurs and hate symbols; they exist for moderation only.');
     process.exit(2);
 }

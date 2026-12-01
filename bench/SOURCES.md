@@ -14,7 +14,7 @@ that is what keeps the benchmark honest.
 | hatecheck-swears | same | CC BY 4.0 | `profanity_nh`: swear words without hate, counted separately |
 | identities | made by `build_cases.py` | ours | usernames that proudly state an identity (proud_gay, xX_deaf_Xx...) |
 | disguised-hatecheck, disguised-sixfingers | made by `build_cases.py` | ours | 22 disguises applied to slurs in Latin script |
-| sixfingers-handwritten, sixfingers-list, sixfingers-swears | `tests/sixfingers-cases.json` and `data/sources/sixfingers.json` (SIXFINGERS) | Tristan Ulrich, all rights reserved for now | our own ground, measured separately |
+| sixfingers-handwritten, sixfingers-list, sixfingers-swears | `tests/sixfingers-cases.json` and `data/sources/sixfingers.json` (SIXFINGERS) | Tristan Ulrich; code MIT, data CC BY-SA 4.0 (see NOTICE.md) | our own ground, measured separately |
 
 Attributions to carry into the public README: FiveThirtyEight, INSEE, GeoNames,
 Röttger et al. (HateCheck, Multilingual HateCheck), Unicode (UTS #39).
