@@ -1,0 +1,55 @@
+# Configuration
+
+Every option works the same in JavaScript (`createGuard({...})`) and Python
+(`create_guard(preset, ...)`). Settings are plain JSON: `guard.export()` gives them back, and
+passing that object to `createGuard` rebuilds the same guard.
+
+## Presets
+
+| preset | for | in one line |
+|---|---|---|
+| `relaxed` | adult communities | only unambiguous hate is refused |
+| `standard` (default) | social apps, games | hate refused; a word that is also a real name or an ordinary word is held for a person, never refused |
+| `strict` | brands, public services | rare collisions refused, profanity held, personal data held |
+| `kids` | under 13 | everything of severity 2 and up refused; frequent collisions and disguise attempts held |
+
+See [severity.md](severity.md) for exactly what each preset does with each kind of word.
+
+## Options
+
+| option | type | default | what it does |
+|---|---|---|---|
+| `preset` | string | `standard` | the starting point |
+| `mode` | `name` or `text` | `name` | `name`: words glued together count (`xXslurXx`). `text`: sentences, word by word |
+| `categories` | object | from the preset | per category: `allow`, `review`, `refuse`, or `{ action, minSeverity }` |
+| `ambiguous` | `{ low, high }` | from the preset | what to do with words that collide with real names or ordinary words |
+| `evasive` | action | from the preset | what to do when a disguise is attempted but no known word is found |
+| `locale` | string or list | none | your project's language(s): words ordinary there pass, ambiguous words of that language wake up |
+| `languages` | list | all | load only these languages' entries (nazi slogans always stay) |
+| `packs` | list | none | (`slurguard/lite`) language packs to add: `import fr from 'slurguard/packs/fr.json'` |
+| `polysemous` | boolean | `false` | also use words their own language mostly uses innocently (apple, banana) |
+| `allow` | list | none | words that always pass (your town, a surname, your brand) |
+| `remove` | list | none | entries to take out, by id or by word |
+| `add` | list | none | your own entries: `{ term, category, severity, match }` |
+| `reserved` | `true`, `'extended'` or list | none | names nobody may take: a short built-in list, 600+ web paths and roles, or yours |
+| `protect` | list | none | names that must not be imitated with lookalike letters (`paypaI` for PayPal) |
+
+## Managing the list
+
+| | JavaScript | Python | command line |
+|---|---|---|---|
+| see the list (no words unless asked) | `guard.list({ category, lang })` | `guard.list(category=..., lang=...)` | `slurguard list --lang fr` |
+| find what a word triggers, disguised or not | `guard.find('n3gr0')` | `guard.find('n3gr0')` | `slurguard find n3gr0` |
+| explain a verdict | `guard.explain(text)` | `guard.explain(text)` | `slurguard check "..." --why` |
+| remove, add, allow | `guard.remove(id)`, `guard.add({...})`, `guard.allow('Scunthorpe')` | same names | in a settings file |
+| test your settings on your real users' names | `guard.audit(names)` | `guard.audit(names)` | `slurguard audit names.txt` |
+| save and reload settings | `guard.export()` / `createGuard(saved)` | `guard.export()` / `Guard(saved)` | `slurguard export > rules.json`, then `--config rules.json` |
+
+Before switching slurguard on for an existing community, run `audit` on the names you already
+have: it shows exactly which ones would be refused or held, and why.
+
+## Codes
+
+`guard.safeCode(8)` returns a random code (order number, invite, promo code) that contains no
+offensive word in any language, digits read as letters included. `guard.isSafeCode(code)` checks
+one you already have. The default alphabet has no vowels and no lookalike characters.

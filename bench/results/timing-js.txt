@@ -1,0 +1,22 @@
+obscenity: 24279.8 ms
+glin-profanity: 2477.3 ms
+glin-profanity (24 languages): 5574.4 ms
+bad-words: 330730.9 ms
+leo-profanity: 206.5 ms
+@2toad/profanity: 162.2 ms
+@2toad/profanity (12 languages): 1972 ms
+LDNOOBW list (whole word): 5276 ms
+namespace-guard: 3283.8 ms
+allprofanity: 1346.8 ms
+allprofanity (10 languages): 1319.3 ms
+SIXFINGERS (legacy): 109723.7 ms
+SIXFINGERS (legacy, refusals only): 169395.9 ms
+leo-profanity (en, fr, ru): 457.2 ms
+slurguard (relaxed): 20703.7 ms
+slurguard (relaxed, refusals only): 16110.1 ms
+slurguard (standard): 11190.1 ms
+slurguard (standard, refusals only): 22147.6 ms
+slurguard (strict): 27206.8 ms
+slurguard (strict, refusals only): 52847.1 ms
+slurguard (kids): 127961.1 ms
+slurguard (kids, refusals only): 96190 ms

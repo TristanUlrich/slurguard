@@ -1,0 +1,50 @@
+# The data
+
+A datasheet in the spirit of *Datasheets for Datasets* (Gebru et al.).
+
+## Why it exists
+
+So that a filter can refuse slurs **without refusing people**. Existing lists say which words
+are offensive; none says **where the same words are innocent**: an ordinary word in another
+language, a surname, a place, the first letters of thousands of first names. This data does.
+
+## What it contains
+
+| file | content |
+|---|---|
+| `data/sources/sixfingers.json` | the hand-written core and the lookalike table (UTS #39) |
+| `data/sources/dsojevic.json` | the English list, curated form by form (`tools/import_dsojevic.py`, decisions in `docs/import-dsojevic.md`) |
+| `data/sources/wiktionary.json` | the bulk vocabulary, 33,935 entries in 325 languages (`tools/build_wiktionary.py`) |
+| `data/sources/reserved-usernames.json` | the extended reserved names |
+| `data/exceptions.json` | human decisions: real words accepted as exceptions, words refused as exceptions, each with its reason |
+| `data/collisions-names.json` | bulk entries found identical to a real name (made ambiguous) |
+| `data/exceptions-proposed.json` | what the false-positive finder proposed, before review |
+
+Each entry carries: term, language, category, severity (1 to 4), certainty (ambiguity,
+contextual, polysemous), the languages where it is ordinary, its collisions written out for a
+person, the real words that contain it, and its source.
+
+## How it was built
+
+`tools/build_wiktionary.py` reads Wiktionary's 11 million records (Kaikki.org extraction) twice:
+first every sense labelled a slur, offensive, derogatory or vulgar; then every ordinary word of
+every language, to find collisions. `tools/find_false_positives.py` then checks every entry
+against 670,742 real names, places and dictionary words that the benchmark never uses.
+
+## What not to do with it
+
+- Display it: it contains the worst words of 325 languages.
+- Trust it word by word: nobody has read 34,000 entries. Categories are inferred from
+  definitions; rare languages are the least reliable. Speakers' reviews are the most welcome
+  contribution (see CONTRIBUTING.md).
+- Use it to judge meaning: it recognises words, not intentions.
+
+## Known limits
+
+- Wiktionary's own weight: English has 11,045 entries, Polish 2,618, many languages a handful.
+- Reclaimed uses are flagged only when Wiktionary says so.
+- A collision in a rare language counts as much as one in Spanish.
+
+## Licence
+
+CC BY-SA 4.0, because part of it is derived from Wiktionary. See NOTICE.md.
