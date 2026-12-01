@@ -3,7 +3,8 @@
 import express from 'express';
 import { createGuard } from 'slurguard';
 
-const guard = createGuard({ preset: 'standard', locale: 'en', reserved: true, protect: ['YourBrand'] });
+// maxLength: your field's real limit; no input can then cost more. Rate-limit sign-ups as usual.
+const guard = createGuard({ preset: 'standard', locale: 'en', reserved: true, protect: ['YourBrand'], maxLength: 64 });
 const app = express();
 app.use(express.json());
 

@@ -9,7 +9,24 @@ from slurguard import Guard
 table = json.load(open(os.path.join(HERE, 'cases.json'), encoding='utf-8'))
 n = bad = 0
 for g in table['groups']:
+    if g.get('error'):
+        n += 1
+        try:
+            Guard(g['options'])
+            bad += 1
+            print('MISMATCH', g['name'], 'should refuse', g['options'])
+        except ValueError:
+            pass
+        continue
     guard = Guard(g['options'])
+    for op, arg in g.get('error_ops', []):
+        n += 1
+        try:
+            getattr(guard, op)(arg)
+            bad += 1
+            print('MISMATCH', g['name'], op, 'should refuse', arg)
+        except (ValueError, TypeError):
+            pass
     for op, arg in g['ops']:
         getattr(guard, op)(arg)
     for c in g['cases']:
@@ -30,6 +47,11 @@ for g in table['groups']:
             ok = len(guard.list(**arg)) >= q['want']
         elif op == 'list_has_terms':
             ok = any('term' in e for e in guard.list(**arg)) == q['want']
+        elif op == 'censor_suffix':
+            out = guard.censor(arg)
+            ok = out.endswith(q['want']) and len(out) == len(arg)
+        elif op == 'list_has_field':
+            ok = any(arg in e for e in guard.list() + guard.find('raghead')) == q['want']
         elif op == 'censor':
             ok = guard.censor(arg) == q['want']
         elif op == 'export_roundtrip':

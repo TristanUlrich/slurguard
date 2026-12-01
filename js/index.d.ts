@@ -58,6 +58,8 @@ export interface Options {
   languages?: string[];
   /** Language packs to add, e.g. import fr from 'slurguard/packs/fr.json'. */
   packs?: Array<{ lang: string; entries: Entry[] }>;
+  /** Judge at most this many code points (default and maximum 4096). Set 64 for usernames. */
+  maxLength?: number;
   /** Words whose own language mostly uses them innocently (apple, banana): off unless true. */
   polysemous?: boolean;
   allow?: string[];
@@ -76,7 +78,7 @@ export interface Guard {
   isAllowed(text: string, opts?: { mode?: 'name' | 'text' }): boolean;
   censor(text: string, opts?: { mask?: string; mode?: 'name' | 'text' }): string;
   list(filter?: { category?: Category; lang?: string; severity?: number; ambiguous?: string; withTerms?: boolean }): Entry[];
-  find(word: string): Entry[];
+  find(word: string, opts?: { withTerms?: boolean }): Entry[];
   remove(idOrTerm: string): number;
   add(entry: Entry): Guard;
   allow(word: string): Guard;

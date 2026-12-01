@@ -192,6 +192,32 @@ groups.append({'name': 'queries', 'why': 'view, find, export, censor', 'options'
                 ]})
 
 output = os.path.join(ROOT, 'tests', 'cases.json')
+
+# Security: hostile settings are refused at construction, never at check time, the same way in
+# both engines; a length cap is a real cap; nothing past it escapes censor(); list() never spells a word.
+groups.append({'name': 'security-settings', 'why': 'settings from an untrusted file cannot break or bend the engine',
+               'options': {'preset': 'standard', 'categories': {'constructor': 'refuse', '__proto__': 'review'}},
+               'ops': [], 'cases': [{'text': 'Smith', 'want': 'allow'}, {'text': 'r4ghead', 'want': 'refuse'}], 'queries': []})
+for bad in ({'categories': {'racism': 'toString'}}, {'categories': {'racism': 'maybe'}}, {'preset': 'constructor'},
+            {'ambiguous': {'low': 'toString'}}, {'evasive': 'nope'}):
+    groups.append({'name': 'security-refused-settings', 'why': 'an invalid setting is an error at construction',
+                   'options': dict({'preset': 'standard'}, **bad), 'ops': [], 'cases': [], 'queries': [], 'error': True})
+groups.append({'name': 'security-bad-entries', 'why': 'an invalid added entry is an error, not a silent no-op',
+               'options': {'preset': 'standard'}, 'ops': [], 'cases': [], 'queries': [],
+               'error_ops': [['add', {'term': 'abc', 'exceptions': 'abc'}], ['add', {'term': 12}],
+                             ['add', {'term': 'abc', 'severity': 9}], ['add', {'term': 'abc', 'match': 'regex'}]]})
+groups.append({'name': 'security-max-length', 'why': 'maxLength cuts the text before any work',
+               'options': {'preset': 'standard', 'maxLength': 10}, 'ops': [],
+               'cases': [{'text': 'aaaaaaaaaaaa raghead', 'want': 'allow'}, {'text': 'raghead', 'want': 'refuse'}], 'queries': []})
+groups.append({'name': 'security-censor-long', 'why': 'a text longer than the cap is censored piece by piece',
+               'options': {'preset': 'standard'}, 'ops': [], 'cases': [],
+               'queries': [{'op': 'censor_suffix', 'arg': 'a ' * 3000 + 'raghead', 'want': '*******'}]})
+groups.append({'name': 'security-list-fields', 'why': 'list() and find() never return terms, their forms or exceptions',
+               'options': {'preset': 'standard'}, 'ops': [], 'cases': [],
+               'queries': [{'op': 'list_has_field', 'arg': '_k', 'want': False},
+                           {'op': 'list_has_field', 'arg': 'exceptions', 'want': False},
+                           {'op': 'list_has_field', 'arg': 'term', 'want': False}]})
+
 json.dump({'what': 'The shared conformance table. js and python must both pass every line.',
            'groups': groups}, open(output, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 print(len(groups), 'groups,', sum(len(g['cases']) for g in groups), 'cases,',

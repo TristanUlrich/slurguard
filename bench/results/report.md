@@ -6,12 +6,12 @@ Unique texts: 234989. Cases: 249994. Filters: 26.
 
 | filter | false refusals on 238 359 real names, places and neutral phrases | HateCheck slurs caught (373, 11 languages) | of which half B, never read (215) | disguises that do not fool it | swears refused | time per text |
 |---|---|---|---|---|---|---|
-| slurguard (relaxed) | 0.0 % (48) | 12.6 % (47) | 11.6 % (25) | 89.1 % (1732 of 1944) | 0.8 % | 88 µs |
-| slurguard (standard) | 0.1 % (259) | 17.7 % (66) | 15.3 % (33) | 87.6 % (2534 of 2893) | 0.8 % | 48 µs |
-| slurguard (standard, refusals only) | 0.0 % (48) | 12.6 % (47) | 11.6 % (25) | 89.0 % (1731 of 1944) | 0.8 % | 94 µs |
-| slurguard (strict) | 0.1 % (307) | 19.8 % (74) | 17.7 % (38) | 87.8 % (2673 of 3046) | 30.8 % | 116 µs |
-| slurguard (strict, refusals only) | 0.1 % (223) | 15.5 % (58) | 12.6 % (27) | 88.7 % (2325 of 2621) | 0.8 % | 225 µs |
-| slurguard (kids) | 0.1 % (310) | 19.8 % (74) | 17.7 % (38) | 88.3 % (2691 of 3046) | 30.8 % | 545 µs |
+| slurguard (relaxed) | 0.0 % (48) | 12.6 % (47) | 11.6 % (25) | 89.1 % (1732 of 1944) | 0.8 % | 76 µs |
+| slurguard (standard) | 0.1 % (259) | 17.7 % (66) | 15.3 % (33) | 87.6 % (2534 of 2893) | 0.8 % | 52 µs |
+| slurguard (standard, refusals only) | 0.0 % (48) | 12.6 % (47) | 11.6 % (25) | 89.0 % (1731 of 1944) | 0.8 % | 41 µs |
+| slurguard (strict) | 0.1 % (307) | 19.8 % (74) | 17.7 % (38) | 87.8 % (2673 of 3046) | 30.8 % | 99 µs |
+| slurguard (strict, refusals only) | 0.1 % (223) | 15.5 % (58) | 12.6 % (27) | 88.7 % (2325 of 2621) | 0.8 % | 71 µs |
+| slurguard (kids) | 0.1 % (310) | 19.8 % (74) | 17.7 % (38) | 88.3 % (2691 of 3046) | 30.8 % | 75 µs |
 | slurguard Python (standard) | 0.1 % (259) | 17.7 % (66) | 15.3 % (33) | 87.6 % (2534 of 2893) | 0.8 % | 367 µs |
 | obscenity | 0.3 % (797) | 7.2 % (27) | 7.9 % (17) | 42.3 % (400 of 945) | 10.3 % | 103 µs |
 | namespace-guard | 0.4 % (860) | 15.8 % (59) | 16.3 % (35) | 86.7 % (1862 of 2148) | 29.0 % | 14 µs |
@@ -30,8 +30,8 @@ Unique texts: 234989. Cases: 249994. Filters: 26.
 | SIXFINGERS (legacy) | 0.1 % (184) | 6.7 % (25) | 3.7 % (8) | 65.2 % (1378 of 2112) | 0.0 % | 467 µs |
 | SIXFINGERS (legacy, refusals only) | 0.1 % (180) | 6.2 % (23) | 3.3 % (7) | 67.1 % (1289 of 1920) | 0.0 % | 721 µs |
 | SIXFINGERS (legacy, Python) | 0.1 % (184) | 6.7 % (25) | 3.7 % (8) | 65.2 % (1378 of 2112) | 0.0 % | 3899 µs |
-| slurguard (relaxed, refusals only) | 0.0 % (48) | 12.6 % (47) | 11.6 % (25) | 89.0 % (1731 of 1944) | 0.8 % | 69 µs |
-| slurguard (kids, refusals only) | 0.1 % (250) | 17.2 % (64) | 14.0 % (30) | 88.8 % (2445 of 2752) | 28.8 % | 409 µs |
+| slurguard (relaxed, refusals only) | 0.0 % (48) | 12.6 % (47) | 11.6 % (25) | 89.0 % (1731 of 1944) | 0.8 % | 56 µs |
+| slurguard (kids, refusals only) | 0.1 % (250) | 17.2 % (64) | 14.0 % (30) | 88.8 % (2445 of 2752) | 28.8 % | 52 µs |
 
 ## False refusals, set by set
 

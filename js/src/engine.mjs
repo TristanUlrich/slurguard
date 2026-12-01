@@ -5,11 +5,15 @@
 // verdict on every case of the shared test table and of the public bench.
 
 
-const RANK = { allow: 0, review: 1, refuse: 2 };
+const RANK = Object.freeze(Object.assign(Object.create(null), { allow: 0, review: 1, refuse: 2 }));
+const own = (o, k) => o != null && Object.prototype.hasOwnProperty.call(o, k);
+const MATCH_KINDS = new Set(['anywhere', 'word', 'phrase', 'script', 'code', 'symbol', 'echo']);
 const MAX_INPUT = 4096;         // code points; past this only the beginning is judged
 const MIN_ANYWHERE = 5;         // below this, a run of letters hides in too many words
 const MAX_VARIANTS = 8;         // leetspeak readings tried per word
-const MIN_GLUED_PHRASE = 9;     // a slogan this long is sought inside words too
+const MIN_GLUED_PHRASE = 9;
+const MAX_HITS_PER_ENTRY = 32;
+const LONG_TOKEN = 64;         // letters; past this a word gets one reading only   // occurrences of one entry worth reporting     // a slogan this long is sought inside words too
 
 const RE_LETTER = /\p{L}/u;
 const RE_DIGIT = /\p{N}/u;
@@ -71,11 +75,12 @@ function charInfo(cp, ch, t) {
 
 // One item per character the matcher sees, each remembering where it came from in
 // the original text, so that a verdict can point at the exact span.
-function stream(text, t) {
+function stream(text, t, max = MAX_INPUT) {
   const out = [];
   let i = 0, n = 0, hidden = false, styled = false;
   for (const ch of text) {
-    if (n++ >= MAX_INPUT) break;
+    // capped on characters read AND on letters produced: one character (U+FDFA) can expand to 18
+    if (n++ >= max || out.length >= max) break;
     const end = i + ch.length;
     const info = charInfo(ch.codePointAt(0), ch, t);
     if (info.invisible) { hidden = true; i = end; continue; }
@@ -112,7 +117,7 @@ function tokenize(items) {
 
 // The readings of a run of stream items: every leetspeak choice, letters a to z only,
 // masks kept as '*'. Each reading keeps, for each of its letters, the stream index.
-function readings(items, from, to, t) {
+function readings(items, from, to, t, maxVariants = MAX_VARIANTS) {
   let acc = [{ s: '', at: [] }];
   for (let k = from; k < to; k++) {
     const x = items[k];
@@ -122,7 +127,7 @@ function readings(items, from, to, t) {
     else if (x.mask) opts = ['*'];
     else if (x.leet) opts = t.leet.get(x.c);
     else continue;                                   // other scripts, other digits: not latin letters
-    if (opts.length === 1 || acc.length * opts.length > MAX_VARIANTS) {
+    if (opts.length === 1 || acc.length * opts.length > maxVariants) {
       for (const a of acc) { a.s += opts[0]; a.at.push(k); }
       continue;
     }
@@ -202,37 +207,53 @@ function compileEntry(e, t) {
 
 // ------------------------------------------------------------------ policy
 
+function checkAction(a, what) {
+  if (typeof a === 'string' && own(RANK, a)) return a;
+  if (a && typeof a === 'object' && !Array.isArray(a) && (a.action === undefined || own(RANK, a.action)) &&
+      (a.minSeverity === undefined || Number.isInteger(a.minSeverity))) return a;
+  throw new Error(`slurguard: ${what} must be "allow", "review", "refuse" or { action, minSeverity }`);
+}
+
 function mergePolicy(options, data) {
   const presetName = options.preset ?? 'standard';
+  if (typeof presetName !== 'string' || !own(data.presets, presetName)) throw new Error('slurguard: unknown preset');
   const preset = data.presets[presetName];
-  if (!preset) throw new Error(`slurguard: unknown preset "${presetName}"`);
-  const categories = { ...preset.categories };
-  for (const [k, v] of Object.entries(options.categories ?? {})) categories[k] = v;
+  // no prototype: a category called "constructor" or "__proto__" is just a key
+  const categories = Object.assign(Object.create(null), preset.categories);
+  for (const [k, v] of Object.entries(options.categories ?? {})) categories[k] = checkAction(v, 'a category rule');
+  const ambiguous = Object.assign(Object.create(null), preset.ambiguous);
+  for (const [k, v] of Object.entries(options.ambiguous ?? {})) {
+    if (typeof v !== 'string' || !own(RANK, v)) throw new Error('slurguard: an ambiguous rule must be "allow", "review" or "refuse"');
+    ambiguous[k] = v;
+  }
+  const evasive = options.evasive ?? preset.evasive;
+  if (typeof evasive !== 'string' || !own(RANK, evasive)) throw new Error('slurguard: evasive must be "allow", "review" or "refuse"');
+  const list = (x) => (x == null ? [] : [].concat(x).map(String));
   return {
     preset: presetName,
     mode: options.mode ?? 'name',
     categories,
-    ambiguous: { ...preset.ambiguous, ...(options.ambiguous ?? {}) },
-    evasive: options.evasive ?? preset.evasive,
+    ambiguous,
+    evasive,
     locale: [].concat(options.locale ?? []).map((x) => String(x).toLowerCase().split(/[-_]/)[0]),
-    allow: [...(options.allow ?? [])],
+    allow: list(options.allow),
     reserved: options.reserved === true ? [...data.reserved]
-      : options.reserved === 'extended' ? [...data.reserved_extended] : [...(options.reserved || [])],
-    protect: [...(options.protect ?? [])],
+      : options.reserved === 'extended' ? [...data.reserved_extended] : list(options.reserved || []),
+    protect: list(options.protect),
     // only these languages' entries (entries with no language always stay): ['en', 'fr']
     polysemous: options.polysemous === true,
+    maxLength: Math.max(1, Math.min(MAX_INPUT, Math.floor(Number(options.maxLength) || MAX_INPUT))),
     languages: options.languages ? [].concat(options.languages).map((x) => String(x).toLowerCase()) : null,
-    remove: [...(options.remove ?? [])],
+    remove: list(options.remove),
     add: [...(options.add ?? [])],
   };
 }
 
 function actionFor(c, policy, exact = false) {
   const e = c.entry;
-  let rule = policy.categories[e.category] ?? 'refuse';
+  let rule = own(policy.categories, e.category) ? policy.categories[e.category] : 'refuse';
   let minSeverity = 1;
   if (typeof rule === 'object') { minSeverity = rule.minSeverity ?? rule.min_severity ?? 1; rule = rule.action ?? 'refuse'; }
-  if (!(rule in RANK)) throw new Error(`slurguard: unknown action "${rule}"`);
   if (rule === 'allow') return 'allow';
   if ((e.severity ?? 4) < minSeverity) return 'allow';
   if (e.ordinary_in && e.ordinary_in.some((l) => policy.locale.includes(l))) return 'allow';
@@ -241,7 +262,7 @@ function actionFor(c, policy, exact = false) {
   // a word whose own language mostly uses it innocently (apple, banana): only on request
   if (e.polysemous && !policy.polysemous) return 'allow';
   if (e.ambiguous) {
-    const a = policy.ambiguous[e.ambiguous] ?? 'review';
+    const a = own(policy.ambiguous, e.ambiguous) ? policy.ambiguous[e.ambiguous] : 'review';
     if (RANK[a] < RANK[rule]) rule = a;
   }
   return rule;
@@ -250,7 +271,20 @@ function actionFor(c, policy, exact = false) {
 // ------------------------------------------------------------------ matching
 
 function find(text, compiled, policy, t) {
-  const { items, styled } = stream(String(text ?? ''), t);
+  // judge at most maxLength code points (4,096 by default; lower it for usernames): the rest is
+  // cut before any work, so no input can cost more than that
+  const max = policy.maxLength;
+  text = String(text ?? '');
+  if (text.length > max) text = [...text.slice(0, max * 2)].slice(0, max).join('');
+  const { items, styled } = stream(text, t, max);
+  // the stream items lying inside [a, b) of the original text, found by binary search
+  const itemsIn = (a, b) => {
+    let lo = 0, hi = items.length;
+    while (lo < hi) { const m = (lo + hi) >> 1; if (items[m].i < a) lo = m + 1; else hi = m; }
+    const at = [];
+    for (let k = lo; k < items.length && items[k].j <= b; k++) at.push(k);
+    return at;
+  };
   const tokens = tokenize(items);
   const reasons = new Set();
   if (styled) reasons.add('styled-letters');
@@ -258,9 +292,12 @@ function find(text, compiled, policy, t) {
 
   // the views of each word
   const views = tokens.map((tok) => {
-    const rs = readings(items, tok.from, tok.to, t);
+    // a "word" longer than LONG_TOKEN letters is no real name: it gets a single reading
+    // (no leetspeak alternatives, no upside-down or stretched variants), which bounds the work
+    const long = tok.to - tok.from > LONG_TOKEN;
+    const rs = readings(items, tok.from, tok.to, t, long ? 1 : MAX_VARIANTS);
     const tr = trimmed(items, tok);
-    const all = tr ? [...rs, ...readings(items, tr.from, tr.to, t)] : rs.slice();
+    const all = tr ? [...rs, ...readings(items, tr.from, tr.to, t, long ? 1 : MAX_VARIANTS)] : rs.slice();
     const scripts = new Set();
     let leet = false, masked = false, flipped = false;
     for (let k = tok.from; k < tok.to; k++) {
@@ -278,7 +315,7 @@ function find(text, compiled, policy, t) {
     if (flipped) { how.push('upside-down'); reasons.add('upside-down'); }
     if (styled) how.push('styled-letters');
     // upside-down text is also read backwards, and its plain u, n, p, d, b, q are each other turned over
-    if (flipped) {
+    if (flipped && !long) {
       for (const r of all.slice()) {
         const at = [...r.at].reverse();
         const s = [...r.s].reverse().map((ch, k) => (items[at[k]].flipped ? ch : (TURN[ch] ?? ch))).join('');
@@ -286,7 +323,7 @@ function find(text, compiled, policy, t) {
       }
     }
     // letters stretched three times or more: "faaag" also reads "fag" and "faag"
-    for (const r of all.slice()) {
+    for (const r of long ? [] : all.slice()) {
       if (!/(.)\1\1/.test(r.s)) continue;
       for (const keep of [1, 2]) all.push(squeeze(r, keep));
     }
@@ -326,13 +363,20 @@ function find(text, compiled, policy, t) {
 
   const matches = [];
   const seen = new Set();
+  // what disguises cover each stream item, so that a match's "how" costs its own length only
+  const howByItem = new Array(items.length);
+  for (const w of words) for (let k = w.tok.from; k < w.tok.to; k++) (howByItem[k] ??= []).push(w.how);
   const howAt = (at) => {
     const out = [];
-    for (const w of words) if (at.some((k) => k >= w.tok.from && k < w.tok.to)) out.push(...w.how);
+    for (const k of at) for (const h of howByItem[k] ?? []) out.push(...h);
     return out;
   };
+  // an entry repeated a thousand times says nothing more than 32 times: past that, stop looking
+  const seenPerEntry = new Map();
+  const full = (c) => (seenPerEntry.get(c.id) ?? 0) >= MAX_HITS_PER_ENTRY;
   const hit = (c, at, how, pass, cap) => {
-    if (!at.length) return;
+    if (!at.length || full(c)) return;
+    seenPerEntry.set(c.id, (seenPerEntry.get(c.id) ?? 0) + 1);
     const start0 = items[at[0]].i, end0 = items[at[at.length - 1]].j;
     const exact = !!c.entry.requires_locale && !c.entry.no_exact && /[^\x00-\x7f]/.test(c.term) &&
       String(text ?? '').slice(start0, end0).normalize('NFC').toLowerCase() === c.term.normalize('NFC').toLowerCase();
@@ -361,10 +405,11 @@ function find(text, compiled, policy, t) {
   };
   const excused = (c, first, last) => {
     const n = owner[first];
-    if (n < 0 || !c.excuses.length) return false;
+    const list = policy.allowBare.length ? [...c.excuses, ...policy.allowBare] : c.excuses;
+    if (n < 0 || !list.length) return false;
     const w = views[n];
     if (owner[last] !== n) return false;
-    for (const r of w.all) if (!r.sq && covered(r, first, last, c.excuses)) return true;   // an exception must be written, not squeezed out
+    for (const r of w.all) if (!r.sq && covered(r, first, last, list)) return true;   // an exception must be written, not squeezed out
     return false;
   };
 
@@ -376,7 +421,8 @@ function find(text, compiled, policy, t) {
   for (const w of words) for (const r of w.all) allReadings.push(r);
   const pool = policy.mode === 'name' ? [{ s: glued, at: gluedAt }, ...allReadings] : allReadings;
   const foldPool = pool.map(foldRuns);
-  const masked = allReadings.filter((r) => r.s.includes('*'));
+  // a masked letter is read only in a realistic word: 40 letters at most, 3 masks at most
+  const masked = allReadings.filter((r) => r.s.length <= 40 && r.s.includes('*') && r.s.split('*').length <= 4);
   const exact = new Map(), exactFold = new Map();
   for (const w of words) for (const r of w.all) {
     if (!exact.has(r.s)) exact.set(r.s, { r, w });
@@ -390,11 +436,18 @@ function find(text, compiled, policy, t) {
   const foldHay = foldPool.map((r) => r.s).join('|');
 
   const cand = new Set();
-  const { byWord, tri, maskable } = compiled.index;
+  const { byWord, tri } = compiled.index;
   for (const h of [hay, foldHay, glued]) for (let k = 0; k + 3 <= h.length; k++) { const e = tri.get(h.slice(k, k + 3)); if (e) for (const c of e) cand.add(c); }
   for (const key of exact.keys()) { const e = byWord.get(key); if (e) for (const c of e) cand.add(c); }
   for (const key of exactFold.keys()) { const e = byWord.get('~' + key); if (e) for (const c of e) cand.add(c); }
-  if (masked.length) for (const c of maskable) cand.add(c);
+  if (masked.length) {
+    // a masked word is tried only against entries of its exact length and first letter, plus the
+    // few long entries that are sought inside words; at most 8 masked readings per text
+    for (const r of masked.slice(0, 8)) {
+      for (const c of compiled.index.maskWord.get(r.s.length + ':' + r.s[0]) ?? []) cand.add(c);
+      for (const c of compiled.index.maskAny) if (c.bare.length <= r.s.length) cand.add(c);
+    }
+  }
 
   // only the candidates, in the order of the list, so both engines report matches the same way
   for (const c of [...cand].sort((a, b) => a.order - b.order)) {
@@ -406,7 +459,7 @@ function find(text, compiled, policy, t) {
       for (const [list, needle, pass] of [[inBare ? pool : [], c.bare, 'bare'], [inFold ? foldPool : [], c.folded, 'folded']]) {
         for (const r of list) {
           let p = r.s.indexOf(needle);
-          while (p !== -1) {
+          while (p !== -1 && !full(c)) {
             const at = r.at.slice(p, p + needle.length);
             const first = r.ends ? r.ends[p] : at[0];
             if (!excused(c, first, at[at.length - 1])) hit(c, at, null, pass);
@@ -422,7 +475,7 @@ function find(text, compiled, policy, t) {
       if (c.bare.length >= MIN_GLUED_PHRASE && hay.includes(c.bare)) {
         for (const r of allReadings) {
           let p = r.s.indexOf(c.bare);
-          while (p !== -1) {
+          while (p !== -1 && !full(c)) {
             const at = r.at.slice(p, p + c.bare.length);
             if (!excused(c, at[0], at[at.length - 1])) hit(c, at, [...howAt(at), 'glued-words'], 'phrase');
             p = r.s.indexOf(c.bare, p + 1);
@@ -434,7 +487,7 @@ function find(text, compiled, policy, t) {
       if (e && !c.allowSelf) hit(c, e.r.at, e.w.how, 'word');
       if (!c.entry.nofold && c.folded.length >= MIN_ANYWHERE) {
         for (const { r, w } of exactFold.get(c.folded) ?? []) {
-          if (r.sq || !covered(r, r.at[0], r.at[r.at.length - 1], c.excuses)) { hit(c, r.at, w.how, 'word'); break; }
+          if (r.sq || !covered(r, r.at[0], r.at[r.at.length - 1], [...c.excuses, ...policy.allowBare])) { hit(c, r.at, w.how, 'word'); break; }
         }
       }
     }
@@ -469,7 +522,7 @@ function find(text, compiled, policy, t) {
     }
     if (m === 'phrase' && c.bare && glued.includes(c.bare)) {
       let p = glued.indexOf(c.bare);
-      while (p !== -1) {
+      while (p !== -1 && !full(c)) {
         if (seams.has(p) && seams.has(p + c.bare.length)) hit(c, gluedAt.slice(p, p + c.bare.length), null, 'phrase');
         p = glued.indexOf(c.bare, p + 1);
       }
@@ -499,7 +552,7 @@ function find(text, compiled, policy, t) {
     for (const ch of s) { const e = sIdx.get(ch); if (e) for (const c of e) sc.add(c); }
     for (const c of [...sc].sort((a, b) => a.order - b.order)) {
       let p = s.indexOf(c.script);
-      while (p !== -1) {
+      while (p !== -1 && !full(c)) {
         const whole = starts.has(p) && ends.has(p + c.script.length);
         if ((letters(c) >= MIN_ANYWHERE && !c.entry.whole_word) || whole) hit(c, [...new Set(unit.slice(p, p + c.script.length))], [], 'script');
         p = s.indexOf(c.script, p + 1);
@@ -521,7 +574,7 @@ function find(text, compiled, policy, t) {
     }
     for (const c of codes) {
       let p = digits.indexOf(c.digits);
-      while (p !== -1) {
+      while (p !== -1 && !full(c)) {
         if (seamsD.has(p) && seamsD.has(p + c.digits.length)) hit(c, at.slice(p, p + c.digits.length), [], 'code');
         p = digits.indexOf(c.digits, p + 1);
       }
@@ -531,14 +584,14 @@ function find(text, compiled, policy, t) {
   // symbols, matched on the text as written: 卐, ϟϟ, ᛋᛋ ; and the echo around a name, (((name)))
   if (compiled.symbols.length) {
     const raw = String(text ?? '');
-    const itemsIn = (a, b) => { const at = []; items.forEach((x, k) => { if (x.i >= a && x.j <= b) at.push(k); }); return at; };
+
     for (const c of compiled.symbols) {
       if (c.match === 'echo') {
         for (const m of raw.matchAll(/\({3}[^()]{1,64}\){3}/g)) hit(c, itemsIn(m.index, m.index + m[0].length), [], 'symbol');
         continue;
       }
       let p = raw.indexOf(c.term);
-      while (p !== -1) { hit(c, itemsIn(p, p + c.term.length), [], 'symbol'); p = raw.indexOf(c.term, p + 1); }
+      while (p !== -1 && !full(c)) { hit(c, itemsIn(p, p + c.term.length), [], 'symbol'); p = raw.indexOf(c.term, p + 1); }
     }
   }
 
@@ -566,10 +619,17 @@ function find(text, compiled, policy, t) {
   if ((policy.categories['personal-data'] ?? 'allow') !== 'allow') {
     const raw = String(text ?? '').slice(0, MAX_INPUT * 2);
     const found = [];
-    for (const [kind, re] of PERSONAL) for (const m of raw.matchAll(re)) found.push([kind, m.index, m.index + m[0].length]);
+    // e-mails and links never contain spaces: they are sought in chunks of at most 320 characters,
+    // which bounds the work whatever the input (a 4,096-letter word made these patterns quadratic)
+    for (const chunk of raw.matchAll(/\S{1,320}/g)) {
+      for (const [kind, re] of PERSONAL) {
+        if (kind === 'phone' || (kind === 'email' && !chunk[0].includes('@')) || (kind === 'link' && !chunk[0].includes('.'))) continue;
+        for (const m of chunk[0].matchAll(re)) found.push([kind, chunk.index + m.index, chunk.index + m.index + m[0].length]);
+      }
+    }
+    for (const m of raw.matchAll(PERSONAL[2][1])) found.push(['phone', m.index, m.index + m[0].length]);
     for (const [kind, a, b] of found) {
-      const at = [];
-      items.forEach((x, k) => { if (x.i >= a && x.j <= b) at.push(k); });
+      const at = itemsIn(a, b);
       if (at.length) hit(byCategory('personal-data', 'personal.' + kind), at, [], 'personal-data');
     }
   }
@@ -578,8 +638,10 @@ function find(text, compiled, policy, t) {
 }
 
 const PERSONAL = [
-  ['email', /[\p{L}\p{N}._%+-]+@[\p{L}\p{N}-]+(?:\.[\p{L}\p{N}-]+)*\.[\p{L}]{2,}/gu],
-  ['link', /\b(?:https?:\/\/|www\.)\S+|\b[\p{L}\p{N}-]+\.(?:com|net|org|io|gg|co|me|tv|xyz|app|dev|fr|de|uk|ru|info|biz|link|ly)\b/giu],
+  // bounded to the real limits (64 before the @, 63 per domain label): linear whatever the input.
+  // The same patterns, written the same way, as the Python engine: a letter or digit is \p{L}\p{N}.
+  ['email', /(?<![\p{L}\p{N}_])[\p{L}\p{N}][\p{L}\p{N}_.%+-]{0,63}@[\p{L}\p{N}][\p{L}\p{N}-]{0,62}(?:\.[\p{L}\p{N}-]{1,63}){0,8}\.\p{L}{2,24}/gu],
+  ['link', /(?<![\p{L}\p{N}_])(?:https?:\/\/|www\.)\S{1,300}|(?<![\p{L}\p{N}_-])[\p{L}\p{N}-]{1,63}\.(?:com|net|org|io|gg|co|me|tv|xyz|app|dev|fr|de|uk|ru|info|biz|link|ly)(?![\p{L}\p{N}_])/giu],
   ['phone', /(?:\+?\d[\s.()-]?){7,15}\d/g],
 ];
 
@@ -589,6 +651,7 @@ function createGuardWith(BASE, options = {}) {
   const t = options.data ? compileData(options.data) : BASE;
   let policy = mergePolicy(options, t.data);
   let compiled = [];
+  let codeSet = null;   // every entry as bare letters, for safe codes; rebuilt with the list
 
   const rebuild = () => {
     const removed = new Set(policy.remove.map(String));
@@ -599,24 +662,29 @@ function createGuardWith(BASE, options = {}) {
       .filter((e) => !policy.languages || !e.lang || e.category === 'extremism' ||   // nazi slogans travel across languages
         policy.languages.includes(String(e.lang).toLowerCase()));
     policy.allowBare = policy.allow.map((x) => bareTerm(x, t)).filter(Boolean);
+    const allowSet = new Set(policy.allowBare);
+    codeSet = null;   // the safe-code word set follows the list
     policy.reservedBare = new Set(policy.reserved.map((x) => bareTerm(x, t)).filter(Boolean));
     policy.protectBare = new Map(policy.protect.map((x) => [bareTerm(x, t), String(x)]).filter(([b]) => b));
     compiled = entries.map((e) => {
       const c = compileEntry(e, t);
-      c.excuses = [...c.exceptions, ...policy.allowBare].filter(Boolean);
-      c.allowSelf = policy.allowBare.includes(c.bare);
+      c.excuses = c.exceptions.filter(Boolean);
+      c.allowSelf = allowSet.has(c.bare);
       return c;
     });
     compiled.forEach((c, k) => { c.order = k; });
     compiled.searchable = compiled.filter((c) => ['anywhere', 'word', 'phrase'].includes(c.match));
     // an index, so that a name is only tried against the entries it could possibly contain
-    const idx = { byWord: new Map(), tri: new Map(), maskable: new Set() };
+    const idx = { byWord: new Map(), tri: new Map(), maskWord: new Map(), maskAny: [] };
     const put = (m, k, c) => { if (!m.has(k)) m.set(k, new Set()); m.get(k).add(c); };
     for (const c of compiled.searchable) {
       put(idx.byWord, c.bare, c);
       if (c.folded.length >= MIN_ANYWHERE) put(idx.byWord, '~' + c.folded, c);
       if (c.match !== 'word') for (const k of [c.bare, c.folded]) if (k.length >= 3) put(idx.tri, k.slice(0, 3), c);
-      if (c.match !== 'phrase' && c.bare.length >= 3) idx.maskable.add(c);
+      if (c.match !== 'phrase' && c.bare.length >= 3) {
+        if (c.match === 'anywhere' && c.bare.length >= MIN_ANYWHERE) idx.maskAny.push(c);
+        else put(idx.maskWord, c.bare.length + ':' + c.bare[0], c);
+      }
     }
     compiled.index = idx;
     compiled.script = compiled.filter((c) => c.match === 'script' && c.script);
@@ -631,9 +699,15 @@ function createGuardWith(BASE, options = {}) {
   };
 
   const validate = (e, k) => {
-    if (!e || typeof e.term !== 'string' || !e.term.trim()) throw new Error('slurguard: an added entry needs a "term"');
+    if (!e || typeof e !== 'object' || typeof e.term !== 'string' || !e.term.trim() || e.term.length > 200)
+      throw new Error('slurguard: an added entry needs a "term" (a string of 1 to 200 characters)');
+    if (e.category !== undefined && typeof e.category !== 'string') throw new Error('slurguard: "category" must be a string');
+    if (e.severity !== undefined && ![1, 2, 3, 4].includes(e.severity)) throw new Error('slurguard: "severity" must be 1, 2, 3 or 4');
+    if (e.match !== undefined && !MATCH_KINDS.has(e.match)) throw new Error('slurguard: unknown "match"');
+    if (e.exceptions !== undefined && !(Array.isArray(e.exceptions) && e.exceptions.every((x) => typeof x === 'string')))
+      throw new Error('slurguard: "exceptions" must be a list of strings');
     const out = { category: 'custom', severity: 4, ...e };
-    out.id = String(e.id ?? `custom.${String(k ?? 0)}.${e.term}`);
+    out.id = String(e.id ?? `custom.${String(k ?? 0)}`);   // never the term itself
     return out;
   };
 
@@ -641,7 +715,6 @@ function createGuardWith(BASE, options = {}) {
 
   // every entry of every kind and language, as bare letters, for codes: a random code may
   // collide with anything, and regenerating costs nothing, so nothing is spared here
-  let codeSet = null;
   const codeWords = () => {
     if (!codeSet) {
       codeSet = new Set();
@@ -683,6 +756,12 @@ function createGuardWith(BASE, options = {}) {
     censor(text, opts = {}) {
       const mask = opts.mask ?? '*';
       const s = String(text ?? '');
+      // a text longer than maxLength is censored piece by piece, cut at spaces: nothing escapes
+      if ([...s.slice(0, policy.maxLength * 2 + 1)].length > policy.maxLength) {
+        let out = '';
+        for (const piece of chunks(s, policy.maxLength)) out += this.censor(piece, opts);
+        return out;
+      }
       const spans = run(s, { mode: opts.mode ?? 'text' }).matches.map((m) => [m.start, m.end]).sort((a, b) => a[0] - b[0]);
       let out = '', at = 0;
       for (const [a, b] of spans) {
@@ -700,13 +779,13 @@ function createGuardWith(BASE, options = {}) {
         (!filter.lang || e.lang === filter.lang) &&
         (!filter.severity || (e.severity ?? 4) >= filter.severity) &&
         (!filter.ambiguous || !!e.ambiguous === (filter.ambiguous !== 'none'))
-      ).map((e) => (filter.withTerms ? { ...e } : (({ term, ...rest }) => rest)(e)));
+      ).map((e) => publicEntry(e, filter.withTerms));
     },
     /** The entries a word would trigger, disguised or not, whatever the current settings. */
-    find(word) {
+    find(word, opts = {}) {
       const all = { ...policy, categories: {}, ambiguous: { low: 'refuse', high: 'refuse' }, locale: [], allowBare: [] };
       const ids = new Set(find(word, compiled, all, t).matches.map((m) => m.id));
-      return compiled.filter((c) => ids.has(c.id)).map((c) => ({ ...c.entry }));
+      return compiled.filter((c) => ids.has(c.id)).map((c) => publicEntry(c.entry, opts.withTerms));
     },
     /** Take an entry out, by id or by term. Returns how many were removed. */
     remove(idOrTerm) {
@@ -717,7 +796,7 @@ function createGuardWith(BASE, options = {}) {
     },
     /** Add an entry: { term, category, severity, match, ambiguous, exceptions }. */
     add(entry) {
-      policy.add.push({ ...entry, id: entry.id ?? `custom.${policy.add.length}.${entry.term}` });
+      policy.add.push({ ...entry, id: entry.id ?? `custom.${policy.add.length}` });
       rebuild();
       return this;
     },
@@ -743,6 +822,8 @@ function createGuardWith(BASE, options = {}) {
     isSafeCode(code) { return codeIsSafe(String(code ?? ''), codeWords(), t); },
     /** A random code from `alphabet` that isSafeCode accepts. Uses crypto.getRandomValues. */
     safeCode(length = 8, alphabet = SAFE_ALPHABET) {
+      if (!Number.isInteger(length) || length < 1 || length > 64) throw new Error('slurguard: a code is 1 to 64 characters long');
+      if (typeof alphabet !== 'string' || [...new Set(alphabet)].length < 2) throw new Error('slurguard: the alphabet needs at least 2 different characters');
       const words = codeWords();
       for (let tries = 0; tries < 1000; tries++) {
         const bytes = new Uint32Array(length);
@@ -769,6 +850,26 @@ function codeIsSafe(code, words, t) {
     }
   }
   return true;
+}
+
+// The fields of an entry that never leave the library unless the caller asks for terms:
+// the term, its precomputed forms and its exceptions (real words that contain it) all spell it.
+function publicEntry(e, withTerms) {
+  const { _k, ...rest } = e;
+  if (withTerms) return rest;
+  const { term, exceptions, ...safe } = rest;
+  return safe;
+}
+
+// Pieces of at most `max` code points, cut at a space when one is close enough.
+function* chunks(s, max) {
+  const cps = [...s];
+  for (let a = 0; a < cps.length;) {
+    let b = Math.min(cps.length, a + max);
+    if (b < cps.length) { let k = b; while (k > a + max / 2 && !/\s/.test(cps[k - 1])) k--; if (k > a + max / 2) b = k; }
+    yield cps.slice(a, b).join('');
+    a = b;
+  }
 }
 
 /** Build the public API around one data set (all.json for `slurguard`, core.json for `slurguard/lite`). */

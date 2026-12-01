@@ -6871,6 +6871,195 @@
      ]
     }
    ]
+  },
+  {
+   "name": "security-settings",
+   "why": "settings from an untrusted file cannot break or bend the engine",
+   "options": {
+    "preset": "standard",
+    "categories": {
+     "constructor": "refuse",
+     "__proto__": "review"
+    }
+   },
+   "ops": [],
+   "cases": [
+    {
+     "text": "Smith",
+     "want": "allow"
+    },
+    {
+     "text": "r4ghead",
+     "want": "refuse"
+    }
+   ],
+   "queries": []
+  },
+  {
+   "name": "security-refused-settings",
+   "why": "an invalid setting is an error at construction",
+   "options": {
+    "preset": "standard",
+    "categories": {
+     "racism": "toString"
+    }
+   },
+   "ops": [],
+   "cases": [],
+   "queries": [],
+   "error": true
+  },
+  {
+   "name": "security-refused-settings",
+   "why": "an invalid setting is an error at construction",
+   "options": {
+    "preset": "standard",
+    "categories": {
+     "racism": "maybe"
+    }
+   },
+   "ops": [],
+   "cases": [],
+   "queries": [],
+   "error": true
+  },
+  {
+   "name": "security-refused-settings",
+   "why": "an invalid setting is an error at construction",
+   "options": {
+    "preset": "constructor"
+   },
+   "ops": [],
+   "cases": [],
+   "queries": [],
+   "error": true
+  },
+  {
+   "name": "security-refused-settings",
+   "why": "an invalid setting is an error at construction",
+   "options": {
+    "preset": "standard",
+    "ambiguous": {
+     "low": "toString"
+    }
+   },
+   "ops": [],
+   "cases": [],
+   "queries": [],
+   "error": true
+  },
+  {
+   "name": "security-refused-settings",
+   "why": "an invalid setting is an error at construction",
+   "options": {
+    "preset": "standard",
+    "evasive": "nope"
+   },
+   "ops": [],
+   "cases": [],
+   "queries": [],
+   "error": true
+  },
+  {
+   "name": "security-bad-entries",
+   "why": "an invalid added entry is an error, not a silent no-op",
+   "options": {
+    "preset": "standard"
+   },
+   "ops": [],
+   "cases": [],
+   "queries": [],
+   "error_ops": [
+    [
+     "add",
+     {
+      "term": "abc",
+      "exceptions": "abc"
+     }
+    ],
+    [
+     "add",
+     {
+      "term": 12
+     }
+    ],
+    [
+     "add",
+     {
+      "term": "abc",
+      "severity": 9
+     }
+    ],
+    [
+     "add",
+     {
+      "term": "abc",
+      "match": "regex"
+     }
+    ]
+   ]
+  },
+  {
+   "name": "security-max-length",
+   "why": "maxLength cuts the text before any work",
+   "options": {
+    "preset": "standard",
+    "maxLength": 10
+   },
+   "ops": [],
+   "cases": [
+    {
+     "text": "aaaaaaaaaaaa raghead",
+     "want": "allow"
+    },
+    {
+     "text": "raghead",
+     "want": "refuse"
+    }
+   ],
+   "queries": []
+  },
+  {
+   "name": "security-censor-long",
+   "why": "a text longer than the cap is censored piece by piece",
+   "options": {
+    "preset": "standard"
+   },
+   "ops": [],
+   "cases": [],
+   "queries": [
+    {
+     "op": "censor_suffix",
+     "arg": "a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a raghead",
+     "want": "*******"
+    }
+   ]
+  },
+  {
+   "name": "security-list-fields",
+   "why": "list() and find() never return terms, their forms or exceptions",
+   "options": {
+    "preset": "standard"
+   },
+   "ops": [],
+   "cases": [],
+   "queries": [
+    {
+     "op": "list_has_field",
+     "arg": "_k",
+     "want": false
+    },
+    {
+     "op": "list_has_field",
+     "arg": "exceptions",
+     "want": false
+    },
+    {
+     "op": "list_has_field",
+     "arg": "term",
+     "want": false
+    }
+   ]
   }
  ]
 }

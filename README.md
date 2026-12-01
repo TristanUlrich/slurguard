@@ -62,7 +62,8 @@ npm install slurguard
 pip install slurguard
 ```
 
-No dependencies. Node 20.10 or later, Python 3.8 or later.
+No dependencies. Node 20.10 or later, Python 3.8 or later. Set `maxLength` to your field's limit
+(64 for usernames): see [SECURITY.md](SECURITY.md).
 
 ```python
 from slurguard import create_guard

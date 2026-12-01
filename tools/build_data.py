@@ -203,6 +203,25 @@ for e in entries:
     if exc:
         e['exceptions'] = list(dict.fromkeys(exc))
 
+# Opaque identifiers: an id must never spell the word, because check() returns ids, never terms
+# (the promise that a verdict can be logged or shown without repeating the slur). Decisions in
+# data/exceptions.json and data/collisions-names.json use the source ids and were applied above.
+import hashlib
+
+
+def opaque(e):
+    # imported lists and codes name their ids after a word (sometimes another form of it): all opaque
+    term = unicodedata.normalize('NFC', e['term']).lower().replace(' ', '').replace('-', '')
+    ident = e['id'].lower().replace(' ', '').replace('-', '')
+    if e['id'].split('.')[0] in ('dsojevic', 'wikt', 'ext', 'misogyny', 'transphobia') or (len(term) >= 3 and term in ident):
+        prefix = e['id'].split('.')[0]
+        return '%s.%s.%s' % (prefix, e.get('lang') or 'mul', hashlib.sha1(e['id'].encode('utf-8')).hexdigest()[:10])
+    return e['id']
+
+
+for e in entries:
+    e['id'] = opaque(e)
+
 ids = Counter(e['id'] for e in entries)
 assert all(n == 1 for n in ids.values()), 'duplicate ids: %s' % [k for k, n in ids.items() if n > 1][:5]
 

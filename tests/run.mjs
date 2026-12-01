@@ -5,7 +5,20 @@ const table = JSON.parse(readFileSync(new URL('./cases.json', import.meta.url), 
 let n = 0, bad = 0;
 const fail = (g, what) => { bad++; if (bad <= 40) console.log('MISMATCH', g.name, what); };
 for (const g of table.groups) {
+  if (g.error) {
+    n++;
+    let threw = false;
+    try { createGuard(g.options); } catch { threw = true; }
+    if (!threw) fail(g, 'should refuse ' + JSON.stringify(g.options));
+    continue;
+  }
   const guard = createGuard(g.options);
+  for (const [op, arg] of g.error_ops ?? []) {
+    n++;
+    let threw = false;
+    try { guard[op](arg); } catch { threw = true; }
+    if (!threw) fail(g, `${op} should refuse ${JSON.stringify(arg)}`);
+  }
   for (const [op, arg] of g.ops) guard[op](arg);
   for (const c of g.cases) {
     n++;
@@ -21,6 +34,8 @@ for (const g of table.groups) {
     else if (q.op === 'list_count_min') ok = guard.list(q.arg).length >= q.want;
     else if (q.op === 'list_has_terms') ok = guard.list(q.arg).some((e) => 'term' in e) === q.want;
     else if (q.op === 'censor') ok = guard.censor(q.arg) === q.want;
+    else if (q.op === 'censor_suffix') ok = guard.censor(q.arg).endsWith(q.want) && guard.censor(q.arg).length === q.arg.length;
+    else if (q.op === 'list_has_field') ok = [...guard.list({}), ...guard.find('raghead')].some((e) => q.arg in e) === q.want;
     else if (q.op === 'export_roundtrip') {
       const g2 = createGuard(guard.export());
       ok = q.arg.every((t) => g2.check(t).verdict === guard.check(t).verdict);

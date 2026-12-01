@@ -28,6 +28,7 @@ See [severity.md](severity.md) for exactly what each preset does with each kind 
 | `languages` | list | all | load only these languages' entries (nazi slogans always stay) |
 | `packs` | list | none | (`slurguard/lite`) language packs to add: `import fr from 'slurguard/packs/fr.json'` |
 | `polysemous` | boolean | `false` | also use words their own language mostly uses innocently (apple, banana) |
+| `maxLength` | number | 4096 | judge at most this many characters; set it to your field's limit (64 for usernames) so no input can cost more |
 | `allow` | list | none | words that always pass (your town, a surname, your brand) |
 | `remove` | list | none | entries to take out, by id or by word |
 | `add` | list | none | your own entries: `{ term, category, severity, match }` |

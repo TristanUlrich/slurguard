@@ -6,6 +6,11 @@ const read = (f) => JSON.parse(readFileSync(new URL('../js/data/' + f, import.me
 const core = read('core.json');
 const data = { ...core, entries: [...core.entries, ...core.packs.flatMap((l) => read('packs/' + l + '.json').entries)] };
 let bad = 0;
+// no id may spell its word: check() returns ids, never terms
+for (const e of data.entries) {
+  const term = e.term.normalize('NFC').toLowerCase().replace(/[\s-]/g, '');
+  if (term.length >= 3 && e.id.toLowerCase().replace(/[\s-]/g, '').includes(term)) { bad++; console.log('ID SPELLS ITS WORD', e.id); }
+}
 const ids = new Set();
 for (const e of data.entries) { if (ids.has(e.id)) { bad++; console.log('DUPLICATE IDENTIFIER', e.id); } ids.add(e.id); }
 for (const e of data.entries) {

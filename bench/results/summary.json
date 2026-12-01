@@ -8,7 +8,7 @@
   "disguises_total": 1944,
   "swears_refused": 9,
   "swears_total": 1111,
-  "us_per_text": 88.1,
+  "us_per_text": 75.9,
   "half_B": 25,
   "americans_refused": 416,
   "french_refused": 178
@@ -22,7 +22,7 @@
   "disguises_total": 2893,
   "swears_refused": 9,
   "swears_total": 1111,
-  "us_per_text": 47.6,
+  "us_per_text": 51.9,
   "half_B": 33,
   "americans_refused": 49853,
   "french_refused": 178
@@ -36,7 +36,7 @@
   "disguises_total": 1944,
   "swears_refused": 9,
   "swears_total": 1111,
-  "us_per_text": 94.2,
+  "us_per_text": 41.4,
   "half_B": 25,
   "americans_refused": 416,
   "french_refused": 178
@@ -50,7 +50,7 @@
   "disguises_total": 3046,
   "swears_refused": 342,
   "swears_total": 1111,
-  "us_per_text": 115.8,
+  "us_per_text": 98.8,
   "half_B": 38,
   "americans_refused": 118047,
   "french_refused": 334
@@ -64,7 +64,7 @@
   "disguises_total": 2621,
   "swears_refused": 9,
   "swears_total": 1111,
-  "us_per_text": 224.9,
+  "us_per_text": 71.4,
   "half_B": 27,
   "americans_refused": 21819,
   "french_refused": 178
@@ -78,7 +78,7 @@
   "disguises_total": 3046,
   "swears_refused": 342,
   "swears_total": 1111,
-  "us_per_text": 544.5,
+  "us_per_text": 75.2,
   "half_B": 38,
   "americans_refused": 118047,
   "french_refused": 334
@@ -344,7 +344,7 @@
   "disguises_total": 1944,
   "swears_refused": 9,
   "swears_total": 1111,
-  "us_per_text": 68.6,
+  "us_per_text": 55.6,
   "half_B": 25,
   "americans_refused": 416,
   "french_refused": 178
@@ -358,7 +358,7 @@
   "disguises_total": 2752,
   "swears_refused": 320,
   "swears_total": 1111,
-  "us_per_text": 409.3,
+  "us_per_text": 52.0,
   "half_B": 30,
   "americans_refused": 25859,
   "french_refused": 303

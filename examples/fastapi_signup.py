@@ -2,15 +2,16 @@
 pip install fastapi uvicorn slurguard
 """
 from fastapi import FastAPI, HTTPException
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 from slurguard import create_guard
 
-guard = create_guard('standard', locale='fr', reserved=True, protect=['YourBrand'])
+# maxLength: your field's real limit; no input can then cost more. Rate-limit sign-ups as usual.
+guard = create_guard('standard', locale='fr', reserved=True, protect=['YourBrand'], maxLength=64)
 app = FastAPI()
 
 
 class Signup(BaseModel):
-    username: str
+    username: str = Field(max_length=64)
 
 
 @app.post('/signup', status_code=201)
