@@ -29,7 +29,7 @@ On a public benchmark of 234,989 texts (run it yourself: `sh bench/run.sh`). Mea
 
 | | real names and places refused (233,614) | pride and identity usernames refused (720) | disguises it sees through | slurs it never saw, 11 languages (215) |
 |---|---|---|---|---|
-| **slurguard** (standard) | **6** | **0** | **87.6 %** | 15.3 %, **18.6 % with the project's language set** |
+| **slurguard** (standard) | **6** | **0** | **87.6 %** | 15.8 %, **20.5 % with the project's language set** |
 | namespace-guard | 371 | 60 | 86.7 % | 16.3 % |
 | obscenity | 595 | 5 | 42.3 % | 7.9 % |
 | glin-profanity (24 languages) | 930 | 8 | 72.6 % | 14.0 % |

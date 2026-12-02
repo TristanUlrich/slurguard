@@ -141,6 +141,10 @@ def english(s):
     return s
 
 
+_primary = os.path.join(ROOT, 'data', 'primary-senses.json')
+PRIMARY = set(json.load(open(_primary, encoding='utf-8'))) if os.path.exists(_primary) else set()
+
+
 for name in ('dsojevic.json', 'wiktionary.json'):
     path = os.path.join(SRC, name)
     if not os.path.exists(path):
@@ -169,6 +173,11 @@ for name in ('dsojevic.json', 'wiktionary.json'):
             #    never active by default, even with the language declared: option `polysemous`.
             if e.get('polysemous') or 'also has an ordinary sense' in e.get('collides_with', ''):
                 e['polysemous'] = True
+            # ...unless its offensive sense is the FIRST sense Wiktionary gives (tools/primary_senses.py):
+            # then it is a slur first, and it stays contextual instead of switched off.
+            if e.get('polysemous') and e['id'] in PRIMARY:
+                del e['polysemous']
+                e['requires_locale'] = True
         entries.append(e)
 
 # A bulk entry identical to a real name (first name, surname, place) found by the

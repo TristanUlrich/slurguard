@@ -228,6 +228,9 @@ def _has_triple(s):
     return any(s[k] == s[k + 1] == s[k + 2] for k in range(len(s) - 2))
 
 
+_RUNS = re.compile(r'(.)\1+')    # runs of one letter, collapsed by _RUNS.sub(r'\1', s): the fast fold
+
+
 def _fold_runs(r):
     """Runs of one letter collapsed. Each letter remembers where its run starts and ends."""
     s, at, ends = [], [], []
@@ -537,23 +540,23 @@ def _find(text, compiled, policy, t):
         seams.add(len(glued))
     all_readings = [r for w in words for r in w['all']]
     pool = ([{'s': glued, 'at': glued_at}] + all_readings) if policy['mode'] == 'name' else all_readings
-    fold_pool = [_fold_runs(r) for r in pool]
+    fold_pool = None            # computed only when an entry needs the folded view (rarely)
     # a masked letter is read only in a realistic word: 40 letters at most, 3 masks at most
     masked = [r for r in all_readings if len(r['s']) <= 40 and '*' in r['s'] and r['s'].count('*') <= 3]
     exact, exact_fold = {}, {}
     for w in words:
         for r in w['all']:
             exact.setdefault(r['s'], (r, w))
-            exact_fold.setdefault(_fold_runs(r)['s'], []).append((r, w))
+            exact_fold.setdefault(_RUNS.sub(r'\1', r['s']), []).append((r, w))
     hay = '|'.join(r['s'] for r in pool)
-    fold_hay = '|'.join(r['s'] for r in fold_pool)
+    fold_hay = '|'.join(_RUNS.sub(r'\1', r['s']) for r in pool)
 
     by_word, tri, mask_word, mask_any = compiled['index']
     cand = {}
-    for h in (hay, fold_hay, glued):
-        for k in range(len(h) - 2):
-            for c in tri.get(h[k:k + 3], ()):
-                cand[id(c)] = c
+    grams = {h[k:k + 3] for h in (hay, fold_hay, glued) for k in range(len(h) - 2)}
+    for gram in grams:
+        for c in tri.get(gram, ()):
+            cand[id(c)] = c
     for key in exact:
         for c in by_word.get(key, ()):
             cand[id(c)] = c
@@ -578,6 +581,8 @@ def _find(text, compiled, policy, t):
             in_bare = bare in hay
             in_fold = not c['entry'].get('nofold') and len(folded) >= MIN_ANYWHERE and folded in fold_hay
             if in_bare or in_fold or masked:
+                if in_fold and fold_pool is None:
+                    fold_pool = [_fold_runs(r) for r in pool]
                 for lst, needle, pass_ in ((pool if in_bare else [], bare, 'bare'),
                                            (fold_pool if in_fold else [], folded, 'folded')):
                     for r in lst:
