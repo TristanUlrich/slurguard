@@ -134,11 +134,17 @@
  "fr.racist.03": [
   "Negre"
  ],
+ "transphobia.mul.33d8ffdaf9": [
+  "Troon"
+ ],
  "transphobia.troon": [
   "Troon"
  ],
  "wikt.az.qaraçı": [
   "Qaraçı"
+ ],
+ "wikt.ca.maricó": [
+  "Groot-Marico"
  ],
  "wikt.cs.štětka": [
   "Štětka"
@@ -146,8 +152,48 @@
  "wikt.cs.šváb": [
   "Šváb"
  ],
+ "wikt.da.fisse": [
+  "Fisse"
+ ],
+ "wikt.da.skide": [
+  "Skide"
+ ],
+ "wikt.de.hartzer": [
+  "Hartzer"
+ ],
+ "wikt.de.itzig": [
+  "Itzig"
+ ],
+ "wikt.de.mucheln": [
+  "Mucheln",
+  "Mücheln"
+ ],
+ "wikt.egl.fótter": [
+  "Fotter"
+ ],
+ "wikt.en.4uck": [
+  "Auck"
+ ],
+ "wikt.en.bakri": [
+  "Bakri"
+ ],
+ "wikt.en.bollock": [
+  "Bollock"
+ ],
+ "wikt.en.craps": [
+  "Craps"
+ ],
+ "wikt.en.cummer": [
+  "Cummer"
+ ],
  "wikt.en.cyka": [
   "Слуцкая"
+ ],
+ "wikt.en.damned": [
+  "If-Jesus-Christ-Had-Not-Died-For-Thee-Thou-Hadst-Been-Damned"
+ ],
+ "wikt.en.dickover": [
+  "Dickover"
  ],
  "wikt.en.eop": [
   "Eop"
@@ -155,9 +201,68 @@
  "wikt.en.heeb": [
   "Heeb"
  ],
+ "wikt.en.japie": [
+  "Japie"
+ ],
+ "wikt.en.kalar": [
+  "Kalar"
+ ],
+ "wikt.en.khokhol": [
+  "Khokhol",
+  "Khokhol'skiy",
+  "Khokhol’skiy"
+ ],
  "wikt.en.norteño": [
   "Guadalupe Victoria (El Norteño)",
   "Norteño"
+ ],
+ "wikt.en.papish": [
+  "Papish"
+ ],
+ "wikt.en.pissy": [
+  "Pissy-Poville",
+  "Pissy-Pôville"
+ ],
+ "wikt.en.popish": [
+  "Popish"
+ ],
+ "wikt.en.rafidi": [
+  "Rafidi"
+ ],
+ "wikt.en.repper": [
+  "Repper"
+ ],
+ "wikt.en.shite": [
+  "Shite"
+ ],
+ "wikt.en.wiz": [
+  "Wiz"
+ ],
+ "wikt.es.cojón": [
+  "Cojon"
+ ],
+ "wikt.es.gachupín": [
+  "Gachupin"
+ ],
+ "wikt.es.garchar": [
+  "Garchar"
+ ],
+ "wikt.es.hoder": [
+  "Hoder"
+ ],
+ "wikt.es.lavieja": [
+  "Orellana la Vieja",
+  "Pedraza La Vieja",
+  "Piura La Vieja"
+ ],
+ "wikt.es.marico": [
+  "Groot-Marico"
+ ],
+ "wikt.es.mojado": [
+  "Mojado"
+ ],
+ "wikt.es.mojados": [
+  "Mojados"
  ],
  "wikt.es.mojón": [
   "Mojón Grande"
@@ -168,17 +273,88 @@
  "wikt.et.põder": [
   "Põder"
  ],
+ "wikt.fi.burgerina": [
+  "Burgerina"
+ ],
+ "wikt.fr.connard": [
+  "Connard"
+ ],
+ "wikt.fr.crisse": [
+  "Crisse",
+  "Crissé"
+ ],
+ "wikt.fr.tamère": [
+  "Tamer-e Qarah Quzi",
+  "Tamer-e Qarah Qūzī"
+ ],
+ "wikt.fr.àlacon": [
+  "Alacon",
+  "Alacón"
+ ],
+ "wikt.fur.mierde": [
+  "Hooge Mierde",
+  "Lage Mierde"
+ ],
+ "wikt.gmw-cfr.drieße": [
+  "Driesse"
+ ],
  "wikt.hu.oláh": [
   "Oláh"
+ ],
+ "wikt.id.sundal": [
+  "Sundal"
+ ],
+ "wikt.igl.ẹbiẹ": [
+  "Ebie"
  ],
  "wikt.is.píka": [
   "Píka"
  ],
+ "wikt.it.chiappa": [
+  "Chiappa"
+ ],
+ "wikt.it.coreggia": [
+  "Coreggia"
+ ],
+ "wikt.it.maranza": [
+  "Maranza"
+ ],
+ "wikt.it.moccio": [
+  "Moccio"
+ ],
+ "wikt.it.piscioso": [
+  "Antica Colle Piscioso"
+ ],
+ "wikt.it.terrone": [
+  "Terrone"
+ ],
+ "wikt.it.zinna": [
+  "Zinna"
+ ],
+ "wikt.it.zizza": [
+  "Zizza"
+ ],
  "wikt.lv.bāba": [
   "Bāba Bakāla"
  ],
+ "wikt.lv.pediņi": [
+  "Pedini",
+  "Pediní"
+ ],
+ "wikt.mt.niek": [
+  "Niek-Jan"
+ ],
+ "wikt.nb.fitte": [
+  "Fitte"
+ ],
+ "wikt.nl.mietje": [
+  "Mietje"
+ ],
  "wikt.nl.paap": [
   "Paap"
+ ],
+ "wikt.pl.babski": [
+  "Babski"
  ],
  "wikt.pl.białas": [
   "Białas"
@@ -186,11 +362,51 @@
  "wikt.pl.kałmuk": [
   "Kałmuk"
  ],
+ "wikt.pl.litwak": [
+  "Litwak"
+ ],
+ "wikt.pl.marudo": [
+  "Marudo"
+ ],
+ "wikt.pl.murzyński": [
+  "Murzynski"
+ ],
  "wikt.pl.pieróg": [
   "Pieróg"
  ],
+ "wikt.pl.żółtek": [
+  "Zoltek"
+ ],
+ "wikt.pox.sai̯ko": [
+  "Saiko"
+ ],
+ "wikt.pt.curra": [
+  "Curra"
+ ],
+ "wikt.pt.dapena": [
+  "Dapena"
+ ],
+ "wikt.pt.viado": [
+  "Viado"
+ ],
+ "wikt.ro.cordi": [
+  "Cordi"
+ ],
+ "wikt.ro.muie": [
+  "Muie",
+  "Muié"
+ ],
+ "wikt.ru.кулаков": [
+  "Кулаков"
+ ],
+ "wikt.ru.мамбетов": [
+  "Мамбетов"
+ ],
  "wikt.ru.москаль": [
   "Москаль"
+ ],
+ "wikt.ru.панов": [
+  "Панов"
  ],
  "wikt.ru.чёрная": [
   "Чёрная"
@@ -198,14 +414,29 @@
  "wikt.sh.turčin": [
   "Turčin"
  ],
+ "wikt.sh.čede": [
+  "Čede"
+ ],
  "wikt.sh.турчин": [
   "Турчин"
+ ],
+ "wikt.sq.çalaman": [
+  "Calaman"
  ],
  "wikt.su.baok": [
   "Baok"
  ],
+ "wikt.sv.babbar": [
+  "Babbar"
+ ],
  "wikt.sv.hård": [
   "Hård"
+ ],
+ "wikt.sv.knull": [
+  "Knull"
+ ],
+ "wikt.sv.rövig": [
+  "Rovig"
  ],
  "wikt.tl.beho": [
   "Beho"
@@ -221,11 +452,26 @@
   "Fevzi Çakmak",
   "Çakmak"
  ],
+ "wikt.tr.şıllık": [
+  "Sillik"
+ ],
  "wikt.uk.москаль": [
   "Москаль"
  ],
+ "wikt.vec.cojon": [
+  "Cojon"
+ ],
+ "wikt.vi.hộtle": [
+  "Hotle"
+ ],
+ "wikt.vi.lẳnglơ": [
+  "Langlo"
+ ],
  "wikt.vi.miên": [
   "Miên"
+ ],
+ "wikt.vi.thímẹ": [
+  "Thime"
  ],
  "wikt.vi.thị": [
   "Thị Trấn Ba Hàng",
@@ -285,213 +531,5 @@
  ],
  "wikt.vi.tàu": [
   "Cái Tàu Hạ"
- ],
- "wikt.ca.maricó": [
-  "Groot-Marico"
- ],
- "wikt.da.fisse": [
-  "Fisse"
- ],
- "wikt.da.skide": [
-  "Skide"
- ],
- "wikt.de.hartzer": [
-  "Hartzer"
- ],
- "wikt.de.itzig": [
-  "Itzig"
- ],
- "wikt.egl.fótter": [
-  "Fotter"
- ],
- "wikt.en.4uck": [
-  "Auck"
- ],
- "wikt.en.bakri": [
-  "Bakri"
- ],
- "wikt.en.bollock": [
-  "Bollock"
- ],
- "wikt.en.craps": [
-  "Craps"
- ],
- "wikt.en.cummer": [
-  "Cummer"
- ],
- "wikt.en.damned": [
-  "If-Jesus-Christ-Had-Not-Died-For-Thee-Thou-Hadst-Been-Damned"
- ],
- "wikt.en.dickover": [
-  "Dickover"
- ],
- "wikt.en.japie": [
-  "Japie"
- ],
- "wikt.en.kalar": [
-  "Kalar"
- ],
- "wikt.en.khokhol": [
-  "Khokhol",
-  "Khokhol'skiy",
-  "Khokhol’skiy"
- ],
- "wikt.en.papish": [
-  "Papish"
- ],
- "wikt.en.pissy": [
-  "Pissy-Poville",
-  "Pissy-Pôville"
- ],
- "wikt.en.popish": [
-  "Popish"
- ],
- "wikt.en.rafidi": [
-  "Rafidi"
- ],
- "wikt.en.repper": [
-  "Repper"
- ],
- "wikt.en.shite": [
-  "Shite"
- ],
- "wikt.en.wiz": [
-  "Wiz"
- ],
- "wikt.es.cojón": [
-  "Cojon"
- ],
- "wikt.es.gachupín": [
-  "Gachupin"
- ],
- "wikt.es.garchar": [
-  "Garchar"
- ],
- "wikt.es.hoder": [
-  "Hoder"
- ],
- "wikt.es.lavieja": [
-  "Orellana la Vieja",
-  "Pedraza La Vieja",
-  "Piura La Vieja"
- ],
- "wikt.es.marico": [
-  "Groot-Marico"
- ],
- "wikt.fr.connard": [
-  "Connard"
- ],
- "wikt.fr.crisse": [
-  "Crisse",
-  "Crissé"
- ],
- "wikt.fr.tamère": [
-  "Tamer-e Qarah Quzi",
-  "Tamer-e Qarah Qūzī"
- ],
- "wikt.fr.àlacon": [
-  "Alacon",
-  "Alacón"
- ],
- "wikt.fur.mierde": [
-  "Hooge Mierde",
-  "Lage Mierde"
- ],
- "wikt.gmw-cfr.drieße": [
-  "Driesse"
- ],
- "wikt.id.sundal": [
-  "Sundal"
- ],
- "wikt.igl.ẹbiẹ": [
-  "Ebie"
- ],
- "wikt.it.chiappa": [
-  "Chiappa"
- ],
- "wikt.it.coreggia": [
-  "Coreggia"
- ],
- "wikt.it.maranza": [
-  "Maranza"
- ],
- "wikt.it.moccio": [
-  "Moccio"
- ],
- "wikt.it.piscioso": [
-  "Antica Colle Piscioso"
- ],
- "wikt.it.terrone": [
-  "Terrone"
- ],
- "wikt.it.zinna": [
-  "Zinna"
- ],
- "wikt.it.zizza": [
-  "Zizza"
- ],
- "wikt.mt.niek": [
-  "Niek-Jan"
- ],
- "wikt.nb.fitte": [
-  "Fitte"
- ],
- "wikt.nl.mietje": [
-  "Mietje"
- ],
- "wikt.pl.babski": [
-  "Babski"
- ],
- "wikt.pl.litwak": [
-  "Litwak"
- ],
- "wikt.pl.murzyński": [
-  "Murzynski"
- ],
- "wikt.pl.żółtek": [
-  "Zoltek"
- ],
- "wikt.pox.sai̯ko": [
-  "Saiko"
- ],
- "wikt.pt.curra": [
-  "Curra"
- ],
- "wikt.pt.dapena": [
-  "Dapena"
- ],
- "wikt.pt.viado": [
-  "Viado"
- ],
- "wikt.ro.cordi": [
-  "Cordi"
- ],
- "wikt.ro.muie": [
-  "Muie",
-  "Muié"
- ],
- "wikt.sq.çalaman": [
-  "Calaman"
- ],
- "wikt.sv.knull": [
-  "Knull"
- ],
- "wikt.sv.rövig": [
-  "Rovig"
- ],
- "wikt.tr.şıllık": [
-  "Sillik"
- ],
- "wikt.vec.cojon": [
-  "Cojon"
- ],
- "wikt.vi.hộtle": [
-  "Hotle"
- ],
- "wikt.vi.lẳnglơ": [
-  "Langlo"
- ],
- "wikt.vi.thímẹ": [
-  "Thime"
  ]
 }

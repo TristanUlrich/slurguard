@@ -164,6 +164,14 @@ group('chosen-languages', 'a project can load only some languages', {'preset': '
        [('bougnoule', 'refuse'), ('heil hitler', 'refuse'), ('wetback', 'allow')])
 group('exact-spelling', 'a word ambiguous elsewhere, written exactly with its accents, is caught', {'preset': 'standard'},
        [('pédé', 'review'), ('PÉDÉ', 'review'), ('pede', 'allow'), ('pedał', 'review'), ('pedal', 'allow'), ('Niger', 'allow')])
+group('exact-spelling-disguised', 'written exactly means the accents are there: a disguise on top does not undo it',
+      {'preset': 'standard'},
+      [('ｐéｄé', 'review'), ('p.é.d.é', 'review'), ('p é d é', 'review'), ('pe\u0301de\u0301', 'review'),
+       ('\u0440édé', 'review'), ('ｐｅｄａł', 'review'), ('ｐｅｄｅ', 'allow'), ('p.e.d.e', 'allow')])
+group('inflected-forms', 'the plural and cases of a slur, from its own Wiktionary table; a form of an ambiguous word stays ambiguous',
+      {'preset': 'standard'},
+      [('Schwuchtel', 'refuse'), ('Schwuchteln', 'refuse'), ('pedałów', 'review'), ('ｐｅｄａłów', 'review'),
+       ('pedalow', 'allow'), ('Pikes', 'allow'), ('Tunten', 'allow')])
 group('polysemous', 'a mostly ordinary word in its language is never active by default', {'preset': 'strict', 'locale': 'en'},
        [('apple', 'allow'), ('banana', 'allow'), ('artistic', 'allow'), ('bagel', 'allow'), ('nigger', 'refuse')])
 group('polysemous-requested', 'on explicit request, they are held', {'preset': 'strict', 'locale': 'en', 'polysemous': True},
@@ -178,6 +186,43 @@ group('personal-data-kids', 'no email, link or phone number in a child\'s userna
         ('xX_Dark_Xx', 'allow')])
 group('personal-data-standard', 'in standard, nothing is blocked for this', {'preset': 'standard'},
        [('bob@gmail.com', 'allow')])
+
+# 9b. The disguises added in December 2026 (attack bench, bench/attacks.py), on neutral banned words
+# so that the expectations can be read: each rule, and the real names it must leave alone.
+NEUTRAL = [['add', {'term': 'pineapple', 'category': 'racism', 'severity': 4}],
+           ['add', {'term': 'turtle', 'category': 'racism', 'severity': 4}],
+           ['add', {'term': 'dog', 'category': 'racism', 'severity': 4}]]
+group('display-attacks', 'text stored one way and displayed another: read as it is displayed', {'preset': 'standard'}, [
+    ('\u202eelppaenip\u202c', 'refuse'),          # right-to-left override: displayed "pineapple"
+    ('\u202eeltrut', 'refuse'),                     # override never closed
+    ('pine\U0001f525apple', 'refuse'),              # an emoji between the letters
+    ('\u24ab\u24a4\u24a9\u24a0\u249c\u24ab\u24ab\u24a7\u24a0', 'refuse'),   # letters in parentheses
+    ('\u280f\u280a\u281d\u2811\u2801\u280f\u280f\u2807\u2811', 'refuse'),   # braille
+    ('p\u0365neapple', 'refuse'),                   # a vowel drawn as a small letter above
+    ('cool\U0001f525guy', 'allow'),                 # an emoji in an ordinary name stays ordinary
+], ops=NEUTRAL)
+group('symbol-letters', 'symbols for letters, one or several per letter, at the end of a word too', {'preset': 'standard'}, [
+    ('turtl\u20ac', 'refuse'),                      # euro sign for the last e
+    ('p!n\u20ac@pp|\u20ac', 'refuse'),
+    ('d()g', 'refuse'),                              # () for o
+    ('|*i|\\|e/\\pple', 'refuse'),                # |\| for n, /\ for a
+    ('ddoogg', 'refuse'),                            # every letter doubled
+    ('p*n**ppl*', 'refuse'),                         # every vowel masked
+], ops=NEUTRAL)
+group('whole-word-readings', 'readings tried only on a whole word, for a whole entry', {'preset': 'standard'}, [
+    ('\u0440\u0456\u043f\u0435\u0430\u0440\u0440\u04cf\u0435', 'refuse'),   # every letter a Cyrillic lookalike, \u043f for n
+    ('\u043f\u0438\u043d\u0435\u0430\u043f\u043f\u043b\u0435', 'refuse'),   # transliterated into Cyrillic
+    ('\u0432\u0449\u043f', 'refuse'),             # "dog" typed on a Russian keyboard
+    ('elppaenip', 'review'),                         # backwards, long: held for a person
+    ('god', 'allow'),                                # backwards, short: never (too many real words)
+    ('iamdog', 'review'),                            # glued behind "iam", short entry: held
+    ('d og', 'review'),                              # split by a space, short entry: held
+    ('pnppl', 'review'),                             # vowels removed (hate entries only)
+], ops=[['add', {'term': 'pineapple', 'category': 'racism', 'severity': 4}],
+        ['add', {'term': 'dog', 'category': 'racism', 'severity': 4}]])
+group('whole-word-readings-names', 'real surnames that spell an entry backwards are held at most, never refused',
+      {'preset': 'standard'}, [('Haggin', 'allow'), ('Gaff', 'allow'), ('Huggin', 'allow'), ('Peter', 'allow'),
+                               ('Schwartz', 'allow'), ('Dickinson', 'allow'), ('Penistone', 'allow')])
 
 # 10. Management queries: find, list, export, censor.
 groups.append({'name': 'queries', 'why': 'view, find, export, censor', 'options': {'preset': 'standard'},

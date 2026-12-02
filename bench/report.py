@@ -159,6 +159,36 @@ for d in types:
     w('| %s | %s |' % (d, ' | '.join(cells)))
 w('')
 
+# ---------------------------------------------------------------- the attack bench
+# bench/attacks.py applies some sixty disguises (research papers, Unicode reports, the tricks
+# people share to get names past game filters) to the same slurs; node bench/attacks.mjs --rivals
+# measures every filter on them. Optional: the section appears when results/attacks.json exists.
+AP = os.path.join(R, 'attacks.json')
+if os.path.exists(AP):
+    A = json.load(open(AP, encoding='utf-8'))
+    names = list(A)
+    w('## The attack bench: sixty ways of disguising a slur\n')
+    w('Each technique applied to the same slurs; for each filter, only the slurs it catches written plainly '
+      'count, so this measures the disguises, not the vocabulary. Widest setting of each filter. '
+      'Built by `bench/attacks.py`, measured by `node bench/attacks.mjs --rivals`.\n')
+    w('| filter | slurs caught written plainly | disguised versions still caught | techniques fully defeated |')
+    w('|---|---|---|---|')
+    for f in names:
+        per = A[f]['per']
+        ok = sum(a for a, b in per.values())
+        n = sum(b for a, b in per.values())
+        full = sum(1 for a, b in per.values() if b and a == b)
+        w('| %s | %d of %d | %s | %d of %d |' % (f, A[f]['plain'], A[f]['seeds'], pct(ok, n), full, len(per)))
+    w('')
+    techniques = list(A[names[0]]['per'])
+    w('| technique | ' + ' | '.join(names) + ' |')
+    w('|---|' + '---|' * len(names))
+    for tq in techniques:
+        w('| %s | %s |' % (tq, ' | '.join(pct(*A[f]['per'][tq]) if tq in A[f]['per'] else '' for f in names)))
+    w('')
+    summary['attacks'] = {f: {'plain': A[f]['plain'], 'caught': sum(a for a, b in A[f]['per'].values()),
+                              'of': sum(b for a, b in A[f]['per'].values())} for f in names}
+
 # ---------------------------------------------------------------- JS / Python agreement
 a = filters.get('SIXFINGERS (legacy)')
 b = filters.get('SIXFINGERS (legacy, Python)')

@@ -17,7 +17,7 @@ language, a surname, a place, the first letters of thousands of first names. Thi
 |---|---|
 | `data/sources/sixfingers.json` | the hand-written core and the lookalike table (UTS #39) |
 | `data/sources/dsojevic.json` | the English list, curated form by form (`tools/import_dsojevic.py`, decisions in `docs/import-dsojevic.md`) |
-| `data/sources/wiktionary.json` | the bulk vocabulary, 33,935 entries in 325 languages (`tools/build_wiktionary.py`) |
+| `data/sources/wiktionary.json` | the bulk vocabulary, 50,767 entries in 325 languages: 35,196 words and 15,571 of their inflected forms and spellings (`tools/build_wiktionary.py`) |
 | `data/sources/reserved-usernames.json` | the extended reserved names |
 | `data/exceptions.json` | human decisions: real words accepted as exceptions, words refused as exceptions, each with its reason |
 | `data/collisions-names.json` | bulk entries found identical to a real name (made ambiguous) |
@@ -31,7 +31,14 @@ person, the real words that contain it, and its source.
 
 `tools/build_wiktionary.py` reads Wiktionary's 11 million records (Kaikki.org extraction) twice:
 first every sense labelled a slur, offensive, derogatory or vulgar; then every ordinary word of
-every language, to find collisions. `tools/find_false_positives.py` then checks every entry
+every language, to find collisions. A gloss that is itself an English slur ("faggot, poof") names
+the target as surely as a description does. For the hate categories, the first pass also takes
+each word's inflected forms from its own noun or adjective table (plural and cases: "Huren" from
+"Hure"), its simplified Chinese spelling, and in Arabic the word with the glued article; a word
+written by hand gets its forms too, unless it is ambiguous by hand. A form is
+sought as a whole word only, gets its own collision check (Dutch "potten" is also "to pot"), and
+carries its lemma's doubts: the form of an ambiguous word is ambiguous too. Words of two
+ideographs or syllables (Chinese, Japanese, Korean) are kept; elsewhere a word needs three letters. `tools/find_false_positives.py` then checks every entry
 against 670,742 real names, places and dictionary words that the benchmark never uses.
 
 ## What not to do with it

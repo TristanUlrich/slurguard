@@ -2,11 +2,14 @@
 (Kaikki.org extraction, wiktextract), in two passes:
 
   1. harvest: every sense tagged as offensive (ethnic slur, offensive, derogatory, vulgar...)
-     or filed under a slur or vulgarity category, with its language;
+     or filed under a slur or vulgarity category, with its language; plus each one's inflected
+     forms (from its own noun or adjective table: "Huren" from "Hure"), its simplified Chinese
+     spelling (soft redirects), and, in Arabic, the word with the glued article (al-);
   2. check against ALL the ordinary vocabulary of all languages:
      - an identical ordinary word (other sense, other language) makes the entry ambiguous
        (held for review, never refused in the standard preset) and records the language
-       where it is ordinary;
+       where it is ordinary; an inflected form is also ambiguous when it is a form of another
+       word ("tunten", a Tunte or "they tune");
      - ordinary words that CONTAIN the entry become its exceptions; if there are too many,
        the entry is only searched as a whole word.
 
@@ -25,7 +28,7 @@ from collections import Counter, defaultdict
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.join(HERE, '..')
-SRC = os.path.join(ROOT, 'bench', 'data', 'raw', 'kaikki', 'raw-wiktextract-data.jsonl.gz')
+SRC = os.environ.get('KAIKKI') or os.path.join(ROOT, 'bench', 'data', 'raw', 'kaikki', 'raw-wiktextract-data.jsonl.gz')
 sys.path.insert(0, os.path.join(ROOT, 'python'))
 from slurguard import _bare_term, _BASE
 
@@ -35,20 +38,25 @@ CATS_INJ = re.compile(r' (ethnic slurs|religious slurs|anti-LGBTQ slurs|offensiv
                       r'vulgarities|swear words|ableist slurs|misogynistic slurs)$')
 DEAD = re.compile(r'^(Old|Middle|Proto-|Ancient|Classical|Late |Early |Medieval|Ecclesiastical|Vulgar Latin)|'
                     r'^(Latin|Sanskrit|Pali|Gothic|Old Norse|Translingual)$')
+# A gloss is often just the English slur it translates ("faggot, poof", "a transexual person"):
+# the English slur names the target as surely as a description does.
 TARGETS = [
-    ('antisemitism', r'\bjews?\b|jewish|judaism|zionist'),
+    ('antisemitism', r'\bjews?\b|jewish|judaism|zionist|\bkikes?\b|\byids?\b'),
     ('religious', r'\bmuslim|islam|christian|catholic|protestant|hindu|sikh|buddhist|mormon'),
-    ('transphobia', r'transgender|transsexual|trans (?:woman|man|person)|transvestite|intersex|hermaphrodit'),
-    ('homophobia', r'homosexual|\bgay\b|lesbian|bisexual|effeminate|sodomite|same-sex'),
+    ('transphobia', r'transgender|transs?exual|trans (?:woman|man|person)|transvestite|cross-?dress|intersex|'
+                    r'hermaphrodit|\btrann(?:y|ies)\b|\bshemales?\b'),
+    ('homophobia', r'homosexual|\bgay\b|lesbian|bisexual|effeminate|sodomite|same-sex|\bfaggots?\b|\bfags?\b|'
+                   r'\bpoofs?\b|\bpoofters?\b|\bqueers?\b|\bdykes?\b'),
     ('ableism', r'disabl|intellectual disab|mentally (?:ill|disab|retard)|\bretard|cripple|down syndrome|'
-                r'mental(?:ly)? handicap|\bdeaf\b|autis'),
+                r'mental(?:ly)? handicap|\bdeaf\b|autis|\bspastics?\b|\bmongoloids?\b'),
     ('misogyny', r'\b(?:a )?(?:wom[ae]n|female|girl)s?\b.*(?:promiscu|contempt|derog)|prostitute|promiscuous woman|slut|whore'),
     ('racism', r'\bblack (?:person|people|man|woman|men|women)|african|\bnegro|person of colou?r|asian|chinese|japanese|'
                r'korean|vietnam|mexican|hispanic|latin[oa]|\barab|\bindians?\b|pakistan|native american|aborigin|'
                r'indigenous|\broma\b|romani|gypsy|gypsies|irish|italian|\bpol(?:e|ish)\b|german|white (?:person|people)|'
                r'caucasian|\bslav|\bturk|foreigner|immigrant|\bethnic|\brace\b|mixed-race|mulatto|filipin|thai\b|'
                r'malay|persian|kurd|albanian|serb|croat|ukrain|russian|armenian|greek|portugues|brazil|somali|'
-               r'nigeria|ethiopia|caribbean|jamaica|haiti|inuit|eskimo|descent|nationality|of \w+ origin'),
+               r'nigeria|ethiopia|caribbean|jamaica|haiti|inuit|eskimo|descent|nationality|of \w+ origin|'
+               r'\bniggers?\b|\bwetbacks?\b|\bragheads?\b|\btowelheads?\b|\bgooks?\b|\bspics?\b|\bwogs?\b'),
 ]
 SEXUAL = re.compile(r'penis|vagina|vulva|genital|sexual|intercourse|masturbat|breast|\banus|testic|semen|'
                     r'orgasm|erection|fellatio|cunnilingus|pubic|copulat|fornicat|\bsex\b|buttocks', re.I)
@@ -61,14 +69,15 @@ MARKERS = ('offensive', 'derogatory', 'pejorative', 'vulgar', 'slur', 'ethnic', 
 
 def open_entries(only_marked=False):
     """The entries one by one. In the first pass, a line without any slur tag is not even
-    decoded (only one percent carry one): that is what makes the read fast."""
+    decoded (only one percent carry one): that is what makes the read fast. Soft redirects
+    (a simplified Chinese spelling pointing to its traditional page) are kept too."""
     n = 0
     with gzip.open(SRC, 'rt', encoding='utf-8') as f:
         for line in f:
             n += 1
             if n % 200000 == 0:
                 print('  ', 'pass 1' if only_marked else 'pass 2', n, 'lines', flush=True)
-            if only_marked and not any(m in line for m in MARKERS):
+            if only_marked and not any(m in line for m in MARKERS) and '"soft-redirect"' not in line:
                 continue
             try:
                 yield json.loads(line)
@@ -101,20 +110,90 @@ def compact(w):
     return unicodedata.normalize('NFC', w).lower().replace(' ', '').replace('-', '')
 
 
+# Inflected forms (plural, cases) are harvested from the lemma's own table: "Huren" from "Hure",
+# "kurew" from "kurwa". Only noun and adjective tables, only forms that are plain inflections.
+FORM_POS = {'noun', 'adj'}
+FORM_SKIP = {'romanization', 'transliteration', 'table-tags', 'inflection-template', 'class', 'canonical',
+             'diminutive', 'augmentative', 'endearing', 'alternative', 'obsolete', 'archaic', 'dated', 'rare',
+             'misspelling', 'abbreviation', 'comparative', 'superlative', 'error-unrecognized-form', 'dialectal',
+             'nonstandard', 'colloquial', 'romanized', 'sound-change', 'variant', 'Hepburn', 'kana', 'hiragana',
+             'katakana', 'pinyin', 'Jyutping', 'Pe̍h-ōe-jī', 'Wade-Giles', 'Zhuyin'}
+# Scripts where one character is a syllable or a whole word: two of them already make a word (人妖)
+DENSE = re.compile(r'^(CJK |HIRAGANA|KATAKANA|HANGUL)')
+ARTICLE = 'ال'      # the Arabic definite article, written glued to the word
+
+
+# a form is taken only when the table says it is the same word in another number or case
+# ("Hurer", the masculine counterpart, is another word; Finnish possessive forms are left out)
+INFLECTION = {'plural', 'singular', 'dual', 'nominative', 'genitive', 'dative', 'accusative', 'instrumental',
+              'locative', 'vocative', 'ablative', 'partitive', 'oblique', 'definite', 'indefinite', 'construct',
+              'inessive', 'elative', 'illative', 'adessive', 'allative', 'essive', 'translative', 'comitative',
+              'abessive', 'instructive', 'prepositional', 'objective', 'possessive-case'}
+PERSONAL = {'possessive', 'first-person', 'second-person', 'third-person', 'singular-possessive', 'plural-possessive'}
+
+
+def unmarked(w):
+    """A form as people write it: without the vowel signs of Arabic and Hebrew tables, or the
+    stress marks of Russian and Ukrainian ones (кур́ва is written курва)."""
+    out = []
+    for ch in unicodedata.normalize('NFD', w):
+        if unicodedata.category(ch) == 'Mn':
+            name = unicodedata.name(ch, '')
+            if 'ARABIC' in name or 'HEBREW' in name or \
+                    (ch in '\u0300\u0301' and out and unicodedata.name(out[-1], '').startswith('CYRILLIC')):
+                continue
+        out.append(ch)
+    return unicodedata.normalize('NFC', ''.join(out))
+
+
+def plain_form(f, lemma):
+    """An inflected form worth searching: one word, mostly letters, not a transliteration or a variant."""
+    w = unmarked((f.get('form') or '').strip())
+    tags = set(f.get('tags') or [])
+    if not w or w == lemma or tags & FORM_SKIP or tags & PERSONAL or not tags & INFLECTION or \
+            f.get('source') == 'conjugation' or ' ' in w or len(w) > 40:
+        return None
+    if w.startswith('-') or w.endswith('-') or any(ch in w for ch in '()[]/,;:*?!'):
+        return None
+    if not all(unicodedata.category(ch)[0] in 'LM' or ch in "-'" for ch in w):
+        return None
+    return w
+
+
+def min_letters(word):
+    if any(unicodedata.category(ch) == 'Cn' for ch in word):
+        return 10 ** 6      # a character this Unicode version does not know: the engines would not read it alike
+    letters = [ch for ch in word if unicodedata.category(ch).startswith('L')]
+    if letters and all(DENSE.match(unicodedata.name(ch, '')) for ch in letters):
+        return 2
+    return 3
+
+
+def is_arabic(word):
+    letters = [ch for ch in word if unicodedata.category(ch).startswith('L')]
+    return bool(letters) and all(unicodedata.name(ch, '').startswith('ARABIC') for ch in letters)
+
+
 def main():
     # -------------------------------------------------------------- pass 1: harvest
     import pickle
-    cache1 = os.path.join(os.path.dirname(SRC), 'pass1.pickle')
+    cache1 = os.path.join(os.path.dirname(SRC), 'pass1-v2.pickle')
     cand = {}                      # (word, code) -> info
+    redirects = defaultdict(set)   # (target, code) -> words that redirect to it (simplified Chinese)
     n = 0
     sources_p1 = [] if os.path.exists(cache1) else open_entries(only_marked=True)
     if os.path.exists(cache1):
-        cand = pickle.load(open(cache1, 'rb'))
+        cand, redirects = pickle.load(open(cache1, 'rb'))
         print('pass 1 restored from cache:', len(cand), 'candidates', flush=True)
     for d in sources_p1:
         n += 1
         lang, code, word = d.get('lang', ''), d.get('lang_code', ''), d.get('word', '')
         if not word or not code or DEAD.search(lang):
+            continue
+        if d.get('pos') == 'soft-redirect':
+            for target in d.get('redirects') or []:
+                if target != word:
+                    redirects[(target, code)].add(word)
             continue
         n_slur, n_ordinary, glosses, tags, kinds = 0, 0, [], set(), set()
         for s in d.get('senses') or []:
@@ -128,29 +207,33 @@ def main():
                 n_ordinary += 1
         if not n_slur:
             continue
-        c = cand.setdefault((word, code), {'lang': lang, 'n_slur': 0, 'n_ordinary': 0, 'glosses': [], 'tags': set(), 'kinds': set()})
+        c = cand.setdefault((word, code), {'lang': lang, 'n_slur': 0, 'n_ordinary': 0, 'glosses': [], 'tags': set(),
+                                           'kinds': set(), 'forms': set()})
         c['n_slur'] += n_slur
         c['n_ordinary'] += n_ordinary
         c['glosses'] += glosses
         c['tags'] |= tags
         c['kinds'] |= kinds
+        if d.get('pos') in FORM_POS:
+            for f in d.get('forms') or []:
+                w = plain_form(f, word)
+                if w:
+                    c['forms'].add(w)
         if n % 1000000 == 0:
             print('pass 1:', n, 'entries,', len(cand), 'candidates', flush=True)
     print('pass 1 done:', n, 'entries,', len(cand), 'candidates', flush=True)
     if not os.path.exists(cache1):
-        pickle.dump(cand, open(cache1, 'wb'))
+        pickle.dump((cand, dict(redirects)), open(cache1, 'wb'))
 
     # entries already written by hand (SIXFINGERS, dsojevic, codes): they keep priority
     existing = (sys.path.insert(0, os.path.join(ROOT, 'tools')) or __import__('built_data').load_all())
     already = {compact(e['term']) for e in existing['entries'] if not str(e['id']).startswith('wikt.')}
+    # ...but a hand-written slur still gets its inflected forms ("Kanaken" from "Kanake"), unless it
+    # is ambiguous by hand (coon, negro): its forms would carry doubts the hand-written list settles alone
+    doubtful = {compact(e['term']) for e in existing['entries']
+                if not str(e['id']).startswith('wikt.') and (e.get('ambiguous') or e.get('ordinary_in'))}
 
-    entries = {}
-    for (word, code), c in cand.items():
-        if len(word.split()) > 4 or compact(word) in already:
-            continue
-        letters = sum(1 for ch in word if unicodedata.category(ch).startswith('L'))
-        if letters < 3:
-            continue
+    def classify(c):
         g = ' '.join(c['glosses']).lower()
         cat = None
         for name, pattern in TARGETS:
@@ -182,6 +265,9 @@ def main():
             sev = 2
         else:
             sev = 1          # merely pejorative: never filtered by a preset, available on request
+        return cat, sev, hate
+
+    def make(word, code, c, cat, sev, hate):
         bare = _bare_term(word, _BASE)
         e = {'id': 'wikt.%s.%s' % (code, compact(word)), 'term': word, 'lang': code, 'category': cat,
              'severity': sev, 'source': 'Wiktionary (%s)' % c['lang']}
@@ -199,9 +285,54 @@ def main():
             e['polysemous'] = True
             e['collides_with'] = 'also has an ordinary sense in %s' % c['lang']
         e['_bare'] = key(word)
-        if e['id'] not in entries or entries[e['id']]['severity'] < sev:
-            entries[e['id']] = e
+        return e
+
+    entries = {}
+    derived = []     # (variant, code, lemma entry): inflected forms, simplified spellings, the Arabic article
+    for (word, code), c in cand.items():
+        if len(word.split()) > 4 or compact(word) in doubtful:
+            continue
+        if sum(1 for ch in word if unicodedata.category(ch).startswith('L')) < min_letters(word):
+            continue
+        cat, sev, hate = classify(c)
+        e = make(word, code, c, cat, sev, hate)
+        if compact(word) not in already:            # written by hand: only its forms are added
+            prev = entries.get(e['id'])
+            # two spellings, one id ("homo" and the suffix "-homo"): the plain word wins, then the more serious
+            affix = lambda x: x['term'].startswith('-') or x['term'].endswith('-')
+            if prev is None or (affix(prev), -prev['severity']) > (affix(e), -sev):
+                entries[e['id']] = e
+        if not hate:
+            continue         # forms extend the hate vocabulary only: swears and insults are optional, and
+                             # their forms collide with names more ("Sudais", a form of a Lithuanian swear)
+        variants = set(c.get('forms', ())) | redirects.get((word, code), set())
+        if is_arabic(word) and 'Arabic' in c['lang']:
+            variants |= {ARTICLE + v for v in variants | {unmarked(word)} if is_arabic(v) and not v.startswith(ARTICLE)}
+        seen = {e['_bare']}
+        for v in sorted(variants):
+            k = key(v)
+            if k and k not in seen:          # one entry per written form: case endings, vowel signs, accents fold
+                seen.add(k)
+                derived.append((v, code, c, cat, sev, hate, e['id']))
     print(len(entries), 'entries after sorting', flush=True)
+    # A variant inherits its lemma's category, severity and ordinary senses, never replaces a word
+    # Wiktionary describes on its own page, and gets its own collision check below (pass 2).
+    n_derived = 0
+    for v, code, c, cat, sev, hate, lemma in derived:
+        if len(v.split()) > 4 or compact(v) in already or \
+                sum(1 for ch in v if unicodedata.category(ch).startswith('L')) < min_letters(v):
+            continue
+        e = make(v, code, c, cat, sev, hate)
+        if e['match'] == 'anywhere':
+            e['match'] = 'word'         # only a lemma is sought inside words: "Mamadous" must not hit a first name
+        if e['id'] in entries and entries[e['id']].get('form_of') is None:
+            continue
+        if e['id'] in entries and entries[e['id']]['severity'] >= sev:
+            continue
+        e['form_of'] = lemma
+        entries[e['id']] = e
+        n_derived += 1
+    print(n_derived, 'inflected forms and variants added,', len(entries), 'entries', flush=True)
 
     # -------------------------------------------------------------- pass 2: the ordinary vocabulary
     by_bare = defaultdict(list)
@@ -215,31 +346,67 @@ def main():
             trie[b[:3]].append(e)
     exceptions = defaultdict(set)
     ordinary_elsewhere = defaultdict(set)
+    # the vocabulary of every language, read once (about 45 minutes) and kept as a plain list:
+    # language, word, and what it is ("" an ordinary word, "name" a proper name, "of:<lemma>" an
+    # inflection or variant of another word)
+    cache2 = os.path.join(os.path.dirname(SRC), 'pass2-vocabulary.tsv.gz')
+    if not os.path.exists(cache2):
+        with gzip.open(cache2 + '.tmp', 'wt', encoding='utf-8') as out:
+            for d in open_entries():
+                code, word, lang = d.get('lang_code', ''), d.get('word', ''), d.get('lang', '')
+                if not word or DEAD.search(lang) or '\t' in word or '\n' in word:
+                    continue
+                kinds = set()
+                if d.get('pos') == 'soft-redirect':
+                    kinds |= {'of:' + x for x in d.get('redirects') or [] if '\t' not in x and '\n' not in x}
+                for s in [] if d.get('pos') == 'soft-redirect' else d.get('senses') or []:
+                    if is_reference(s):
+                        for x in (s.get('form_of') or []) + (s.get('alt_of') or []):
+                            if x.get('word') and '\t' not in x['word'] and '\n' not in x['word']:
+                                kinds.add('of:' + x['word'])
+                    elif not offensive_sense(s)[0]:
+                        kinds.add('name' if d.get('pos') == 'name' else '')
+                for k in kinds:
+                    out.write('%s\t%s\t%s\n' % (code, word, k))
+        os.replace(cache2 + '.tmp', cache2)
+    # a soft redirect (a simplified Chinese spelling) counts as an ordinary word, as it always did,
+    # except for the variant made from it
+    soft = {(code, w, target) for (target, code), ws in redirects.items() for w in ws}
     n = 0
-    for d in open_entries():
-        n += 1
-        code, word, lang = d.get('lang_code', ''), d.get('word', ''), d.get('lang', '')
-        if not word or DEAD.search(lang):
-            continue
-        ordinary = any(not offensive_sense(s)[0] and not is_reference(s) for s in d.get('senses') or [])
-        if not ordinary:
-            continue
-        b = key(word)
-        if not b:
-            continue
-        for e in by_bare.get(b, ()):
-            if e['lang'] != code:
-                ordinary_elsewhere[e['id']].add(code)
-            elif word != e['term'] or d.get('pos') == 'name':
-                # same language: another spelling (RuSSian / Russian) or a proper name (Teague)
-                ordinary_elsewhere[e['id']].add(code + ':' + ('proper name' if d.get('pos') == 'name' else word))
-        for k in range(len(b) - 2 if not b.startswith('~') else 0):
-            for e in trie.get(b[k:k + 3], ()):
-                eb = e['_bare']
-                if b != eb and b.startswith(eb, k) and len(exceptions[e['id']]) <= MAX_EXCEPTIONS:
-                    exceptions[e['id']].add(b)
-        if n % 1000000 == 0:
-            print('pass 2:', n, flush=True)
+    with gzip.open(cache2, 'rt', encoding='utf-8') as f:
+        for line in f:
+            n += 1
+            code, word, kind = line.rstrip('\n').split('\t')
+            if n % 1000000 == 0:
+                print('pass 2:', n, flush=True)
+            b = key(word)
+            if not b:
+                continue
+            redirect_to = None
+            if kind.startswith('of:') and (code, word, kind[3:]) in soft:
+                redirect_to, kind = 'wikt.%s.%s' % (code, compact(kind[3:])), ''
+            if kind.startswith('of:'):
+                # an inflection of ANOTHER word, spelled like one of our inflected forms: "tunten" is
+                # also a form of "tunen" (to tune), "zorras" of "zorro" (fox)
+                for e in by_bare.get(b, ()):
+                    if e.get('form_of') and e['lang'] == code and e['form_of'] != 'wikt.%s.%s' % (code, compact(kind[3:])):
+                        ordinary_elsewhere[e['id']].add(code + ':' + kind)
+                continue
+            is_name = kind == 'name'
+            for e in by_bare.get(b, ()):
+                if redirect_to and e.get('form_of') == redirect_to and e['lang'] == code:
+                    continue                    # the simplified spelling made from this very redirect
+                if e['lang'] != code:
+                    ordinary_elsewhere[e['id']].add(code)
+                elif word != e['term'] or is_name or e.get('form_of'):
+                    # same language: another spelling (RuSSian / Russian), a proper name (Teague), or, for an
+                    # inflected form, another word spelled the same (Dutch "potten", to pot)
+                    ordinary_elsewhere[e['id']].add(code + ':' + ('proper name' if is_name else word))
+            for k in range(len(b) - 2 if not b.startswith('~') else 0):
+                for e in trie.get(b[k:k + 3], ()):
+                    eb = e['_bare']
+                    if b != eb and b.startswith(eb, k) and len(exceptions[e['id']]) <= MAX_EXCEPTIONS:
+                        exceptions[e['id']].add(b)
 
     output, stats = [], Counter()
     for e in entries.values():

@@ -175,10 +175,28 @@ for name in ('dsojevic.json', 'wiktionary.json'):
                 e['polysemous'] = True
             # ...unless its offensive sense is the FIRST sense Wiktionary gives (tools/primary_senses.py):
             # then it is a slur first, and it stays contextual instead of switched off.
-            if e.get('polysemous') and e['id'] in PRIMARY:
+            # (an inflected form or variant follows its lemma: "Huren" like "Hure")
+            if e.get('polysemous') and (e['id'] in PRIMARY or e.get('form_of') in PRIMARY):
                 del e['polysemous']
                 e['requires_locale'] = True
         entries.append(e)
+
+# Opaque identifiers: an id must never spell the word, because check() returns ids, never terms
+# (the promise that a verdict can be logged or shown without repeating the slur). Decisions in
+# data/exceptions.json use the source ids; data/collisions-names.json may use either (the finder
+# reads built data). Ids are made opaque once every decision has been applied, further down.
+import hashlib
+
+
+def opaque(e):
+    # imported lists and codes name their ids after a word (sometimes another form of it): all opaque
+    term = unicodedata.normalize('NFC', e['term']).lower().replace(' ', '').replace('-', '')
+    ident = e['id'].lower().replace(' ', '').replace('-', '')
+    if e['id'].split('.')[0] in ('dsojevic', 'wikt', 'ext', 'misogyny', 'transphobia') or (len(term) >= 3 and term in ident):
+        prefix = e['id'].split('.')[0]
+        return '%s.%s.%s' % (prefix, e.get('lang') or 'mul', hashlib.sha1(e['id'].encode('utf-8')).hexdigest()[:10])
+    return e['id']
+
 
 # A bulk entry identical to a real name (first name, surname, place) found by the
 # false-positive finder becomes ambiguous: never refused by default.
@@ -186,10 +204,22 @@ path = os.path.join(ROOT, 'data', 'collisions-names.json')
 if os.path.exists(path):
     names = json.load(open(path, encoding='utf-8'))
     for e in entries:
-        if str(e['id']).startswith('wikt.') and e['id'] in names:
+        # the finder reads built data, whose ids are opaque: a decision may name either id
+        found = names.get(e['id']) or names.get(opaque(e))
+        if str(e['id']).startswith('wikt.') and found:
             e['ambiguous'] = 'high'
             e['requires_locale'] = True
-            e['collides_with'] = (e.get('collides_with', '') + '; real name: ' + ', '.join(names[e['id']][:4])).strip('; ')
+            e['collides_with'] = (e.get('collides_with', '') + '; real name: ' + ', '.join(found[:4])).strip('; ')
+
+# An inflected form or variant carries its lemma's doubts: when "Pike" or "Fritz" is a real name or an
+# ordinary word somewhere, "Pikes" and "Fritzen" are contextual too, whatever their own spelling.
+by_id = {e['id']: e for e in entries}
+for e in entries:
+    lemma = by_id.get(e.pop('form_of', None))      # the lemma's id spells the lemma: never shipped
+    if lemma is not None and lemma.get('requires_locale') and not e.get('requires_locale'):
+        e['ambiguous'] = 'high'
+        e['requires_locale'] = True
+        e['collides_with'] = (e.get('collides_with', '') + '; a form of a word that is ambiguous').strip('; ')
 
 # An ambiguous slur becomes active when written exactly, accents included (pédé, pedał)...
 # unless the same exact spelling is a non-hate word in another language
@@ -212,22 +242,6 @@ for e in entries:
     if exc:
         e['exceptions'] = list(dict.fromkeys(exc))
 
-# Opaque identifiers: an id must never spell the word, because check() returns ids, never terms
-# (the promise that a verdict can be logged or shown without repeating the slur). Decisions in
-# data/exceptions.json and data/collisions-names.json use the source ids and were applied above.
-import hashlib
-
-
-def opaque(e):
-    # imported lists and codes name their ids after a word (sometimes another form of it): all opaque
-    term = unicodedata.normalize('NFC', e['term']).lower().replace(' ', '').replace('-', '')
-    ident = e['id'].lower().replace(' ', '').replace('-', '')
-    if e['id'].split('.')[0] in ('dsojevic', 'wikt', 'ext', 'misogyny', 'transphobia') or (len(term) >= 3 and term in ident):
-        prefix = e['id'].split('.')[0]
-        return '%s.%s.%s' % (prefix, e.get('lang') or 'mul', hashlib.sha1(e['id'].encode('utf-8')).hexdigest()[:10])
-    return e['id']
-
-
 for e in entries:
     e['id'] = opaque(e)
 
@@ -237,7 +251,7 @@ assert all(n == 1 for n in ids.values()), 'duplicate ids: %s' % [k for k, n in i
 # ---------------------------------------------------------------- lookalikes
 lookalikes = dict(sixfingers['confusables'])
 added = {}
-UPSIDE_DOWN = dict(zip('ɐǝɔɟƃɥᴉʞɯɹʇʌʍʎ', 'aecfghikmrtvwy'))
+UPSIDE_DOWN = dict(zip('ɐǝɔɟƃɥᴉʞɯɹʇʌʍʎɾ', 'aecfghikmrtvwyj'))
 SMALL_CAPS = dict(zip('ᴀʙᴄᴅᴇꜰɢʜɪᴊᴋʟᴍɴᴏᴘǫʀꜱᴛᴜᴠᴡʏᴢ', 'abcdefghijklmnopqrstuvwyz'))
 for table in (UPSIDE_DOWN, SMALL_CAPS):
     for k, v in table.items():
@@ -246,7 +260,31 @@ for table in (UPSIDE_DOWN, SMALL_CAPS):
 for base in (0x1F150, 0x1F170, 0x1F1E6):   # negative circled, negative squared, regional indicators
     for i in range(26):
         added[chr(base + i)] = chr(97 + i)
+for i, c in enumerate('⠁⠃⠉⠙⠑⠋⠛⠓⠊⠚⠅⠇⠍⠝⠕⠏⠟⠗⠎⠞⠥⠧⠺⠭⠽⠵'):   # braille letters a to z
+    added[c] = 'abcdefghijklmnopqrstuvwxyz'[i]
 lookalikes.update(added)
+
+# Readings tried only on a whole word written in one other alphabet, and only to find a whole
+# entry (never a piece of one): rough lookalikes (п for n), phonetic transliteration, and the
+# Russian keyboard layout typed by mistake or on purpose. Real Russian words read this way give
+# Latin gibberish, so they cost nothing; the measured real names say so.
+WHOLE_SCRIPT = {
+    'rough': {'п': 'n', 'т': 't', 'к': 'k', 'м': 'm', 'ь': 'b', 'г': 'r', 'и': 'u', 'ш': 'w', 'ԁ': 'd', 'ӏ': 'l',
+              'ԍ': 'g', 'ԛ': 'q', 'ѵ': 'v', 'в': 'b', 'н': 'h', 'д': 'd'},
+    'translit': {'а': 'a', 'б': 'b', 'в': 'v', 'г': 'g', 'д': 'd', 'е': 'e', 'ё': 'e', 'ж': 'zh', 'з': 'z', 'и': 'i',
+                 'й': 'y', 'к': 'k', 'л': 'l', 'м': 'm', 'н': 'n', 'о': 'o', 'п': 'p', 'р': 'r', 'с': 's', 'т': 't',
+                 'у': 'u', 'ф': 'f', 'х': 'h', 'ц': 'ts', 'ч': 'ch', 'ш': 'sh', 'щ': 'sch', 'ъ': '', 'ы': 'y', 'ь': '',
+                 'э': 'e', 'ю': 'yu', 'я': 'ya', 'і': 'i', 'ї': 'i', 'є': 'e', 'ґ': 'g', 'ў': 'u'},
+    'keyboard': dict(zip('йцукенгшщзхъфывапролджэячсмитьбю', "qwertyuiop[]asdfghjkl;'zxcvbnm,.")),
+}
+# Letters drawn with several symbols: |\| for n, /\ for a. Longest first.
+SEQUENCES = {'|\\/|': 'm', '\\/\\/': 'w', '/\\/\\': 'm', "']['": 't', '|\\|': 'n', '/\\/': 'n', '|_|': 'u',
+             '(_)': 'u', '|-|': 'h', ']-[': 'h', '}{': 'h', '(_+': 'g', '/\\': 'a', '\\/': 'v', '|<': 'k', '|(': 'k',
+             '|)': 'd', '|]': 'd', '|_': 'l', '|2': 'r', '|3': 'b', '><': 'x', '()': 'o', '[]': 'o', '<>': 'o',
+             '`/': 'y', '|=': 'f', '|*': 'p', '|>': 'p'}
+# Words people glue in front of a short slur to get it past a filter: "iam", "the", "lil".
+GLUE = ['im', 'iam', 'ur', 'youre', 'the', 'big', 'lil', 'little', 'real', 'notta',
+        'ihate', 'fuck', 'fking', 'dirty', 'stupid', 'xx', 'its']
 
 FOLD = {'ß': 'ss', 'æ': 'ae', 'œ': 'oe', 'ø': 'o', 'đ': 'd', 'ð': 'd', 'ł': 'l', 'ħ': 'h',
         'ŧ': 't', 'ı': 'i', 'ŋ': 'n', 'ĸ': 'k'}   # letters NFD does not decompose
@@ -305,11 +343,16 @@ tables = {
     'reserved_extended': sorted(set(RESERVED) | set(RESERVED_EXTENDED)),
     'reserved_extended_source': 'https://github.com/shouldbee/reserved-usernames (MIT License, (c) 2014)',
     'presets': PRESETS, 'leet': LEET, 'fold': FOLD, 'spelled': SPELLED,
-    'flipped': ''.join(UPSIDE_DOWN), 'masks': '*#?',
+    'flipped': ''.join(UPSIDE_DOWN), 'upside_down': {**UPSIDE_DOWN, 'ɾ': 'j', 'ʃ': 'l'}, 'masks': '*#?',
     'invisible_extra': [0x034F, 0x115F, 0x1160, 0x3164, 0xFFA0, 0x180B, 0x180C, 0x180D, 0x180E, 0x180F],
     'confusables': lookalikes,
+    'whole_script': WHOLE_SCRIPT, 'sequences': SEQUENCES, 'glue': GLUE,
+    # combining Latin small letters (U+0363 to U+036F): drawn above the previous letter, read as letters
+    'combining_letters': dict(zip([chr(c) for c in range(0x0363, 0x0370)], 'aeioucdhmrtvx')),
+    # frozen here so that JavaScript and Python skip exactly the same emoji, whatever their Unicode version
+    'pictographic': json.load(open(os.path.join(SRC, 'pictographic.json'), encoding='utf-8'))['ranges'],
     'confusables_source': sixfingers['confusables_source'] + ' Added: %d characters (upside-down letters, small capitals, '
-                          'negative circled and squared letters, regional indicators) that Unicode does not list as '
+                          'negative circled and squared letters, regional indicators, braille) that Unicode does not list as '
                           'confusables.' % len(added),
 }
 

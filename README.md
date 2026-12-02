@@ -29,7 +29,7 @@ On a public benchmark of 234,989 texts (run it yourself: `sh bench/run.sh`). Mea
 
 | | real names and places refused (233,614) | pride and identity usernames refused (720) | disguises it sees through | slurs it never saw, 11 languages (215) |
 |---|---|---|---|---|
-| **slurguard** (standard) | **6** | **0** | **87.6 %** | 15.8 %, **20.5 % with the project's language set** |
+| **slurguard** (standard) | **6** | **0** | **89.8 %** | **33.0 %**, **42.3 % with the project's language set** |
 | namespace-guard | 371 | 60 | 86.7 % | 16.3 % |
 | obscenity | 595 | 5 | 42.3 % | 7.9 % |
 | glin-profanity (24 languages) | 930 | 8 | 72.6 % | 14.0 % |
@@ -47,6 +47,10 @@ On a public benchmark of 234,989 texts (run it yourself: `sh bench/run.sh`). Mea
   by a hash before the vocabulary was built and never read since.
 - **Disguises**: 22 kinds applied to every slur each filter knows in clear, so a filter is not
   punished twice for a word it does not know.
+- **The attack bench**: 61 techniques gathered from research papers, Unicode reports and the tricks
+  people use against game filters (right-to-left overrides, braille, `|\|` for *n*, a word typed on a
+  Russian keyboard...). Disguised versions still caught: slurguard 89.8 %, namespace-guard 66.0 %,
+  glin-profanity 56.5 %, obscenity 40.9 %; slurguard sees through 30 of the 61 entirely.
 
 The full table, every filter and setting, every disguise and every language, is in
 [`bench/results/report.md`](bench/results/report.md). The method, and its limits, in

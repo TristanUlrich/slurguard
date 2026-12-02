@@ -66,6 +66,24 @@ def corpora():
     yield 'Wikidata first names', sorted(set(clean_lines(os.path.join(LEARNING, 'wikidata-prenoms.csv'))))
 
 
+def source_ids():
+    """Built data carries opaque ids (tools/build_data.py): map them back to the ids of the sources,
+    so that a decision names the entry the way data/exceptions.json does."""
+    import hashlib
+    ids = []
+    for name in ('wiktionary.json', 'dsojevic.json'):
+        path = os.path.join(ROOT, 'data', 'sources', name)
+        if os.path.exists(path):
+            ids += [(e['id'], e.get('lang')) for e in json.load(open(path, encoding='utf-8'))['entries']]
+    sf = json.load(open(os.path.join(ROOT, 'data', 'sources', 'sixfingers.json'), encoding='utf-8'))
+    ids += [(x['id'], x.get('lang', '')) for k in ('banned', 'script', 'codes') for x in sf.get(k, [])]
+    ids += [(x['id'], 'ru') for x in sf.get('script', [])] + [(x['id'], x.get('lang', 'de')) for x in sf.get('codes', [])]
+    out = {}
+    for i, lang in ids:
+        out['%s.%s.%s' % (i.split('.')[0], lang or 'mul', hashlib.sha1(i.encode('utf-8')).hexdigest()[:10])] = i
+    return out
+
+
 def word_around(text, a, b):
     """The whole word of the text that contains the span [a, b)."""
     while a > 0 and text[a - 1].isalnum():
@@ -113,6 +131,9 @@ def main():
         total += len(texts)
         print('%-18s %7d texts, %5d refused or held before exceptions' % (source, len(texts), n))
 
+    back = source_ids()
+    proposed = {back.get(k, k): v for k, v in proposed.items()}
+    collisions = defaultdict(dict, {back.get(k, k): v for k, v in collisions.items()})
     json.dump({k: sorted(v) for k, v in sorted(proposed.items())},
               open(os.path.join(ROOT, 'data', 'exceptions-proposed.json'), 'w', encoding='utf-8'),
               ensure_ascii=False, indent=1)

@@ -19,6 +19,8 @@ const RE_LETTER = /\p{L}/u;
 const RE_DIGIT = /\p{N}/u;
 const RE_MARK = /\p{M}/u;
 const RE_FORMAT = /\p{Cf}/u;
+const RE_LETTER_OR_DIGIT = /[\p{L}\p{N}]/u;
+const VOWELS = /[aeiouy]/;
 const SCRIPTS = [
   ['latin', /\p{Script=Latin}/u], ['cyrillic', /\p{Script=Cyrillic}/u], ['greek', /\p{Script=Greek}/u],
   ['armenian', /\p{Script=Armenian}/u], ['cherokee', /\p{Script=Cherokee}/u],
@@ -34,16 +36,54 @@ function compileData(data) {
     leet: new Map(Object.entries(data.leet)),
     spelled: new Map(Object.entries(data.spelled ?? {})),
     flipped: new Set([...data.flipped]),
+    upside: new Map(Object.entries(data.upside_down ?? {})),
+    combining: new Map(Object.entries(data.combining_letters ?? {})),
     masks: new Set([...data.masks]),
+    whole: data.whole_script ?? { rough: {}, translit: {}, keyboard: {} },
+    // letters drawn with several symbols, longest first, grouped by their first symbol
+    sequences: (() => {
+      const m = new Map();
+      for (const k of Object.keys(data.sequences ?? {}).sort((a, b) => b.length - a.length)) {
+        if (!m.has(k[0])) m.set(k[0], []);
+        m.get(k[0]).push([k, data.sequences[k]]);
+      }
+      return m;
+    })(),
+    glue: [...(data.glue ?? [])].sort((a, b) => b.length - a.length),
+    pict: data.pictographic ?? [],
     invisibleExtra: new Set(data.invisible_extra),
     memo: new Map(),
   };
 }
 
 
+// Is this code point an emoji (Extended_Pictographic)? From the frozen table in the data.
+function isPict(cp, t) {
+  let lo = 0, hi = t.pict.length - 1;
+  while (lo <= hi) {
+    const m = (lo + hi) >> 1, [a, b] = t.pict[m];
+    if (cp < a) hi = m - 1; else if (cp > b) lo = m + 1; else return true;
+  }
+  return false;
+}
+
 function isInvisible(cp, ch, t) {
   return RE_FORMAT.test(ch) || t.invisibleExtra.has(cp) ||
     (cp >= 0xFE00 && cp <= 0xFE0F) || (cp >= 0xE0100 && cp <= 0xE01EF);
+}
+
+// A spelling as written, accents kept, with only the disguise undone: compatibility forms
+// (fullwidth, mathematical letters), lookalikes from another script, invisible characters and
+// separators. "pédé" written in fullwidth or as "p.é.d.é" is still written exactly; "pede" is not.
+function exactForm(s, t) {
+  let out = '';
+  for (const d of s.normalize('NFKC').toLowerCase().normalize('NFD')) {
+    const cp = d.codePointAt(0);
+    if (RE_MARK.test(d)) { out += d; continue; }
+    if (isInvisible(cp, d, t) || !(RE_LETTER.test(d) || RE_DIGIT.test(d))) continue;
+    out += RE_LETTER.test(d) && scriptOf(d) !== 'latin' ? (t.conf.get(d) ?? d) : d;
+  }
+  return out.normalize('NFC');
 }
 
 // What one character becomes, computed once per code point and remembered.
@@ -51,12 +91,18 @@ function charInfo(cp, ch, t) {
   let info = t.memo.get(cp);
   if (info) return info;
   if (isInvisible(cp, ch, t)) info = { invisible: true, out: [] };
+  // an emoji between letters is skipped like a separator that is not there ("pine🔥apple"),
+  // without counting as a hidden character: emoji in names are ordinary
+  else if (isPict(cp, t) && !t.conf.has(ch) && !RE_LETTER_OR_DIGIT.test(ch.normalize('NFKC'))) info = { invisible: true, emoji: true, out: [] };
   else {
-    const compat = ch.normalize('NFKC');
+    let compat = ch.normalize('NFKC');
+    if (compat.length === 3 && compat[0] === '(' && compat[2] === ')' && RE_LETTER.test(compat[1])) compat = compat[1];   // ⒜ is a letter in parentheses
     const out = [];
     for (const d of compat.toLowerCase().normalize('NFD')) {
-      if (RE_MARK.test(d) || isInvisible(d.codePointAt(0), d, t)) continue;   // nothing invisible survives normalisation
-      const mapped = t.conf.get(d) ?? t.fold.get(d) ?? d;
+      // a small letter drawn above the previous one (U+0363 to U+036F) is read as that letter
+      const above = t.combining.get(d);
+      if (!above && (RE_MARK.test(d) || isInvisible(d.codePointAt(0), d, t))) continue;   // nothing invisible survives normalisation
+      const mapped = above ?? t.conf.get(d) ?? t.fold.get(d) ?? d;
       for (const c of mapped) {
         out.push({
           c, s: d, flipped: t.flipped.has(d),
@@ -77,17 +123,21 @@ function charInfo(cp, ch, t) {
 // the original text, so that a verdict can point at the exact span.
 function stream(text, t, max = MAX_INPUT) {
   const out = [];
-  let i = 0, n = 0, hidden = false, styled = false;
+  let i = 0, n = 0, hidden = false, styled = false, rtl = false;
   for (const ch of text) {
     // capped on characters read AND on letters produced: one character (U+FDFA) can expand to 18
     if (n++ >= max || out.length >= max) break;
     const end = i + ch.length;
-    const info = charInfo(ch.codePointAt(0), ch, t);
-    if (info.invisible) { hidden = true; i = end; continue; }
+    const cp = ch.codePointAt(0);
+    // a right-to-left override shows the letters after it backwards: stored "god", displayed "dog"
+    if (cp === 0x202E) rtl = true;
+    else if (cp === 0x202C || cp === 0x202D || cp === 0x202A || cp === 0x2069 || ch === '\n') rtl = false;
+    const info = charInfo(cp, ch, t);
+    if (info.invisible) { if (!info.emoji) hidden = true; i = end; continue; }
     if (info.styled) styled = true;
     for (const o of info.out) {
       out.push({ c: o.c, s: o.s, flipped: o.flipped, az: o.az, L: o.L, D: o.D, d09: o.d09, SL: o.SL, sym: o.sym,
-        mask: o.mask, leet: o.leet, script: o.script, alt: o.alt, i, j: end, afterHidden: hidden });
+        mask: o.mask, leet: o.leet, script: o.script, alt: o.alt, i, j: end, afterHidden: hidden, rtl });
       hidden = false;
     }
     i = end;
@@ -105,7 +155,8 @@ function tokenize(items) {
     let joins = x.L || x.D;
     if (!joins && x.sym) {
       const nx = items[k + 1];
-      joins = !!nx && (nx.L || nx.D || nx.sym);
+      // a symbol joins the word it is part of: before a letter, or after one ("turtl€")
+      joins = (!!nx && (nx.L || nx.D || nx.sym)) || (!!cur && (x.leet || x.mask));
     }
     if (joins) {
       if (!cur) { cur = { from: k, to: k + 1, hiddenInside: false }; tokens.push(cur); }
@@ -299,9 +350,10 @@ function find(text, compiled, policy, t) {
     const tr = trimmed(items, tok);
     const all = tr ? [...rs, ...readings(items, tr.from, tr.to, t, long ? 1 : MAX_VARIANTS)] : rs.slice();
     const scripts = new Set();
-    let leet = false, masked = false, flipped = false;
+    let leet = false, masked = false, flipped = false, rtl = false;
     for (let k = tok.from; k < tok.to; k++) {
       const x = items[k];
+      if (x.rtl) rtl = true;
       if (x.script && x.script !== 'other') scripts.add(x.script);
       if (x.leet && k > tok.from && k < tok.to - 1) leet = true;
       if (x.mask) masked = true;
@@ -313,21 +365,34 @@ function find(text, compiled, policy, t) {
     if (leet) { how.push('leetspeak'); reasons.add('leetspeak'); }
     if (masked) { how.push('masked-letters'); reasons.add('masked-letters'); }
     if (flipped) { how.push('upside-down'); reasons.add('upside-down'); }
+    if (rtl) { how.push('right-to-left'); reasons.add('right-to-left'); }
     if (styled) how.push('styled-letters');
     // upside-down text is also read backwards, and its plain u, n, p, d, b, q are each other turned over
+    const special = {};
     if (flipped && !long) {
       for (const r of all.slice()) {
         const at = [...r.at].reverse();
-        const s = [...r.s].reverse().map((ch, k) => (items[at[k]].flipped ? ch : (TURN[ch] ?? ch))).join('');
+        // a turned letter is read by what it is turned from (ɯ is m, even if it also looks like w)
+        const s = [...r.s].reverse().map((ch, k) => { const x = items[at[k]]; return x.flipped ? (t.upside.get(x.s) ?? ch) : (TURN[ch] ?? ch); }).join('');
         all.push({ s, at });
+        special.rev ??= { s, at };
       }
+    }
+    // shown backwards by a right-to-left override: read in the order it is displayed
+    if (rtl && !long) for (const r of all.slice()) { const x = { s: [...r.s].reverse().join(''), at: [...r.at].reverse() }; all.push(x); special.rev ??= x; }
+    // every letter doubled, "ddoogg": also read once each
+    for (const r of long ? [] : all.slice()) {
+      if (r.s.length < 6 || r.s.length % 2) continue;
+      let pairs = true;
+      for (let k = 0; k < r.s.length; k += 2) if (r.s[k] !== r.s[k + 1]) { pairs = false; break; }
+      if (pairs) { const h = { s: '', at: [] }; for (let k = 0; k < r.s.length; k += 2) { h.s += r.s[k]; h.at.push(r.at[k]); } all.push(h); special.half ??= h; }
     }
     // letters stretched three times or more: "faaag" also reads "fag" and "faag"
     for (const r of long ? [] : all.slice()) {
       if (!/(.)\1\1/.test(r.s)) continue;
-      for (const keep of [1, 2]) all.push(squeeze(r, keep));
+      for (const keep of [1, 2]) { const q = squeeze(r, keep); all.push(q); if (keep === 1) special.sq ??= q; }
     }
-    return { tok, all, primary: rs[0], how };
+    return { tok, all, primary: rs[0], how, special };
   });
 
   // runs of three or more single letters, spaced or dotted apart: "s l u r"
@@ -357,6 +422,35 @@ function find(text, compiled, policy, t) {
     a = b === a ? a + 1 : b;
   }
 
+  // letters drawn with several symbols: |\| is n, /\ is a. Read across the whole text, since
+  // the symbols cut it into pieces; kept only where at least one such letter was found
+  if (t.sequences.size && items.some((x) => t.sequences.has(x.s))) {
+    let k = 0;
+    let cur = null, found = false;
+    const close = () => {
+      if (cur && found && cur.s.length >= 3) {
+        words.push({ all: [cur], primary: cur, how: ['symbols-for-letters'], tok: { from: cur.at[0], to: cur.at[cur.at.length - 1] + 1 } });
+        reasons.add('symbols-for-letters');
+      }
+      cur = null; found = false;
+    };
+    while (k < items.length && k < MAX_INPUT) {
+      let seq = null;
+      for (const [q, letter] of t.sequences.get(items[k].s) ?? []) {
+        let ok = k + q.length <= items.length;
+        for (let m = 0; ok && m < q.length; m++) if (items[k + m].s !== q[m]) ok = false;
+        if (ok) { seq = [q, letter]; break; }
+      }
+      if (seq) { (cur ??= { s: '', at: [] }).s += seq[1]; cur.at.push(k); found = true; k += seq[0].length; continue; }
+      const x = items[k];
+      if (x.az) { (cur ??= { s: '', at: [] }).s += x.c; cur.at.push(k); }
+      else if (x.leet) { (cur ??= { s: '', at: [] }).s += t.leet.get(x.c)[0]; cur.at.push(k); }
+      else close();
+      k++;
+    }
+    close();
+  }
+
   // which word each stream item belongs to
   const owner = new Array(items.length).fill(-1);
   views.forEach((v, n) => { for (let k = v.tok.from; k < v.tok.to; k++) owner[k] = n; });
@@ -376,10 +470,19 @@ function find(text, compiled, policy, t) {
   const full = (c) => (seenPerEntry.get(c.id) ?? 0) >= MAX_HITS_PER_ENTRY;
   const hit = (c, at, how, pass, cap) => {
     if (!at.length || full(c)) return;
+    // a reading taken backwards (upside down, right to left) lists its letters in reverse
+    if (at.length > 1 && at[0] > at[at.length - 1]) at = [...at].sort((x, y) => x - y);
     seenPerEntry.set(c.id, (seenPerEntry.get(c.id) ?? 0) + 1);
     const start0 = items[at[0]].i, end0 = items[at[at.length - 1]].j;
-    const exact = !!c.entry.requires_locale && !c.entry.no_exact && /[^\x00-\x7f]/.test(c.term) &&
-      String(text ?? '').slice(start0, end0).normalize('NFC').toLowerCase() === c.term.normalize('NFC').toLowerCase();
+    let exact = false;
+    if (c.entry.requires_locale && !c.entry.no_exact && /[^\x00-\x7f]/.test(c.term)) {
+      c.exactForm ??= exactForm(c.term, t);
+      // the accents typed after the last letter belong to it (combining marks make no item of their own)
+      const raw = String(text ?? '');
+      let end1 = end0;
+      while (end1 < raw.length && RE_MARK.test(String.fromCodePoint(raw.codePointAt(end1)))) end1 += raw.codePointAt(end1) > 0xFFFF ? 2 : 1;
+      exact = /[^\x00-\x7f]/.test(c.exactForm) && exactForm(raw.slice(start0, end1), t) === c.exactForm;
+    }
     let action = actionFor(c, policy, exact);
     if (cap && RANK[action] > RANK[cap]) action = cap;
     if (action === 'allow') return;
@@ -417,12 +520,22 @@ function find(text, compiled, policy, t) {
   let glued = '';
   const gluedAt = [], seams = new Set([0]);
   for (const v of views) { glued += v.primary.s; for (const k of v.primary.at) gluedAt.push(k); seams.add(glued.length); }
+  // the same, word by word, through each disguise that rewrites every word: stretched letters,
+  // doubled letters, and text shown backwards (whose words also come in reverse order)
+  const gluedAlts = [];
+  for (const fam of ['sq', 'half', 'rev']) {
+    if (!views.some((v) => v.special[fam])) continue;
+    const order = fam === 'rev' ? [...views].reverse() : views;
+    const g = { s: '', at: [], seams: new Set([0]) };
+    for (const v of order) { const r = v.special[fam] ?? v.primary; g.s += r.s; g.at.push(...r.at); g.seams.add(g.s.length); }
+    gluedAlts.push(g);
+  }
   const allReadings = [];
   for (const w of words) for (const r of w.all) allReadings.push(r);
   const pool = policy.mode === 'name' ? [{ s: glued, at: gluedAt }, ...allReadings] : allReadings;
   const foldPool = pool.map(foldRuns);
   // a masked letter is read only in a realistic word: 40 letters at most, 3 masks at most
-  const masked = allReadings.filter((r) => r.s.length <= 40 && r.s.includes('*') && r.s.split('*').length <= 4);
+  const masked = allReadings.filter((r) => r.s.length <= 40 && r.s.includes('*') && r.s.split('*').length <= 7).slice(0, 8);
   const exact = new Map(), exactFold = new Map();
   for (const w of words) for (const r of w.all) {
     if (!exact.has(r.s)) exact.set(r.s, { r, w });
@@ -437,13 +550,13 @@ function find(text, compiled, policy, t) {
 
   const cand = new Set();
   const { byWord, tri } = compiled.index;
-  for (const h of [hay, foldHay, glued]) for (let k = 0; k + 3 <= h.length; k++) { const e = tri.get(h.slice(k, k + 3)); if (e) for (const c of e) cand.add(c); }
+  for (const h of [hay, foldHay, glued, ...gluedAlts.map((g) => g.s)]) for (let k = 0; k + 3 <= h.length; k++) { const e = tri.get(h.slice(k, k + 3)); if (e) for (const c of e) cand.add(c); }
   for (const key of exact.keys()) { const e = byWord.get(key); if (e) for (const c of e) cand.add(c); }
   for (const key of exactFold.keys()) { const e = byWord.get('~' + key); if (e) for (const c of e) cand.add(c); }
   if (masked.length) {
     // a masked word is tried only against entries of its exact length and first letter, plus the
     // few long entries that are sought inside words; at most 8 masked readings per text
-    for (const r of masked.slice(0, 8)) {
+    for (const r of masked) {
       for (const c of compiled.index.maskWord.get(r.s.length + ':' + r.s[0]) ?? []) cand.add(c);
       for (const c of compiled.index.maskAny) if (c.bare.length <= r.s.length) cand.add(c);
     }
@@ -510,12 +623,14 @@ function find(text, compiled, policy, t) {
         const last = m === 'word' ? (r.s.length === L ? 0 : -1) : r.s.length - L;
         for (let p = 0; p <= last; p++) {
           if (r.s[p] === '*') continue;
-          let stars = 0, ok = true;
+          // up to one mask in four letters; more only when every masked letter is a vowel (f*gg*t)
+          let stars = 0, vowelsOnly = true, ok = true;
           for (let k = 0; k < L; k++) {
             const ch = r.s[p + k];
-            if (ch === '*') { if (++stars > most) { ok = false; break; } }
+            if (ch === '*') { stars++; if (!VOWELS.test(c.bare[k])) vowelsOnly = false; if (stars > most && !vowelsOnly) { ok = false; break; } }
             else if (ch !== c.bare[k]) { ok = false; break; }
           }
+          if (ok && stars > most && (!vowelsOnly || L - stars < 3)) ok = false;
           if (ok && stars) hit(c, r.at.slice(p, p + L), [...howAt(r.at.slice(p, p + L)), 'masked-letters'], 'masked');
         }
       }
@@ -526,6 +641,96 @@ function find(text, compiled, policy, t) {
         if (seams.has(p) && seams.has(p + c.bare.length)) hit(c, gluedAt.slice(p, p + c.bare.length), null, 'phrase');
         p = glued.indexOf(c.bare, p + 1);
       }
+    }
+    if (m === 'phrase' && c.bare) {
+      for (const g of gluedAlts) {
+        let p = g.s.indexOf(c.bare);
+        while (p !== -1 && !full(c)) {
+          if (g.seams.has(p) && g.seams.has(p + c.bare.length)) hit(c, g.at.slice(p, p + c.bare.length), null, 'phrase');
+          p = g.s.indexOf(c.bare, p + 1);
+        }
+      }
+    }
+  }
+
+  // Readings tried only as a whole word against a whole entry, never inside a word: they are
+  // rarer disguises, and a looser reading must not make innocent names collide.
+  //  - written backwards ("god" for dog);
+  //  - a whole word in one other alphabet: rough lookalikes (п for n), phonetic transliteration,
+  //    the Russian keyboard layout;
+  //  - two pieces of one word split by a space ("d og"), or glued behind a word people put in
+  //    front ("iamdog"), held for a person when the entry is short;
+  //  - the vowels removed ("dg"), held for a person, never refused.
+  // Each variant keeps only its string; where it lies and how it was disguised are worked out
+  // only when it matches something (most never do, and building them for every word cost time).
+  const variants = [];
+  const fold = (x) => x.replace(/(.)\1+/g, '$1');
+  for (const v of views) {
+    if (variants.length >= 64) break;
+    const r = v.primary;
+    if (v.tok.to - v.tok.from > LONG_TOKEN) continue;
+    // backwards: long words only, exactly, held for a person (a real surname read backwards can
+    // spell a slur: Haggin, Gaff; measured on 238,358 real names)
+    if (r.s.length >= 7) variants.push({ s: [...r.s].reverse().join(''), r, v, tag: 'reversed', rev: true, min: 7, exactOnly: true, cap: 'review' });
+    if (r.s.length >= 5) {
+      for (const g of t.glue) {
+        if (r.s.length - g.length >= 3 && r.s.startsWith(g)) variants.push({ s: r.s.slice(g.length), r, v, tag: 'glued-words', cut: g.length, min: 3, exactOnly: true, capShort: true });
+      }
+    }
+    if (r.s.length >= 3 && !VOWELS.test(r.s) && /[a-z]{3}/.test(r.s)) variants.push({ s: r.s, r, v, tag: 'vowels-removed', skeleton: true, cap: 'review' });
+    // a word whose letters come from one other alphabet (Latin letters may be mixed in for the
+    // rough lookalikes; transliteration and keyboard layout need the whole word in that alphabet)
+    let script = null, one = true, latin = false;
+    for (let k = v.tok.from; k < v.tok.to; k++) {
+      const x = items[k];
+      if (!x.SL) continue;
+      if (x.script === 'latin') { latin = true; continue; }
+      if (script && x.script !== script) { one = false; break; }
+      script = x.script;
+    }
+    if (one && script) {
+      for (const [kind, how] of [['rough', 'mixed-scripts'], ['translit', 'transliterated'], ['keyboard', 'keyboard-layout']]) {
+        if (latin && kind !== 'rough') continue;
+        const table = t.whole[kind];
+        const w = { s: '', at: [] };
+        let ok = true;
+        for (let k = v.tok.from; k < v.tok.to && ok; k++) {
+          const x = items[k];
+          if (!x.SL || x.script === 'latin') { if (x.az) { w.s += x.c; w.at.push(k); } continue; }
+          const out = kind === 'rough' ? (x.az ? x.c : table[x.s]) : table[x.s];
+          if (out === undefined || !/^[a-z]*$/.test(out)) { ok = false; break; }
+          for (const ch of out) { w.s += ch; w.at.push(k); }
+        }
+        if (ok && w.s.length >= 3 && w.s !== r.s) variants.push({ s: w.s, r: w, v, tag: how, min: 3 });
+      }
+    }
+  }
+  for (let n = 0; n + 1 < views.length && variants.length < 64; n++) {
+    const a = views[n].primary, b = views[n + 1].primary;
+    const len = a.s.length + b.s.length;
+    if (!a.s || !b.s || len < 3 || len > 24) continue;
+    variants.push({ s: a.s + b.s, pair: [a, b], tag: 'split-word', min: 3, capShort: true });
+  }
+  const index = compiled.index;
+  for (const v of variants.slice(0, 64)) {
+    let found = null;
+    const add = (list) => { if (list) for (const c of list) (found ??= new Set()).add(c); };
+    if (v.skeleton) add(index.skeleton.get(v.s));
+    else {
+      add(index.byWord.get(v.s));
+      if (!v.exactOnly && v.s.length >= MIN_ANYWHERE) {
+        const f = fold(v.s);
+        if (f.length >= MIN_ANYWHERE) { const l = index.byWord.get('~' + f); if (l) for (const c of l) if (!c.entry.nofold) (found ??= new Set()).add(c); }
+      }
+    }
+    if (!found) continue;
+    for (const c of [...found].sort((x, y) => x.order - y.order)) {
+      if ((c.match !== 'anywhere' && c.match !== 'word') || c.allowSelf || c.bare.length < (v.min ?? 3)) continue;
+      if (c.excuses.includes(v.s) || policy.allowBare.includes(v.s)) continue;
+      const cap = v.cap ?? (v.capShort && c.bare.length < MIN_ANYWHERE ? 'review' : undefined);
+      const at = v.pair ? [...v.pair[0].at, ...v.pair[1].at] : v.rev ? [...v.r.at].reverse() : v.cut ? v.r.at.slice(v.cut) : v.r.at;
+      const how = v.pair ? [v.tag] : [...v.v.how, v.tag];
+      hit(c, at, how, 'variant', cap);
     }
   }
 
@@ -539,12 +744,14 @@ function find(text, compiled, policy, t) {
     items.forEach((x, k) => { if (x.SL) { s += x.s; for (let q = 0; q < x.s.length; q++) unit.push(k); } });
     // a short entry must be a whole word, as in latin: the surname Маджидов stays free
     const starts = new Set(), ends = new Set();
+    let u = 0;
     for (const tok of tokens) {
-      const first = unit.findIndex((k) => k >= tok.from && k < tok.to);
-      if (first === -1) continue;
-      let last = first;
+      while (u < unit.length && unit[u] < tok.from) u++;
+      if (u >= unit.length || unit[u] >= tok.to) continue;
+      let last = u;
       while (last + 1 < unit.length && unit[last + 1] < tok.to) last++;
-      starts.add(first); ends.add(last + 1);
+      starts.add(u); ends.add(last + 1);
+      u = last + 1;
     }
     const letters = (c) => [...c.script].length;
     const sIdx = compiled.scriptIndex;
@@ -685,6 +892,14 @@ function createGuardWith(BASE, options = {}) {
         if (c.match === 'anywhere' && c.bare.length >= MIN_ANYWHERE) idx.maskAny.push(c);
         else put(idx.maskWord, c.bare.length + ':' + c.bare[0], c);
       }
+    }
+    // consonant skeletons of hate entries of four letters or more, for words written without vowels
+    idx.skeleton = new Map();
+    const hate = new Set(t.data.categories?.hate ?? []);
+    for (const c of compiled.searchable) {
+      if (c.match === 'phrase' || c.bare.length < 4 || !hate.has(c.entry.category) || (c.entry.severity ?? 4) < 4) continue;
+      const sk = c.bare.replace(/[aeiouy]/g, '');
+      if (sk.length >= 3 && sk !== c.bare) put(idx.skeleton, sk, c);
     }
     compiled.index = idx;
     compiled.script = compiled.filter((c) => c.match === 'script' && c.script);

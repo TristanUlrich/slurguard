@@ -27,6 +27,9 @@ MAX_HITS_PER_ENTRY = 32   # occurrences of one entry worth reporting
 LONG_TOKEN = 64           # letters; past this a word gets one reading only
 TURN = {'u': 'n', 'n': 'u', 'p': 'd', 'd': 'p', 'b': 'q', 'q': 'b'}
 SCRIPTS = ('LATIN', 'CYRILLIC', 'GREEK', 'ARMENIAN', 'CHEROKEE')
+_VOWELS = re.compile('[aeiouy]')
+_ONLY_AZ = re.compile('^[a-z]*$')
+_RTL_END = {0x202C, 0x202D, 0x202A, 0x2069}
 
 
 _DATA_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data')
@@ -87,6 +90,16 @@ class _Tables:
         self.spelled = dict(data.get('spelled') or {})
         self.flipped = set(data['flipped'])
         self.masks = set(data['masks'])
+        self.upside = dict(data.get('upside_down') or {})
+        self.combining = dict(data.get('combining_letters') or {})
+        self.whole = data.get('whole_script') or {'rough': {}, 'translit': {}, 'keyboard': {}}
+        seq = data.get('sequences') or {}
+        # letters drawn with several symbols, longest first, grouped by their first symbol
+        self.sequences = {}
+        for k in sorted(seq, key=len, reverse=True):
+            self.sequences.setdefault(k[0], []).append((k, seq[k]))
+        self.glue = sorted(data.get('glue') or [], key=len, reverse=True)
+        self.pict = [tuple(r) for r in data.get('pictographic') or []]
         self.invisible_extra = set(data['invisible_extra'])
         self.memo = {}
 
@@ -94,9 +107,40 @@ class _Tables:
 _BASE = _Tables(DATA) if DATA else None
 
 
+def _is_pict(cp, t):
+    """Is this code point an emoji (Extended_Pictographic)? From the frozen table in the data."""
+    lo, hi = 0, len(t.pict) - 1
+    while lo <= hi:
+        m = (lo + hi) >> 1
+        a, b = t.pict[m]
+        if cp < a:
+            hi = m - 1
+        elif cp > b:
+            lo = m + 1
+        else:
+            return True
+    return False
+
+
 def _is_invisible(cp, ch, t):
     return (unicodedata.category(ch) == 'Cf' or cp in t.invisible_extra
             or 0xFE00 <= cp <= 0xFE0F or 0xE0100 <= cp <= 0xE01EF)
+
+
+def _exact_form(s, t):
+    """A spelling as written, accents kept, with only the disguise undone: compatibility forms
+    (fullwidth, mathematical letters), lookalikes from another script, invisible characters and
+    separators. "pédé" written in fullwidth or as "p.é.d.é" is still written exactly; "pede" is not."""
+    out = []
+    for d in unicodedata.normalize('NFD', unicodedata.normalize('NFKC', s).lower()):
+        cat = unicodedata.category(d)
+        if cat.startswith('M'):
+            out.append(d)
+            continue
+        if _is_invisible(ord(d), d, t) or not (cat.startswith('L') or cat.startswith('N')):
+            continue
+        out.append(t.conf.get(d, d) if cat.startswith('L') and _script_of(d) != 'latin' else d)
+    return unicodedata.normalize('NFC', ''.join(out))
 
 
 def _char_info(ch, t):
@@ -106,13 +150,22 @@ def _char_info(ch, t):
     cp = ord(ch)
     if _is_invisible(cp, ch, t):
         info = {'invisible': True, 'out': []}
+    elif _is_pict(cp, t) and ch not in t.conf and not any(
+            _is_letter(x) or _is_digit(x) for x in unicodedata.normalize('NFKC', ch)):
+        # an emoji between letters is skipped like a separator that is not there ("pine🔥apple"),
+        # without counting as a hidden character: emoji in names are ordinary
+        info = {'invisible': True, 'emoji': True, 'out': []}
     else:
         compat = unicodedata.normalize('NFKC', ch)
+        if len(compat) == 3 and compat[0] == '(' and compat[2] == ')' and _is_letter(compat[1]):
+            compat = compat[1]          # ⒜ is a letter in parentheses
         out = []
         for d in unicodedata.normalize('NFD', compat.lower()):
-            if unicodedata.category(d).startswith('M') or _is_invisible(ord(d), d, t):
+            # a small letter drawn above the previous one (U+0363 to U+036F) is read as that letter
+            above = t.combining.get(d)
+            if not above and (unicodedata.category(d).startswith('M') or _is_invisible(ord(d), d, t)):
                 continue        # nothing invisible survives normalisation
-            mapped = t.conf.get(d) or t.fold.get(d) or d
+            mapped = above or t.conf.get(d) or t.fold.get(d) or d
             for c in mapped:
                 sl = _is_letter(d)
                 out.append({
@@ -132,18 +185,26 @@ def _stream(text, t, max_len=MAX_INPUT):
     out = []
     hidden = False
     styled = False
+    rtl = False
     for i, ch in enumerate(text[:max_len]):
         if len(out) >= max_len:
             break               # one character (U+FDFA) can expand to 18 letters: capped on both
+        cp = ord(ch)
+        # a right-to-left override shows the letters after it backwards: stored "god", displayed "dog"
+        if cp == 0x202E:
+            rtl = True
+        elif cp in _RTL_END or ch == '\n':
+            rtl = False
         info = _char_info(ch, t)
         if info['invisible']:
-            hidden = True
+            if not info.get('emoji'):
+                hidden = True
             continue
         if info['styled']:
             styled = True
         for o in info['out']:
             x = dict(o)
-            x['i'], x['j'], x['afterHidden'] = i, i + 1, hidden
+            x['i'], x['j'], x['afterHidden'], x['rtl'] = i, i + 1, hidden, rtl
             hidden = False
             out.append(x)
     return out, styled
@@ -155,7 +216,9 @@ def _tokenize(items):
         joins = x['L'] or x['D']
         if not joins and x['sym']:
             nx = items[k + 1] if k + 1 < len(items) else None
-            joins = nx is not None and (nx['L'] or nx['D'] or nx['sym'])
+            # a symbol joins the word it is part of: before a letter, or after one ("turtl€")
+            joins = (nx is not None and (nx['L'] or nx['D'] or nx['sym'])) or \
+                (cur is not None and (x['leet'] or x['mask']))
         if joins:
             if cur is None:
                 cur = {'from': k, 'to': k + 1, 'hiddenInside': False}
@@ -394,9 +457,11 @@ def _find(text, compiled, policy, t):
         tr = _trimmed(items, tok)
         all_r = rs + (_readings(items, tr[0], tr[1], t, mv) if tr else [])
         scripts = set()
-        leet = masked = flipped = False
+        leet = masked = flipped = rtl = False
         for k in range(tok['from'], tok['to']):
             x = items[k]
+            if x['rtl']:
+                rtl = True
             if x['script'] and x['script'] != 'other':
                 scripts.add(x['script'])
             if x['leet'] and tok['from'] < k < tok['to'] - 1:
@@ -421,19 +486,42 @@ def _find(text, compiled, policy, t):
         if flipped:
             how.append('upside-down')
             reason('upside-down')
+        if rtl:
+            how.append('right-to-left')
+            reason('right-to-left')
         if styled:
             how.append('styled-letters')
+        special = {}
         if flipped and not long_:
             for r in list(all_r):
                 at = list(reversed(r['at']))
-                s = ''.join(ch if items[at[k]]['flipped'] else TURN.get(ch, ch)
+                # a turned letter is read by what it is turned from (ɯ is m, even if it also looks like w)
+                s = ''.join((t.upside.get(items[at[k]]['s'], ch) if items[at[k]]['flipped'] else TURN.get(ch, ch))
                             for k, ch in enumerate(reversed(r['s'])))
                 all_r.append({'s': s, 'at': at})
+                special.setdefault('rev', {'s': s, 'at': at})
+        # shown backwards by a right-to-left override: read in the order it is displayed
+        if rtl and not long_:
+            for r in list(all_r):
+                x = {'s': r['s'][::-1], 'at': list(reversed(r['at']))}
+                all_r.append(x)
+                special.setdefault('rev', x)
+        # every letter doubled, "ddoogg": also read once each
+        for r in ([] if long_ else list(all_r)):
+            src = r['s']
+            if len(src) < 6 or len(src) % 2:
+                continue
+            if all(src[k] == src[k + 1] for k in range(0, len(src), 2)):
+                h = {'s': src[::2], 'at': r['at'][::2]}
+                all_r.append(h)
+                special.setdefault('half', h)
         for r in ([] if long_ else list(all_r)):
             if _has_triple(r['s']):
-                all_r.append(_squeeze(r, 1))
+                q = _squeeze(r, 1)
+                all_r.append(q)
+                special.setdefault('sq', q)
                 all_r.append(_squeeze(r, 2))
-        views.append({'tok': tok, 'all': all_r, 'primary': rs[0], 'how': how})
+        views.append({'tok': tok, 'all': all_r, 'primary': rs[0], 'how': how, 'special': special})
 
     words = list(views)
     a = 0
@@ -464,6 +552,46 @@ def _find(text, compiled, policy, t):
                           'tok': {'from': views[a]['tok']['from'], 'to': views[b - 1]['tok']['to']}})
             reason('spelled-letters')
         a = a + 1 if b == a else b
+
+    # letters drawn with several symbols: |\| is n, /\ is a. Read across the whole text, since
+    # the symbols cut it into pieces; kept only where at least one such letter was found
+    if t.sequences and any(x['s'] in t.sequences for x in items):
+        state = {'cur': None, 'found': False}
+
+        def close():
+            cur = state['cur']
+            if cur and state['found'] and len(cur['s']) >= 3:
+                words.append({'all': [cur], 'primary': cur, 'how': ['symbols-for-letters'],
+                              'tok': {'from': cur['at'][0], 'to': cur['at'][-1] + 1}})
+                reason('symbols-for-letters')
+            state['cur'], state['found'] = None, False
+
+        def add(ch, k):
+            if state['cur'] is None:
+                state['cur'] = {'s': '', 'at': []}
+            state['cur']['s'] += ch
+            state['cur']['at'].append(k)
+        k = 0
+        while k < len(items) and k < MAX_INPUT:
+            seq = None
+            for q, letter in t.sequences.get(items[k]['s'], ()):
+                if k + len(q) <= len(items) and all(items[k + m]['s'] == q[m] for m in range(len(q))):
+                    seq = (q, letter)
+                    break
+            if seq:
+                add(seq[1], k)
+                state['found'] = True
+                k += len(seq[0])
+                continue
+            x = items[k]
+            if x['az']:
+                add(x['c'], k)
+            elif x['leet']:
+                add(t.leet[x['c']][0], k)
+            else:
+                close()
+            k += 1
+        close()
 
     owner = [-1] * len(items)
     for n, v in enumerate(views):
@@ -496,11 +624,21 @@ def _find(text, compiled, policy, t):
     def hit(c, at, how, pass_, cap=None):
         if not at or full(c):
             return
+        # a reading taken backwards (upside down, right to left) lists its letters in reverse
+        if len(at) > 1 and at[0] > at[-1]:
+            at = sorted(at)
         seen_per_entry[c['id']] = seen_per_entry.get(c['id'], 0) + 1
         start0, end0 = items[at[0]]['i'], items[at[-1]]['j']
         raw = '' if text is None else str(text)
-        exact = bool(c['entry'].get('requires_locale')) and not c['entry'].get('no_exact') and not c['term'].isascii() and \
-            unicodedata.normalize('NFC', raw[start0:end0]).lower() == unicodedata.normalize('NFC', c['term']).lower()
+        exact = False
+        if c['entry'].get('requires_locale') and not c['entry'].get('no_exact') and not c['term'].isascii():
+            if 'exact_form' not in c:
+                c['exact_form'] = _exact_form(c['term'], t)
+            # the accents typed after the last letter belong to it (combining marks make no item of their own)
+            end1 = end0
+            while end1 < len(raw) and unicodedata.category(raw[end1]).startswith('M'):
+                end1 += 1
+            exact = not c['exact_form'].isascii() and _exact_form(raw[start0:end1], t) == c['exact_form']
         action = _action_for(c, policy, exact)
         if cap and RANK[action] > RANK[cap]:
             action = cap
@@ -538,11 +676,25 @@ def _find(text, compiled, policy, t):
         glued += v['primary']['s']
         glued_at.extend(v['primary']['at'])
         seams.add(len(glued))
+    # the same, word by word, through each disguise that rewrites every word: stretched letters,
+    # doubled letters, and text shown backwards (whose words also come in reverse order)
+    glued_alts = []
+    for fam in ('sq', 'half', 'rev'):
+        if not any(fam in v['special'] for v in views):
+            continue
+        order = list(reversed(views)) if fam == 'rev' else views
+        g = {'s': '', 'at': [], 'seams': {0}}
+        for v in order:
+            r = v['special'].get(fam) or v['primary']
+            g['s'] += r['s']
+            g['at'].extend(r['at'])
+            g['seams'].add(len(g['s']))
+        glued_alts.append(g)
     all_readings = [r for w in words for r in w['all']]
     pool = ([{'s': glued, 'at': glued_at}] + all_readings) if policy['mode'] == 'name' else all_readings
     fold_pool = None            # computed only when an entry needs the folded view (rarely)
     # a masked letter is read only in a realistic word: 40 letters at most, 3 masks at most
-    masked = [r for r in all_readings if len(r['s']) <= 40 and '*' in r['s'] and r['s'].count('*') <= 3]
+    masked = [r for r in all_readings if len(r['s']) <= 40 and '*' in r['s'] and r['s'].count('*') <= 6][:8]
     exact, exact_fold = {}, {}
     for w in words:
         for r in w['all']:
@@ -551,9 +703,9 @@ def _find(text, compiled, policy, t):
     hay = '|'.join(r['s'] for r in pool)
     fold_hay = '|'.join(_RUNS.sub(r'\1', r['s']) for r in pool)
 
-    by_word, tri, mask_word, mask_any = compiled['index']
+    by_word, tri, mask_word, mask_any, skeleton = compiled['index']
     cand = {}
-    grams = {h[k:k + 3] for h in (hay, fold_hay, glued) for k in range(len(h) - 2)}
+    grams = {h[k:k + 3] for h in (hay, fold_hay, glued, *[g['s'] for g in glued_alts]) for k in range(len(h) - 2)}
     for gram in grams:
         for c in tri.get(gram, ()):
             cand[id(c)] = c
@@ -566,7 +718,7 @@ def _find(text, compiled, policy, t):
     if masked:
         # a masked word is tried only against entries of its exact length and first letter, plus
         # the few long entries that are sought inside words; at most 8 masked readings per text
-        for r in masked[:8]:
+        for r in masked:
             for c in mask_word.get('%d:%s' % (len(r['s']), r['s'][0]), ()):
                 cand[id(c)] = c
             for c in mask_any:
@@ -637,17 +789,22 @@ def _find(text, compiled, policy, t):
                 for p in range(0, last + 1):
                     if s[p] == '*':
                         continue
-                    stars, ok = 0, True
+                    # up to one mask in four letters; more only when every masked letter is a vowel (f*gg*t)
+                    stars, vowels_only, ok = 0, True, True
                     for k in range(L):
                         ch = s[p + k]
                         if ch == '*':
                             stars += 1
-                            if stars > most:
+                            if not _VOWELS.match(bare[k]):
+                                vowels_only = False
+                            if stars > most and not vowels_only:
                                 ok = False
                                 break
                         elif ch != bare[k]:
                             ok = False
                             break
+                    if ok and stars > most and (not vowels_only or L - stars < 3):
+                        ok = False
                     if ok and stars:
                         at = r['at'][p:p + L]
                         hit(c, at, how_at(at) + ['masked-letters'], 'masked')
@@ -657,6 +814,103 @@ def _find(text, compiled, policy, t):
                 if p in seams and p + len(bare) in seams:
                     hit(c, glued_at[p:p + len(bare)], None, 'phrase')
                 p = glued.find(bare, p + 1)
+        if m == 'phrase' and bare:
+            for g in glued_alts:
+                p = g['s'].find(bare)
+                while p != -1 and not full(c):
+                    if p in g['seams'] and p + len(bare) in g['seams']:
+                        hit(c, g['at'][p:p + len(bare)], None, 'phrase')
+                    p = g['s'].find(bare, p + 1)
+
+    # Readings tried only as a whole word against a whole entry, never inside a word: they are
+    # rarer disguises, and a looser reading must not make innocent names collide.
+    #  - written backwards (long words only, held for a person: Haggin, Gaff read backwards);
+    #  - a whole word in one other alphabet: rough lookalikes (п for n), phonetic transliteration,
+    #    the Russian keyboard layout;
+    #  - two pieces of one word split by a space ("d og"), or glued behind a word people put in
+    #    front ("iamdog"), held for a person when the entry is short;
+    #  - the vowels removed ("dg"), held for a person, never refused.
+    variants = []
+    for v in views:
+        if len(variants) >= 64:
+            break
+        r = v['primary']
+        if v['tok']['to'] - v['tok']['from'] > LONG_TOKEN:
+            continue
+        if len(r['s']) >= 7:
+            variants.append({'s': r['s'][::-1], 'at': list(reversed(r['at'])), 'how': v['how'] + ['reversed'],
+                             'min': 7, 'exactOnly': True, 'cap': 'review'})
+        for g in (t.glue if len(r['s']) >= 3 else ()):
+            if len(r['s']) - len(g) >= 3 and r['s'].startswith(g):
+                variants.append({'s': r['s'][len(g):], 'at': r['at'][len(g):], 'how': v['how'] + ['glued-words'],
+                                 'min': 3, 'exactOnly': True, 'capShort': True})
+        if not _VOWELS.search(r['s']) and re.search('[a-z]{3}', r['s']):
+            variants.append({'s': r['s'], 'at': r['at'], 'how': v['how'] + ['vowels-removed'],
+                             'skeleton': True, 'cap': 'review'})
+        # a word whose letters come from one other alphabet (Latin letters may be mixed in for the
+        # rough lookalikes; transliteration and keyboard layout need the whole word in that alphabet)
+        script, one, latin = None, True, False
+        for k in range(v['tok']['from'], v['tok']['to']):
+            x = items[k]
+            if not x['SL']:
+                continue
+            if x['script'] == 'latin':
+                latin = True
+                continue
+            if script and x['script'] != script:
+                one = False
+                break
+            script = x['script']
+        if one and script:
+            for kind, how in (('rough', 'mixed-scripts'), ('translit', 'transliterated'), ('keyboard', 'keyboard-layout')):
+                if latin and kind != 'rough':
+                    continue
+                table = t.whole.get(kind) or {}
+                w = {'s': '', 'at': []}
+                ok = True
+                for k in range(v['tok']['from'], v['tok']['to']):
+                    x = items[k]
+                    if not x['SL'] or x['script'] == 'latin':
+                        if x['az']:
+                            w['s'] += x['c']
+                            w['at'].append(k)
+                        continue
+                    out = (x['c'] if x['az'] else table.get(x['s'])) if kind == 'rough' else table.get(x['s'])
+                    if out is None or not _ONLY_AZ.match(out):
+                        ok = False
+                        break
+                    for ch in out:
+                        w['s'] += ch
+                        w['at'].append(k)
+                if ok and len(w['s']) >= 3 and w['s'] != r['s']:
+                    variants.append({'s': w['s'], 'at': w['at'], 'how': v['how'] + [how], 'min': 3})
+    for n in range(len(views) - 1):
+        if len(variants) >= 64:
+            break
+        a_, b_ = views[n]['primary'], views[n + 1]['primary']
+        if not a_['s'] or not b_['s'] or not 3 <= len(a_['s']) + len(b_['s']) <= 24:
+            continue
+        variants.append({'s': a_['s'] + b_['s'], 'at': a_['at'] + b_['at'], 'how': ['split-word'], 'min': 3, 'capShort': True})
+    for v in variants[:64]:
+        found = {}
+        if v.get('skeleton'):
+            for c in skeleton.get(v['s'], ()):
+                found[id(c)] = c
+        else:
+            for c in by_word.get(v['s'], ()):
+                found[id(c)] = c
+            f = _RUNS.sub(r'\1', v['s'])
+            if not v.get('exactOnly') and len(f) >= MIN_ANYWHERE:
+                for c in by_word.get('~' + f, ()):
+                    if not c['entry'].get('nofold'):
+                        found[id(c)] = c
+        for c in sorted(found.values(), key=lambda c: c['order']):
+            if c['match'] not in ('anywhere', 'word') or c['allowSelf'] or len(c['bare']) < v.get('min', 3):
+                continue
+            if v['s'] in c['excuses'] or v['s'] in policy['allowBare']:
+                continue
+            cap = v.get('cap') or ('review' if v.get('capShort') and len(c['bare']) < MIN_ANYWHERE else None)
+            hit(c, v['at'], v['how'], 'variant', cap)
 
     if compiled['script'] and any(x['SL'] and not x['az'] for x in items):
         idx = [k for k, x in enumerate(items) if x['SL']]
@@ -899,7 +1153,17 @@ class Guard:
                     mask_any.append(c)
                 else:
                     mask_word.setdefault('%d:%s' % (len(c['bare']), c['bare'][0]), []).append(c)
-        self._compiled['index'] = (by_word, tri, mask_word, mask_any)
+        # consonant skeletons of hate entries of four letters or more, for words written without vowels
+        skeleton = {}
+        hate = set((self._t.data.get('categories') or {}).get('hate') or [])
+        for c in self._compiled['searchable']:
+            if c['match'] == 'phrase' or len(c['bare']) < 4 or c['entry'].get('category') not in hate \
+                    or c['entry'].get('severity', 4) < 4:
+                continue
+            sk = re.sub('[aeiouy]', '', c['bare'])
+            if len(sk) >= 3 and sk != c['bare']:
+                skeleton.setdefault(sk, []).append(c)
+        self._compiled['index'] = (by_word, tri, mask_word, mask_any, skeleton)
 
     def _run(self, text, mode=None):
         policy = self._policy if not mode else dict(self._policy, mode=mode)

@@ -17,4 +17,7 @@ node run_js.mjs results/texts.json results/verdicts-js.json 2> results/timing-js
 .venv/bin/python run_py.py results/texts.json results/verdicts-py.json 2> results/timing-py.txt &
 wait
 cat results/timing-js.txt results/timing-py.txt
+# the attack bench: some sixty disguises, every filter (a few minutes)
+python3 attacks.py
+node attacks.mjs standard --rivals results/attacks.json > /dev/null
 python3 report.py

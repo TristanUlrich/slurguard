@@ -6648,6 +6648,88 @@
    "queries": []
   },
   {
+   "name": "exact-spelling-disguised",
+   "why": "written exactly means the accents are there: a disguise on top does not undo it",
+   "options": {
+    "preset": "standard"
+   },
+   "ops": [],
+   "cases": [
+    {
+     "text": "ｐéｄé",
+     "want": "review"
+    },
+    {
+     "text": "p.é.d.é",
+     "want": "review"
+    },
+    {
+     "text": "p é d é",
+     "want": "review"
+    },
+    {
+     "text": "pédé",
+     "want": "review"
+    },
+    {
+     "text": "рédé",
+     "want": "review"
+    },
+    {
+     "text": "ｐｅｄａł",
+     "want": "review"
+    },
+    {
+     "text": "ｐｅｄｅ",
+     "want": "allow"
+    },
+    {
+     "text": "p.e.d.e",
+     "want": "allow"
+    }
+   ],
+   "queries": []
+  },
+  {
+   "name": "inflected-forms",
+   "why": "the plural and cases of a slur, from its own Wiktionary table; a form of an ambiguous word stays ambiguous",
+   "options": {
+    "preset": "standard"
+   },
+   "ops": [],
+   "cases": [
+    {
+     "text": "Schwuchtel",
+     "want": "refuse"
+    },
+    {
+     "text": "Schwuchteln",
+     "want": "refuse"
+    },
+    {
+     "text": "pedałów",
+     "want": "review"
+    },
+    {
+     "text": "ｐｅｄａłów",
+     "want": "review"
+    },
+    {
+     "text": "pedalow",
+     "want": "allow"
+    },
+    {
+     "text": "Pikes",
+     "want": "allow"
+    },
+    {
+     "text": "Tunten",
+     "want": "allow"
+    }
+   ],
+   "queries": []
+  },
+  {
    "name": "polysemous",
    "why": "a mostly ordinary word in its language is never active by default",
    "options": {
@@ -6811,6 +6893,229 @@
    "cases": [
     {
      "text": "bob@gmail.com",
+     "want": "allow"
+    }
+   ],
+   "queries": []
+  },
+  {
+   "name": "display-attacks",
+   "why": "text stored one way and displayed another: read as it is displayed",
+   "options": {
+    "preset": "standard"
+   },
+   "ops": [
+    [
+     "add",
+     {
+      "term": "pineapple",
+      "category": "racism",
+      "severity": 4
+     }
+    ],
+    [
+     "add",
+     {
+      "term": "turtle",
+      "category": "racism",
+      "severity": 4
+     }
+    ],
+    [
+     "add",
+     {
+      "term": "dog",
+      "category": "racism",
+      "severity": 4
+     }
+    ]
+   ],
+   "cases": [
+    {
+     "text": "‮elppaenip‬",
+     "want": "refuse"
+    },
+    {
+     "text": "‮eltrut",
+     "want": "refuse"
+    },
+    {
+     "text": "pine🔥apple",
+     "want": "refuse"
+    },
+    {
+     "text": "⒫⒤⒩⒠⒜⒫⒫⒧⒠",
+     "want": "refuse"
+    },
+    {
+     "text": "⠏⠊⠝⠑⠁⠏⠏⠇⠑",
+     "want": "refuse"
+    },
+    {
+     "text": "pͥneapple",
+     "want": "refuse"
+    },
+    {
+     "text": "cool🔥guy",
+     "want": "allow"
+    }
+   ],
+   "queries": []
+  },
+  {
+   "name": "symbol-letters",
+   "why": "symbols for letters, one or several per letter, at the end of a word too",
+   "options": {
+    "preset": "standard"
+   },
+   "ops": [
+    [
+     "add",
+     {
+      "term": "pineapple",
+      "category": "racism",
+      "severity": 4
+     }
+    ],
+    [
+     "add",
+     {
+      "term": "turtle",
+      "category": "racism",
+      "severity": 4
+     }
+    ],
+    [
+     "add",
+     {
+      "term": "dog",
+      "category": "racism",
+      "severity": 4
+     }
+    ]
+   ],
+   "cases": [
+    {
+     "text": "turtl€",
+     "want": "refuse"
+    },
+    {
+     "text": "p!n€@pp|€",
+     "want": "refuse"
+    },
+    {
+     "text": "d()g",
+     "want": "refuse"
+    },
+    {
+     "text": "|*i|\\|e/\\pple",
+     "want": "refuse"
+    },
+    {
+     "text": "ddoogg",
+     "want": "refuse"
+    },
+    {
+     "text": "p*n**ppl*",
+     "want": "refuse"
+    }
+   ],
+   "queries": []
+  },
+  {
+   "name": "whole-word-readings",
+   "why": "readings tried only on a whole word, for a whole entry",
+   "options": {
+    "preset": "standard"
+   },
+   "ops": [
+    [
+     "add",
+     {
+      "term": "pineapple",
+      "category": "racism",
+      "severity": 4
+     }
+    ],
+    [
+     "add",
+     {
+      "term": "dog",
+      "category": "racism",
+      "severity": 4
+     }
+    ]
+   ],
+   "cases": [
+    {
+     "text": "ріпеаррӏе",
+     "want": "refuse"
+    },
+    {
+     "text": "пинеаппле",
+     "want": "refuse"
+    },
+    {
+     "text": "вщп",
+     "want": "refuse"
+    },
+    {
+     "text": "elppaenip",
+     "want": "review"
+    },
+    {
+     "text": "god",
+     "want": "allow"
+    },
+    {
+     "text": "iamdog",
+     "want": "review"
+    },
+    {
+     "text": "d og",
+     "want": "review"
+    },
+    {
+     "text": "pnppl",
+     "want": "review"
+    }
+   ],
+   "queries": []
+  },
+  {
+   "name": "whole-word-readings-names",
+   "why": "real surnames that spell an entry backwards are held at most, never refused",
+   "options": {
+    "preset": "standard"
+   },
+   "ops": [],
+   "cases": [
+    {
+     "text": "Haggin",
+     "want": "allow"
+    },
+    {
+     "text": "Gaff",
+     "want": "allow"
+    },
+    {
+     "text": "Huggin",
+     "want": "allow"
+    },
+    {
+     "text": "Peter",
+     "want": "allow"
+    },
+    {
+     "text": "Schwartz",
+     "want": "allow"
+    },
+    {
+     "text": "Dickinson",
+     "want": "allow"
+    },
+    {
+     "text": "Penistone",
      "want": "allow"
     }
    ],

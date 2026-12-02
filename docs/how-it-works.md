@@ -16,10 +16,37 @@ verdict can point at the exact span of the original text:
    (🅰 🇦 🅐) that Unicode does not list as confusables. Letters NFD cannot split (ß, æ, ø, ł) are folded.
 5. **Leetspeak** is read with every plausible value (`1` is both *i* and *l*, capital `I` is both *i* and *l*).
 
+Also read as letters: letters in parentheses (⒜), braille letters, the small Latin letters
+drawn above another one (U+0363 to U+036F), and letters drawn with several symbols (`|\|` for
+*n*, `/\` for *a*, `()` for *o*). An emoji between two letters is skipped as if it were not
+there, without counting as an evasion: emoji in names are ordinary. A right-to-left override
+(U+202E), which shows the letters after it backwards, is read in the order it is displayed.
+
 Then each word gets several *readings*: as written, with digits and symbols trimmed at the
-edges (`slur1999`), with stretched letters squeezed (`slurrrr`), reversed if it uses upside-down
-letters, and the runs of single letters joined (`s l u r`, `s.l.u.r`). Spelled-out letters
-(`november india...`, `dee why...`) are read too.
+edges (`slur1999`), with stretched letters squeezed (`slurrrr`), with every letter doubled read
+once (`sslluurr`), reversed if it uses upside-down letters (a turned letter is read by what it
+is turned from), and the runs of single letters joined (`s l u r`, `s.l.u.r`). Spelled-out
+letters (`november india...`, `dee why...`) are read too. A slogan of several words is also read
+through each of these, word by word.
+
+Some readings are looser, so they are only tried on a **whole word against a whole entry**,
+never inside a word, and some only ever hold a name for a person:
+
+| reading | example (on a neutral word) | at most |
+|---|---|---|
+| a whole word in one other alphabet, rough lookalikes included (п for *n*) | `ріпеаррӏе` | refuse |
+| transliterated phonetically from Cyrillic | `пинеаппле` | refuse |
+| typed on a Russian keyboard layout | `вщп` for *dog* | refuse |
+| two pieces split by a space, or glued behind a word people put in front (`iam`, `the`, `lil`) | `d og`, `iamdog` | hold when the entry is short |
+| written backwards, seven letters or more | `elppaenip` | hold (real surnames spell slurs backwards: Haggin, Gaff) |
+| every vowel removed, for hate entries | `pnppl` | hold |
+
+A mask may stand for more than one letter in four when every masked letter is a vowel
+(`p*n**ppl*`). Phonetic respellings (`bigga`) are not read: a sound key held 218 more real
+surnames for a person on the benchmark (Schwartz, House, Peter), for 21 more disguises caught.
+
+How well each of some sixty disguises is seen through, for every filter, is measured by the
+attack bench (`bench/attacks.py`, `node bench/attacks.mjs`, section of `bench/results/report.md`).
 
 ## 2. Matching, without refusing the innocent
 
@@ -50,8 +77,8 @@ even when no known word was found (`evasive`: mixed scripts or invisible charact
 ## 4. The vocabulary
 
 - **Core** (777 entries): written by hand for SIXFINGERS, a curated English list, codes and symbols.
-- **Bulk** (33,935 entries, 325 languages): every sense Wiktionary labels as a slur, offensive,
-  derogatory or vulgar, compared against **every ordinary word of every language** in Wiktionary to
+- **Bulk** (50,767 entries, 325 languages): every sense Wiktionary labels as a slur, offensive,
+  derogatory or vulgar, with the inflected forms of the slurs (plural, cases), compared against **every ordinary word of every language** in Wiktionary to
   find collisions, then against 670,742 real names, places and dictionary words that the
   benchmark never uses, to find the words that must stay free.
 
