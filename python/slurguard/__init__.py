@@ -260,13 +260,16 @@ def _char_info(ch, t):
                 out.append({
                     'c': c, 's': t.sfold.get(d, d), 'sf': d in t.sfold, 'flipped': d in t.flipped,
                     'az': 'a' <= c <= 'z', 'L': _is_letter(c), 'D': _is_digit(c), 'd09': '0' <= c <= '9',
-                    'SL': sl, 'sym': c in t.leet or c in t.masks, 'mask': c in t.masks, 'leet': c in t.leet,
+                    'SL': sl, 'sym': c in t.leet or c in t.masks or bool(st), 'mask': c in t.masks, 'leet': c in t.leet,
                     'script': _script_of(d) if sl else None,
-                    # a capital I (or a lookalike of it) is drawn like a small l, and the other way round
-                    'alt': t.il.get(ch),
+                    # a capital I (or a lookalike of it) is drawn like a small l; a letter that a
+                    # fancy-text font uses for another letter (ƚ: an l with a bar, a t in a font)
+                    # reads both ways
+                    'alt': t.il.get(ch) or ([c] + [l for l in st[0] if l != c]
+                                            if st and 'a' <= c <= 'z' and any(l != c for l in st[0]) else None),
                     'above': above is not None,
                     # letters of the fancy-text fonts that copy-paste sites offer (卩 for p, ᑎ for n)
-                    'st': st if st and not ('a' <= c <= 'z') else None,
+                    'st': st or None,
                 })
         info = {'invisible': False, 'styled': _in_ranges(cp, _U['K']) and _is_letter(ch), 'out': out}
     if len(t.memo) < 50000:
@@ -329,7 +332,7 @@ def _tokenize(items):
             nx = items[k + 1] if k + 1 < len(items) else None
             # a symbol joins the word it is part of: before a letter, or after one ("turtl€")
             joins = (nx is not None and (nx['L'] or nx['D'] or nx['sym'])) or \
-                (cur is not None and (x['leet'] or x['mask']))
+                (cur is not None and (x['leet'] or x['mask'] or bool(x['st'])))
         if joins:
             if cur is None:
                 cur = {'from': k, 'to': k + 1, 'hiddenInside': False}
@@ -692,30 +695,38 @@ def _find(text, compiled, policy, t):
         # compared as a whole, and held for a person at most (几 is also a Chinese word)
         styled_exact = None
         if st and not long_:
-            r = {'s': '', 'at': []}
-            latin = fancy = False
-            for k in range(tok['from'], tok['to']):
-                x = items[k]
-                if x['above']:
-                    continue
-                if x['az']:
-                    r['s'] += x['c']
-                    r['at'].append(k)
-                    if x['SL'] and x['script'] == 'latin':
-                        latin = True
-                elif x['st']:
-                    r['s'] += x['st'][0]
-                    r['at'].append(k)
-                    if not x['st'][1]:
-                        fancy = True
-                elif x['leet']:
-                    r['s'] += t.leet[x['c']][0]
-                    r['at'].append(k)
-            if len(r['s']) >= 3:
-                if latin or fancy:
-                    all_r.append(r)
-                else:
-                    styled_exact = r
+            # a character may stand for several letters across fonts (Ŧ is f, and t): read with
+            # the first value of each, then with the last
+            for end in (0, 1):
+                r = {'s': '', 'at': []}
+                latin = fancy = multi = False
+                for k in range(tok['from'], tok['to']):
+                    x = items[k]
+                    if x['above']:
+                        continue
+                    if x['st']:
+                        letters = x['st'][0]
+                        if len(letters) > 1:
+                            multi = True
+                        r['s'] += letters[-1] if end else letters[0]
+                        r['at'].append(k)
+                        if not x['st'][1]:
+                            fancy = True
+                    elif x['az']:
+                        r['s'] += x['c']
+                        r['at'].append(k)
+                        if x['SL'] and x['script'] == 'latin':
+                            latin = True
+                    elif x['leet']:
+                        r['s'] += t.leet[x['c']][0]
+                        r['at'].append(k)
+                if end and not multi:
+                    break
+                if len(r['s']) >= 3:
+                    if latin or fancy:
+                        all_r.append(r)
+                    elif styled_exact is None:
+                        styled_exact = r
         special = {}
         if flipped and not long_:
             for r in list(all_r):

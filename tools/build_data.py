@@ -329,7 +329,12 @@ REAL_SCRIPTS = ('CJK', 'HIRAGANA', 'KATAKANA', 'HALFWIDTH', 'THAI', 'HANGUL', 'G
 STYLED = {}
 for font in json.load(open(os.path.join(SRC, 'styled-fonts.json'), encoding='utf-8'))['fonts'].values():
     for letter, ch in font.items():
-        if len(ch) != 1 or ('a' <= ch.lower() <= 'z' and ch.isascii()) or ch in STYLED:
+        if len(ch) != 1 or ('a' <= ch.lower() <= 'z' and ch.isascii()):
+            continue
+        if ch in STYLED:
+            # the same character stands for different letters in different fonts (ł is l, and i)
+            if letter not in STYLED[ch][0]:
+                STYLED[ch][0] += letter
             continue
         try:
             first = unicodedata.name(ch).split(' ')[0]

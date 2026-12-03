@@ -152,13 +152,14 @@ function charInfo(cp, ch, t) {
         out.push({
           c, s: t.sfold.get(d) ?? d, sf: t.sfold.has(d), flipped: t.flipped.has(d),
           az: c >= 'a' && c <= 'z', L: isL(c), D: isN(c), d09: c >= '0' && c <= '9',
-          SL: isL(d), sym: t.leet.has(c) || t.masks.has(c), mask: t.masks.has(c), leet: t.leet.has(c),
+          SL: isL(d), sym: t.leet.has(c) || t.masks.has(c) || !!st, mask: t.masks.has(c), leet: t.leet.has(c),
           script: isL(d) ? scriptOf(d) : null,
-          // a capital I (or a lookalike of it) is drawn like a small l, and the other way round
-          alt: t.il.get(ch) ?? null,
+          // a capital I (or a lookalike of it) is drawn like a small l; a letter that a fancy-text
+          // font uses for another letter (ƚ is an l with a bar, and a t in a font) reads both ways
+          alt: t.il.get(ch) ?? (st && c >= 'a' && c <= 'z' && [...st[0]].some((l) => l !== c) ? [c, ...[...st[0]].filter((l) => l !== c)] : null),
           above: !!above,
-          // letters of the fancy-text fonts that copy-paste sites offer (卩 for p, ᑎ for n)
-          st: st && !(c >= 'a' && c <= 'z') ? st : null,
+          // letters of the fancy-text fonts that copy-paste sites offer (卩 for p, ᑎ for n, ₱ for p)
+          st: st ?? null,
         });
       }
     }
@@ -222,7 +223,7 @@ function tokenize(items) {
     if (!joins && x.sym) {
       const nx = items[k + 1];
       // a symbol joins the word it is part of: before a letter, or after one ("turtl€")
-      joins = (!!nx && (nx.L || nx.D || nx.sym)) || (!!cur && (x.leet || x.mask));
+      joins = (!!nx && (nx.L || nx.D || nx.sym)) || (!!cur && (x.leet || x.mask || !!x.st));
     }
     if (joins) {
       if (!cur) { cur = { from: k, to: k + 1, hiddenInside: false }; tokens.push(cur); }
@@ -513,16 +514,21 @@ function find(text, compiled, policy, t) {
     // as a whole, and held for a person at most (几 is also a Chinese word)
     let styledExact = null;
     if (st && !long) {
-      const r = { s: '', at: [] };
-      let latin = false, fancy = false;
-      for (let k = tok.from; k < tok.to; k++) {
-        const x = items[k];
-        if (x.above) continue;
-        if (x.az) { r.s += x.c; r.at.push(k); if (x.SL && x.script === 'latin') latin = true; }
-        else if (x.st) { r.s += x.st[0]; r.at.push(k); if (!x.st[1]) fancy = true; }
-        else if (x.leet) { r.s += t.leet.get(x.c)[0]; r.at.push(k); }
+      // a character may stand for several letters across fonts (Ŧ is f, and t): read with the
+      // first value of each, then with the last
+      for (const end of [0, 1]) {
+        const r = { s: '', at: [] };
+        let latin = false, fancy = false, multi = false;
+        for (let k = tok.from; k < tok.to; k++) {
+          const x = items[k];
+          if (x.above) continue;
+          if (x.st) { const l = x.st[0]; if (l.length > 1) multi = true; r.s += end ? l[l.length - 1] : l[0]; r.at.push(k); if (!x.st[1]) fancy = true; }
+          else if (x.az) { r.s += x.c; r.at.push(k); if (x.SL && x.script === 'latin') latin = true; }
+          else if (x.leet) { r.s += t.leet.get(x.c)[0]; r.at.push(k); }
+        }
+        if (end && !multi) break;
+        if (r.s.length >= 3) { if (latin || fancy) all.push(r); else styledExact ??= r; }
       }
-      if (r.s.length >= 3) { if (latin || fancy) all.push(r); else styledExact = r; }
     }
     // upside-down text is also read backwards, and its plain u, n, p, d, b, q are each other turned over
     const special = {};
