@@ -915,7 +915,7 @@ function find(text, compiled, policy, t) {
         }
       }
     } else if (m === 'word' || m === 'anywhere') {
-      if (!c.allowSelf) for (const e of exact.get(c.bare) ?? []) hit(c, e.r.at, e.w.how, 'word');
+      if (!policy.allowSet.has(c.bare)) for (const e of exact.get(c.bare) ?? []) hit(c, e.r.at, e.w.how, 'word');
       if (!c.entry.nofold && c.folded.length >= MIN_ANYWHERE) {
         for (const { r, w } of exactFold.get(c.folded) ?? []) {
           if (r.sq || !covered(r, r.at[0], r.at[r.at.length - 1], [...c.excuses, ...policy.allowBare])) { hit(c, r.at, w.how, 'word'); break; }
@@ -1094,7 +1094,7 @@ function find(text, compiled, policy, t) {
     }
     if (!found) continue;
     for (const c of [...found].sort((x, y) => x.order - y.order)) {
-      if ((c.match !== 'anywhere' && c.match !== 'word') || c.allowSelf || c.bare.length < (v.min ?? 3)) continue;
+      if ((c.match !== 'anywhere' && c.match !== 'word') || policy.allowSet.has(c.bare) || c.bare.length < (v.min ?? 3)) continue;
       if (c.excuses.includes(v.s) || policy.allowBare.includes(v.s)) continue;
       const cap = v.cap ?? (v.capShort && c.bare.length < MIN_ANYWHERE ? 'review' : undefined);
       const at = v.pair ? [...v.pair[0].at, ...v.pair[1].at] : v.rev ? [...v.r.at].reverse() : (v.cut || v.end) ? v.r.at.slice(v.cut ?? 0, v.end ?? v.r.at.length) : v.r.at;
@@ -1302,72 +1302,111 @@ function fnv64(s) {
 const NAME_FIELDS = new Set(['username', 'user', 'login', 'handle', 'name', 'displayName', 'display_name', 'nickname',
   'nick', 'gamertag', 'tag', 'screenName', 'screen_name', 'title']);
 
-function createGuardWith(BASE, options = {}) {
-  const t = own(options, 'data') && options.data ? compileData(options.data) : BASE;
-  let policy = mergePolicy(options, t.data);
-  let compiled = [];
-  let codeSet = null;   // every entry as bare letters, for safe codes; rebuilt with the list
-
-  const rebuild = () => {
-    const removed = new Set(policy.remove.map(String));
-    // language packs (slurguard/packs/<lang>.json) passed by the caller join the base entries
-    const packed = (own(options, 'packs') ? options.packs ?? [] : []).flatMap((p) => (p && p.entries) || []);
-    const entries = [...t.data.entries, ...packed, ...policy.add.map(validate)]
-      .filter((e) => !removed.has(String(e.id)) && !removed.has(String(e.term)))
-      .filter((e) => !policy.languages || !e.lang || e.category === 'extremism' ||   // nazi slogans travel across languages
-        policy.languages.includes(String(e.lang).toLowerCase()));
-    policy.allowBare = policy.allow.map((x) => bareTerm(x, t)).filter(Boolean);
-    const allowSet = new Set(policy.allowBare);
-    codeSet = null;   // the safe-code word set follows the list
-    policy.reservedBare = new Set(policy.reserved.map((x) => bareTerm(x, t)).filter(Boolean));
-    policy.protectBare = new Map(policy.protect.map((x) => [bareTerm(x, t), String(x)]).filter(([b]) => b));
-    compiled = entries.map((e) => {
-      const c = compileEntry(e, t);
-      c.excuses = c.exceptions.filter(Boolean);
-      c.allowSelf = allowSet.has(c.bare);
-      return c;
-    });
-    compiled.forEach((c, k) => { c.order = k; });
-    compiled.searchable = compiled.filter((c) => ['anywhere', 'word', 'phrase'].includes(c.match));
-    // an index, so that a name is only tried against the entries it could possibly contain
-    const idx = { byWord: new Map(), tri: new Map(), maskWord: new Map(), maskAny: [] };
-    const put = (m, k, c) => { if (!m.has(k)) m.set(k, new Set()); m.get(k).add(c); };
-    for (const c of compiled.searchable) {
-      put(idx.byWord, c.bare, c);
-      if (c.folded.length >= MIN_ANYWHERE) put(idx.byWord, '~' + c.folded, c);
-      if (c.match !== 'word') for (const k of [c.bare, c.folded]) if (k.length >= 3) put(idx.tri, k.slice(0, 3), c);
-      if (c.match !== 'phrase' && c.bare.length >= 3) {
-        if (c.match === 'anywhere' && c.bare.length >= MIN_ANYWHERE) idx.maskAny.push(c);
-        else put(idx.maskWord, c.bare.length + ':' + c.bare[0], c);
-      }
+// Compiled entries and their indexes, so that a name is only tried against the entries it could
+// possibly contain.
+function compileLayer(entries, t, startOrder) {
+  const list = entries.map((e, k) => {
+    const c = compileEntry(e, t);
+    c.excuses = c.exceptions.filter(Boolean);
+    c.order = startOrder + k;
+    return c;
+  });
+  const searchable = list.filter((c) => c.match === 'anywhere' || c.match === 'word' || c.match === 'phrase');
+  const idx = { byWord: new Map(), tri: new Map(), maskWord: new Map(), maskAny: [], skeleton: new Map(), typo: new Map() };
+  const put = (m, k, c) => { if (!m.has(k)) m.set(k, []); const l = m.get(k); if (l[l.length - 1] !== c) l.push(c); };
+  const hate = new Set(t.data.categories?.hate ?? []);
+  for (const c of searchable) {
+    put(idx.byWord, c.bare, c);
+    if (c.folded.length >= MIN_ANYWHERE) put(idx.byWord, '~' + c.folded, c);
+    if (c.match !== 'word') for (const k of new Set([c.bare, c.folded])) if (k.length >= 3) put(idx.tri, k.slice(0, 3), c);
+    if (c.match !== 'phrase' && c.bare.length >= 3) {
+      if (c.match === 'anywhere' && c.bare.length >= MIN_ANYWHERE) idx.maskAny.push(c);
+      else put(idx.maskWord, c.bare.length + ':' + c.bare[0], c);
     }
+    if (c.match === 'phrase' || !hate.has(c.entry.category) || (c.entry.severity ?? 4) < 4) continue;
     // consonant skeletons of hate entries of four letters or more, for words written without vowels
-    idx.skeleton = new Map();
-    const hate = new Set(t.data.categories?.hate ?? []);
-    for (const c of compiled.searchable) {
-      if (c.match === 'phrase' || c.bare.length < 4 || !hate.has(c.entry.category) || (c.entry.severity ?? 4) < 4) continue;
+    if (c.bare.length >= 4) {
       const sk = c.bare.replace(/[aeiouy]/g, '');
       if (sk.length >= 4 && sk !== c.bare) put(idx.skeleton, sk, c);
     }
-    // one letter off (a typo made on purpose: "turtel", "tertle"): the entries' one-letter deletions,
-    // for hate slurs of six letters or more only, matched on whole words and held for a person
-    idx.typo = new Map();
-    for (const c of compiled.searchable) {
-      if (c.match === 'phrase' || c.bare.length < TYPO_MIN || !hate.has(c.entry.category) || (c.entry.severity ?? 4) < 4) continue;
+    // one letter off (a typo made on purpose): the one-letter deletions of hate slurs of six letters or more
+    if (c.bare.length >= TYPO_MIN) {
       for (const d of deletions(c.bare)) put(idx.typo, d, c);
       put(idx.typo, c.bare, c);
     }
-    compiled.index = idx;
-    compiled.script = compiled.filter((c) => c.match === 'script' && c.script);
-    for (const c of compiled.script) c.noSpace = [...c.script].every((ch) => U.nospace && inRanges(cpOf(ch), U.nospace));
-    compiled.scriptIndex = new Map();
-    for (const c of compiled.script) {
-      const first = [...c.script][0];
-      if (!compiled.scriptIndex.has(first)) compiled.scriptIndex.set(first, []);
-      compiled.scriptIndex.get(first).push(c);
+  }
+  const script = list.filter((c) => c.match === 'script' && c.script);
+  const scriptIndex = new Map();
+  for (const c of script) {
+    c.noSpace = [...c.script].every((ch) => U.nospace && inRanges(cpOf(ch), U.nospace));
+    const first = [...c.script][0];
+    if (!scriptIndex.has(first)) scriptIndex.set(first, []);
+    scriptIndex.get(first).push(c);
+  }
+  return { list, index: idx, script, scriptIndex,
+    codes: list.filter((c) => c.match === 'code' && c.digits), symbols: list.filter((c) => c.match === 'symbol' || c.match === 'echo') };
+}
+
+// The shared base with a guard's own entries laid over it, and its removals taken out.
+function layered(base, extra, removed) {
+  const live = (c) => !removed.has(String(c.id)) && !removed.has(String(c.term));
+  const plain = !removed.size;
+  const both = (b, e) => ({
+    get(k) {
+      const x = b.get(k), y = e.get(k);
+      if (plain && !y) return x;
+      if (!x && !y) return undefined;
+      const out = [];
+      if (x) for (const c of x) if (live(c)) out.push(c);
+      if (y) for (const c of y) if (live(c)) out.push(c);
+      return out;
+    },
+  });
+  const join = (a, b) => (plain && !b.length ? a : [...a, ...b].filter(live));
+  const index = {};
+  for (const k of ['byWord', 'tri', 'maskWord', 'skeleton', 'typo']) index[k] = both(base.index[k], extra.index[k]);
+  index.maskAny = join(base.index.maskAny, extra.index.maskAny);
+  return {
+    get list() { return join(base.list, extra.list); },
+    index,
+    script: join(base.script, extra.script),
+    scriptIndex: both(base.scriptIndex, extra.scriptIndex),
+    codes: join(base.codes, extra.codes),
+    symbols: join(base.symbols, extra.symbols),
+  };
+}
+
+function createGuardWith(BASE, options = {}) {
+  const t = own(options, 'data') && options.data ? compileData(options.data) : BASE;
+  let policy = mergePolicy(options, t.data);
+  let compiled = null;
+  let codeSet = null;   // every entry as bare letters, for safe codes; rebuilt with the list
+
+  // The entries are compiled once per set of languages and packs and shared by every guard that
+  // uses them (a platform may hold one guard per community); what a guard adds, removes or allows
+  // is laid over that shared base, so changing it costs milliseconds, not a recompilation.
+  const rebuild = () => {
+    const packs = own(options, 'packs') ? options.packs ?? [] : [];
+    const key = (policy.languages ? policy.languages.join(',') : '*') + '|' + packs.map((p) => String(p.lang) + ':' + p.entries.length).join(',');
+    t.layers ??= new Map();
+    let base = t.layers.get(key);
+    if (!base || base.packs.length !== packs.length || base.packs.some((p, k) => p !== packs[k])) {
+      const entries = [...t.data.entries, ...packs.flatMap((p) => (p && p.entries) || [])]
+        .filter((e) => !policy.languages || !e.lang || e.category === 'extremism' ||   // nazi slogans travel across languages
+          policy.languages.includes(String(e.lang).toLowerCase()));
+      base = compileLayer(entries, t, 0);
+      base.packs = packs;
+      if (t.layers.size > 16) t.layers.clear();
+      t.layers.set(key, base);
     }
-    compiled.codes = compiled.filter((c) => c.match === 'code' && c.digits);
-    compiled.symbols = compiled.filter((c) => c.match === 'symbol' || c.match === 'echo');
+    const extra = compileLayer(policy.add.map(validate), t, base.list.length);
+    const removed = new Set(policy.remove.map(String));
+    policy.allowBare = policy.allow.map((x) => bareTerm(x, t)).filter(Boolean);
+    policy.allowSet = new Set(policy.allowBare);
+    codeSet = null;   // the safe-code word set follows the list
+    policy.reservedBare = new Set(policy.reserved.map((x) => bareTerm(x, t)).filter(Boolean));
+    policy.protectBare = new Map(policy.protect.map((x) => [bareTerm(x, t), String(x)]).filter(([b]) => b));
+    compiled = layered(base, extra, removed);
   };
 
   const validate = (e, k) => {
@@ -1390,7 +1429,7 @@ function createGuardWith(BASE, options = {}) {
   const codeWords = () => {
     if (!codeSet) {
       codeSet = new Set(t.data.code_blocklist ?? []);
-      for (const c of compiled) {
+      for (const c of compiled.list) {
         for (const k of [c.bare, c.folded]) if (k && k.length >= 3) codeSet.add(k);
         // the same word without its vowels (FCK, NGGR): the default alphabet has none
         if (c.bare.length >= 4) {
@@ -1533,7 +1572,7 @@ function createGuardWith(BASE, options = {}) {
     },
     /** Every entry in force, filtered. Terms are only included when asked for. */
     list(filter = {}) {
-      return compiled.map((c) => c.entry).filter((e) =>
+      return compiled.list.map((c) => c.entry).filter((e) =>
         (!filter.category || e.category === filter.category) &&
         (!filter.lang || e.lang === filter.lang) &&
         (!filter.severity || (e.severity ?? 4) >= filter.severity) &&
@@ -1544,14 +1583,14 @@ function createGuardWith(BASE, options = {}) {
     find(word, opts = {}) {
       const all = { ...policy, categories: {}, ambiguous: { low: 'refuse', high: 'refuse' }, locale: [], allowBare: [] };
       const ids = new Set(find(word, compiled, all, t).matches.map((m) => m.id));
-      return compiled.filter((c) => ids.has(c.id)).map((c) => publicEntry(c.entry, opts.withTerms));
+      return compiled.list.filter((c) => ids.has(c.id)).map((c) => publicEntry(c.entry, opts.withTerms));
     },
     /** Take an entry out, by id or by term. Returns how many were removed. */
     remove(idOrTerm) {
-      const before = compiled.length;
+      const before = compiled.list.length;
       policy.remove.push(String(idOrTerm));
       rebuild();
-      return before - compiled.length;
+      return before - compiled.list.length;
     },
     /** Add an entry: { term, category, severity, match, ambiguous, exceptions }. */
     add(entry) {
@@ -1576,7 +1615,7 @@ function createGuardWith(BASE, options = {}) {
     export() {
       // the language packs given to slurguard/lite are named, not copied: pass them again with
       // the saved settings (createGuard({ ...saved, packs: [fr] }))
-      const { allowBare, reservedBare, protectBare, reservedOption, packLangs, ...rest } = policy;
+      const { allowBare, allowSet, reservedBare, protectBare, reservedOption, packLangs, ...rest } = policy;
       const out = JSON.parse(JSON.stringify(rest));
       if (reservedOption) out.reserved = reservedOption;
       if (!out.add.length) delete out.add;

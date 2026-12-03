@@ -1173,7 +1173,7 @@ def _find(text, compiled, policy, t):
                             hit(c, at, how_at(at) + ['glued-words'], 'phrase')
                         p = r['s'].find(bare, p + 1)
         elif m in ('word', 'anywhere'):
-            if not c['allowSelf']:
+            if not (c['bare'] in policy['allowSet']):
                 for r_, w_ in exact.get(bare, ()):
                     hit(c, r_['at'], w_['how'], 'word')
             if not c['entry'].get('nofold') and len(folded) >= MIN_ANYWHERE:
@@ -1394,7 +1394,7 @@ def _find(text, compiled, policy, t):
                         if not c['entry'].get('nofold'):
                             found[id(c)] = c
         for c in sorted(found.values(), key=lambda c: c['order']):
-            if c['match'] not in ('anywhere', 'word') or c['allowSelf'] or len(c['bare']) < v.get('min', 3):
+            if c['match'] not in ('anywhere', 'word') or (c['bare'] in policy['allowSet']) or len(c['bare']) < v.get('min', 3):
                 continue
             if v['s'] in c['excuses'] or v['s'] in policy['allowBare']:
                 continue
@@ -1666,6 +1666,89 @@ def _fnv64(s):
     return '%016x' % h
 
 
+def _compile_layer(entries, t, start):
+    """Compiled entries and their indexes, so that a name is only tried against the entries it
+    could possibly contain."""
+    comp = []
+    for k, e in enumerate(entries):
+        c = _compile_entry(e, t)
+        c['excuses'] = [x for x in c['exceptions'] if x]
+        c['order'] = start + k
+        comp.append(c)
+    by_word, tri, mask_word, mask_any, skeleton, typo = {}, {}, {}, [], {}, {}
+
+    def put(m, k, c):
+        lst = m.setdefault(k, [])
+        if not lst or lst[-1] is not c:
+            lst.append(c)
+    hate = set((t.data.get('categories') or {}).get('hate') or [])
+    for c in comp:
+        if c['match'] not in ('anywhere', 'word', 'phrase'):
+            continue
+        put(by_word, c['bare'], c)
+        if len(c['folded']) >= MIN_ANYWHERE:
+            put(by_word, '~' + c['folded'], c)
+        if c['match'] != 'word':
+            for k in dict.fromkeys([c['bare'], c['folded']]):
+                if len(k) >= 3:
+                    put(tri, k[:3], c)
+        if c['match'] != 'phrase' and len(c['bare']) >= 3:
+            if c['match'] == 'anywhere' and len(c['bare']) >= MIN_ANYWHERE:
+                mask_any.append(c)
+            else:
+                put(mask_word, '%d:%s' % (len(c['bare']), c['bare'][0]), c)
+        if c['match'] == 'phrase' or c['entry'].get('category') not in hate or c['entry'].get('severity', 4) < 4:
+            continue
+        # consonant skeletons of hate entries of four letters or more, for words written without vowels
+        if len(c['bare']) >= 4:
+            sk = re.sub('[aeiouy]', '', c['bare'])
+            if len(sk) >= 4 and sk != c['bare']:
+                put(skeleton, sk, c)
+        # one letter off (a typo made on purpose): one-letter deletions of hate slurs of six letters or more
+        if len(c['bare']) >= TYPO_MIN:
+            for d in _deletions(c['bare']):
+                put(typo, d, c)
+            put(typo, c['bare'], c)
+    script = [c for c in comp if c['match'] == 'script' and c['script']]
+    script_index = {}
+    for c in script:
+        c['noSpace'] = all(_in_ranges(ord(ch), _U['nospace']) for ch in c['script'])
+        script_index.setdefault(c['script'][0], []).append(c)
+    return {'all': comp, 'index': (by_word, tri, mask_word, mask_any, skeleton, typo), 'script': script,
+            'scriptIndex': script_index, 'codes': [c for c in comp if c['match'] == 'code' and c['digits']],
+            'symbols': [c for c in comp if c['match'] in ('symbol', 'echo')]}
+
+
+class _Both:
+    """The shared base with a guard's own entries laid over it, and its removals taken out."""
+
+    def __init__(self, base, extra, live, plain):
+        self.base, self.extra, self.live, self.plain = base, extra, live, plain
+
+    def get(self, k, default=None):
+        x, y = self.base.get(k), self.extra.get(k)
+        if self.plain and not y:
+            return x if x is not None else default
+        if x is None and y is None:
+            return default
+        return [c for c in (x or ()) if self.live(c)] + [c for c in (y or ()) if self.live(c)]
+
+
+def _layered(base, extra, removed):
+    def live(c):
+        return str(c['id']) not in removed and str(c['term']) not in removed
+    plain = not removed
+
+    def join(a, b):
+        return a if plain and not b else [c for c in a + b if live(c)]
+    bi, ei = base['index'], extra['index']
+    index = tuple(_Both(bi[k], ei[k], live, plain) for k in range(3)) + (join(bi[3], ei[3]),) + \
+        tuple(_Both(bi[k], ei[k], live, plain) for k in (4, 5))
+    return {'all': join(base['all'], extra['all']), 'index': index, 'script': join(base['script'], extra['script']),
+            'scriptIndex': _Both(base['scriptIndex'], extra['scriptIndex'], live, plain),
+            'codes': join(base['codes'], extra['codes']), 'symbols': join(base['symbols'], extra['symbols'])}
+
+
 class Guard:
     """A configured guard. Build one with create_guard()."""
 
@@ -1698,78 +1781,33 @@ class Guard:
         return out
 
     def _rebuild(self):
+        """The entries are compiled once per set of languages and packs and shared by every guard
+        that uses them; what a guard adds, removes or allows is laid over that shared base, so
+        changing it costs milliseconds, not a recompilation."""
         p = self._policy
+        packs = self._options_packs or []
+        key = (','.join(p['languages']) if p['languages'] else '*') + '|' + ','.join(
+            '%s:%d' % (pk.get('lang'), len(pk.get('entries') or [])) for pk in packs)
+        layers = self._t.__dict__.setdefault('layers', {})
+        base = layers.get(key)
+        if base is None or len(base['packs']) != len(packs) or any(a is not b for a, b in zip(base['packs'], packs)):
+            entries = list(self._source) + [e for pk in packs for e in (pk.get('entries') or [])]
+            if p['languages']:
+                entries = [e for e in entries if not e.get('lang') or e.get('category') == 'extremism'   # nazi slogans travel
+                           or str(e['lang']).lower() in p['languages']]
+            base = _compile_layer(entries, self._t, 0)
+            base['packs'] = packs
+            if len(layers) > 16:
+                layers.clear()
+            layers[key] = base
+        extra = _compile_layer([self._validate(e, k) for k, e in enumerate(p['add'])], self._t, len(base['all']))
         removed = set(str(x) for x in p['remove'])
-        packs = [e for pk in (self._options_packs or []) for e in (pk.get('entries') or [])]
-        entries = list(self._source) + packs + [self._validate(e, k) for k, e in enumerate(p['add'])]
-        entries = [e for e in entries if str(e.get('id')) not in removed and str(e.get('term')) not in removed]
-        if p['languages']:
-            entries = [e for e in entries if not e.get('lang') or e.get('category') == 'extremism'   # nazi slogans travel
-                       or str(e['lang']).lower() in p['languages']]
         p['allowBare'] = [b for b in (_bare_term(x, self._t) for x in p['allow']) if b]
-        allow_set = set(p['allowBare'])
+        p['allowSet'] = set(p['allowBare'])
         self._codes = None      # the safe-code word set follows the list
         p['reservedBare'] = set(b for b in (_bare_term(x, self._t) for x in p['reserved']) if b)
         p['protectBare'] = dict((_bare_term(x, self._t), str(x)) for x in p['protect'] if _bare_term(x, self._t))
-        comp = []
-        for k, e in enumerate(entries):
-            c = _compile_entry(e, self._t)
-            c['excuses'] = [x for x in c['exceptions'] if x]
-            c['allowSelf'] = c['bare'] in allow_set
-            c['order'] = k
-            comp.append(c)
-        self._compiled = {
-            'all': comp,
-            'searchable': [c for c in comp if c['match'] in ('anywhere', 'word', 'phrase')],
-            'index': None,
-            'script': [c for c in comp if c['match'] == 'script' and c['script']],
-            'codes': [c for c in comp if c['match'] == 'code' and c['digits']],
-            'symbols': [c for c in comp if c['match'] in ('symbol', 'echo')],
-        }
-        self._index()
-        for c in self._compiled['script']:
-            c['noSpace'] = all(_in_ranges(ord(ch), _U['nospace']) for ch in c['script'])
-        self._compiled['scriptIndex'] = {}
-        for c in self._compiled['script']:
-            self._compiled['scriptIndex'].setdefault(c['script'][0], []).append(c)
-
-    def _index(self):
-        # an index, so that a name is only tried against the entries it could possibly contain
-        by_word, tri, mask_word, mask_any = {}, {}, {}, []
-        for c in self._compiled['searchable']:
-            by_word.setdefault(c['bare'], []).append(c)
-            if len(c['folded']) >= MIN_ANYWHERE:
-                by_word.setdefault('~' + c['folded'], []).append(c)
-            if c['match'] != 'word':
-                for k in dict.fromkeys([c['bare'], c['folded']]):
-                    if len(k) >= 3:
-                        tri.setdefault(k[:3], []).append(c)
-            if c['match'] != 'phrase' and len(c['bare']) >= 3:
-                if c['match'] == 'anywhere' and len(c['bare']) >= MIN_ANYWHERE:
-                    mask_any.append(c)
-                else:
-                    mask_word.setdefault('%d:%s' % (len(c['bare']), c['bare'][0]), []).append(c)
-        # consonant skeletons of hate entries of four letters or more, for words written without vowels
-        skeleton = {}
-        hate = set((self._t.data.get('categories') or {}).get('hate') or [])
-        for c in self._compiled['searchable']:
-            if c['match'] == 'phrase' or len(c['bare']) < 4 or c['entry'].get('category') not in hate \
-                    or c['entry'].get('severity', 4) < 4:
-                continue
-            sk = re.sub('[aeiouy]', '', c['bare'])
-            if len(sk) >= 4 and sk != c['bare']:
-                skeleton.setdefault(sk, []).append(c)
-        # one letter off (a typo made on purpose: "turtel", "tertle"): the entries' one-letter
-        # deletions, for hate slurs of six letters or more only, matched on whole words, held
-        typo = {}
-        for c in self._compiled['searchable']:
-            if c['match'] == 'phrase' or len(c['bare']) < TYPO_MIN or c['entry'].get('category') not in hate \
-                    or c['entry'].get('severity', 4) < 4:
-                continue
-            for d in _deletions(c['bare']):
-                typo.setdefault(d, []).append(c)
-            typo.setdefault(c['bare'], []).append(c)
-        self._compiled['index'] = (by_word, tri, mask_word, mask_any, skeleton, typo)
+        self._compiled = _layered(base, extra, removed)
 
     def _run(self, text, mode=None):
         policy = self._policy if not mode else dict(self._policy, mode=mode)
@@ -1960,7 +1998,7 @@ class Guard:
         """The settings, as JSON-ready data you can save and pass back to create_guard."""
         # the language packs given to the guard are named, not copied: pass them again
         p = copy.deepcopy(self._policy)
-        for k in ('allowBare', 'reservedBare', 'protectBare', 'packLangs'):
+        for k in ('allowBare', 'allowSet', 'reservedBare', 'protectBare', 'packLangs'):
             p.pop(k, None)
         opt = p.pop('reservedOption', None)
         if opt:
