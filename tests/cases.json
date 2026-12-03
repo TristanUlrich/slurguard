@@ -7186,29 +7186,6 @@
    ]
   },
   {
-   "name": "security-settings",
-   "why": "settings from an untrusted file cannot break or bend the engine",
-   "options": {
-    "preset": "standard",
-    "categories": {
-     "constructor": "refuse",
-     "__proto__": "review"
-    }
-   },
-   "ops": [],
-   "cases": [
-    {
-     "text": "Smith",
-     "want": "allow"
-    },
-    {
-     "text": "r4ghead",
-     "want": "refuse"
-    }
-   ],
-   "queries": []
-  },
-  {
    "name": "security-refused-settings",
    "why": "an invalid setting is an error at construction",
    "options": {
@@ -7267,6 +7244,237 @@
    "options": {
     "preset": "standard",
     "evasive": "nope"
+   },
+   "ops": [],
+   "cases": [],
+   "queries": [],
+   "error": true
+  },
+  {
+   "name": "security-refused-settings",
+   "why": "an invalid setting is an error at construction",
+   "options": {
+    "preset": "standard",
+    "categories": {
+     "constructor": "refuse"
+    }
+   },
+   "ops": [],
+   "cases": [],
+   "queries": [],
+   "error": true
+  },
+  {
+   "name": "security-refused-settings",
+   "why": "an invalid setting is an error at construction",
+   "options": {
+    "preset": "standard",
+    "categories": {
+     "__proto__": "review"
+    }
+   },
+   "ops": [],
+   "cases": [],
+   "queries": [],
+   "error": true
+  },
+  {
+   "name": "security-refused-settings",
+   "why": "an invalid setting is an error at construction",
+   "options": {
+    "preset": "standard",
+    "categories": {
+     "racsim": "allow"
+    }
+   },
+   "ops": [],
+   "cases": [],
+   "queries": [],
+   "error": true
+  },
+  {
+   "name": "security-refused-settings",
+   "why": "an invalid setting is an error at construction",
+   "options": {
+    "preset": "standard",
+    "maxlength": 64
+   },
+   "ops": [],
+   "cases": [],
+   "queries": [],
+   "error": true
+  },
+  {
+   "name": "security-refused-settings",
+   "why": "an invalid setting is an error at construction",
+   "options": {
+    "preset": "standard",
+    "presets": "kids"
+   },
+   "ops": [],
+   "cases": [],
+   "queries": [],
+   "error": true
+  },
+  {
+   "name": "security-refused-settings",
+   "why": "an invalid setting is an error at construction",
+   "options": {
+    "preset": "standard",
+    "mode": "nmae"
+   },
+   "ops": [],
+   "cases": [],
+   "queries": [],
+   "error": true
+  },
+  {
+   "name": "security-refused-settings",
+   "why": "an invalid setting is an error at construction",
+   "options": {
+    "preset": "standard",
+    "maxLength": 0
+   },
+   "ops": [],
+   "cases": [],
+   "queries": [],
+   "error": true
+  },
+  {
+   "name": "security-refused-settings",
+   "why": "an invalid setting is an error at construction",
+   "options": {
+    "preset": "standard",
+    "maxLength": "abc"
+   },
+   "ops": [],
+   "cases": [],
+   "queries": [],
+   "error": true
+  },
+  {
+   "name": "security-refused-settings",
+   "why": "an invalid setting is an error at construction",
+   "options": {
+    "preset": "standard",
+    "locale": 42
+   },
+   "ops": [],
+   "cases": [],
+   "queries": [],
+   "error": true
+  },
+  {
+   "name": "security-refused-settings",
+   "why": "an invalid setting is an error at construction",
+   "options": {
+    "preset": "standard",
+    "categories": [
+     "racism"
+    ]
+   },
+   "ops": [],
+   "cases": [],
+   "queries": [],
+   "error": true
+  },
+  {
+   "name": "security-refused-settings",
+   "why": "an invalid setting is an error at construction",
+   "options": {
+    "preset": "standard",
+    "reserved": "yes"
+   },
+   "ops": [],
+   "cases": [],
+   "queries": [],
+   "error": true
+  },
+  {
+   "name": "security-refused-settings",
+   "why": "an invalid setting is an error at construction",
+   "options": {
+    "preset": "standard",
+    "add": {
+     "term": "abc"
+    }
+   },
+   "ops": [],
+   "cases": [],
+   "queries": [],
+   "error": true
+  },
+  {
+   "name": "security-refused-settings",
+   "why": "an invalid setting is an error at construction",
+   "options": {
+    "preset": "standard",
+    "packs": [
+     {
+      "lang": "fr",
+      "entries": "x"
+     }
+    ]
+   },
+   "ops": [],
+   "cases": [],
+   "queries": [],
+   "error": true
+  },
+  {
+   "name": "security-refused-settings",
+   "why": "an invalid setting is an error at construction",
+   "options": {
+    "preset": "standard",
+    "polysemous": "yes"
+   },
+   "ops": [],
+   "cases": [],
+   "queries": [],
+   "error": true
+  },
+  {
+   "name": "security-refused-settings",
+   "why": "an invalid setting is an error at construction",
+   "options": {
+    "preset": "standard",
+    "ambiguous": {
+     "medium": "review"
+    }
+   },
+   "ops": [],
+   "cases": [],
+   "queries": [],
+   "error": true
+  },
+  {
+   "name": "security-refused-settings",
+   "why": "an invalid setting is an error at construction",
+   "options": {
+    "preset": "standard",
+    "categories": {
+     "racism": {
+      "action": "refuse",
+      "minSeverity": 7
+     }
+    }
+   },
+   "ops": [],
+   "cases": [],
+   "queries": [],
+   "error": true
+  },
+  {
+   "name": "security-refused-settings",
+   "why": "an invalid setting is an error at construction",
+   "options": {
+    "preset": "standard",
+    "__proto__": {
+     "preset": "relaxed",
+     "allow": [
+      "raghead"
+     ]
+    }
    },
    "ops": [],
    "cases": [],

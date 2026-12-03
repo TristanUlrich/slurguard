@@ -8,7 +8,8 @@
 const RANK = Object.freeze(Object.assign(Object.create(null), { allow: 0, review: 1, refuse: 2 }));
 const own = (o, k) => o != null && Object.prototype.hasOwnProperty.call(o, k);
 const MATCH_KINDS = new Set(['anywhere', 'word', 'phrase', 'script', 'code', 'symbol', 'echo']);
-const MAX_INPUT = 4096;         // code points; past this only the beginning is judged
+const MAX_INPUT = 4096;
+const MAX_CENSOR = 65536;       // characters censor() accepts in one call         // code points; past this only the beginning is judged
 const MIN_ANYWHERE = 5;         // below this, a run of letters hides in too many words
 const MAX_VARIANTS = 8;         // leetspeak readings tried per word
 const MIN_GLUED_PHRASE = 9;
@@ -371,46 +372,125 @@ function compileEntry(e, t) {
 
 // ------------------------------------------------------------------ policy
 
-function checkAction(a, what) {
-  if (typeof a === 'string' && own(RANK, a)) return a;
-  if (a && typeof a === 'object' && !Array.isArray(a) && (a.action === undefined || own(RANK, a.action)) &&
-      (a.minSeverity === undefined || Number.isInteger(a.minSeverity))) return a;
-  throw new Error(`slurguard: ${what} must be "allow", "review", "refuse" or { action, minSeverity }`);
+// ------------------------------------------------------------------ settings
+// Every setting is checked the same way in both engines, with the same messages: a mistyped name
+// or a wrong value is an error, never ignored (a security setting that silently does nothing is
+// worse than none). Only the object's own properties are read: settings that reach it through a
+// prototype (a careless merge of untrusted JSON) are never taken into account.
+
+export class SlurguardError extends Error {
+  constructor(code, message, path = '') {
+    super('slurguard: ' + message);
+    this.name = 'SlurguardError';
+    this.code = code;
+    this.path = path;
+  }
 }
 
-function mergePolicy(options, data) {
+const OPTION_KEYS = ['preset', 'mode', 'categories', 'ambiguous', 'evasive', 'locale', 'languages', 'packs',
+  'polysemous', 'typos', 'maxLength', 'allow', 'remove', 'add', 'reserved', 'protect', 'data'];
+
+// The closest known name, for "did you mean": two edits at most, case ignored.
+function closest(word, names) {
+  const w = String(word).toLowerCase();
+  let best = null, bestD = 3;
+  for (const n of names) {
+    const a = w, b = n.toLowerCase();
+    const d = Array.from({ length: a.length + 1 }, (_, i) => [i, ...Array(b.length).fill(0)]);
+    for (let j = 1; j <= b.length; j++) d[0][j] = j;
+    for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++)
+      d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    if (d[a.length][b.length] < bestD) { bestD = d[a.length][b.length]; best = n; }
+  }
+  return best;
+}
+const didYouMean = (word, names) => { const c = closest(word, names); return c ? `, did you mean "${c}"?` : ''; };
+
+function ownOptions(options) {
+  if (options == null) return Object.create(null);
+  if (typeof options !== 'object' || Array.isArray(options)) throw new SlurguardError('BAD_OPTIONS', 'the settings must be an object');
+  const o = Object.create(null);
+  for (const k of Object.keys(options)) {
+    if (!OPTION_KEYS.includes(k)) throw new SlurguardError('UNKNOWN_OPTION', `unknown setting "${k}"${didYouMean(k, OPTION_KEYS)}`, k);
+    o[k] = options[k];
+  }
+  return o;
+}
+
+const isStr = (x) => typeof x === 'string';
+function strings(x, what) {
+  if (x == null) return [];
+  if (isStr(x)) return [x];
+  if (Array.isArray(x) && x.every(isStr)) return [...x];
+  throw new SlurguardError('BAD_VALUE', `${what} must be a string or a list of strings`, what);
+}
+
+function checkAction(a, what) {
+  if (isStr(a) && own(RANK, a)) return a;
+  if (a && typeof a === 'object' && !Array.isArray(a) && Object.keys(a).every((k) => k === 'action' || k === 'minSeverity') &&
+      (a.action === undefined || (isStr(a.action) && own(RANK, a.action))) &&
+      (a.minSeverity === undefined || [1, 2, 3, 4].includes(a.minSeverity))) return a;
+  throw new SlurguardError('BAD_VALUE', `${what} must be "allow", "review", "refuse" or { action, minSeverity }`, what);
+}
+
+function mergePolicy(raw, data) {
+  const options = ownOptions(raw);
   const presetName = options.preset ?? 'standard';
-  if (typeof presetName !== 'string' || !own(data.presets, presetName)) throw new Error('slurguard: unknown preset');
+  if (!isStr(presetName) || !own(data.presets, presetName))
+    throw new SlurguardError('UNKNOWN_PRESET', `unknown preset "${String(presetName)}"${didYouMean(presetName, Object.keys(data.presets))}`, 'preset');
   const preset = data.presets[presetName];
+  const mode = options.mode ?? 'name';
+  if (mode !== 'name' && mode !== 'text') throw new SlurguardError('BAD_VALUE', 'mode must be "name" or "text"', 'mode');
   // no prototype: a category called "constructor" or "__proto__" is just a key
   const categories = Object.assign(Object.create(null), preset.categories);
-  for (const [k, v] of Object.entries(options.categories ?? {})) categories[k] = checkAction(v, 'a category rule');
+  if (options.categories != null && (typeof options.categories !== 'object' || Array.isArray(options.categories)))
+    throw new SlurguardError('BAD_VALUE', 'categories must be an object: { category: action }', 'categories');
+  const known = new Set([...Object.keys(preset.categories), 'custom',
+    ...[].concat(options.add ?? []).map((e) => e && isStr(e.category) ? e.category : 'custom')]);
+  for (const k of Object.keys(options.categories ?? {})) {
+    if (!known.has(k)) throw new SlurguardError('UNKNOWN_CATEGORY', `unknown category "${k}"${didYouMean(k, [...known])}`, 'categories.' + k);
+    categories[k] = checkAction(options.categories[k], 'categories.' + k);
+  }
   const ambiguous = Object.assign(Object.create(null), preset.ambiguous);
-  for (const [k, v] of Object.entries(options.ambiguous ?? {})) {
-    if (typeof v !== 'string' || !own(RANK, v)) throw new Error('slurguard: an ambiguous rule must be "allow", "review" or "refuse"');
+  if (options.ambiguous != null && (typeof options.ambiguous !== 'object' || Array.isArray(options.ambiguous)))
+    throw new SlurguardError('BAD_VALUE', 'ambiguous must be an object: { low, high }', 'ambiguous');
+  for (const k of Object.keys(options.ambiguous ?? {})) {
+    if (k !== 'low' && k !== 'high') throw new SlurguardError('UNKNOWN_OPTION', `unknown setting "ambiguous.${k}"`, 'ambiguous.' + k);
+    const v = options.ambiguous[k];
+    if (!isStr(v) || !own(RANK, v)) throw new SlurguardError('BAD_VALUE', 'an ambiguous rule must be "allow", "review" or "refuse"', 'ambiguous.' + k);
     ambiguous[k] = v;
   }
   const evasive = options.evasive ?? preset.evasive;
-  if (typeof evasive !== 'string' || !own(RANK, evasive)) throw new Error('slurguard: evasive must be "allow", "review" or "refuse"');
-  const list = (x) => (x == null ? [] : [].concat(x).map(String));
+  if (!isStr(evasive) || !own(RANK, evasive)) throw new SlurguardError('BAD_VALUE', 'evasive must be "allow", "review" or "refuse"', 'evasive');
+  for (const k of ['polysemous', 'typos']) if (options[k] != null && typeof options[k] !== 'boolean') throw new SlurguardError('BAD_VALUE', `${k} must be true or false`, k);
+  const maxLength = options.maxLength ?? MAX_INPUT;
+  if (!Number.isInteger(maxLength) || maxLength < 1 || maxLength > MAX_INPUT)
+    throw new SlurguardError('BAD_VALUE', `maxLength must be a whole number from 1 to ${MAX_INPUT}`, 'maxLength');
+  const r = options.reserved;
+  if (!(r == null || typeof r === 'boolean' || r === 'extended' || (Array.isArray(r) && r.every(isStr))))
+    throw new SlurguardError('BAD_VALUE', 'reserved must be true, false, "extended" or a list of strings', 'reserved');
+  if (options.add != null && !Array.isArray(options.add)) throw new SlurguardError('BAD_VALUE', 'add must be a list of entries', 'add');
+  if (options.packs != null && !(Array.isArray(options.packs) && options.packs.every((p) => p && typeof p === 'object' && Array.isArray(p.entries))))
+    throw new SlurguardError('BAD_VALUE', 'packs must be a list of language packs ({ lang, entries })', 'packs');
   return {
     preset: presetName,
-    mode: options.mode ?? 'name',
+    mode,
     categories,
     ambiguous,
     evasive,
-    locale: [].concat(options.locale ?? []).map((x) => String(x).toLowerCase().split(/[-_]/)[0]),
-    allow: list(options.allow),
-    reserved: options.reserved === true ? [...data.reserved]
-      : options.reserved === 'extended' ? [...data.reserved_extended] : list(options.reserved || []),
-    protect: list(options.protect),
-    // only these languages' entries (entries with no language always stay): ['en', 'fr']
+    locale: strings(options.locale, 'locale').map((x) => x.toLowerCase().split(/[-_]/)[0]),
+    allow: strings(options.allow, 'allow'),
+    reservedOption: r === true || r === 'extended' ? r : null,
+    reserved: r === true ? [...data.reserved] : r === 'extended' ? [...data.reserved_extended] : (Array.isArray(r) ? [...r] : []),
+    protect: strings(options.protect, 'protect'),
     polysemous: options.polysemous === true,
     typos: options.typos === true,
-    maxLength: Math.max(1, Math.min(MAX_INPUT, Math.floor(Number(options.maxLength) || MAX_INPUT))),
-    languages: options.languages ? [].concat(options.languages).map((x) => String(x).toLowerCase()) : null,
-    remove: list(options.remove),
+    maxLength,
+    // only these languages' entries (entries with no language always stay): ['en', 'fr']
+    languages: options.languages != null ? strings(options.languages, 'languages').map((x) => x.toLowerCase()) : null,
+    remove: strings(options.remove, 'remove'),
     add: [...(options.add ?? [])],
+    packLangs: (options.packs ?? []).map((p) => String(p.lang ?? '')).filter(Boolean),
   };
 }
 
@@ -1186,7 +1266,7 @@ const PERSONAL = [
 // ------------------------------------------------------------------ the guard
 
 function createGuardWith(BASE, options = {}) {
-  const t = options.data ? compileData(options.data) : BASE;
+  const t = own(options, 'data') && options.data ? compileData(options.data) : BASE;
   let policy = mergePolicy(options, t.data);
   let compiled = [];
   let codeSet = null;   // every entry as bare letters, for safe codes; rebuilt with the list
@@ -1194,7 +1274,7 @@ function createGuardWith(BASE, options = {}) {
   const rebuild = () => {
     const removed = new Set(policy.remove.map(String));
     // language packs (slurguard/packs/<lang>.json) passed by the caller join the base entries
-    const packed = (options.packs ?? []).flatMap((p) => (p && p.entries) || []);
+    const packed = (own(options, 'packs') ? options.packs ?? [] : []).flatMap((p) => (p && p.entries) || []);
     const entries = [...t.data.entries, ...packed, ...policy.add.map(validate)]
       .filter((e) => !removed.has(String(e.id)) && !removed.has(String(e.term)))
       .filter((e) => !policy.languages || !e.lang || e.category === 'extremism' ||   // nazi slogans travel across languages
@@ -1255,12 +1335,12 @@ function createGuardWith(BASE, options = {}) {
 
   const validate = (e, k) => {
     if (!e || typeof e !== 'object' || typeof e.term !== 'string' || !e.term.trim() || e.term.length > 200)
-      throw new Error('slurguard: an added entry needs a "term" (a string of 1 to 200 characters)');
-    if (e.category !== undefined && typeof e.category !== 'string') throw new Error('slurguard: "category" must be a string');
-    if (e.severity !== undefined && ![1, 2, 3, 4].includes(e.severity)) throw new Error('slurguard: "severity" must be 1, 2, 3 or 4');
-    if (e.match !== undefined && !MATCH_KINDS.has(e.match)) throw new Error('slurguard: unknown "match"');
+      throw new SlurguardError('BAD_ENTRY', 'an added entry needs a "term" (a string of 1 to 200 characters)', 'add');
+    if (e.category !== undefined && typeof e.category !== 'string') throw new SlurguardError('BAD_ENTRY', '"category" must be a string', 'add');
+    if (e.severity !== undefined && ![1, 2, 3, 4].includes(e.severity)) throw new SlurguardError('BAD_ENTRY', '"severity" must be 1, 2, 3 or 4', 'add');
+    if (e.match !== undefined && !MATCH_KINDS.has(e.match)) throw new SlurguardError('BAD_ENTRY', 'unknown "match"', 'add');
     if (e.exceptions !== undefined && !(Array.isArray(e.exceptions) && e.exceptions.every((x) => typeof x === 'string')))
-      throw new Error('slurguard: "exceptions" must be a list of strings');
+      throw new SlurguardError('BAD_ENTRY', '"exceptions" must be a list of strings', 'add');
     const out = { category: 'custom', severity: 4, ...e };
     out.id = String(e.id ?? `custom.${String(k ?? 0)}`);   // never the term itself
     return out;
@@ -1272,8 +1352,15 @@ function createGuardWith(BASE, options = {}) {
   // collide with anything, and regenerating costs nothing, so nothing is spared here
   const codeWords = () => {
     if (!codeSet) {
-      codeSet = new Set();
-      for (const c of compiled) for (const k of [c.bare, c.folded]) if (k && k.length >= 3) codeSet.add(k);
+      codeSet = new Set(t.data.code_blocklist ?? []);
+      for (const c of compiled) {
+        for (const k of [c.bare, c.folded]) if (k && k.length >= 3) codeSet.add(k);
+        // the same word without its vowels (FCK, NGGR): the default alphabet has none
+        if (c.bare.length >= 4) {
+          const sk = c.bare.replace(/[aeiouy]/g, '');
+          if (sk.length >= 3 && sk !== c.bare) { codeSet.add(sk); codeSet.add(sk.replace(/(.)\1+/g, '$1')); }
+        }
+      }
     }
     return codeSet;
   };
@@ -1316,6 +1403,9 @@ function createGuardWith(BASE, options = {}) {
     censor(text, opts = {}) {
       const mask = opts.mask ?? '*';
       const s = String(text ?? '');
+      // a bound on the whole text: one huge message cannot hold a server for seconds
+      if (s.length > 2 * MAX_CENSOR || (s.length > MAX_CENSOR && [...s].length > MAX_CENSOR))
+        throw new SlurguardError('TOO_LONG', `censor() takes at most ${MAX_CENSOR} characters; cut the text first`, 'text');
       // a text longer than maxLength is censored piece by piece, cut at spaces: nothing escapes
       if ([...s.slice(0, policy.maxLength * 2 + 1)].length > policy.maxLength) {
         let out = '';
@@ -1356,8 +1446,10 @@ function createGuardWith(BASE, options = {}) {
     },
     /** Add an entry: { term, category, severity, match, ambiguous, exceptions }. */
     add(entry) {
-      policy.add.push({ ...entry, id: entry.id ?? `custom.${policy.add.length}` });
-      rebuild();
+      // checked before it is kept: a refused entry leaves the guard as it was
+      const e = validate(entry, policy.add.length);
+      policy.add.push(e);
+      try { rebuild(); } catch (err) { policy.add.pop(); rebuild(); throw err; }
       return this;
     },
     /** Let a word through everywhere (a town, a surname, a brand). */
@@ -1373,17 +1465,25 @@ function createGuardWith(BASE, options = {}) {
     },
     /** The settings, as JSON you can save and pass back to createGuard. */
     export() {
-      const { allowBare, reservedBare, protectBare, ...rest } = policy;
-      return JSON.parse(JSON.stringify(rest));
+      // the language packs given to slurguard/lite are named, not copied: pass them again with
+      // the saved settings (createGuard({ ...saved, packs: [fr] }))
+      const { allowBare, reservedBare, protectBare, reservedOption, packLangs, ...rest } = policy;
+      const out = JSON.parse(JSON.stringify(rest));
+      if (reservedOption) out.reserved = reservedOption;
+      if (!out.add.length) delete out.add;
+      if (out.languages === null) delete out.languages;
+      return out;
     },
+    /** The languages of the packs this guard was given (slurguard/lite), to pass them again. */
+    get packs() { return [...policy.packLangs]; },
     get settings() { return this.export(); },
     /** Is a machine-made code (an order number, an invite or promo code) free of any offensive
      *  word, in any language, as a substring of 3 letters or more, digits read as letters too? */
     isSafeCode(code) { return codeIsSafe(String(code ?? ''), codeWords(), t); },
     /** A random code from `alphabet` that isSafeCode accepts. Uses crypto.getRandomValues. */
     safeCode(length = 8, alphabet = SAFE_ALPHABET) {
-      if (!Number.isInteger(length) || length < 1 || length > 64) throw new Error('slurguard: a code is 1 to 64 characters long');
-      if (typeof alphabet !== 'string' || [...new Set(alphabet)].length < 2) throw new Error('slurguard: the alphabet needs at least 2 different characters');
+      if (!Number.isInteger(length) || length < 1 || length > 64) throw new SlurguardError('BAD_VALUE', 'a code is 1 to 64 characters long', 'length');
+      if (typeof alphabet !== 'string' || [...new Set(alphabet)].length < 2) throw new SlurguardError('BAD_VALUE', 'the alphabet needs at least 2 different characters', 'alphabet');
       const words = codeWords();
       for (let tries = 0; tries < 1000; tries++) {
         const bytes = new Uint32Array(length);
@@ -1392,7 +1492,7 @@ function createGuardWith(BASE, options = {}) {
         for (const b of bytes) s += alphabet[b % alphabet.length];
         if (codeIsSafe(s, words, t)) return s;
       }
-      throw new Error('slurguard: no safe code found in 1000 tries; use a longer code or a larger alphabet');
+      throw new SlurguardError('NO_SAFE_CODE', 'no safe code found in 1000 tries; use a longer code or a larger alphabet');
     },
   };
 }

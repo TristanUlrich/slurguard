@@ -408,6 +408,8 @@ tables = {
     'invisible_extra': [0x034F, 0x115F, 0x1160, 0x3164, 0xFFA0, 0x180B, 0x180C, 0x180D, 0x180E, 0x180F],
     'confusables': lookalikes,
     'whole_script': WHOLE_SCRIPT, 'sequences': SEQUENCES, 'glue': GLUE, 'glue_end': GLUE_END,
+    # never inside a machine-made code (the default alphabet has no vowels: these forms are the ones it makes)
+    'code_blocklist': ['kkk', 'fck', 'fgt', 'fgg', 'nggr', 'ngr', 'cnt', 'sht', 'fvck', 'fuk', 'fkn', 'dck', 'kys', 'zzz88'],
     'unicode': {k: v for k, v in UNICODE.items() if k != 'what'},
     'il_like': IL_LIKE, 'styled': STYLED, 'latin_to_cyrillic': LATIN_TO_CYRILLIC, 'script_fold': SCRIPT_FOLD,
     # skipped without counting as a disguise: the Arabic stretching stroke (tatweel)

@@ -16,10 +16,11 @@ import os
 import re
 import unicodedata
 
-__all__ = ['create_guard', 'check', 'is_allowed', 'PRESETS', 'Guard', 'available_languages']
+__all__ = ['create_guard', 'check', 'is_allowed', 'PRESETS', 'Guard', 'SlurguardError', 'available_languages']
 
 RANK = {'allow': 0, 'review': 1, 'refuse': 2}
 MAX_INPUT = 4096          # code points; past this only the beginning is judged
+MAX_CENSOR = 65536        # characters censor() accepts in one call
 MIN_ANYWHERE = 5          # below this, a run of letters hides in too many words
 MAX_VARIANTS = 8          # leetspeak readings tried per word
 MIN_GLUED_PHRASE = 9      # a slogan this long is sought inside words too
@@ -500,57 +501,150 @@ def precompute(e, t=None):
 
 # ------------------------------------------------------------------ policy
 
+# ------------------------------------------------------------------ settings
+# Every setting is checked the same way in both engines, with the same messages: a mistyped name or
+# a wrong value is an error, never ignored. Python also accepts snake_case names (max_length).
+
+class SlurguardError(ValueError):
+    """A wrong setting or entry. `code` says which kind, `path` which setting."""
+
+    def __init__(self, code, message, path=''):
+        super().__init__('slurguard: ' + message)
+        self.code = code
+        self.path = path
+
+
+_OPTION_KEYS = ['preset', 'mode', 'categories', 'ambiguous', 'evasive', 'locale', 'languages', 'packs',
+                'polysemous', 'typos', 'maxLength', 'allow', 'remove', 'add', 'reserved', 'protect', 'data']
+_SNAKE = {'max_length': 'maxLength'}
+
+
+def _closest(word, names):
+    w = str(word).lower()
+    best, best_d = None, 3
+    for n in names:
+        a, b = w, n.lower()
+        d = [[i] + [0] * len(b) for i in range(len(a) + 1)]
+        for j in range(1, len(b) + 1):
+            d[0][j] = j
+        for i in range(1, len(a) + 1):
+            for j in range(1, len(b) + 1):
+                d[i][j] = min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (0 if a[i - 1] == b[j - 1] else 1))
+        if d[len(a)][len(b)] < best_d:
+            best_d, best = d[len(a)][len(b)], n
+    return best
+
+
+def _did_you_mean(word, names):
+    c = _closest(word, names)
+    return ', did you mean "%s"?' % c if c else ''
+
+
+def _own_options(options):
+    if options is None:
+        return {}
+    if not isinstance(options, dict):
+        raise SlurguardError('BAD_OPTIONS', 'the settings must be an object')
+    out = {}
+    for k, v in options.items():
+        k = _SNAKE.get(k, k)
+        if k not in _OPTION_KEYS:
+            raise SlurguardError('UNKNOWN_OPTION', 'unknown setting "%s"%s' % (k, _did_you_mean(k, _OPTION_KEYS)), k)
+        out[k] = v
+    return out
+
+
+def _strings(x, what):
+    if x is None:
+        return []
+    if isinstance(x, str):
+        return [x]
+    if isinstance(x, (list, tuple)) and all(isinstance(v, str) for v in x):
+        return list(x)
+    raise SlurguardError('BAD_VALUE', '%s must be a string or a list of strings' % what, what)
+
+
+def _is_int(x):
+    return isinstance(x, int) and not isinstance(x, bool)
+
+
 def _check_action(a, what):
     if isinstance(a, str) and a in RANK:
         return a
-    if isinstance(a, dict) and a.get('action', 'refuse') in RANK and isinstance(a.get('minSeverity', 1), int) \
-            and not isinstance(a.get('minSeverity', 1), bool):
+    if isinstance(a, dict) and all(k in ('action', 'minSeverity') for k in a) \
+            and ('action' not in a or (isinstance(a['action'], str) and a['action'] in RANK)) \
+            and ('minSeverity' not in a or (_is_int(a['minSeverity']) and a['minSeverity'] in (1, 2, 3, 4))):
         return a
-    raise ValueError('slurguard: %s must be "allow", "review", "refuse" or {action, minSeverity}' % what)
+    raise SlurguardError('BAD_VALUE', '%s must be "allow", "review", "refuse" or { action, minSeverity }' % what, what)
 
 
-def _merge_policy(options, data):
+def _merge_policy(raw, data):
+    options = _own_options(raw)
     name = options.get('preset', 'standard')
     if not isinstance(name, str) or name not in data['presets']:
-        raise ValueError('slurguard: unknown preset')
+        raise SlurguardError('UNKNOWN_PRESET', 'unknown preset "%s"%s' % (name, _did_you_mean(name, list(data['presets']))), 'preset')
     preset = data['presets'][name]
+    mode = options.get('mode', 'name') if options.get('mode') is not None else 'name'
+    if mode not in ('name', 'text'):
+        raise SlurguardError('BAD_VALUE', 'mode must be "name" or "text"', 'mode')
     categories = dict(preset['categories'])
-    for k, v in (options.get('categories') or {}).items():
-        categories[k] = _check_action(v, 'a category rule')
+    cats = options.get('categories')
+    if cats is not None and not isinstance(cats, dict):
+        raise SlurguardError('BAD_VALUE', 'categories must be an object: { category: action }', 'categories')
+    adds = options.get('add') if isinstance(options.get('add'), list) else ([options['add']] if options.get('add') is not None else [])
+    known = list(dict.fromkeys(list(preset['categories']) + ['custom'] + [
+        e['category'] if isinstance(e, dict) and isinstance(e.get('category'), str) else 'custom' for e in adds]))
+    for k, v in (cats or {}).items():
+        if k not in known:
+            raise SlurguardError('UNKNOWN_CATEGORY', 'unknown category "%s"%s' % (k, _did_you_mean(k, known)), 'categories.' + k)
+        categories[k] = _check_action(v, 'categories.' + k)
     ambiguous = dict(preset['ambiguous'])
-    for k, v in (options.get('ambiguous') or {}).items():
+    amb = options.get('ambiguous')
+    if amb is not None and not isinstance(amb, dict):
+        raise SlurguardError('BAD_VALUE', 'ambiguous must be an object: { low, high }', 'ambiguous')
+    for k, v in (amb or {}).items():
+        if k not in ('low', 'high'):
+            raise SlurguardError('UNKNOWN_OPTION', 'unknown setting "ambiguous.%s"' % k, 'ambiguous.' + k)
         if not isinstance(v, str) or v not in RANK:
-            raise ValueError('slurguard: an ambiguous rule must be "allow", "review" or "refuse"')
+            raise SlurguardError('BAD_VALUE', 'an ambiguous rule must be "allow", "review" or "refuse"', 'ambiguous.' + k)
         ambiguous[k] = v
-    evasive = options.get('evasive', preset['evasive'])
+    evasive = options.get('evasive') if options.get('evasive') is not None else preset['evasive']
     if not isinstance(evasive, str) or evasive not in RANK:
-        raise ValueError('slurguard: evasive must be "allow", "review" or "refuse"')
-
-    def as_list(x):
-        return [] if x is None else [str(v) for v in ([x] if isinstance(x, str) else x)]
-    locale = options.get('locale') or []
-    if isinstance(locale, str):
-        locale = [locale]
+        raise SlurguardError('BAD_VALUE', 'evasive must be "allow", "review" or "refuse"', 'evasive')
+    for k in ('polysemous', 'typos'):
+        if options.get(k) is not None and not isinstance(options[k], bool):
+            raise SlurguardError('BAD_VALUE', '%s must be true or false' % k, k)
+    max_length = options.get('maxLength') if options.get('maxLength') is not None else MAX_INPUT
+    if not _is_int(max_length) or not 1 <= max_length <= MAX_INPUT:
+        raise SlurguardError('BAD_VALUE', 'maxLength must be a whole number from 1 to %d' % MAX_INPUT, 'maxLength')
+    r = options.get('reserved')
+    if not (r is None or isinstance(r, bool) or r == 'extended' or (isinstance(r, list) and all(isinstance(x, str) for x in r))):
+        raise SlurguardError('BAD_VALUE', 'reserved must be true, false, "extended" or a list of strings', 'reserved')
+    if options.get('add') is not None and not isinstance(options['add'], list):
+        raise SlurguardError('BAD_VALUE', 'add must be a list of entries', 'add')
+    packs = options.get('packs')
+    if packs is not None and not (isinstance(packs, list) and all(isinstance(p, dict) and isinstance(p.get('entries'), list) for p in packs)):
+        raise SlurguardError('BAD_VALUE', 'packs must be a list of language packs ({ lang, entries })', 'packs')
     return {
         'preset': name,
-        'mode': options.get('mode', 'name'),
+        'mode': mode,
         'categories': categories,
         'ambiguous': ambiguous,
         'evasive': evasive,
-        'locale': [str(x).lower().replace('_', '-').split('-')[0] for x in locale],
-        'allow': as_list(options.get('allow')),
-        'reserved': (list(data['reserved']) if options.get('reserved') is True
-                     else list(data['reserved_extended']) if options.get('reserved') == 'extended'
-                     else as_list(options.get('reserved') or [])),
-        'protect': as_list(options.get('protect')),
+        'locale': [x.lower().replace('_', '-').split('-')[0] for x in _strings(options.get('locale'), 'locale')],
+        'allow': _strings(options.get('allow'), 'allow'),
+        'reservedOption': r if r is True or r == 'extended' else None,
+        'reserved': (list(data['reserved']) if r is True else list(data['reserved_extended']) if r == 'extended'
+                     else list(r) if isinstance(r, list) else []),
+        'protect': _strings(options.get('protect'), 'protect'),
         'polysemous': options.get('polysemous') is True,
         'typos': options.get('typos') is True,
-        'maxLength': max(1, min(MAX_INPUT, int(options.get('maxLength') or options.get('max_length') or MAX_INPUT))),
+        'maxLength': max_length,
         # only these languages' entries (entries with no language always stay): ['en', 'fr']
-        'languages': [str(x).lower() for x in ([options['languages']] if isinstance(options.get('languages'), str)
-                                               else options['languages'])] if options.get('languages') else None,
-        'remove': as_list(options.get('remove')),
+        'languages': [x.lower() for x in _strings(options['languages'], 'languages')] if options.get('languages') is not None else None,
+        'remove': _strings(options.get('remove'), 'remove'),
         'add': list(options.get('add') or []),
+        'packLangs': [str(p.get('lang') or '') for p in (packs or []) if p.get('lang')],
     }
 
 
@@ -1531,10 +1625,10 @@ class Guard:
     """A configured guard. Build one with create_guard()."""
 
     def __init__(self, options=None, data=None):
-        options = dict(options or {})
+        # own keys only, snake_case names mapped, unknown names refused (see _merge_policy)
+        options = _own_options(options)
         self._t = _Tables(data) if data is not None else _BASE
-        langs = options.get('languages')
-        langs = [langs] if isinstance(langs, str) else langs
+        langs = _strings(options.get('languages'), 'languages') if options.get('languages') is not None else None
         # with `languages`, only those packs are read from disk; otherwise every language is loaded
         self._source = data['entries'] if data is not None else _entries_for(
             [str(x).lower() for x in langs] if langs else None)
@@ -1544,15 +1638,15 @@ class Guard:
 
     def _validate(self, e, k):
         if not isinstance(e, dict) or not isinstance(e.get('term'), str) or not e['term'].strip() or len(e['term']) > 200:
-            raise ValueError('slurguard: an added entry needs a "term" (a string of 1 to 200 characters)')
+            raise SlurguardError('BAD_ENTRY', 'an added entry needs a "term" (a string of 1 to 200 characters)', 'add')
         if 'category' in e and not isinstance(e['category'], str):
-            raise ValueError('slurguard: "category" must be a string')
+            raise SlurguardError('BAD_ENTRY', '"category" must be a string', 'add')
         if 'severity' in e and (e['severity'] not in (1, 2, 3, 4) or isinstance(e['severity'], bool)):
-            raise ValueError('slurguard: "severity" must be 1, 2, 3 or 4')
+            raise SlurguardError('BAD_ENTRY', '"severity" must be 1, 2, 3 or 4', 'add')
         if 'match' in e and e['match'] not in _MATCH_KINDS:
-            raise ValueError('slurguard: unknown "match"')
+            raise SlurguardError('BAD_ENTRY', 'unknown "match"', 'add')
         if 'exceptions' in e and not (isinstance(e['exceptions'], list) and all(isinstance(x, str) for x in e['exceptions'])):
-            raise ValueError('slurguard: "exceptions" must be a list of strings')
+            raise SlurguardError('BAD_ENTRY', '"exceptions" must be a list of strings', 'add')
         out = {'category': 'custom', 'severity': 4}
         out.update(e)
         out['id'] = str(e.get('id') or 'custom.%s' % k)       # never the term itself
@@ -1674,6 +1768,9 @@ class Guard:
     def censor(self, text, mask='*', mode='text'):
         """The text with every refused or held span replaced, character for character."""
         s = '' if text is None else str(text)
+        # a bound on the whole text: one huge message cannot hold a server for seconds
+        if len(s) > MAX_CENSOR:
+            raise SlurguardError('TOO_LONG', 'censor() takes at most %d characters; cut the text first' % MAX_CENSOR, 'text')
         if len(s) > self._policy['maxLength']:
             # a text longer than maxLength is censored piece by piece, cut at spaces: nothing escapes
             return ''.join(self.censor(piece, mask, mode) for piece in _chunks(s, self._policy['maxLength']))
@@ -1719,10 +1816,15 @@ class Guard:
 
     def add(self, entry):
         """Add an entry: {term, category, severity, match, ambiguous, exceptions}."""
-        e = dict(entry)
-        e.setdefault('id', 'custom.%d' % len(self._policy['add']))
+        # checked before it is kept: a refused entry leaves the guard as it was
+        e = self._validate(entry, len(self._policy['add']))
         self._policy['add'].append(e)
-        self._rebuild()
+        try:
+            self._rebuild()
+        except Exception:
+            self._policy['add'].pop()
+            self._rebuild()
+            raise
         return self
 
     def allow(self, word):
@@ -1742,10 +1844,23 @@ class Guard:
 
     def export(self):
         """The settings, as JSON-ready data you can save and pass back to create_guard."""
+        # the language packs given to the guard are named, not copied: pass them again
         p = copy.deepcopy(self._policy)
-        for k in ('allowBare', 'reservedBare', 'protectBare'):
+        for k in ('allowBare', 'reservedBare', 'protectBare', 'packLangs'):
             p.pop(k, None)
+        opt = p.pop('reservedOption', None)
+        if opt:
+            p['reserved'] = opt
+        if not p['add']:
+            del p['add']
+        if p.get('languages') is None:
+            p.pop('languages', None)
         return p
+
+    @property
+    def packs(self):
+        """The languages of the packs this guard was given, to pass them again."""
+        return list(self._policy['packLangs'])
 
     @property
     def settings(self):
@@ -1755,7 +1870,18 @@ class Guard:
         # every entry of every kind and language, as bare letters, for codes: a random code may
         # collide with anything, and regenerating costs nothing, so nothing is spared here
         if getattr(self, '_codes', None) is None:
-            self._codes = set(k for c in self._compiled['all'] for k in (c['bare'], c['folded']) if k and len(k) >= 3)
+            codes = set(self._t.data.get('code_blocklist') or [])
+            for c in self._compiled['all']:
+                for k in (c['bare'], c['folded']):
+                    if k and len(k) >= 3:
+                        codes.add(k)
+                # the same word without its vowels (FCK, NGGR): the default alphabet has none
+                if len(c['bare']) >= 4:
+                    sk = re.sub('[aeiouy]', '', c['bare'])
+                    if len(sk) >= 3 and sk != c['bare']:
+                        codes.add(sk)
+                        codes.add(_RUNS.sub(r'\1', sk))
+            self._codes = codes
         return self._codes
 
     def is_safe_code(self, code):
@@ -1768,15 +1894,15 @@ class Guard:
         import secrets
         alphabet = alphabet or SAFE_ALPHABET
         if not isinstance(length, int) or isinstance(length, bool) or not 1 <= length <= 64:
-            raise ValueError('slurguard: a code is 1 to 64 characters long')
+            raise SlurguardError('BAD_VALUE', 'a code is 1 to 64 characters long', 'length')
         if not isinstance(alphabet, str) or len(set(alphabet)) < 2:
-            raise ValueError('slurguard: the alphabet needs at least 2 different characters')
+            raise SlurguardError('BAD_VALUE', 'the alphabet needs at least 2 different characters', 'alphabet')
         words = self._code_words()
         for _ in range(1000):
             s = ''.join(secrets.choice(alphabet) for _ in range(length))
             if _code_is_safe(s, words, self._t):
                 return s
-        raise ValueError('slurguard: no safe code found in 1000 tries; use a longer code or a larger alphabet')
+        raise SlurguardError('NO_SAFE_CODE', 'no safe code found in 1000 tries; use a longer code or a larger alphabet')
 
 
 def create_guard(preset='standard', **options):

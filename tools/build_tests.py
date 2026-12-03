@@ -242,11 +242,17 @@ output = os.path.join(ROOT, 'tests', 'cases.json')
 
 # Security: hostile settings are refused at construction, never at check time, the same way in
 # both engines; a length cap is a real cap; nothing past it escapes censor(); list() never spells a word.
-groups.append({'name': 'security-settings', 'why': 'settings from an untrusted file cannot break or bend the engine',
-               'options': {'preset': 'standard', 'categories': {'constructor': 'refuse', '__proto__': 'review'}},
-               'ops': [], 'cases': [{'text': 'Smith', 'want': 'allow'}, {'text': 'r4ghead', 'want': 'refuse'}], 'queries': []})
+# unknown names are refused too (a category called "constructor" or "__proto__" is a mistake, or an
+# attack, never a silent key), and so are wrong values and mistyped setting names
 for bad in ({'categories': {'racism': 'toString'}}, {'categories': {'racism': 'maybe'}}, {'preset': 'constructor'},
-            {'ambiguous': {'low': 'toString'}}, {'evasive': 'nope'}):
+            {'ambiguous': {'low': 'toString'}}, {'evasive': 'nope'},
+            {'categories': {'constructor': 'refuse'}}, {'categories': {'__proto__': 'review'}}, {'categories': {'racsim': 'allow'}},
+            {'maxlength': 64}, {'presets': 'kids'}, {'mode': 'nmae'}, {'maxLength': 0}, {'maxLength': 'abc'},
+            {'locale': 42}, {'categories': ['racism']}, {'reserved': 'yes'}, {'add': {'term': 'abc'}},
+            {'packs': [{'lang': 'fr', 'entries': 'x'}]}, {'polysemous': 'yes'}, {'ambiguous': {'medium': 'review'}},
+            {'categories': {'racism': {'action': 'refuse', 'minSeverity': 7}}},
+            # settings smuggled through a prototype key are a mistake to report, never read
+            {'__proto__': {'preset': 'relaxed', 'allow': ['raghead']}}):
     groups.append({'name': 'security-refused-settings', 'why': 'an invalid setting is an error at construction',
                    'options': dict({'preset': 'standard'}, **bad), 'ops': [], 'cases': [], 'queries': [], 'error': True})
 groups.append({'name': 'security-bad-entries', 'why': 'an invalid added entry is an error, not a silent no-op',
