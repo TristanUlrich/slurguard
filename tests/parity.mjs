@@ -9,7 +9,8 @@ for (const p of PRESETS) {
   const g = createGuard({ preset: p });
   out[p] = texts.map((t) => {
     const r = g.check(t);
-    return [r.verdict, r.evasive, r.reasons.join(','), r.matches.map((m) => [m.id, m.pass, t.slice(m.start, m.end)].join('|')).join(' ')];
+    return [r.verdict, r.evasive, r.reasons.join(','), r.matches.map((m) => [m.id, m.pass, t.slice(m.start, m.end)].join('|')).join(' '),
+      r.code, p === 'standard' ? g.fingerprint(t) : ''];
   });
 }
 writeFileSync(output, JSON.stringify(out));

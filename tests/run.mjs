@@ -36,6 +36,11 @@ for (const g of table.groups) {
     else if (q.op === 'censor') ok = guard.censor(q.arg) === q.want;
     else if (q.op === 'censor_suffix') ok = guard.censor(q.arg).endsWith(q.want) && guard.censor(q.arg).length === q.arg.length;
     else if (q.op === 'list_has_field') ok = [...guard.list({}), ...guard.find('raghead')].some((e) => q.arg in e) === q.want;
+    else if (q.op === 'code') ok = guard.check(q.arg).code === q.want;
+    else if (q.op === 'message') ok = guard.message(guard.check(q.arg[0]), q.arg[1], q.arg[2]) === q.want;
+    else if (q.op === 'same_fingerprint') ok = q.arg.every((x) => guard.fingerprint(x) === guard.fingerprint(q.arg[0])) === q.want;
+    else if (q.op === 'fields') { const r = guard.checkFields(q.arg); ok = r.verdict === q.want && (r.cross !== null) === q.want_cross; }
+    else if (q.op === 'learn') { const r = guard.learn(q.arg); ok = r.allow.length === q.want[0] && r.add.length === q.want[1] && r.entries.length === q.want[2]; }
     else if (q.op === 'export_roundtrip') {
       const g2 = createGuard(guard.export());
       ok = q.arg.every((t) => g2.check(t).verdict === guard.check(t).verdict);

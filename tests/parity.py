@@ -16,7 +16,8 @@ for p in PRESETS:
     for t, expected in zip(texts, js[p]):
         r = g.check(t)
         py = [r['verdict'], r['evasive'], ','.join(r['reasons']),
-              ' '.join('|'.join([m['id'], m['pass'], t[m['start']:m['end']]]) for m in r['matches'])]
+              ' '.join('|'.join([m['id'], m['pass'], t[m['start']:m['end']]]) for m in r['matches']),
+              r['code'], g.fingerprint(t) if p == 'standard' else '']
         if py != expected:
             mismatches += 1
             if mismatches <= 15:

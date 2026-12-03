@@ -366,6 +366,34 @@ LEET = {'0': ['o'], '1': ['i', 'l'], '3': ['e'], '4': ['a'], '5': ['s'], '6': ['
 LEET.update({'£': ['l', 'e'], '¢': ['c'], '©': ['c'], '†': ['t'], '✝': ['t'], '®': ['r'], '¥': ['y'], '§': ['s'],
              '°': ['o'], '○': ['o'], '⭕': ['o'], '❌': ['x'], '✖': ['x'], '💲': ['s']})
 
+# ---------------------------------------------------------------- messages to show the user
+MESSAGES = {
+    'en': {'name.refuse': 'This name is not available. Please choose another one.',
+           'name.review': 'This name will be checked by a moderator before it appears.',
+           'text.refuse': 'This message cannot be posted.',
+           'text.review': 'This message will be checked by a moderator before it appears.'},
+    'fr': {'name.refuse': "Ce nom n'est pas disponible. Merci d'en choisir un autre.",
+           'name.review': "Ce nom sera vérifié par un modérateur avant d'apparaître.",
+           'text.refuse': 'Ce message ne peut pas être publié.',
+           'text.review': "Ce message sera vérifié par un modérateur avant d'apparaître."},
+    'es': {'name.refuse': 'Este nombre no está disponible. Elige otro, por favor.',
+           'name.review': 'Un moderador revisará este nombre antes de que aparezca.',
+           'text.refuse': 'Este mensaje no se puede publicar.',
+           'text.review': 'Un moderador revisará este mensaje antes de que aparezca.'},
+    'de': {'name.refuse': 'Dieser Name ist nicht verfügbar. Bitte wähle einen anderen.',
+           'name.review': 'Dieser Name wird von einer Moderation geprüft, bevor er erscheint.',
+           'text.refuse': 'Diese Nachricht kann nicht veröffentlicht werden.',
+           'text.review': 'Diese Nachricht wird von einer Moderation geprüft, bevor sie erscheint.'},
+    'pt': {'name.refuse': 'Este nome não está disponível. Escolha outro, por favor.',
+           'name.review': 'Um moderador vai verificar este nome antes de ele aparecer.',
+           'text.refuse': 'Esta mensagem não pode ser publicada.',
+           'text.review': 'Um moderador vai verificar esta mensagem antes de ela aparecer.'},
+    'it': {'name.refuse': 'Questo nome non è disponibile. Scegline un altro, per favore.',
+           'name.review': 'Un moderatore controllerà questo nome prima che compaia.',
+           'text.refuse': 'Questo messaggio non può essere pubblicato.',
+           'text.review': 'Un moderatore controllerà questo messaggio prima che compaia.'},
+}
+
 # ---------------------------------------------------------------- presets
 HATE = ['racism', 'antisemitism', 'religious', 'homophobia', 'transphobia', 'ableism',
         'misogyny', 'extremism', 'incitement']
@@ -408,6 +436,8 @@ tables = {
     'invisible_extra': [0x034F, 0x115F, 0x1160, 0x3164, 0xFFA0, 0x180B, 0x180C, 0x180D, 0x180E, 0x180F],
     'confusables': lookalikes,
     'whole_script': WHOLE_SCRIPT, 'sequences': SEQUENCES, 'glue': GLUE, 'glue_end': GLUE_END,
+    # what to tell the person who typed it: never the word, never which word
+    'messages': MESSAGES,
     # never inside a machine-made code (the default alphabet has no vowels: these forms are the ones it makes)
     'code_blocklist': ['kkk', 'fck', 'fgt', 'fgg', 'nggr', 'ngr', 'cnt', 'sht', 'fvck', 'fuk', 'fkn', 'dck', 'kys', 'zzz88'],
     'unicode': {k: v for k, v in UNICODE.items() if k != 'what'},

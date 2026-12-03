@@ -1621,6 +1621,51 @@ def _code_is_safe(code, words, t):
 
 # ------------------------------------------------------------------ the guard
 
+# ------------------------------------------------------------------ reasons, fingerprints, fields
+
+_HATE_CODE = {'racism', 'antisemitism', 'religious', 'homophobia', 'transphobia', 'ableism', 'misogyny',
+              'extremism', 'incitement', 'hate'}
+_DISGUISES = {'leetspeak', 'mixed-scripts', 'invisible-characters', 'styled-letters', 'letter-separators',
+              'masked-letters', 'upside-down', 'spelled-letters', 'right-to-left', 'symbols-for-letters', 'reversed',
+              'transliterated', 'keyboard-layout', 'vowels-removed', 'letters-run-together', 'split-word', 'one-letter-off'}
+_NAME_FIELDS = {'username', 'user', 'login', 'handle', 'name', 'displayName', 'display_name', 'nickname', 'nick',
+                'gamertag', 'tag', 'screenName', 'screen_name', 'title'}
+
+
+def _reason_code(verdict, matches, reasons):
+    """One code per verdict, for logs, metrics and the message shown to the user: why, never which word."""
+    if verdict == 'allow':
+        return None
+    m = next((x for x in matches if x['action'] == verdict), None)
+    if m is not None:
+        disguised = '_DISGUISED' if any(h in _DISGUISES for h in m['how']) else ''
+        cat = m['category']
+        if cat == 'reserved':
+            return 'RESERVED'
+        if cat == 'impersonation':
+            return 'IMPERSONATION'
+        if cat == 'personal-data':
+            return 'PERSONAL_DATA'
+        if cat in _HATE_CODE:
+            return 'HATE' + disguised
+        if cat == 'custom':
+            return 'CUSTOM' + disguised
+        return 'OFFENSIVE' + disguised
+    if 'control-characters' in reasons:
+        return 'CONTROL_CHARACTERS'
+    if 'truncated' in reasons:
+        return 'TOO_LONG'
+    return 'DISGUISE_ATTEMPT'
+
+
+def _fnv64(s):
+    """FNV-1a, 64 bits, as 16 hexadecimal digits: the same in JavaScript and Python."""
+    h = 0xcbf29ce484222325
+    for b in s.encode('utf-8'):
+        h = ((h ^ b) * 0x100000001b3) & 0xffffffffffffffff
+    return '%016x' % h
+
+
 class Guard:
     """A configured guard. Build one with create_guard()."""
 
@@ -1755,12 +1800,81 @@ class Guard:
     def check(self, text, mode=None):
         """The verdict for a name or a short text: allow, review or refuse, and why. Never echoes the word."""
         v, ms, ev, rs = self._run(text, mode)
-        return {'verdict': v, 'matches': [self._pub(m, False) for m in ms], 'evasive': ev, 'reasons': rs}
+        return {'verdict': v, 'code': _reason_code(v, ms, rs), 'matches': [self._pub(m, False) for m in ms],
+                'evasive': ev, 'reasons': rs}
 
     def explain(self, text, mode=None):
         """Same as check, with the listed term of every match, for logs only you read."""
         v, ms, ev, rs = self._run(text, mode)
-        return {'verdict': v, 'matches': [self._pub(m, True) for m in ms], 'evasive': ev, 'reasons': rs}
+        return {'verdict': v, 'code': _reason_code(v, ms, rs), 'matches': [self._pub(m, True) for m in ms],
+                'evasive': ev, 'reasons': rs}
+
+    def message(self, result, lang='en', mode='name'):
+        """What to tell the person who typed it, in their language (en, fr, es, de, pt, it): never
+        the word itself. None when the verdict is allow."""
+        if not result or result.get('verdict') == 'allow':
+            return None
+        table = self._t.data.get('messages') or {}
+        m = table.get(str(lang).lower().replace('_', '-').split('-')[0]) or table.get('en') or {}
+        return m.get(('text.' if mode == 'text' else 'name.') + result['verdict'])
+
+    def fingerprint(self, text):
+        """A stable key for what a text spells once its disguise is undone: "p1n3apple" and
+        "pіneapple" give the same one. Count distinct attempts per account to see probing."""
+        items, _, _, _ = _stream(('' if text is None else str(text))[:16 * MAX_INPUT], self._t, MAX_INPUT)
+        r = _readings(items, 0, len(items), self._t, 1)[0]
+        return 'sg1-' + _fnv64(_RUNS.sub(r'\1', r['s'].replace('*', '')))
+
+    def check_fields(self, record, modes=None):
+        """A whole profile at once: each field in its own mode (names in name mode, the rest as
+        text), and the name fields read together, which catches a slur split between two of them
+        (held at most). `modes` overrides the mode of a field."""
+        if not isinstance(record, dict):
+            raise SlurguardError('BAD_VALUE', 'checkFields takes an object of fields', 'record')
+        modes = modes or {}
+        fields, verdict, names = {}, 'allow', []
+        for k, v in record.items():
+            if not isinstance(v, str):
+                continue
+            mode = modes[k] if k in modes else ('name' if k in _NAME_FIELDS else 'text')
+            if mode not in ('name', 'text'):
+                raise SlurguardError('BAD_VALUE', 'a field mode must be "name" or "text"', 'modes.' + k)
+            r = self.check(v, mode)
+            fields[k] = r
+            if RANK[r['verdict']] > RANK[verdict]:
+                verdict = r['verdict']
+            if mode == 'name' and v.strip():
+                names.append(v)
+        cross = None
+        if len(names) > 1:
+            r = self.check(''.join(names), 'name')
+            if r['verdict'] != 'allow' and RANK[r['verdict']] > RANK[verdict]:
+                cross = dict(r, verdict='review')
+                verdict = 'review'
+        return {'verdict': verdict, 'fields': fields, 'cross': cross}
+
+    def learn(self, decisions, min=2):
+        """Learn from moderators' decisions without ever applying anything: what to allow (names
+        the filter stopped and people let through at least `min` times), what to add (texts it let
+        through and people stopped), and the entries people overturn most. Review, then apply."""
+        allow, add, entries = {}, {}, {}
+        for d in decisions or []:
+            if not isinstance(d, dict) or not isinstance(d.get('text'), str) or d.get('decision') not in RANK:
+                continue
+            v, ms, _, _ = self._run(d['text'], d.get('mode'))
+            key = self.fingerprint(d['text'])
+            if v != 'allow' and d['decision'] == 'allow':
+                allow.setdefault(key, {'word': d['text'], 'count': 0})['count'] += 1
+            if v == 'allow' and d['decision'] != 'allow':
+                add.setdefault(key, {'term': d['text'], 'count': 0})['count'] += 1
+            for ident in dict.fromkeys(m['id'] for m in ms):
+                e = entries.setdefault(ident, {'id': ident, 'seen': 0, 'overturned': 0})
+                e['seen'] += 1
+                if d['decision'] == 'allow':
+                    e['overturned'] += 1
+        return {'allow': [a for a in allow.values() if a['count'] >= min],
+                'add': [a for a in add.values() if a['count'] >= min],
+                'entries': [e for e in entries.values() if e['seen'] >= min and e['overturned'] * 2 >= e['seen']]}
 
     def is_allowed(self, text, mode=None):
         return self._run(text, mode)[0] == 'allow'

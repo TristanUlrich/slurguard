@@ -54,6 +54,18 @@ for g in table['groups']:
             ok = any(arg in e for e in guard.list() + guard.find('raghead')) == q['want']
         elif op == 'censor':
             ok = guard.censor(arg) == q['want']
+        elif op == 'code':
+            ok = guard.check(arg)['code'] == q['want']
+        elif op == 'message':
+            ok = guard.message(guard.check(arg[0]), arg[1], arg[2]) == q['want']
+        elif op == 'same_fingerprint':
+            ok = all(guard.fingerprint(x) == guard.fingerprint(arg[0]) for x in arg) == q['want']
+        elif op == 'fields':
+            r = guard.check_fields(arg)
+            ok = r['verdict'] == q['want'] and (r['cross'] is not None) == q['want_cross']
+        elif op == 'learn':
+            r = guard.learn(arg)
+            ok = [len(r['allow']), len(r['add']), len(r['entries'])] == q['want']
         elif op == 'export_roundtrip':
             g2 = Guard(guard.export())
             ok = all(g2.check(t)['verdict'] == guard.check(t)['verdict'] for t in arg)

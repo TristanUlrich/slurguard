@@ -1265,6 +1265,43 @@ const PERSONAL = [
 
 // ------------------------------------------------------------------ the guard
 
+// ------------------------------------------------------------------ reasons, fingerprints, fields
+
+const HATE_CODE = new Set(['racism', 'antisemitism', 'religious', 'homophobia', 'transphobia', 'ableism', 'misogyny',
+  'extremism', 'incitement', 'hate']);
+const DISGUISES = new Set(['leetspeak', 'mixed-scripts', 'invisible-characters', 'styled-letters', 'letter-separators',
+  'masked-letters', 'upside-down', 'spelled-letters', 'right-to-left', 'symbols-for-letters', 'reversed', 'transliterated',
+  'keyboard-layout', 'vowels-removed', 'letters-run-together', 'split-word', 'one-letter-off']);
+
+// One code per verdict, for logs, metrics and the message shown to the user: why, never which word.
+function reasonCode(verdict, matches, reasons) {
+  if (verdict === 'allow') return null;
+  const m = matches.find((x) => x.action === verdict);
+  if (m) {
+    const disguised = m.how.some((h) => DISGUISES.has(h)) ? '_DISGUISED' : '';
+    if (m.category === 'reserved') return 'RESERVED';
+    if (m.category === 'impersonation') return 'IMPERSONATION';
+    if (m.category === 'personal-data') return 'PERSONAL_DATA';
+    if (HATE_CODE.has(m.category)) return 'HATE' + disguised;
+    if (m.category === 'custom') return 'CUSTOM' + disguised;
+    return 'OFFENSIVE' + disguised;
+  }
+  if (reasons.includes('control-characters')) return 'CONTROL_CHARACTERS';
+  if (reasons.includes('truncated')) return 'TOO_LONG';
+  return 'DISGUISE_ATTEMPT';
+}
+
+// FNV-1a, 64 bits, as 16 hexadecimal digits: the same in JavaScript and Python, no dependency.
+function fnv64(s) {
+  let h = 0xcbf29ce484222325n;
+  for (const b of new TextEncoder().encode(s)) { h ^= BigInt(b); h = (h * 0x100000001b3n) & 0xffffffffffffffffn; }
+  return h.toString(16).padStart(16, '0');
+}
+
+// Fields whose value is a name (checked in name mode); every other field is text.
+const NAME_FIELDS = new Set(['username', 'user', 'login', 'handle', 'name', 'displayName', 'display_name', 'nickname',
+  'nick', 'gamertag', 'tag', 'screenName', 'screen_name', 'title']);
+
 function createGuardWith(BASE, options = {}) {
   const t = own(options, 'data') && options.data ? compileData(options.data) : BASE;
   let policy = mergePolicy(options, t.data);
@@ -1391,12 +1428,84 @@ function createGuardWith(BASE, options = {}) {
     /** The verdict for a name or a short text: allow, review or refuse, and why. Never echoes the word. */
     check(text, opts) {
       const r = run(text, opts);
-      return { verdict: r.verdict, matches: r.matches.map((m) => pub(m, false)), evasive: r.evasive, reasons: r.reasons };
+      return { verdict: r.verdict, code: reasonCode(r.verdict, r.matches, r.reasons), matches: r.matches.map((m) => pub(m, false)), evasive: r.evasive, reasons: r.reasons };
     },
     /** Same as check, with the listed term of every match, for logs only you read. */
     explain(text, opts) {
       const r = run(text, opts);
-      return { verdict: r.verdict, matches: r.matches.map((m) => pub(m, true)), evasive: r.evasive, reasons: r.reasons };
+      return { verdict: r.verdict, code: reasonCode(r.verdict, r.matches, r.reasons), matches: r.matches.map((m) => pub(m, true)), evasive: r.evasive, reasons: r.reasons };
+    },
+    /** What to tell the person who typed it, in their language (en, fr, es, de, pt, it): never the
+     *  word itself. Null when the verdict is allow. */
+    message(result, lang = 'en', mode = 'name') {
+      if (!result || result.verdict === 'allow') return null;
+      const table = t.data.messages ?? {};
+      const m = table[String(lang).toLowerCase().split(/[-_]/)[0]] ?? table.en ?? {};
+      return m[(mode === 'text' ? 'text.' : 'name.') + result.verdict] ?? null;
+    },
+    /** A stable key for what a text spells once its disguise is undone: "p1n3apple" and "pіneapple"
+     *  give the same one. Count distinct attempts per account to see someone probing the filter. */
+    fingerprint(text) {
+      const st = stream(String(text ?? '').slice(0, 32 * MAX_INPUT), t, MAX_INPUT).items;
+      const r = readings(st, 0, st.length, t, 1)[0];
+      return 'sg1-' + fnv64(r.s.replace(/\*/g, '').replace(/(.)\1+/g, '$1'));
+    },
+    /** A whole profile at once: each field in its own mode (names in name mode, the rest as text),
+     *  and the name fields read together, which catches a slur split between two of them (held at
+     *  most). `modes` overrides the mode of a field. */
+    checkFields(record, opts = {}) {
+      if (!record || typeof record !== 'object' || Array.isArray(record)) throw new SlurguardError('BAD_VALUE', 'checkFields takes an object of fields', 'record');
+      const modes = opts.modes ?? {};
+      const fields = {};
+      let verdict = 'allow';
+      const names = [];
+      for (const k of Object.keys(record)) {
+        const v = record[k];
+        if (typeof v !== 'string') continue;
+        const mode = own(modes, k) ? modes[k] : NAME_FIELDS.has(k) ? 'name' : 'text';
+        if (mode !== 'name' && mode !== 'text') throw new SlurguardError('BAD_VALUE', 'a field mode must be "name" or "text"', 'modes.' + k);
+        const r = this.check(v, { mode });
+        fields[k] = r;
+        if (RANK[r.verdict] > RANK[verdict]) verdict = r.verdict;
+        if (mode === 'name' && v.trim()) names.push(v);
+      }
+      let cross = null;
+      if (names.length > 1) {
+        const r = this.check(names.join(''), { mode: 'name' });
+        if (r.verdict !== 'allow' && RANK[r.verdict] > RANK[verdict]) {
+          cross = { ...r, verdict: 'review', code: r.code };
+          verdict = 'review';
+        }
+      }
+      return { verdict, fields, cross };
+    },
+    /** Learn from moderators' decisions without ever applying anything: what to allow (names the
+     *  filter stopped and people let through at least `min` times), what to add (texts it let
+     *  through and people stopped), and the entries people overturn most. Review, then apply. */
+    learn(decisions, opts = {}) {
+      const min = opts.min ?? 2;
+      const allow = new Map(), add = new Map(), entries = new Map();
+      for (const d of decisions ?? []) {
+        if (!d || typeof d.text !== 'string' || !own(RANK, d.decision)) continue;
+        const r = run(d.text, d.mode ? { mode: d.mode } : {});
+        const key = this.fingerprint(d.text);
+        if (r.verdict !== 'allow' && d.decision === 'allow') {
+          const a = allow.get(key) ?? { word: d.text, count: 0 }; a.count++; allow.set(key, a);
+        }
+        if (r.verdict === 'allow' && d.decision !== 'allow') {
+          const a = add.get(key) ?? { term: d.text, count: 0 }; a.count++; add.set(key, a);
+        }
+        for (const id of new Set(r.matches.map((m) => m.id))) {
+          const e = entries.get(id) ?? { id, seen: 0, overturned: 0 }; e.seen++;
+          if (d.decision === 'allow') e.overturned++;
+          entries.set(id, e);
+        }
+      }
+      return {
+        allow: [...allow.values()].filter((a) => a.count >= min),
+        add: [...add.values()].filter((a) => a.count >= min),
+        entries: [...entries.values()].filter((e) => e.seen >= min && e.overturned * 2 >= e.seen),
+      };
     },
     isAllowed(text, opts) { return run(text, opts).verdict === 'allow'; },
     /** The text with every refused or held span replaced, character for character. */

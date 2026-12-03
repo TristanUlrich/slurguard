@@ -238,6 +238,27 @@ groups.append({'name': 'queries', 'why': 'view, find, export, censor', 'options'
                     {'op': 'export_roundtrip', 'arg': ['Negro', 'nigger', 'Scunthorpe', 'coon']},
                 ]})
 
+# The tools around the verdict: reason codes, messages for the user, fingerprints, profiles, learning.
+groups.append({'name': 'tools', 'why': 'reason codes, user messages, fingerprints, whole profiles, learning from moderators',
+               'options': {'preset': 'standard', 'reserved': True}, 'ops': [['add', {'term': 'pineapple', 'category': 'racism', 'severity': 4}]],
+               'cases': [], 'queries': [
+                   {'op': 'code', 'arg': 'pineapple', 'want': 'HATE'},
+                   {'op': 'code', 'arg': 'p1n3apple', 'want': 'HATE_DISGUISED'},
+                   {'op': 'code', 'arg': 'Dickinson', 'want': None},
+                   {'op': 'code', 'arg': 'admin', 'want': 'RESERVED'},
+                   {'op': 'code', 'arg': 'pine\u0008apple', 'want': 'HATE_DISGUISED'},
+                   {'op': 'message', 'arg': ['pineapple', 'fr', 'name'], 'want': "Ce nom n'est pas disponible. Merci d'en choisir un autre."},
+                   {'op': 'message', 'arg': ['pineapple', 'xx', 'text'], 'want': 'This message cannot be posted.'},
+                   {'op': 'message', 'arg': ['Dickinson', 'en', 'name'], 'want': None},
+                   {'op': 'same_fingerprint', 'arg': ['pineapple', 'p1n3apple', 'PINEAPPLE', 'pi\u200bneapple', 'p\u0456neapple'], 'want': True},
+                   {'op': 'same_fingerprint', 'arg': ['pineapple', 'Dickinson'], 'want': False},
+                   {'op': 'fields', 'arg': {'username': 'pine', 'displayName': 'apple', 'bio': 'hello'}, 'want': 'review', 'want_cross': True},
+                   {'op': 'fields', 'arg': {'username': 'Dickinson', 'bio': 'I grow pineapple at home'}, 'want': 'refuse', 'want_cross': False},
+                   {'op': 'learn', 'arg': [{'text': 'p1neapple', 'decision': 'allow'}, {'text': 'p1neapple', 'decision': 'allow'},
+                                           {'text': 'pinapple', 'decision': 'refuse'}, {'text': 'pinapple', 'decision': 'refuse'},
+                                           {'text': 'Dickinson', 'decision': 'allow'}], 'want': [1, 1, 1]},
+               ]})
+
 output = os.path.join(ROOT, 'tests', 'cases.json')
 
 # Security: hostile settings are refused at construction, never at check time, the same way in
