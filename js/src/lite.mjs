@@ -4,7 +4,8 @@
 //   import fr from 'slurguard/packs/fr.json' with { type: 'json' };
 //   const guard = createGuard({ packs: [fr] });
 import DATA from '../data/core.json' with { type: 'json' };
-import { makeApi } from './engine.mjs';
+import { makeApi, SlurguardError } from './engine.mjs';
 
 export const { createGuard, PRESETS, check, isAllowed, formsOf } = makeApi(DATA);
+export { SlurguardError };
 export default createGuard;

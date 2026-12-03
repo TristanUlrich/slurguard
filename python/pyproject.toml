@@ -26,4 +26,4 @@ slurguard = "slurguard.__main__:main"
 packages = ["slurguard"]
 
 [tool.setuptools.package-data]
-slurguard = ["data/*.json", "data/packs/*.json"]
+slurguard = ["data/*.json", "data/packs/*.json", "py.typed", "*.pyi"]

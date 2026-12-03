@@ -35,8 +35,15 @@ export interface Match {
   term?: string;
 }
 
+/** Why, in one word, never which word: for logs, metrics and the message shown to the user. */
+export type ReasonCode =
+  | 'HATE' | 'HATE_DISGUISED' | 'OFFENSIVE' | 'OFFENSIVE_DISGUISED' | 'CUSTOM' | 'CUSTOM_DISGUISED'
+  | 'RESERVED' | 'IMPERSONATION' | 'PERSONAL_DATA' | 'DISGUISE_ATTEMPT' | 'TOO_LONG' | 'CONTROL_CHARACTERS';
+
 export interface Result {
   verdict: Verdict;
+  /** null when the verdict is allow. */
+  code: ReasonCode | null;
   matches: Match[];
   /** A disguise was attempted (invisible characters, mixed scripts), even with no known word. */
   evasive: boolean;
@@ -62,6 +69,9 @@ export interface Options {
   maxLength?: number;
   /** Words whose own language mostly uses them innocently (apple, banana): off unless true. */
   polysemous?: boolean;
+  /** Forgive a typo made on purpose (one letter off, on hate slurs of six letters or more), held for
+   *  a person. Off by default: it held 756 more real surnames on the benchmark (Parker, Tanner). */
+  typos?: boolean;
   allow?: string[];
   remove?: string[];
   add?: Entry[];
@@ -87,6 +97,30 @@ export interface Guard {
   readonly settings: Options;
   isSafeCode(code: string): boolean;
   safeCode(length?: number, alphabet?: string): string;
+  /** What to tell the person who typed it (en, fr, es, de, pt, it), never the word; null for allow. */
+  message(result: Result, lang?: string, mode?: 'name' | 'text'): string | null;
+  /** The same key for every disguise of the same word: count distinct attempts to see probing. */
+  fingerprint(text: string): string;
+  /** A whole profile: each field in its mode, and the name fields read together (held at most). */
+  checkFields(record: Record<string, unknown>, opts?: { modes?: Record<string, 'name' | 'text'> }): {
+    verdict: Verdict; fields: Record<string, Result>; cross: Result | null;
+  };
+  /** Suggestions from moderators' decisions; never applied by itself. */
+  learn(decisions: Iterable<{ text: string; decision: Verdict; mode?: 'name' | 'text' }>, opts?: { min?: number }): {
+    allow: Array<{ word: string; count: number }>;
+    add: Array<{ term: string; count: number }>;
+    entries: Array<{ id: string; seen: number; overturned: number }>;
+  };
+  /** The languages of the packs this guard was given (slurguard/lite), to pass them again. */
+  readonly packs: string[];
+}
+
+/** A wrong setting or entry. */
+export class SlurguardError extends Error {
+  /** BAD_OPTIONS, UNKNOWN_OPTION, UNKNOWN_PRESET, UNKNOWN_CATEGORY, BAD_VALUE, BAD_ENTRY, TOO_LONG, NO_SAFE_CODE */
+  readonly code: string;
+  /** Which setting, as a dotted path (categories.racism). */
+  readonly path: string;
 }
 
 export function createGuard(options?: Options): Guard;
