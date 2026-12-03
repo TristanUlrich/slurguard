@@ -210,9 +210,11 @@ group('symbol-letters', 'symbols for letters, one or several per letter, at the 
     ('p*n**ppl*', 'refuse'),                         # every vowel masked
 ], ops=NEUTRAL)
 group('whole-word-readings', 'readings tried only on a whole word, for a whole entry', {'preset': 'standard'}, [
-    ('\u0440\u0456\u043f\u0435\u0430\u0440\u0440\u04cf\u0435', 'refuse'),   # every letter a Cyrillic lookalike, \u043f for n
-    ('\u043f\u0438\u043d\u0435\u0430\u043f\u043f\u043b\u0435', 'refuse'),   # transliterated into Cyrillic
-    ('\u0432\u0449\u043f', 'refuse'),             # "dog" typed on a Russian keyboard
+    ('\u0440\u0456\u043f\u0435\u0430\u0440\u0440\u04cf\u0435', 'review'),   # every letter a Cyrillic lookalike: a real Cyrillic word could read so, held
+    ('pi\u043feapple', 'refuse'),                  # a rough lookalike mixed into Latin letters: refused
+    ('\u043f\u0438\u043d\u0435\u0430\u043f\u043f\u043b\u0435', 'review'),   # transliterated into Cyrillic: held (фагот is a bassoon)
+    ('\u0432\u0449\u043f', 'allow'),              # "dog" on a Russian keyboard: too short (при means near)
+    ('\u0437\u0448\u0442\u0443\u0444\u0437\u0437\u0434\u0443', 'review'),   # "pineapple" on a Russian keyboard: held
     ('elppaenip', 'review'),                         # backwards, long: held for a person
     ('god', 'allow'),                                # backwards, short: never (too many real words)
     ('iamdog', 'review'),                            # glued behind "iam", short entry: held
@@ -251,9 +253,9 @@ groups.append({'name': 'security-bad-entries', 'why': 'an invalid added entry is
                'options': {'preset': 'standard'}, 'ops': [], 'cases': [], 'queries': [],
                'error_ops': [['add', {'term': 'abc', 'exceptions': 'abc'}], ['add', {'term': 12}],
                              ['add', {'term': 'abc', 'severity': 9}], ['add', {'term': 'abc', 'match': 'regex'}]]})
-groups.append({'name': 'security-max-length', 'why': 'maxLength cuts the text before any work',
+groups.append({'name': 'security-max-length', 'why': 'maxLength cuts the text before any work; what was cut is never let through unseen (held for a person)',
                'options': {'preset': 'standard', 'maxLength': 10}, 'ops': [],
-               'cases': [{'text': 'aaaaaaaaaaaa raghead', 'want': 'allow'}, {'text': 'raghead', 'want': 'refuse'}], 'queries': []})
+               'cases': [{'text': 'aaaaaaaaaaaa raghead', 'want': 'review'}, {'text': 'raghead', 'want': 'refuse'}], 'queries': []})
 groups.append({'name': 'security-censor-long', 'why': 'a text longer than the cap is censored piece by piece',
                'options': {'preset': 'standard'}, 'ops': [], 'cases': [],
                'queries': [{'op': 'censor_suffix', 'arg': 'a ' * 3000 + 'raghead', 'want': '*******'}]})

@@ -19,6 +19,7 @@ What this adds to the raw sources, without removing anything:
 """
 import json
 import os
+import re
 import shutil
 import sys
 import unicodedata
@@ -284,10 +285,63 @@ SEQUENCES = {'|\\/|': 'm', '\\/\\/': 'w', '/\\/\\': 'm', "']['": 't', '|\\|': 'n
              '`/': 'y', '|=': 'f', '|*': 'p', '|>': 'p'}
 # Words people glue in front of a short slur to get it past a filter: "iam", "the", "lil".
 GLUE = ['im', 'iam', 'ur', 'youre', 'the', 'big', 'lil', 'little', 'real', 'notta',
-        'ihate', 'fuck', 'fking', 'dirty', 'stupid', 'xx', 'its']
+        'ihate', 'fuck', 'fking', 'dirty', 'stupid', 'xx', 'its', 'lord', 'king', 'mr', 'my']
+# ... and behind it (dogboy, xXdogXx): the same idea at the end of the word
+GLUE_END = ['boy', 'boi', 'lord', 'king', 'man', 'girl', 'gang', 'lover', 'xx', 'x', '69', '420', 'tv', 'yt', 'ttv']
 
 FOLD = {'ß': 'ss', 'æ': 'ae', 'œ': 'oe', 'ø': 'o', 'đ': 'd', 'ð': 'd', 'ł': 'l', 'ħ': 'h',
         'ŧ': 't', 'ı': 'i', 'ŋ': 'n', 'ĸ': 'k'}   # letters NFD does not decompose
+
+# ---------------------------------------------------------------- frozen Unicode, and letters the
+# tables above miss (found by the red team on 3 December 2026)
+UNICODE = json.load(open(os.path.join(SRC, 'unicode.json'), encoding='utf-8'))
+# Latin letters with a hook, a stroke, a tail, a bar (ƞ ƚ ɨ ɇ ƥ ꞑ ɱ ʂ...): 201 of them were read as
+# nothing, so one of them in a slur let it through. Each is read as its base letter, like an accent.
+for cp in list(range(0x00C0, 0x0250)) + list(range(0x0250, 0x02B0)) + list(range(0x1D00, 0x1DC0)) + \
+        list(range(0x1E00, 0x1F00)) + list(range(0x2C60, 0x2C80)) + list(range(0xA720, 0xA800)) + list(range(0xAB30, 0xAB70)):
+    ch = chr(cp)
+    try:
+        name = unicodedata.name(ch)
+    except ValueError:
+        continue
+    m = re.match(r'LATIN (SMALL|CAPITAL) LETTER ([A-Z])( WITH .*| BAR| STROKE|$)', name)
+    if not m:
+        continue
+    base = m.group(2).lower()
+    low = UNICODE['map'].get(ch, ch)
+    low = ''.join(c for c in low if not unicodedata.category(c).startswith('M'))
+    if low == base or low in lookalikes or low in FOLD:
+        continue
+    FOLD.setdefault(low, base)
+    FOLD.setdefault(ch, base)
+FOLD.update({'ɛ': 'e', 'ɔ': 'o', 'ɩ': 'i', 'ʃ': 's', 'ɑ': 'a', 'ɒ': 'a', 'ʋ': 'u', 'ɣ': 'y'})
+# letters of other scripts and symbols that stand for a Latin letter in disguises
+lookalikes.update({k: v for k, v in {'Λ': 'a', 'И': 'n', 'π': 'n', 'Я': 'r', 'ㅇ': 'o', 'μ': 'u', 'ӏ': 'l', 'Ӏ': 'l',
+                                      'ꓲ': 'l', 'ⲁ': 'a', 'ⲇ': 'd', 'ⲉ': 'e', 'ⲟ': 'o', 'ⲣ': 'p', 'ѳ': 'o'}.items()
+                   if k not in lookalikes})
+# I drawn like l: the capital I and everything whose compatibility form is I, and the other way round
+IL_LIKE = {c: ['i', 'l'] for c in ['I', 'Ι', 'Ɩ', 'ǀ', 'ꓲ', 'Ӏ', 'ӏ', 'ɩ', 'ı'] + UNICODE['capitalI']}
+# (the small l read as i too was tried: it held or refused 9 more real surnames, Terwilliger, Helmle)
+# fancy-text fonts (copy-paste websites): the letter each character stands for, and whether the
+# character belongs to a writing system people really write names in (then only whole words count)
+REAL_SCRIPTS = ('CJK', 'HIRAGANA', 'KATAKANA', 'HALFWIDTH', 'THAI', 'HANGUL', 'GREEK', 'CYRILLIC', 'ARMENIAN',
+                'ETHIOPIC', 'BOPOMOFO', 'HEBREW', 'ARABIC', 'DEVANAGARI')
+STYLED = {}
+for font in json.load(open(os.path.join(SRC, 'styled-fonts.json'), encoding='utf-8'))['fonts'].values():
+    for letter, ch in font.items():
+        if len(ch) != 1 or ('a' <= ch.lower() <= 'z' and ch.isascii()) or ch in STYLED:
+            continue
+        try:
+            first = unicodedata.name(ch).split(' ')[0]
+        except ValueError:
+            first = ''
+        STYLED[ch] = [letter, 1 if first in REAL_SCRIPTS else 0]
+# a Latin letter slipped into a Cyrillic word is read as its Cyrillic twin
+LATIN_TO_CYRILLIC = dict(zip('aceopxyijsh', 'асеорхуіјѕһ'))
+# spellings of one letter that a script allows (Persian and Arabic forms; katakana and hiragana)
+SCRIPT_FOLD = {'ی': 'ي', 'ک': 'ك', 'ى': 'ي', 'ە': 'ه'}
+for cp in range(0x30A1, 0x30F7):
+    SCRIPT_FOLD[chr(cp)] = chr(cp - 0x60)
 SPELLED = {}
 for words, letter in [('alfa alpha', 'a'), ('bravo', 'b'), ('charlie', 'c'), ('delta', 'd'), ('echo', 'e'),
                       ('foxtrot', 'f'), ('golf', 'g'), ('hotel', 'h'), ('india', 'i'), ('juliet juliett', 'j'),
@@ -304,6 +358,8 @@ for words, letter in [('alfa alpha', 'a'), ('bravo', 'b'), ('charlie', 'c'), ('d
 LEET = {'0': ['o'], '1': ['i', 'l'], '3': ['e'], '4': ['a'], '5': ['s'], '6': ['g'], '7': ['t'],
         '8': ['b'], '9': ['g'], '@': ['a'], '$': ['s'], '€': ['e'], '!': ['i'], '|': ['i', 'l'],
         '+': ['t'], '(': ['c'], '<': ['c']}
+LEET.update({'£': ['l', 'e'], '¢': ['c'], '©': ['c'], '†': ['t'], '✝': ['t'], '®': ['r'], '¥': ['y'], '§': ['s'],
+             '°': ['o'], '○': ['o'], '⭕': ['o'], '❌': ['x'], '✖': ['x'], '💲': ['s']})
 
 # ---------------------------------------------------------------- presets
 HATE = ['racism', 'antisemitism', 'religious', 'homophobia', 'transphobia', 'ableism',
@@ -346,7 +402,11 @@ tables = {
     'flipped': ''.join(UPSIDE_DOWN), 'upside_down': {**UPSIDE_DOWN, 'ɾ': 'j', 'ʃ': 'l'}, 'masks': '*#?',
     'invisible_extra': [0x034F, 0x115F, 0x1160, 0x3164, 0xFFA0, 0x180B, 0x180C, 0x180D, 0x180E, 0x180F],
     'confusables': lookalikes,
-    'whole_script': WHOLE_SCRIPT, 'sequences': SEQUENCES, 'glue': GLUE,
+    'whole_script': WHOLE_SCRIPT, 'sequences': SEQUENCES, 'glue': GLUE, 'glue_end': GLUE_END,
+    'unicode': {k: v for k, v in UNICODE.items() if k != 'what'},
+    'il_like': IL_LIKE, 'styled': STYLED, 'latin_to_cyrillic': LATIN_TO_CYRILLIC, 'script_fold': SCRIPT_FOLD,
+    # skipped without counting as a disguise: the Arabic stretching stroke (tatweel)
+    'silent': [0x0640],
     # combining Latin small letters (U+0363 to U+036F): drawn above the previous letter, read as letters
     'combining_letters': dict(zip([chr(c) for c in range(0x0363, 0x0370)], 'aeioucdhmrtvx')),
     # frozen here so that JavaScript and Python skip exactly the same emoji, whatever their Unicode version

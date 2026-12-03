@@ -7049,15 +7049,23 @@
    "cases": [
     {
      "text": "ріпеаррӏе",
+     "want": "review"
+    },
+    {
+     "text": "piпeapple",
      "want": "refuse"
     },
     {
      "text": "пинеаппле",
-     "want": "refuse"
+     "want": "review"
     },
     {
      "text": "вщп",
-     "want": "refuse"
+     "want": "allow"
+    },
+    {
+     "text": "зштуфззду",
+     "want": "review"
     },
     {
      "text": "elppaenip",
@@ -7306,7 +7314,7 @@
   },
   {
    "name": "security-max-length",
-   "why": "maxLength cuts the text before any work",
+   "why": "maxLength cuts the text before any work; what was cut is never let through unseen (held for a person)",
    "options": {
     "preset": "standard",
     "maxLength": 10
@@ -7315,7 +7323,7 @@
    "cases": [
     {
      "text": "aaaaaaaaaaaa raghead",
-     "want": "allow"
+     "want": "review"
     },
     {
      "text": "raghead",

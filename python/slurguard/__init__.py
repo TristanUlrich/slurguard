@@ -24,6 +24,7 @@ MIN_ANYWHERE = 5          # below this, a run of letters hides in too many words
 MAX_VARIANTS = 8          # leetspeak readings tried per word
 MIN_GLUED_PHRASE = 9      # a slogan this long is sought inside words too
 MAX_HITS_PER_ENTRY = 32   # occurrences of one entry worth reporting
+TYPO_MIN = 6              # letters; a typo is only forgiven in a slur this long or longer
 LONG_TOKEN = 64           # letters; past this a word gets one reading only
 TURN = {'u': 'n', 'n': 'u', 'p': 'd', 'd': 'p', 'b': 'q', 'q': 'b'}
 SCRIPTS = ('LATIN', 'CYRILLIC', 'GREEK', 'ARMENIAN', 'CHEROKEE')
@@ -65,24 +66,88 @@ except FileNotFoundError:          # data not built yet: tools/build_data.py imp
     DATA = None
 
 
+# Unicode, as frozen in the data (tools/unicode_table.mjs): letters, numbers, marks, invisible
+# characters, scripts and normalisation are read from the same table in both engines, never from
+# the runtime, whose Unicode version differs (Python 3.9 knows Unicode 13, Node 22 Unicode 16).
+_U = None
+SCRIPT_NAMES = ('latin', 'cyrillic', 'greek', 'armenian', 'cherokee')
+
+
+def _in_ranges(cp, r):
+    lo, hi = 0, len(r) - 1
+    while lo <= hi:
+        m = (lo + hi) >> 1
+        if cp < r[m][0]:
+            hi = m - 1
+        elif cp > r[m][1]:
+            lo = m + 1
+        else:
+            return True
+    return False
+
+
 def _is_letter(c):
-    return unicodedata.category(c).startswith('L')
+    return _in_ranges(ord(c), _U['L'])
 
 
 def _is_digit(c):
-    return unicodedata.category(c).startswith('N')
+    return _in_ranges(ord(c), _U['N'])
+
+
+def _is_mark(c):
+    return _in_ranges(ord(c), _U['M'])
+
+
+def _fold1(ch):
+    """NFKC, lowercase, NFD of one character, as frozen in the data."""
+    return _U['map'].get(ch, ch)
+
+
+def _folded(s):
+    return ''.join(_fold1(ch) for ch in s)
+
+
+def _digit_value(cp):
+    z = _U['digits']
+    lo, hi = 0, len(z) - 1
+    while lo <= hi:
+        m = (lo + hi) >> 1
+        if cp < z[m]:
+            hi = m - 1
+        elif cp > z[m] + 9:
+            lo = m + 1
+        else:
+            return cp - z[m]
+    return -1
+
+
+def _deletions(s):
+    """The strings one letter shorter: two words one letter apart share one of these."""
+    return list(dict.fromkeys(s[:k] + s[k + 1:] for k in range(len(s))))
+
+
+def _one_off(a, b):
+    if a == b or abs(len(a) - len(b)) > 1:
+        return False
+    if len(a) == len(b):
+        d = [k for k in range(len(a)) if a[k] != b[k]]
+        return len(d) == 1 or (len(d) == 2 and d[1] == d[0] + 1 and a[d[0]] == b[d[1]] and a[d[1]] == b[d[0]])
+    sh, lo = (a, b) if len(a) < len(b) else (b, a)
+    return any(lo[:k] + lo[k + 1:] == sh for k in range(len(lo)))
 
 
 def _script_of(ch):
-    try:
-        first = unicodedata.name(ch).split(' ')[0]
-    except ValueError:
-        return 'other'
-    return first.lower() if first in SCRIPTS else 'other'
+    cp = ord(ch)
+    for name in SCRIPT_NAMES:
+        if _in_ranges(cp, _U['scripts'][name]):
+            return name
+    return 'other'
 
 
 class _Tables:
     def __init__(self, data):
+        global _U
+        _U = data['unicode']
         self.data = data
         self.conf = dict(data['confusables'])
         self.fold = dict(data['fold'])
@@ -99,8 +164,14 @@ class _Tables:
         for k in sorted(seq, key=len, reverse=True):
             self.sequences.setdefault(k[0], []).append((k, seq[k]))
         self.glue = sorted(data.get('glue') or [], key=len, reverse=True)
+        self.glue_end = sorted(data.get('glue_end') or [], key=len, reverse=True)
         self.pict = [tuple(r) for r in data.get('pictographic') or []]
         self.invisible_extra = set(data['invisible_extra'])
+        self.il = dict(data.get('il_like') or {})
+        self.styled_map = dict(data.get('styled') or {})
+        self.twin = dict(data.get('latin_to_cyrillic') or {})
+        self.sfold = dict(data.get('script_fold') or {})
+        self.silent = set(data.get('silent') or [])
         self.memo = {}
 
 
@@ -123,8 +194,11 @@ def _is_pict(cp, t):
 
 
 def _is_invisible(cp, ch, t):
-    return (unicodedata.category(ch) == 'Cf' or cp in t.invisible_extra
-            or 0xFE00 <= cp <= 0xFE0F or 0xE0100 <= cp <= 0xE01EF)
+    # format characters, fillers, variation selectors, and control characters other than tab and
+    # line breaks (a backspace shown by some screens erases the letter before it)
+    return (_in_ranges(cp, _U['Cf']) or cp in t.invisible_extra
+            or 0xFE00 <= cp <= 0xFE0F or 0xE0100 <= cp <= 0xE01EF
+            or (_in_ranges(cp, _U['Cc']) and cp not in (9, 10, 13)))
 
 
 def _exact_form(s, t):
@@ -132,14 +206,13 @@ def _exact_form(s, t):
     (fullwidth, mathematical letters), lookalikes from another script, invisible characters and
     separators. "pédé" written in fullwidth or as "p.é.d.é" is still written exactly; "pede" is not."""
     out = []
-    for d in unicodedata.normalize('NFD', unicodedata.normalize('NFKC', s).lower()):
-        cat = unicodedata.category(d)
-        if cat.startswith('M'):
+    for d in _folded(s):
+        if _is_mark(d):
             out.append(d)
             continue
-        if _is_invisible(ord(d), d, t) or not (cat.startswith('L') or cat.startswith('N')):
+        if _is_invisible(ord(d), d, t) or not (_is_letter(d) or _is_digit(d)):
             continue
-        out.append(t.conf.get(d, d) if cat.startswith('L') and _script_of(d) != 'latin' else d)
+        out.append(t.conf.get(d, d) if _is_letter(d) and _script_of(d) != 'latin' else d)
     return unicodedata.normalize('NFC', ''.join(out))
 
 
@@ -148,47 +221,72 @@ def _char_info(ch, t):
     if info is not None:
         return info
     cp = ord(ch)
-    if _is_invisible(cp, ch, t):
+    if cp in t.silent:
+        info = {'invisible': True, 'emoji': True, 'out': []}      # the Arabic tatweel: a stretch, not a letter
+    elif _is_invisible(cp, ch, t):
         info = {'invisible': True, 'out': []}
-    elif _is_pict(cp, t) and ch not in t.conf and not any(
-            _is_letter(x) or _is_digit(x) for x in unicodedata.normalize('NFKC', ch)):
+    elif _is_pict(cp, t) and ch not in t.conf and ch not in t.leet and not any(
+            _is_letter(x) or _is_digit(x) for x in _fold1(ch)):
         # an emoji between letters is skipped like a separator that is not there ("pine🔥apple"),
         # without counting as a hidden character: emoji in names are ordinary
         info = {'invisible': True, 'emoji': True, 'out': []}
     else:
-        compat = unicodedata.normalize('NFKC', ch)
+        compat = _fold1(ch)
         if len(compat) == 3 and compat[0] == '(' and compat[2] == ')' and _is_letter(compat[1]):
             compat = compat[1]          # ⒜ is a letter in parentheses
         out = []
-        for d in unicodedata.normalize('NFD', compat.lower()):
-            # a small letter drawn above the previous one (U+0363 to U+036F) is read as that letter
+        # a lookalike is recognised as typed, before any folding: the Greek capital Ν looks like N,
+        # its small form ν like v; the lunate sigma ϲ looks like c, its compatibility form ς does not
+        direct = t.conf.get(ch) if cp > 0x7F else None
+        if direct is not None:
+            parts = [(next((d for d in compat if not _is_mark(d)), ch), direct.lower())]
+        else:
+            parts = [(d, None) for d in compat]
+        st = t.styled_map.get(ch)
+        for d, given in parts:
+            # a small letter drawn above the previous one (U+0363 to U+036F): a letter, or a
+            # decoration (zalgo uses them); read both ways, see _readings()
             above = t.combining.get(d)
-            if not above and (unicodedata.category(d).startswith('M') or _is_invisible(ord(d), d, t)):
+            if given is None and above is None and (_is_mark(d) or _is_invisible(ord(d), d, t)):
                 continue        # nothing invisible survives normalisation
-            mapped = above or t.conf.get(d) or t.fold.get(d) or d
+            mapped = given if given is not None else above if above is not None else t.conf.get(d)
+            if mapped is None:
+                mapped = t.fold.get(d)
+            if mapped is None:
+                v = _digit_value(ord(d))
+                mapped = str(v) if v >= 0 and not ('0' <= d <= '9') else d      # ٣ and ३ are 3
             for c in mapped:
                 sl = _is_letter(d)
                 out.append({
-                    'c': c, 's': d, 'flipped': d in t.flipped,
+                    'c': c, 's': t.sfold.get(d, d), 'sf': d in t.sfold, 'flipped': d in t.flipped,
                     'az': 'a' <= c <= 'z', 'L': _is_letter(c), 'D': _is_digit(c), 'd09': '0' <= c <= '9',
                     'SL': sl, 'sym': c in t.leet or c in t.masks, 'mask': c in t.masks, 'leet': c in t.leet,
                     'script': _script_of(d) if sl else None,
-                    'alt': ['i', 'l'] if ch == 'I' else None,      # a capital I is drawn like a small l
+                    # a capital I (or a lookalike of it) is drawn like a small l, and the other way round
+                    'alt': t.il.get(ch),
+                    'above': above is not None,
+                    # letters of the fancy-text fonts that copy-paste sites offer (卩 for p, ᑎ for n)
+                    'st': st if st and not ('a' <= c <= 'z') else None,
                 })
-        info = {'invisible': False, 'styled': compat != ch and _is_letter(ch), 'out': out}
+        info = {'invisible': False, 'styled': _in_ranges(cp, _U['K']) and _is_letter(ch), 'out': out}
     if len(t.memo) < 50000:
         t.memo[ch] = info
     return info
 
 
 def _stream(text, t, max_len=MAX_INPUT):
+    """One item per character the matcher sees. The budget is counted on what is seen: invisible
+    characters and marks cost nothing toward max_len, while the raw work stays bounded (16 code
+    points read per visible one at most). Past the budget, the result says so (truncated)."""
     out = []
-    hidden = False
-    styled = False
-    rtl = False
-    for i, ch in enumerate(text[:max_len]):
-        if len(out) >= max_len:
-            break               # one character (U+FDFA) can expand to 18 letters: capped on both
+    hidden = styled = rtl = truncated = last_emoji = False
+    raw = visible = 0
+    raw_max = 16 * max_len
+    for i, ch in enumerate(text):
+        if raw >= raw_max:
+            truncated = True
+            break
+        raw += 1
         cp = ord(ch)
         # a right-to-left override shows the letters after it backwards: stored "god", displayed "dog"
         if cp == 0x202E:
@@ -197,9 +295,20 @@ def _stream(text, t, max_len=MAX_INPUT):
             rtl = False
         info = _char_info(ch, t)
         if info['invisible']:
-            if not info.get('emoji'):
+            # joiners that a script needs (Persian, Indic) or that build an emoji are not a disguise
+            prev = out[-1] if out else None
+            needed = cp in (0x200C, 0x200D) and (last_emoji or (
+                prev is not None and prev['SL'] and prev['script'] != 'latin' and prev['j'] == i))
+            if not info.get('emoji') and not needed:
                 hidden = True
+            last_emoji = bool(info.get('emoji')) or (last_emoji and (cp == 0x200D or 0xFE00 <= cp <= 0xFE0F))
             continue
+        last_emoji = False
+        if info['out']:
+            if visible >= max_len or len(out) >= 4 * max_len:
+                truncated = True
+                break
+            visible += 1
         if info['styled']:
             styled = True
         for o in info['out']:
@@ -207,7 +316,7 @@ def _stream(text, t, max_len=MAX_INPUT):
             x['i'], x['j'], x['afterHidden'], x['rtl'] = i, i + 1, hidden, rtl
             hidden = False
             out.append(x)
-    return out, styled
+    return out, styled, truncated
 
 
 def _tokenize(items):
@@ -232,10 +341,28 @@ def _tokenize(items):
     return tokens
 
 
-def _readings(items, a, b, t, max_variants=MAX_VARIANTS):
+def _readings(items, a, b, t, max_variants=MAX_VARIANTS, with_above=False):
     acc = [['', []]]
+    # two digits or more at the start or the end of a word are a number, read as digits, not as
+    # letters: a birth year (john1982, 1982) was read as letters and collided with an entry
+    lead, tail = a, b
+    while lead < b and items[lead]['d09']:
+        lead += 1
+    while tail > a and items[tail - 1]['d09']:
+        tail -= 1
+    if lead - a < 2:
+        lead = a
+    if b - tail < 2:
+        tail = b
     for k in range(a, b):
         x = items[k]
+        if k < lead or k >= tail:
+            for r in acc:
+                r[0] += x['c']
+                r[1].append(k)
+            continue
+        if x['above'] and not with_above:
+            continue                    # a small letter above: decoration unless asked
         if x['az'] and not x['alt']:
             for r in acc:
                 r[0] += x['c']
@@ -310,7 +437,7 @@ def _fold_runs(r):
 
 
 def _bare_term(term, t):
-    items, _ = _stream(term, t)
+    items, _, _ = _stream(term, t)
     return _readings(items, 0, len(items), t)[0]['s'].replace('*', '')
 
 
@@ -333,7 +460,7 @@ def precompute(e, t=None):
     t = t or _BASE
     term = str(e.get('term') or '')
     bare = _bare_term(term, t)
-    items, _ = _stream(term, t)
+    items, _, _ = _stream(term, t)
     return [bare, _fold_runs({'s': bare, 'at': []})['s'], ''.join(x['s'] for x in items if x['SL']),
             [_bare_term(x, t) for x in (e.get('exceptions') or [])]]
 
@@ -384,6 +511,7 @@ def _merge_policy(options, data):
                      else as_list(options.get('reserved') or [])),
         'protect': as_list(options.get('protect')),
         'polysemous': options.get('polysemous') is True,
+        'typos': options.get('typos') is True,
         'maxLength': max(1, min(MAX_INPUT, int(options.get('maxLength') or options.get('max_length') or MAX_INPUT))),
         # only these languages' entries (entries with no language always stay): ['en', 'fr']
         'languages': [str(x).lower() for x in ([options['languages']] if isinstance(options.get('languages'), str)
@@ -426,8 +554,8 @@ def _action_for(c, policy, exact=False):
 def _find(text, compiled, policy, t):
     # judge at most max_length code points (4,096 by default; lower it for usernames): the rest
     # is cut before any work, so no input can cost more than that
-    text = ('' if text is None else str(text))[:policy['maxLength']]
-    items, styled = _stream(text, t, policy['maxLength'])
+    text = ('' if text is None else str(text))[:16 * policy['maxLength']]
+    items, styled, truncated = _stream(text, t, policy['maxLength'])
     tokens = _tokenize(items)
     starts_i = [x['i'] for x in items]
 
@@ -446,6 +574,8 @@ def _find(text, compiled, policy, t):
             reasons.append(r)
     if styled:
         reason('styled-letters')
+    if truncated:
+        reason('truncated')
 
     views = []
     for tok in tokens:
@@ -457,11 +587,15 @@ def _find(text, compiled, policy, t):
         tr = _trimmed(items, tok)
         all_r = rs + (_readings(items, tr[0], tr[1], t, mv) if tr else [])
         scripts = set()
-        leet = masked = flipped = rtl = False
+        leet = masked = flipped = rtl = above = st = False
         for k in range(tok['from'], tok['to']):
             x = items[k]
             if x['rtl']:
                 rtl = True
+            if x['above']:
+                above = True
+            if x['st']:
+                st = True
             if x['script'] and x['script'] != 'other':
                 scripts.add(x['script'])
             if x['leet'] and tok['from'] < k < tok['to'] - 1:
@@ -489,8 +623,64 @@ def _find(text, compiled, policy, t):
         if rtl:
             how.append('right-to-left')
             reason('right-to-left')
-        if styled:
+        if styled or st:
             how.append('styled-letters')
+        if st:
+            reason('styled-letters')
+        # small letters drawn above the others: also read as letters ("pͥneapple")
+        if above:
+            all_r.extend(_readings(items, tok['from'], tok['to'], t, mv, True))
+        # the same character between every letter, a symbol that also stands for a letter (d|o|g,
+        # d+o+g, d*o*g) or a filler letter (dxoxg): read the letters alone
+        n_ = tok['to'] - tok['from']
+        if n_ >= 5 and n_ % 2 == 1 and not long_:
+            sep = items[tok['from'] + 1]['s']
+            # a letter as filler only when repeated at least three times (Geheb, Zayad are names)
+            ok = (not _is_letter(sep)) or n_ >= 7
+            if ok:
+                ok = all(items[k]['s'] == sep for k in range(tok['from'] + 1, tok['to'], 2)) and \
+                    all(items[k]['s'] != sep for k in range(tok['from'], tok['to'], 2))
+            if ok:
+                r = {'s': '', 'at': []}
+                for k in range(tok['from'], tok['to'], 2):
+                    x = items[k]
+                    c = x['c'] if x['az'] else (t.leet[x['c']][0] if x['leet'] else None)
+                    if c:
+                        r['s'] += c
+                        r['at'].append(k)
+                if len(r['s']) >= 3:
+                    all_r.append(r)
+                    how.append('letter-separators')
+                    reason('letter-separators')
+        # fancy-text fonts: read with the letter each character stands for in those fonts. A word
+        # made only of letters of a real writing system (Chinese, Japanese, Thai, Greek...) is only
+        # compared as a whole, and held for a person at most (几 is also a Chinese word)
+        styled_exact = None
+        if st and not long_:
+            r = {'s': '', 'at': []}
+            latin = fancy = False
+            for k in range(tok['from'], tok['to']):
+                x = items[k]
+                if x['above']:
+                    continue
+                if x['az']:
+                    r['s'] += x['c']
+                    r['at'].append(k)
+                    if x['SL'] and x['script'] == 'latin':
+                        latin = True
+                elif x['st']:
+                    r['s'] += x['st'][0]
+                    r['at'].append(k)
+                    if not x['st'][1]:
+                        fancy = True
+                elif x['leet']:
+                    r['s'] += t.leet[x['c']][0]
+                    r['at'].append(k)
+            if len(r['s']) >= 3:
+                if latin or fancy:
+                    all_r.append(r)
+                else:
+                    styled_exact = r
         special = {}
         if flipped and not long_:
             for r in list(all_r):
@@ -500,10 +690,23 @@ def _find(text, compiled, policy, t):
                             for k, ch in enumerate(reversed(r['s'])))
                 all_r.append({'s': s, 'at': at})
                 special.setdefault('rev', {'s': s, 'at': at})
-        # shown backwards by a right-to-left override: read in the order it is displayed
+        # shown backwards by a right-to-left override: read in the order it is displayed. Only what
+        # follows the override is turned around ("pine" + override + "elppa" shows "pineapple")
         if rtl and not long_:
             for r in list(all_r):
-                x = {'s': r['s'][::-1], 'at': list(reversed(r['at']))}
+                cs, at = list(r['s']), list(r['at'])
+                k = 0
+                while k < len(cs):
+                    if not items[at[k]]['rtl']:
+                        k += 1
+                        continue
+                    e = k
+                    while e < len(cs) and items[at[e]]['rtl']:
+                        e += 1
+                    cs[k:e] = cs[k:e][::-1]
+                    at[k:e] = at[k:e][::-1]
+                    k = e
+                x = {'s': ''.join(cs), 'at': at}
                 all_r.append(x)
                 special.setdefault('rev', x)
         # every letter doubled, "ddoogg": also read once each
@@ -521,7 +724,15 @@ def _find(text, compiled, policy, t):
                 all_r.append(q)
                 special.setdefault('sq', q)
                 all_r.append(_squeeze(r, 2))
-        views.append({'tok': tok, 'all': all_r, 'primary': rs[0], 'how': how, 'special': special})
+        # where capital letters follow small ones in the word as typed (LordDog): positions in the reading
+        caps = None
+        if not long_ and len(rs[0]['at']) >= 6:
+            for q in range(1, len(rs[0]['at'])):
+                a_ch, b_ch = text[items[rs[0]['at'][q - 1]]['i']], text[items[rs[0]['at'][q]]['i']]
+                if 'a' <= a_ch <= 'z' and 'A' <= b_ch <= 'Z':
+                    caps = (caps or []) + [q]
+        views.append({'tok': tok, 'all': all_r, 'primary': rs[0], 'how': how, 'special': special,
+                      'styledExact': styled_exact, 'caps': caps})
 
     words = list(views)
     a = 0
@@ -538,6 +749,35 @@ def _find(text, compiled, policy, t):
                           'tok': {'from': views[a]['tok']['from'], 'to': views[b - 1]['tok']['to']}})
             reason('letter-separators')
         a = a + 1 if b == a else b
+
+    # a separator standing for a letter ("p_neapple", "p•neapple", "p-neapple"): two pieces of a
+    # word around one sign are also read with that sign as a masked letter
+    for n in range(len(views) - 1):
+        a_, b_ = views[n], views[n + 1]
+        if b_['tok']['from'] - a_['tok']['to'] != 1:
+            continue
+        x = items[a_['tok']['to']]
+        if x['L'] or x['D'] or x['c'].isspace() or len(a_['primary']['s']) + len(b_['primary']['s']) + 1 > 40:
+            continue
+        if len(a_['primary']['s']) + len(b_['primary']['s']) < 4 or re.search('[^a-z]', a_['primary']['s'] + b_['primary']['s']):
+            continue
+        r = {'s': a_['primary']['s'] + '*' + b_['primary']['s'],
+             'at': a_['primary']['at'] + [a_['tok']['to']] + b_['primary']['at'], 'sepMask': len(a_['primary']['s'])}
+        words.append({'all': [r], 'primary': r, 'how': ['masked-letters'],
+                      'tok': {'from': a_['tok']['from'], 'to': b_['tok']['to']}})
+    # several masks for one letter ("p**neapple") are also read as one
+    for w in views:
+        for r in w['all']:
+            if '**' not in r['s']:
+                continue
+            q = {'s': '', 'at': []}
+            for k, ch in enumerate(r['s']):
+                if ch == '*' and k > 0 and r['s'][k - 1] == '*':
+                    continue
+                q['s'] += ch
+                q['at'].append(r['at'][k])
+            words.append({'all': [q], 'primary': q, 'how': ['masked-letters'], 'tok': w['tok']})
+            break
 
     # letters spelled out, three or more in a row: "november india golf", "dee why kay ee"
     a = 0
@@ -618,25 +858,35 @@ def _find(text, compiled, policy, t):
     # an entry repeated a thousand times says nothing more than 32 times: past that, stop looking
     seen_per_entry = {}
 
+    tried_per_entry = {}
+
+    # 32 occurrences kept per entry; and at most 128 tried, kept or not, which bounds the work
     def full(c):
-        return seen_per_entry.get(c['id'], 0) >= MAX_HITS_PER_ENTRY
+        return seen_per_entry.get(c['id'], 0) >= MAX_HITS_PER_ENTRY or \
+            tried_per_entry.get(c['id'], 0) >= 4 * MAX_HITS_PER_ENTRY
 
     def hit(c, at, how, pass_, cap=None):
         if not at or full(c):
             return
+        tried_per_entry[c['id']] = tried_per_entry.get(c['id'], 0) + 1
         # a reading taken backwards (upside down, right to left) lists its letters in reverse
         if len(at) > 1 and at[0] > at[-1]:
             at = sorted(at)
-        seen_per_entry[c['id']] = seen_per_entry.get(c['id'], 0) + 1
         start0, end0 = items[at[0]]['i'], items[at[-1]]['j']
         raw = '' if text is None else str(text)
         exact = False
-        if c['entry'].get('requires_locale') and not c['entry'].get('no_exact') and not c['term'].isascii():
+        # "written exactly" lifts the language restriction only for Latin words with their accents
+        # (pédé, pedał): a word of another script is always written in it (عبد, start of Abdallah)
+        if 'latinAccented' not in c:
+            term = c.get('term') or ''
+            c['latinAccented'] = not term.isascii() and all(
+                not _is_letter(ch) or _script_of(ch) == 'latin' for ch in term)
+        if c['entry'].get('requires_locale') and not c['entry'].get('no_exact') and c['latinAccented']:
             if 'exact_form' not in c:
                 c['exact_form'] = _exact_form(c['term'], t)
             # the accents typed after the last letter belong to it (combining marks make no item of their own)
             end1 = end0
-            while end1 < len(raw) and unicodedata.category(raw[end1]).startswith('M'):
+            while end1 < len(raw) and _is_mark(raw[end1]):
                 end1 += 1
             exact = not c['exact_form'].isascii() and _exact_form(raw[start0:end1], t) == c['exact_form']
         action = _action_for(c, policy, exact)
@@ -649,17 +899,28 @@ def _find(text, compiled, policy, t):
         if key in seen:
             return
         seen.add(key)
+        # counted once decided: an occurrence that turns out allowed must not use up the budget
+        seen_per_entry[c['id']] = seen_per_entry.get(c['id'], 0) + 1
         h = how if how is not None else how_at(at)
         matches.append({'id': c['id'], 'category': c['entry'].get('category'),
                         'severity': c['entry'].get('severity', 4), 'action': action,
                         'start': start, 'end': end, 'how': list(dict.fromkeys(h)), 'pass': pass_, 'entry': c})
 
+    # The letters of the exception around the slur must be real letters: a digit or a symbol read
+    # as a letter does not complete an exception ("slurs" excused, "slur5" not).
     def covered(r, first, last, lst):
         for x in lst:
             p = r['s'].find(x)
             while p != -1:
                 if r['at'][p] <= first and r['at'][p + len(x) - 1] >= last:
-                    return True
+                    real = True
+                    for k in range(p, p + len(x)):
+                        it = items[r['at'][k]]
+                        if (r['at'][k] < first or r['at'][k] > last) and not (it['az'] and it['SL']):
+                            real = False
+                            break
+                    if real:
+                        return True
                 p = r['s'].find(x, p + 1)
         return False
 
@@ -691,19 +952,31 @@ def _find(text, compiled, policy, t):
             g['seams'].add(len(g['s']))
         glued_alts.append(g)
     all_readings = [r for w in words for r in w['all']]
-    pool = ([{'s': glued, 'at': glued_at}] + all_readings) if policy['mode'] == 'name' else all_readings
+    # words are glued for the search inside words only where no space separates them: xX_slur_Xx,
+    # slur.1999; a full name with a space between its words is not one word (Mohammed Ismail)
+    segments = []
+    cur = None
+    for n, v in enumerate(views):
+        spaced = n > 0 and any(x['c'] in ' \t\n\r' for x in items[views[n - 1]['tok']['to']:v['tok']['from']])
+        if cur is None or spaced:
+            cur = {'s': '', 'at': []}
+            segments.append(cur)
+        cur['s'] += v['primary']['s']
+        cur['at'].extend(v['primary']['at'])
+    pool = ([g for g in segments if g['s']] + all_readings) if policy['mode'] == 'name' else all_readings
     fold_pool = None            # computed only when an entry needs the folded view (rarely)
     # a masked letter is read only in a realistic word: 40 letters at most, 3 masks at most
     masked = [r for r in all_readings if len(r['s']) <= 40 and '*' in r['s'] and r['s'].count('*') <= 6][:8]
     exact, exact_fold = {}, {}
     for w in words:
         for r in w['all']:
-            exact.setdefault(r['s'], (r, w))
+            # every occurrence, not only the first: a plain copy written before must not hide the exact one
+            exact.setdefault(r['s'], []).append((r, w))
             exact_fold.setdefault(_RUNS.sub(r'\1', r['s']), []).append((r, w))
     hay = '|'.join(r['s'] for r in pool)
     fold_hay = '|'.join(_RUNS.sub(r'\1', r['s']) for r in pool)
 
-    by_word, tri, mask_word, mask_any, skeleton = compiled['index']
+    by_word, tri, mask_word, mask_any, skeleton, typo = compiled['index']
     cand = {}
     grams = {h[k:k + 3] for h in (hay, fold_hay, glued, *[g['s'] for g in glued_alts]) for k in range(len(h) - 2)}
     for gram in grams:
@@ -746,9 +1019,8 @@ def _find(text, compiled, policy, t):
                                 hit(c, at, None, pass_)
                             p = r['s'].find(needle, p + 1)
         elif m == 'phrase':
-            e = exact.get(bare)
-            if e:
-                hit(c, e[0]['at'], e[1]['how'] + ['glued-words'], 'phrase')
+            for r_, w_ in exact.get(bare, ()):
+                hit(c, r_['at'], w_['how'] + ['glued-words'], 'phrase')
             if len(bare) >= MIN_GLUED_PHRASE and bare in hay:
                 for r in all_readings:
                     p = r['s'].find(bare)
@@ -758,9 +1030,9 @@ def _find(text, compiled, policy, t):
                             hit(c, at, how_at(at) + ['glued-words'], 'phrase')
                         p = r['s'].find(bare, p + 1)
         elif m in ('word', 'anywhere'):
-            e = exact.get(bare)
-            if e and not c['allowSelf']:
-                hit(c, e[0]['at'], e[1]['how'], 'word')
+            if not c['allowSelf']:
+                for r_, w_ in exact.get(bare, ()):
+                    hit(c, r_['at'], w_['how'], 'word')
             if not c['entry'].get('nofold') and len(folded) >= MIN_ANYWHERE:
                 for r, w in exact_fold.get(folded, []):
                     if r.get('sq') or not covered(r, r['at'][0], r['at'][-1], c['excuses'] + policy['allowBare']):
@@ -778,7 +1050,7 @@ def _find(text, compiled, policy, t):
                     elif ch != bare[k]:
                         ok = False
                         break
-                if ok and stars == 1:
+                if ok and stars == 1 and r.get('sepMask') is None:
                     hit(c, r['at'], how_at(r['at']) + ['masked-letters'], 'masked', 'review')
         if masked and m in ('anywhere', 'word') and len(bare) >= MIN_ANYWHERE:
             L = len(bare)
@@ -805,6 +1077,11 @@ def _find(text, compiled, policy, t):
                             break
                     if ok and stars > most and (not vowels_only or L - stars < 3):
                         ok = False
+                    # a separator read as a mask ("t_rtle"): the two pieces must make the whole entry,
+                    # the sign standing for one of its vowels (bi_et_fier is an ordinary username)
+                    if ok and r.get('sepMask') is not None and (
+                            p != 0 or L != len(s) or not _VOWELS.match(bare[r['sepMask']])):
+                        ok = False
                     if ok and stars:
                         at = r['at'][p:p + L]
                         hit(c, at, how_at(at) + ['masked-letters'], 'masked')
@@ -830,6 +1107,8 @@ def _find(text, compiled, policy, t):
     #  - two pieces of one word split by a space ("d og"), or glued behind a word people put in
     #    front ("iamdog"), held for a person when the entry is short;
     #  - the vowels removed ("dg"), held for a person, never refused.
+    # Each variant keeps only its string; where it lies and how it was disguised are worked out
+    # only when it matches something (most never do).
     variants = []
     for v in views:
         if len(variants) >= 64:
@@ -837,19 +1116,61 @@ def _find(text, compiled, policy, t):
         r = v['primary']
         if v['tok']['to'] - v['tok']['from'] > LONG_TOKEN:
             continue
+        # backwards: long words only, exactly, held for a person (a real surname read backwards
+        # can spell a slur: Haggin, Gaff; measured on 238,358 real names)
         if len(r['s']) >= 7:
-            variants.append({'s': r['s'][::-1], 'at': list(reversed(r['at'])), 'how': v['how'] + ['reversed'],
-                             'min': 7, 'exactOnly': True, 'cap': 'review'})
-        for g in (t.glue if len(r['s']) >= 3 else ()):
-            if len(r['s']) - len(g) >= 3 and r['s'].startswith(g):
-                variants.append({'s': r['s'][len(g):], 'at': r['at'][len(g):], 'how': v['how'] + ['glued-words'],
-                                 'min': 3, 'exactOnly': True, 'capShort': True})
-        if not _VOWELS.search(r['s']) and re.search('[a-z]{3}', r['s']):
-            variants.append({'s': r['s'], 'at': r['at'], 'how': v['how'] + ['vowels-removed'],
-                             'skeleton': True, 'cap': 'review'})
+            variants.append({'s': r['s'][::-1], 'r': r, 'v': v, 'tag': 'reversed', 'rev': True, 'min': 7,
+                             'exactOnly': True, 'cap': 'review'})
+        # a whole-word entry glued to a usual word, in front or behind (iamdog, dogboy, xXdogXx)
+        n_r = len(r['s'])
+        if n_r >= 4:
+            heads = [0] + [len(g) for g in t.glue if n_r - len(g) >= 3 and r['s'].startswith(g)]
+            for h in heads:
+                tails = [0] + [len(g) for g in t.glue_end if n_r - h - len(g) >= 3 and r['s'].endswith(g)]
+                for e in tails:
+                    if not h and not e:
+                        continue
+                    variants.append({'s': r['s'][h:n_r - e], 'r': r, 'v': v, 'tag': 'glued-words', 'cut': h,
+                                     'end': n_r - e, 'min': 3, 'exactOnly': True, 'capShort': True})
+        # capitals inside a word mark where glued words meet (LordDog, ProudDog)
+        if n_r >= 6 and v.get('caps'):
+            frm = 0
+            for cut in v['caps'] + [n_r]:
+                if cut - frm >= 3 and not (frm == 0 and cut == n_r):
+                    variants.append({'s': r['s'][frm:cut], 'r': r, 'v': v, 'tag': 'glued-words', 'cut': frm,
+                                     'end': cut, 'min': 3, 'exactOnly': True, 'capShort': True})
+                frm = cut
+        if len(r['s']) >= 4 and not _VOWELS.search(r['s']) and re.search('[a-z]{4}', r['s']):
+            variants.append({'s': r['s'], 'r': r, 'v': v, 'tag': 'vowels-removed', 'skeleton': True, 'cap': 'review'})
+        # a typo on purpose, on a whole word of six letters or more: held for a person; off by
+        # default: it held 756 more real surnames for a person on the benchmark (Parker, Tanner)
+        if policy['typos'] and TYPO_MIN - 1 <= len(r['s']) <= 24 and re.fullmatch('[a-z]+', r['s']):
+            variants.append({'s': r['s'], 'r': r, 'v': v, 'tag': 'one-letter-off', 'typo': True, 'cap': 'review'})
+        # a word of a real writing system read through fancy-text fonts: whole word, held at most
+        if v['styledExact']:
+            variants.append({'s': v['styledExact']['s'], 'r': v['styledExact'], 'v': v, 'tag': 'styled-letters',
+                             'min': 3, 'cap': 'review'})
+        # letters that run together on screen: rn for m, cl for d, vv for w, ri for n
+        # (ri for n was tried: it refused the surname Bachri)
+        if len(r['s']) >= 3 and re.search('rn|cl|vv', r['s']):
+            w = {'s': '', 'at': []}
+            k = 0
+            while k < len(r['s']):
+                two = r['s'][k:k + 2]
+                one = {'rn': 'm', 'cl': 'd', 'vv': 'w'}.get(two)
+                if one:
+                    w['s'] += one
+                    w['at'].append(r['at'][k])
+                    k += 2
+                else:
+                    w['s'] += r['s'][k]
+                    w['at'].append(r['at'][k])
+                    k += 1
+            variants.append({'s': w['s'], 'r': w, 'v': v, 'tag': 'letters-run-together', 'min': 4, 'exactOnly': True,
+                             'cap': 'review'})
         # a word whose letters come from one other alphabet (Latin letters may be mixed in for the
         # rough lookalikes; transliteration and keyboard layout need the whole word in that alphabet)
-        script, one, latin = None, True, False
+        script, one_, latin = None, True, False
         for k in range(v['tok']['from'], v['tok']['to']):
             x = items[k]
             if not x['SL']:
@@ -858,10 +1179,10 @@ def _find(text, compiled, policy, t):
                 latin = True
                 continue
             if script and x['script'] != script:
-                one = False
+                one_ = False
                 break
             script = x['script']
-        if one and script:
+        if one_ and script:
             for kind, how in (('rough', 'mixed-scripts'), ('translit', 'transliterated'), ('keyboard', 'keyboard-layout')):
                 if latin and kind != 'rough':
                     continue
@@ -882,39 +1203,90 @@ def _find(text, compiled, policy, t):
                     for ch in out:
                         w['s'] += ch
                         w['at'].append(k)
-                if ok and len(w['s']) >= 3 and w['s'] != r['s']:
-                    variants.append({'s': w['s'], 'at': w['at'], 'how': v['how'] + [how], 'min': 3})
+                # transliteration and keyboard layout read real words of that language too (фагот is
+                # a bassoon, при means near): held for a person, keyboard on five letters or more;
+                # rough lookalikes refused only when Latin letters are mixed in
+                mn = 5 if kind == 'keyboard' else 3
+                if ok and len(w['s']) >= mn and w['s'] != r['s']:
+                    variants.append({'s': w['s'], 'r': w, 'v': v, 'tag': how, 'min': mn,
+                                     'cap': None if (kind == 'rough' and latin) else 'review'})
     for n in range(len(views) - 1):
         if len(variants) >= 64:
             break
+        # two pieces of a word, with a lone digit between them ("tur 6 tle") or not
+        gap = n + 2 < len(views) and views[n + 1]['tok']['to'] - views[n + 1]['tok']['from'] == 1 and \
+            items[views[n + 1]['tok']['from']]['D']
+        if gap:
+            a2, b2 = views[n]['primary'], views[n + 2]['primary']
+            if a2['s'] and b2['s'] and 3 <= len(a2['s']) + len(b2['s']) <= 24:
+                variants.append({'s': a2['s'] + b2['s'], 'pair': (a2, b2), 'tag': 'split-word', 'min': 3, 'capShort': True})
         a_, b_ = views[n]['primary'], views[n + 1]['primary']
         if not a_['s'] or not b_['s'] or not 3 <= len(a_['s']) + len(b_['s']) <= 24:
             continue
-        variants.append({'s': a_['s'] + b_['s'], 'at': a_['at'] + b_['at'], 'how': ['split-word'], 'min': 3, 'capShort': True})
+        variants.append({'s': a_['s'] + b_['s'], 'pair': (a_, b_), 'tag': 'split-word', 'min': 3, 'capShort': True})
     for v in variants[:64]:
         found = {}
         if v.get('skeleton'):
             for c in skeleton.get(v['s'], ()):
                 found[id(c)] = c
+        elif v.get('typo'):
+            cands = {}
+            for c in typo.get(v['s'], ()):
+                cands[id(c)] = c
+            for d in _deletions(v['s']):
+                for c in typo.get(d, ()):
+                    cands[id(c)] = c
+            for c in cands.values():
+                if _one_off(v['s'], c['bare']):
+                    found[id(c)] = c
         else:
             for c in by_word.get(v['s'], ()):
                 found[id(c)] = c
-            f = _RUNS.sub(r'\1', v['s'])
-            if not v.get('exactOnly') and len(f) >= MIN_ANYWHERE:
-                for c in by_word.get('~' + f, ()):
-                    if not c['entry'].get('nofold'):
-                        found[id(c)] = c
+            if not v.get('exactOnly') and len(v['s']) >= MIN_ANYWHERE:
+                f = _RUNS.sub(r'\1', v['s'])
+                if len(f) >= MIN_ANYWHERE:
+                    for c in by_word.get('~' + f, ()):
+                        if not c['entry'].get('nofold'):
+                            found[id(c)] = c
         for c in sorted(found.values(), key=lambda c: c['order']):
             if c['match'] not in ('anywhere', 'word') or c['allowSelf'] or len(c['bare']) < v.get('min', 3):
                 continue
             if v['s'] in c['excuses'] or v['s'] in policy['allowBare']:
                 continue
             cap = v.get('cap') or ('review' if v.get('capShort') and len(c['bare']) < MIN_ANYWHERE else None)
-            hit(c, v['at'], v['how'], 'variant', cap)
+            if v.get('pair'):
+                at = v['pair'][0]['at'] + v['pair'][1]['at']
+                how = [v['tag']]
+            else:
+                if v.get('rev'):
+                    at = list(reversed(v['r']['at']))
+                elif v.get('cut') or v.get('end'):
+                    at = v['r']['at'][v.get('cut') or 0:v['end'] if v.get('end') is not None else len(v['r']['at'])]
+                else:
+                    at = v['r']['at']
+                how = v['v']['how'] + [v['tag']]
+            hit(c, at, how, 'variant', cap)
 
     if compiled['script'] and any(x['SL'] and not x['az'] for x in items):
         idx = [k for k, x in enumerate(items) if x['SL']]
-        s = ''.join(items[k]['s'] for k in idx)
+        # a Latin lookalike slipped into a word written mostly in Cyrillic ("а" swapped for "a")
+        # is read as its Cyrillic twin
+        cyr = {}
+        for k in idx:
+            if owner[k] >= 0:
+                o = cyr.setdefault(owner[k], [0, 0])
+                o[0 if items[k]['script'] == 'cyrillic' else 1] += 1
+        twins = False
+        chars = []
+        for k in idx:
+            ch = items[k]['s']
+            if items[k]['script'] == 'latin' and ch in t.twin:
+                o = cyr.get(owner[k])
+                if o and o[0] >= o[1]:
+                    ch = t.twin[ch]
+                    twins = True
+            chars.append(ch)
+        s = ''.join(chars)
         # a short entry must be a whole word, as in latin: the surname Маджидов stays free
         pos = {k: n for n, k in enumerate(idx)}
         starts, ends = set(), set()
@@ -931,12 +1303,26 @@ def _find(text, compiled, policy, t):
             p = s.find(c['script'])
             while p != -1 and not full(c):
                 whole = p in starts and p + len(c['script']) in ends
-                if (len(c['script']) >= MIN_ANYWHERE and not c['entry'].get('whole_word')) or whole:
-                    hit(c, idx[p:p + len(c['script'])], [], 'script')
+                kept = (len(c['script']) >= MIN_ANYWHERE and not c['entry'].get('whole_word')) or whole
+                if not kept and not (c.get('noSpace') and len(c['script']) >= 2):
+                    p = s.find(c['script'], p + 1)
+                    continue
+                span = idx[p:p + len(c['script'])]
+                how = ['mixed-scripts'] if twins and any(items[k]['script'] == 'latin' for k in span) else []
+                # a spelling of another language of the same script (Persian ی and ک for Arabic ي
+                # and ك, katakana for hiragana) also reads ordinary words of that language: held
+                cap = 'review' if any(items[k]['sf'] for k in span) else None
+                if kept:
+                    hit(c, span, how, 'script', cap)
+                # Chinese, Japanese and Thai are written without spaces: a word of two characters or
+                # more is also sought inside the text, held for a person
+                elif c.get('noSpace') and len(c['script']) >= 2:
+                    hit(c, span, how, 'script', 'review')
                 p = s.find(c['script'], p + 1)
 
     if compiled['codes'] and any(x['d09'] for x in items):
         digits, at, seams_d = '', [], {0}
+        glued_runs = []     # runs of four digits or more glued to a word: john1488, 1488john
         for tok in tokens:
             if all(items[k]['d09'] for k in range(tok['from'], tok['to'])):
                 for k in range(tok['from'], tok['to']):
@@ -945,6 +1331,16 @@ def _find(text, compiled, policy, t):
             else:
                 digits += '\x00'
                 at.append(tok['from'])
+                a = tok['from']
+                while a < tok['to'] and items[a]['d09']:
+                    a += 1
+                if a - tok['from'] >= 4:
+                    glued_runs.append((tok['from'], a))
+                b = tok['to']
+                while b > tok['from'] and items[b - 1]['d09']:
+                    b -= 1
+                if tok['to'] - b >= 4 and b > a:
+                    glued_runs.append((b, tok['to']))
             seams_d.add(len(digits))
         for c in compiled['codes']:
             p = digits.find(c['digits'])
@@ -952,6 +1348,11 @@ def _find(text, compiled, policy, t):
                 if p in seams_d and p + len(c['digits']) in seams_d:
                     hit(c, at[p:p + len(c['digits'])], [], 'code')
                 p = digits.find(c['digits'], p + 1)
+            # glued to a word, a code of four digits or more is held for a person (years look alike)
+            if len(c['digits']) >= 4:
+                for a, b in glued_runs:
+                    if ''.join(items[k]['c'] for k in range(a, b)) == c['digits']:
+                        hit(c, list(range(a, b)), ['glued-words'], 'code', 'review')
 
     # symbols, matched on the text as written: 卐, ϟϟ, ᛋᛋ ; and the echo around a name, (((name)))
     if compiled['symbols']:
@@ -1013,7 +1414,10 @@ def _find(text, compiled, policy, t):
     return matches, reasons
 
 
-_ECHO = re.compile(r'\({3}[^()]{1,64}\){3}')
+# three brackets of any kind (fullwidth, ornamental, superscript), spaces allowed between them
+_OPEN = '(\uFF08\u2768\u276A\u2985\u2E28\uFE59\u207D\u208D'
+_CLOSE = ')\uFF09\u2769\u276B\u2986\u2E29\uFE5A\u207E\u208E'
+_ECHO = re.compile('(?:[%s] ?){3}[^%s%s]{1,64}?(?: ?[%s]){3}' % (re.escape(_OPEN), re.escape(_OPEN), re.escape(_CLOSE), re.escape(_CLOSE)))
 
 _LN = r'[^\W_]'            # a letter or a digit, like \p{L}\p{N} in the JavaScript engine
 _PERSONAL = [
@@ -1060,7 +1464,7 @@ SAFE_ALPHABET = 'BCDFGHJKMNPQRSTVWXZ23456789'
 
 
 def _code_is_safe(code, words, t):
-    items, _ = _stream(code, t)
+    items, _, _ = _stream(code, t)
     for r in _readings(items, 0, len(items), t):
         s = r['s']
         for a in range(len(s)):
@@ -1133,6 +1537,8 @@ class Guard:
             'symbols': [c for c in comp if c['match'] in ('symbol', 'echo')],
         }
         self._index()
+        for c in self._compiled['script']:
+            c['noSpace'] = all(_in_ranges(ord(ch), _U['nospace']) for ch in c['script'])
         self._compiled['scriptIndex'] = {}
         for c in self._compiled['script']:
             self._compiled['scriptIndex'].setdefault(c['script'][0], []).append(c)
@@ -1161,9 +1567,19 @@ class Guard:
                     or c['entry'].get('severity', 4) < 4:
                 continue
             sk = re.sub('[aeiouy]', '', c['bare'])
-            if len(sk) >= 3 and sk != c['bare']:
+            if len(sk) >= 4 and sk != c['bare']:
                 skeleton.setdefault(sk, []).append(c)
-        self._compiled['index'] = (by_word, tri, mask_word, mask_any, skeleton)
+        # one letter off (a typo made on purpose: "turtel", "tertle"): the entries' one-letter
+        # deletions, for hate slurs of six letters or more only, matched on whole words, held
+        typo = {}
+        for c in self._compiled['searchable']:
+            if c['match'] == 'phrase' or len(c['bare']) < TYPO_MIN or c['entry'].get('category') not in hate \
+                    or c['entry'].get('severity', 4) < 4:
+                continue
+            for d in _deletions(c['bare']):
+                typo.setdefault(d, []).append(c)
+            typo.setdefault(c['bare'], []).append(c)
+        self._compiled['index'] = (by_word, tri, mask_word, mask_any, skeleton, typo)
 
     def _run(self, text, mode=None):
         policy = self._policy if not mode else dict(self._policy, mode=mode)
@@ -1172,6 +1588,9 @@ class Guard:
         for m in matches:
             if RANK[m['action']] > RANK[verdict]:
                 verdict = m['action']
+        # a text longer than the budget was judged on its beginning only: never let it through unseen
+        if 'truncated' in reasons and RANK['review'] > RANK[verdict]:
+            verdict = 'review'
         evasive = 'invisible-characters' in reasons or 'mixed-scripts' in reasons
         if evasive and RANK[policy['evasive']] > RANK[verdict]:
             verdict = policy['evasive']
