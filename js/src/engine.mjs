@@ -177,7 +177,7 @@ function charInfo(cp, ch, t) {
 function stream(text, t, max = MAX_INPUT) {
   const out = [];
   let i = 0, raw = 0, visible = 0, hidden = false, styled = false, rtl = false, truncated = false;
-  let lastEmoji = false;
+  let lastEmoji = false, control = false;
   const rawMax = 16 * max;
   for (const ch of text) {
     if (raw++ >= rawMax) { truncated = true; break; }
@@ -187,6 +187,7 @@ function stream(text, t, max = MAX_INPUT) {
     if (cp === 0x202E) rtl = true;
     else if (cp === 0x202C || cp === 0x202D || cp === 0x202A || cp === 0x2069 || ch === '\n') rtl = false;
     const info = charInfo(cp, ch, t);
+    if (cp < 0x20 ? cp !== 9 && cp !== 10 && cp !== 13 : cp >= 0x7F && cp <= 0x9F) control = true;
     if (info.invisible) {
       // joiners that a script needs (Persian, Indic) or that build an emoji are not a disguise
       const prev = out[out.length - 1];
@@ -209,7 +210,7 @@ function stream(text, t, max = MAX_INPUT) {
     }
     i = end;
   }
-  return { items: out, styled, truncated };
+  return { items: out, styled, truncated, control };
 }
 
 function tokenize(items) {
@@ -235,6 +236,7 @@ function tokenize(items) {
 // masks kept as '*'. Each reading keeps, for each of its letters, the stream index.
 function readings(items, from, to, t, maxVariants = MAX_VARIANTS, withAbove = false) {
   let acc = [{ s: '', at: [] }];
+  let forced = false;
   // two digits or more at the start or the end of a word are a number, read as digits, not as
   // letters: a birth year (john1982, 1982) was read as letters and collided with an entry
   let lead = from, tail = to;
@@ -253,12 +255,27 @@ function readings(items, from, to, t, maxVariants = MAX_VARIANTS, withAbove = fa
     else if (x.leet) opts = t.leet.get(x.c);
     else continue;                                   // other scripts, other digits: not latin letters
     if (opts.length === 1 || acc.length * opts.length > maxVariants) {
+      if (opts.length > 1) forced = true;
       for (const a of acc) { a.s += opts[0]; a.at.push(k); }
       continue;
     }
     const next = [];
     for (const a of acc) for (const o of opts) next.push({ s: a.s + o, at: [...a.at, k] });
     acc = next;
+  }
+  // past the cap every further ambiguous character took its first value (i): one more reading
+  // takes the last value everywhere (l), so three capital I in front cannot hide an l
+  if (forced && maxVariants > 1) {
+    const last = { s: '', at: [] };
+    for (let k = from; k < to; k++) {
+      const x = items[k];
+      if (k < lead || k >= tail) { last.s += x.c; last.at.push(k); continue; }
+      if (x.above && !withAbove) continue;
+      const opts = x.az && !x.alt ? [x.c] : x.alt ? x.alt : x.mask ? ['*'] : x.leet ? t.leet.get(x.c) : null;
+      if (!opts) continue;
+      last.s += opts[opts.length - 1]; last.at.push(k);
+    }
+    acc.push(last);
   }
   return acc;
 }
@@ -422,8 +439,10 @@ function find(text, compiled, policy, t) {
   // cut before any work, so no input can cost more than that
   const max = policy.maxLength;
   text = String(text ?? '');
-  if (text.length > 32 * max) text = text.slice(0, 32 * max);
-  const { items, styled, truncated } = stream(text, t, max);
+  const cut = text.length > 32 * max;
+  if (cut) text = text.slice(0, 32 * max);
+  const { items, styled, truncated: over, control } = stream(text, t, max);
+  const truncated = over || cut;
   // the stream items lying inside [a, b) of the original text, found by binary search
   const itemsIn = (a, b) => {
     let lo = 0, hi = items.length;
@@ -436,6 +455,7 @@ function find(text, compiled, policy, t) {
   const reasons = new Set();
   if (styled) reasons.add('styled-letters');
   if (truncated) reasons.add('truncated');
+  if (control) reasons.add('control-characters');
   const TURN = { u: 'n', n: 'u', p: 'd', d: 'p', b: 'q', q: 'b' };
 
   // the views of each word
@@ -746,7 +766,7 @@ function find(text, compiled, policy, t) {
   const pool = policy.mode === 'name' ? [...segments.filter((g) => g.s), ...allReadings] : allReadings;
   const foldPool = pool.map(foldRuns);
   // a masked letter is read only in a realistic word: 40 letters at most, 3 masks at most
-  const masked = allReadings.filter((r) => r.s.length <= 40 && r.s.includes('*') && r.s.split('*').length <= 7).slice(0, 8);
+  const masked = allReadings.filter((r) => r.s.length <= 40 && r.s.includes('*') && r.s.split('*').length <= 7).slice(0, 32);
   const exact = new Map(), exactFold = new Map();
   for (const w of words) for (const r of w.all) {
     // every occurrence, not only the first: a plain copy written before must not hide the exact one
@@ -766,13 +786,14 @@ function find(text, compiled, policy, t) {
   for (const h of [hay, foldHay, glued, ...gluedAlts.map((g) => g.s)]) for (let k = 0; k + 3 <= h.length; k++) { const e = tri.get(h.slice(k, k + 3)); if (e) for (const c of e) cand.add(c); }
   for (const key of exact.keys()) { const e = byWord.get(key); if (e) for (const c of e) cand.add(c); }
   for (const key of exactFold.keys()) { const e = byWord.get('~' + key); if (e) for (const c of e) cand.add(c); }
-  if (masked.length) {
-    // a masked word is tried only against entries of its exact length and first letter, plus the
-    // few long entries that are sought inside words; at most 8 masked readings per text
-    for (const r of masked) {
-      for (const c of compiled.index.maskWord.get(r.s.length + ':' + r.s[0]) ?? []) cand.add(c);
-      for (const c of compiled.index.maskAny) if (c.bare.length <= r.s.length) cand.add(c);
-    }
+  // a masked word is tried only against entries of its exact length and first letter, plus the
+  // long entries that are sought inside words; each entry only against the masked words that
+  // proposed it (32 masked words per text at most: decoys cannot push the real one out)
+  const maskedFor = new Map();
+  for (const r of masked) {
+    const add = (c) => { cand.add(c); let l = maskedFor.get(c); if (!l) maskedFor.set(c, (l = [])); l.push(r); };
+    for (const c of compiled.index.maskWord.get(r.s.length + ':' + r.s[0]) ?? []) add(c);
+    for (const c of compiled.index.maskAny) if (c.bare.length <= r.s.length) add(c);
   }
 
   // only the candidates, in the order of the list, so both engines report matches the same way
@@ -818,7 +839,7 @@ function find(text, compiled, policy, t) {
     // a letter hidden behind a mask: n*gger. Long entries only, at most one mask in four letters.
     // a short word with one letter masked (f*g) may be fig or fog: held for a person, never refused
     if (masked.length && (m === 'anywhere' || m === 'word') && c.bare.length >= 3 && c.bare.length < MIN_ANYWHERE) {
-      for (const r of masked) {
+      for (const r of maskedFor.get(c) ?? []) {
         if (r.s.length !== c.bare.length || r.s[0] === '*') continue;
         let stars = 0, ok = true;
         for (let k = 0; k < r.s.length; k++) {
@@ -830,10 +851,12 @@ function find(text, compiled, policy, t) {
     }
     if (masked.length && (m === 'anywhere' || m === 'word') && c.bare.length >= MIN_ANYWHERE) {
       const L = c.bare.length, most = Math.max(1, Math.floor(L / 4));
-      for (const r of masked) {
+      for (const r of maskedFor.get(c) ?? []) {
         const last = m === 'word' ? (r.s.length === L ? 0 : -1) : r.s.length - L;
         for (let p = 0; p <= last; p++) {
-          if (r.s[p] === '*') continue;
+          // the first letter masked ("*igger"): only for entries of six letters or more, held
+          const first = r.s[p] === '*';
+          if (first && (p !== 0 || L < 6)) continue;
           // up to one mask in four letters; more only when every masked letter is a vowel (f*gg*t)
           let stars = 0, vowelsOnly = true, ok = true;
           for (let k = 0; k < L; k++) {
@@ -845,7 +868,7 @@ function find(text, compiled, policy, t) {
           // a separator read as a mask ("t_rtle"): the two pieces must make the whole entry, the sign
           // standing for one of its vowels (bi_et_fier, arabe_et_fier are ordinary usernames)
           if (ok && r.sepMask !== undefined && (p !== 0 || L !== r.s.length || !VOWELS.test(c.bare[r.sepMask]))) ok = false;
-          if (ok && stars) hit(c, r.at.slice(p, p + L), [...howAt(r.at.slice(p, p + L)), 'masked-letters'], 'masked');
+          if (ok && stars) hit(c, r.at.slice(p, p + L), [...howAt(r.at.slice(p, p + L)), 'masked-letters'], 'masked', first ? 'review' : undefined);
         }
       }
     }
@@ -880,7 +903,7 @@ function find(text, compiled, policy, t) {
   const variants = [];
   const fold = (x) => x.replace(/(.)\1+/g, '$1');
   for (const v of views) {
-    if (variants.length >= 64) break;
+    if (variants.length >= 256) break;
     const r = v.primary;
     if (v.tok.to - v.tok.from > LONG_TOKEN) continue;
     // backwards: long words only, exactly, held for a person (a real surname read backwards can
@@ -952,7 +975,7 @@ function find(text, compiled, policy, t) {
       }
     }
   }
-  for (let n = 0; n + 1 < views.length && variants.length < 64; n++) {
+  for (let n = 0; n + 1 < views.length && variants.length < 256; n++) {
     // two pieces of a word, with a lone digit between them ("tur 6 tle") or not
     const gap = n + 2 < views.length && views[n + 1].tok.to - views[n + 1].tok.from === 1 && items[views[n + 1].tok.from].D;
     if (gap) {
@@ -966,7 +989,7 @@ function find(text, compiled, policy, t) {
     variants.push({ s: a.s + b.s, pair: [a, b], tag: 'split-word', min: 3, capShort: true });
   }
   const index = compiled.index;
-  for (const v of variants.slice(0, 64)) {
+  for (const v of variants.slice(0, 256)) {
     let found = null;
     const add = (list) => { if (list) for (const c of list) (found ??= new Set()).add(c); };
     if (v.skeleton) add(index.skeleton.get(v.s));
@@ -1256,6 +1279,9 @@ function createGuardWith(BASE, options = {}) {
     for (const m of matches) if (RANK[m.action] > RANK[verdict]) verdict = m.action;
     // a text longer than the budget was judged on its beginning only: never let it through unseen
     if (reasons.includes('truncated') && RANK.review > RANK[verdict]) verdict = 'review';
+    // a control character (backspace and the like) has no place in a name or a message: some
+    // screens erase the letter before it, so what is shown is not what was checked
+    if (reasons.includes('control-characters') && RANK.review > RANK[verdict]) verdict = 'review';
     const evasive = reasons.includes('invisible-characters') || reasons.includes('mixed-scripts');
     if (evasive && RANK[p.evasive] > RANK[verdict]) verdict = p.evasive;
     return { verdict, matches, evasive, reasons };

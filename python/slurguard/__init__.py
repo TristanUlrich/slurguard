@@ -279,7 +279,7 @@ def _stream(text, t, max_len=MAX_INPUT):
     characters and marks cost nothing toward max_len, while the raw work stays bounded (16 code
     points read per visible one at most). Past the budget, the result says so (truncated)."""
     out = []
-    hidden = styled = rtl = truncated = last_emoji = False
+    hidden = styled = rtl = truncated = last_emoji = control = False
     raw = visible = 0
     raw_max = 16 * max_len
     for i, ch in enumerate(text):
@@ -294,6 +294,8 @@ def _stream(text, t, max_len=MAX_INPUT):
         elif cp in _RTL_END or ch == '\n':
             rtl = False
         info = _char_info(ch, t)
+        if (cp < 0x20 and cp not in (9, 10, 13)) or 0x7F <= cp <= 0x9F:
+            control = True
         if info['invisible']:
             # joiners that a script needs (Persian, Indic) or that build an emoji are not a disguise
             prev = out[-1] if out else None
@@ -316,7 +318,7 @@ def _stream(text, t, max_len=MAX_INPUT):
             x['i'], x['j'], x['afterHidden'], x['rtl'] = i, i + 1, hidden, rtl
             hidden = False
             out.append(x)
-    return out, styled, truncated
+    return out, styled, truncated, control
 
 
 def _tokenize(items):
@@ -343,6 +345,7 @@ def _tokenize(items):
 
 def _readings(items, a, b, t, max_variants=MAX_VARIANTS, with_above=False):
     acc = [['', []]]
+    forced = False
     # two digits or more at the start or the end of a word are a number, read as digits, not as
     # letters: a birth year (john1982, 1982) was read as letters and collided with an entry
     lead, tail = a, b
@@ -377,11 +380,38 @@ def _readings(items, a, b, t, max_variants=MAX_VARIANTS, with_above=False):
         else:
             continue
         if len(opts) == 1 or len(acc) * len(opts) > max_variants:
+            if len(opts) > 1:
+                forced = True
             for r in acc:
                 r[0] += opts[0]
                 r[1].append(k)
             continue
         acc = [[r[0] + o, r[1] + [k]] for r in acc for o in opts]
+    # past the cap every further ambiguous character took its first value (i): one more reading
+    # takes the last value everywhere (l), so three capital I in front cannot hide an l
+    if forced and max_variants > 1:
+        ls, lat = '', []
+        for k in range(a, b):
+            x = items[k]
+            if k < lead or k >= tail:
+                ls += x['c']
+                lat.append(k)
+                continue
+            if x['above'] and not with_above:
+                continue
+            if x['az'] and not x['alt']:
+                opts = [x['c']]
+            elif x['alt']:
+                opts = x['alt']
+            elif x['mask']:
+                opts = ['*']
+            elif x['leet']:
+                opts = t.leet[x['c']]
+            else:
+                continue
+            ls += opts[-1]
+            lat.append(k)
+        acc.append([ls, lat])
     return [{'s': s, 'at': at} for s, at in acc]
 
 
@@ -437,7 +467,7 @@ def _fold_runs(r):
 
 
 def _bare_term(term, t):
-    items, _, _ = _stream(term, t)
+    items, _, _, _ = _stream(term, t)
     return _readings(items, 0, len(items), t)[0]['s'].replace('*', '')
 
 
@@ -460,7 +490,7 @@ def precompute(e, t=None):
     t = t or _BASE
     term = str(e.get('term') or '')
     bare = _bare_term(term, t)
-    items, _, _ = _stream(term, t)
+    items, _, _, _ = _stream(term, t)
     return [bare, _fold_runs({'s': bare, 'at': []})['s'], ''.join(x['s'] for x in items if x['SL']),
             [_bare_term(x, t) for x in (e.get('exceptions') or [])]]
 
@@ -554,8 +584,11 @@ def _action_for(c, policy, exact=False):
 def _find(text, compiled, policy, t):
     # judge at most max_length code points (4,096 by default; lower it for usernames): the rest
     # is cut before any work, so no input can cost more than that
-    text = ('' if text is None else str(text))[:16 * policy['maxLength']]
-    items, styled, truncated = _stream(text, t, policy['maxLength'])
+    text = '' if text is None else str(text)
+    cut = len(text) > 16 * policy['maxLength']
+    text = text[:16 * policy['maxLength']]
+    items, styled, over, control = _stream(text, t, policy['maxLength'])
+    truncated = over or cut
     tokens = _tokenize(items)
     starts_i = [x['i'] for x in items]
 
@@ -576,6 +609,8 @@ def _find(text, compiled, policy, t):
         reason('styled-letters')
     if truncated:
         reason('truncated')
+    if control:
+        reason('control-characters')
 
     views = []
     for tok in tokens:
@@ -966,7 +1001,7 @@ def _find(text, compiled, policy, t):
     pool = ([g for g in segments if g['s']] + all_readings) if policy['mode'] == 'name' else all_readings
     fold_pool = None            # computed only when an entry needs the folded view (rarely)
     # a masked letter is read only in a realistic word: 40 letters at most, 3 masks at most
-    masked = [r for r in all_readings if len(r['s']) <= 40 and '*' in r['s'] and r['s'].count('*') <= 6][:8]
+    masked = [r for r in all_readings if len(r['s']) <= 40 and '*' in r['s'] and r['s'].count('*') <= 6][:32]
     exact, exact_fold = {}, {}
     for w in words:
         for r in w['all']:
@@ -988,15 +1023,18 @@ def _find(text, compiled, policy, t):
     for key in exact_fold:
         for c in by_word.get('~' + key, ()):
             cand[id(c)] = c
-    if masked:
-        # a masked word is tried only against entries of its exact length and first letter, plus
-        # the few long entries that are sought inside words; at most 8 masked readings per text
-        for r in masked:
-            for c in mask_word.get('%d:%s' % (len(r['s']), r['s'][0]), ()):
+    # a masked word is tried only against entries of its exact length and first letter, plus the
+    # long entries that are sought inside words; each entry only against the masked words that
+    # proposed it (32 masked words per text at most: decoys cannot push the real one out)
+    masked_for = {}
+    for r in masked:
+        for c in mask_word.get('%d:%s' % (len(r['s']), r['s'][0]), ()):
+            cand[id(c)] = c
+            masked_for.setdefault(id(c), []).append(r)
+        for c in mask_any:
+            if len(c['bare']) <= len(r['s']):
                 cand[id(c)] = c
-            for c in mask_any:
-                if len(c['bare']) <= len(r['s']):
-                    cand[id(c)] = c
+                masked_for.setdefault(id(c), []).append(r)
 
     # only the candidates, in the order of the list, so both engines report matches the same way
     for c in sorted(cand.values(), key=lambda c: c['order']):
@@ -1039,7 +1077,7 @@ def _find(text, compiled, policy, t):
                         hit(c, r['at'], w['how'], 'word')
                         break
         if masked and m in ('anywhere', 'word') and 3 <= len(bare) < MIN_ANYWHERE:
-            for r in masked:
+            for r in masked_for.get(id(c), ()):
                 rs_ = r['s']
                 if len(rs_) != len(bare) or rs_[0] == '*':
                     continue
@@ -1055,11 +1093,13 @@ def _find(text, compiled, policy, t):
         if masked and m in ('anywhere', 'word') and len(bare) >= MIN_ANYWHERE:
             L = len(bare)
             most = max(1, L // 4)
-            for r in masked:
+            for r in masked_for.get(id(c), ()):
                 s = r['s']
                 last = (0 if len(s) == L else -1) if m == 'word' else len(s) - L
                 for p in range(0, last + 1):
-                    if s[p] == '*':
+                    # the first letter masked ("*igger"): only for entries of six letters or more, held
+                    first = s[p] == '*'
+                    if first and (p != 0 or L < 6):
                         continue
                     # up to one mask in four letters; more only when every masked letter is a vowel (f*gg*t)
                     stars, vowels_only, ok = 0, True, True
@@ -1084,7 +1124,7 @@ def _find(text, compiled, policy, t):
                         ok = False
                     if ok and stars:
                         at = r['at'][p:p + L]
-                        hit(c, at, how_at(at) + ['masked-letters'], 'masked')
+                        hit(c, at, how_at(at) + ['masked-letters'], 'masked', 'review' if first else None)
         if m == 'phrase' and bare and bare in glued:
             p = glued.find(bare)
             while p != -1 and not full(c):
@@ -1111,7 +1151,7 @@ def _find(text, compiled, policy, t):
     # only when it matches something (most never do).
     variants = []
     for v in views:
-        if len(variants) >= 64:
+        if len(variants) >= 256:
             break
         r = v['primary']
         if v['tok']['to'] - v['tok']['from'] > LONG_TOKEN:
@@ -1211,7 +1251,7 @@ def _find(text, compiled, policy, t):
                     variants.append({'s': w['s'], 'r': w, 'v': v, 'tag': how, 'min': mn,
                                      'cap': None if (kind == 'rough' and latin) else 'review'})
     for n in range(len(views) - 1):
-        if len(variants) >= 64:
+        if len(variants) >= 256:
             break
         # two pieces of a word, with a lone digit between them ("tur 6 tle") or not
         gap = n + 2 < len(views) and views[n + 1]['tok']['to'] - views[n + 1]['tok']['from'] == 1 and \
@@ -1224,7 +1264,7 @@ def _find(text, compiled, policy, t):
         if not a_['s'] or not b_['s'] or not 3 <= len(a_['s']) + len(b_['s']) <= 24:
             continue
         variants.append({'s': a_['s'] + b_['s'], 'pair': (a_, b_), 'tag': 'split-word', 'min': 3, 'capShort': True})
-    for v in variants[:64]:
+    for v in variants[:256]:
         found = {}
         if v.get('skeleton'):
             for c in skeleton.get(v['s'], ()):
@@ -1464,7 +1504,7 @@ SAFE_ALPHABET = 'BCDFGHJKMNPQRSTVWXZ23456789'
 
 
 def _code_is_safe(code, words, t):
-    items, _, _ = _stream(code, t)
+    items, _, _, _ = _stream(code, t)
     for r in _readings(items, 0, len(items), t):
         s = r['s']
         for a in range(len(s)):
@@ -1590,6 +1630,10 @@ class Guard:
                 verdict = m['action']
         # a text longer than the budget was judged on its beginning only: never let it through unseen
         if 'truncated' in reasons and RANK['review'] > RANK[verdict]:
+            verdict = 'review'
+        # a control character (backspace and the like) has no place in a name or a message: some
+        # screens erase the letter before it, so what is shown is not what was checked
+        if 'control-characters' in reasons and RANK['review'] > RANK[verdict]:
             verdict = 'review'
         evasive = 'invisible-characters' in reasons or 'mixed-scripts' in reasons
         if evasive and RANK[policy['evasive']] > RANK[verdict]:
