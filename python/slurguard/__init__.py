@@ -65,6 +65,8 @@ try:
     DATA = _load('core.json')
 except FileNotFoundError:          # data not built yet: tools/build_data.py imports this module first
     DATA = None
+if DATA is not None and 'unicode' not in DATA:   # data built by an older version: rebuild it
+    DATA = None
 
 
 # Unicode, as frozen in the data (tools/unicode_table.mjs): letters, numbers, marks, invisible
