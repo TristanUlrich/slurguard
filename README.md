@@ -102,7 +102,7 @@ cd slurguard
 python3 tools/build_data.py      # builds js/data and python/slurguard/data from data/sources
 ```
 
-Then, in Node 20.10 or later, `import { createGuard } from './js/src/index.mjs'`; in Python 3.8 or
+Then, in Node 20.10 or later, `import { createGuard } from './js/src/index.mjs'`; in Python 3.9 or
 later, put `python/` on your path and `from slurguard import create_guard`. No dependencies in
 either. The npm and PyPI packages (`npm install slurguard`, `pip install slurguard`) will follow.
 

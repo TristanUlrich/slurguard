@@ -7,7 +7,7 @@ name = "slurguard"
 version = "0.1.0"
 description = "Keeps slurs out of usernames and short public text, sees through disguised letters, and never refuses a real name."
 readme = "README.md"
-requires-python = ">=3.8"
+requires-python = ">=3.9"
 license = "MIT AND CC-BY-SA-4.0"
 license-files = ["LICENSE", "NOTICE.md", "THIRD_PARTY_LICENSES.md"]
 authors = [{ name = "Tristan Ulrich" }]
