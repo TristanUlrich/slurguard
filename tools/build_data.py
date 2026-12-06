@@ -533,6 +533,9 @@ for package in (os.path.join(ROOT, 'js'), os.path.join(ROOT, 'python')):
         # npm and PyPI show the README alone: relative links would lead nowhere there
         text = re.sub(r'\]\((?!https?:|#|mailto:)([^)]+)\)',
                       lambda m: '](%s/%s/%s)' % (REPO, 'tree/main' if m.group(1).endswith('/') else 'blob/main', m.group(1)), text)
+        # figures in <picture> tags: served raw, so the image itself shows
+        text = re.sub(r'(src|srcset)="(?!https?:)([^"]+)"',
+                      lambda m: '%s="%s/raw/main/%s"' % (m.group(1), REPO, m.group(2)), text)
         open(os.path.join(package, name), 'w', encoding='utf-8').write(text)
 print('%d entries (%d core, %d in %d language packs), %d lookalikes (%d added)' % (
     len(entries), len(core), len(entries) - len(core), len(packs), len(lookalikes), len(added)))

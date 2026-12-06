@@ -5,6 +5,7 @@
 // the engine; half B (cat, dog, pineapple, potato, wizard) is sealed: never read, only counted.
 //
 //   node bench/blind.mjs [preset] [--techniques]     prints counts only, never a text
+//   node bench/blind.mjs [preset] --json             the same counts as JSON (half A by technique)
 import { readFileSync } from 'node:fs';
 import { createGuard } from '../js/src/index.mjs';
 
@@ -29,6 +30,10 @@ for (const x of set) {
     t[1]++; if (blocked) t[0]++;
     byTechnique.set(x.technique, t);
   }
+}
+if (args.includes('--json')) {
+  console.log(JSON.stringify({ preset, ...count, techniques: Object.fromEntries(byTechnique) }));
+  process.exit(0);
 }
 const pct = ([a, n]) => `${a} of ${n} (${(100 * a / n).toFixed(1)} %)`;
 console.log(`slurguard ${preset}, independent set`);
