@@ -2,7 +2,43 @@
 
 ## 0.1.0 (unreleased)
 
-First version.
+First version, published on GitHub on 6 December 2026. Not yet on npm or PyPI.
+
+### After an outside critique (3 to 6 December 2026)
+
+Five reviewers attacked the project (a red team that read the code, an audit of the benchmark, an
+audit of the vocabulary, a false-positive hunt on 2.45 million innocent texts, a product and
+security review), and an attacker who never read the code wrote an independent set of 2,612
+disguises (`bench/independent/`, measured by `bench/blind.mjs`). Disguises blocked on its sealed
+half: 73.1 % before, 79.6 % after.
+
+- Unicode frozen in the data (letters, numbers, marks, scripts, normalisation): both engines give
+  the same verdict whatever the Unicode version of the runtime.
+- Lookalikes read on the character as typed; 201 Latin letters with hooks and strokes; I-like
+  letters read as i and as l; the fonts of fancy-text generators; symbol letters (`†` t, `®` r,
+  `£` l or e...); digits of every script; small letters drawn above as an extra reading.
+- Budgets per word and on visible characters (padding no longer switches a reading off); a text
+  cut before reading is reported and held; control characters held; every exact occurrence judged;
+  the right-to-left override applied only to what follows it.
+- Names: birth years read as digits (`John1995` passes); no gluing across spaces in names; the
+  exact-spelling rule only for Latin accented words (Arabic names no longer held); risky readings
+  (transliteration, Russian keyboard, Persian and kana spellings) held, never refused.
+- New: reason codes, `message()` in six languages, `fingerprint()`, `checkFields()`, `learn()`,
+  `typos` (off by default), `SlurguardError` with code and path, settings checked (own
+  properties only, suggestions for typos), `add()` atomic, `export()` keeps packs, `safeCode()`
+  refuses vowel-less offensive codes, `censor()` bounded.
+- Command line rebuilt in both languages (standard input, `--help`, `--version`, `--json`,
+  `learn`, clear errors). TypeScript definitions checked in strict mode; Python type signatures.
+- One compiled vocabulary shared by every guard with the same languages: a second guard in a few
+  milliseconds, `allow()`, `add()` and `remove()` in tens of milliseconds instead of up to 1.9 s.
+- Vocabulary: a slur's group comes from Wiktionary's own slur categories; a pattern on the English
+  gloss alone only holds it, and a nationality alone never names a group; severity anchored on the
+  hand-written English slurs a gloss names; a slur filed under a slur category no longer switched
+  off by a single ordinary sense; vowel signs count as letters (Indic, Thai, Khmer...); incitement
+  to suicide in five languages; words decided ordinary by a person (`data/ordinary-words.json`).
+  Neutral phrases refused on the benchmark: 40 before, 5 after; unseen slurs blocked unchanged.
+
+### Before the critique
 
 - Attack bench (`bench/attacks.py`, `bench/attacks.mjs`): 61 disguising techniques applied to the
   same slurs, every filter measured, in the report. Disguises seen through, standard preset:

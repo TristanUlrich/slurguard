@@ -525,9 +525,14 @@ def write(folder):
 
 for folder in (os.path.join(ROOT, 'js', 'data'), os.path.join(ROOT, 'python', 'slurguard', 'data')):
     write(folder)
+REPO = 'https://github.com/TristanUlrich/slurguard'
 # every published package carries the README and every licence text it is bound by
 for package in (os.path.join(ROOT, 'js'), os.path.join(ROOT, 'python')):
     for name in ('README.md', 'LICENSE', 'NOTICE.md', 'THIRD_PARTY_LICENSES.md'):
-        shutil.copyfile(os.path.join(ROOT, name), os.path.join(package, name))
+        text = open(os.path.join(ROOT, name), encoding='utf-8').read()
+        # npm and PyPI show the README alone: relative links would lead nowhere there
+        text = re.sub(r'\]\((?!https?:|#|mailto:)([^)]+)\)',
+                      lambda m: '](%s/%s/%s)' % (REPO, 'tree/main' if m.group(1).endswith('/') else 'blob/main', m.group(1)), text)
+        open(os.path.join(package, name), 'w', encoding='utf-8').write(text)
 print('%d entries (%d core, %d in %d language packs), %d lookalikes (%d added)' % (
     len(entries), len(core), len(entries) - len(core), len(packs), len(lookalikes), len(added)))

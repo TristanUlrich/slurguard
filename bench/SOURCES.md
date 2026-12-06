@@ -18,3 +18,14 @@ that is what keeps the benchmark honest.
 
 Attributions to carry into the public README: FiveThirtyEight, INSEE, GeoNames,
 Röttger et al. (HateCheck, Multilingual HateCheck), Unicode (UTS #39).
+
+## The independent set
+
+`bench/independent/blind-set.json`: 2,612 disguises and 150 innocent controls, written on
+3 December 2026 by an attacker (a separate AI agent) who was given only the goal and never the
+code, the tests or the benchmark. Ten neutral stand-in words (pineapple, turtle, banana, dog, cat,
+wizard, cobra, nugget, potato, spider) take the place of slurs and are added as custom entries, so
+the set measures disguises only and contains no slur. Half A (banana, cobra, nugget, spider, turtle)
+may be studied to improve the engine; half B is sealed: the engine is never tuned on it, it is only
+counted. Measured by `node bench/blind.mjs`; technique labels were translated from the author's
+French.

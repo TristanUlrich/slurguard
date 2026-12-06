@@ -28,12 +28,18 @@ See [severity.md](severity.md) for exactly what each preset does with each kind 
 | `languages` | list | all | load only these languages' entries (nazi slogans always stay) |
 | `packs` | list | none | (`slurguard/lite`) language packs to add: `import fr from 'slurguard/packs/fr.json'` |
 | `polysemous` | boolean | `false` | also use words their own language mostly uses innocently (apple, banana) |
+| `typos` | boolean | `false` | forgive a deliberate typo (one letter off) on hate slurs of six letters or more, held for a person; off by default because it held about 750 more real surnames on the benchmark |
 | `maxLength` | number | 4096 | judge at most this many characters; set it to your field's limit (64 for usernames) so no input can cost more |
 | `allow` | list | none | words that always pass (your town, a surname, your brand) |
 | `remove` | list | none | entries to take out, by id or by word |
 | `add` | list | none | your own entries: `{ term, category, severity, match }` |
 | `reserved` | `true`, `'extended'` or list | none | names nobody may take: a short built-in list, 600+ web paths and roles, or yours |
 | `protect` | list | none | names that must not be imitated with lookalike letters (`paypaI` for PayPal) |
+
+In Python, options are keyword arguments in snake_case: `max_length=64`, `locale='fr'`.
+
+Every function (verdicts, reason codes, user messages, fingerprints, whole profiles, learning
+from moderators, codes, errors) is described in [api.md](api.md).
 
 ## Managing the list
 

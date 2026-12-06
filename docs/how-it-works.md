@@ -77,7 +77,7 @@ even when no known word was found (`evasive`: mixed scripts or invisible charact
 ## 4. The vocabulary
 
 - **Core** (777 entries): written by hand for SIXFINGERS, a curated English list, codes and symbols.
-- **Bulk** (50,767 entries, 325 languages): every sense Wiktionary labels as a slur, offensive,
+- **Bulk** (48,074 entries, 325 languages): every sense Wiktionary labels as a slur, offensive,
   derogatory or vulgar, with the inflected forms of the slurs (plural, cases), compared against **every ordinary word of every language** in Wiktionary to
   find collisions, then against 670,742 real names, places and dictionary words that the
   benchmark never uses, to find the words that must stay free.

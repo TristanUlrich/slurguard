@@ -19,6 +19,12 @@ classifiers = [
 ]
 dependencies = []
 
+[project.urls]
+Homepage = "https://github.com/TristanUlrich/slurguard"
+Source = "https://github.com/TristanUlrich/slurguard"
+Issues = "https://github.com/TristanUlrich/slurguard/issues"
+Changelog = "https://github.com/TristanUlrich/slurguard/blob/main/CHANGELOG.md"
+
 [project.scripts]
 slurguard = "slurguard.__main__:main"
 

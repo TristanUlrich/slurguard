@@ -56,7 +56,8 @@ summary = {}
 L = []
 w = L.append
 
-w('# Comparative benchmark, measured on 1 December 2026\n')
+import datetime
+w('# Comparative benchmark, measured on %s\n' % datetime.date.today().strftime('%-d %B %Y'))
 w('Unique texts: %d. Cases: %d. Filters: %d.\n' % (len(texts), len(cases), len(ORDER)))
 
 # ---------------------------------------------------------------- headline table

@@ -17,7 +17,7 @@ language, a surname, a place, the first letters of thousands of first names. Thi
 |---|---|
 | `data/sources/sixfingers.json` | the hand-written core and the lookalike table (UTS #39) |
 | `data/sources/dsojevic.json` | the English list, curated form by form (`tools/import_dsojevic.py`, decisions in `docs/import-dsojevic.md`) |
-| `data/sources/wiktionary.json` | the bulk vocabulary, 50,767 entries in 325 languages: 35,196 words and 15,571 of their inflected forms and spellings (`tools/build_wiktionary.py`) |
+| `data/sources/wiktionary.json` | the bulk vocabulary, 48,074 entries in 325 languages: 35,375 words and 12,699 of their inflected forms and spellings (`tools/build_wiktionary.py`) |
 | `data/sources/reserved-usernames.json` | the extended reserved names |
 | `data/exceptions.json` | human decisions: real words accepted as exceptions, words refused as exceptions, each with its reason |
 | `data/collisions-names.json` | bulk entries found identical to a real name (made ambiguous) |
@@ -44,14 +44,16 @@ against 670,742 real names, places and dictionary words that the benchmark never
 ## What not to do with it
 
 - Display it: it contains the worst words of 325 languages.
-- Trust it word by word: nobody has read 34,000 entries. Categories are inferred from
-  definitions; rare languages are the least reliable. Speakers' reviews are the most welcome
+- Trust it word by word: nobody has read 48,000 entries. A word's group comes from
+  Wiktionary's slur categories when it has one; when only a pattern on the English definition
+  names the group (6,998 entries), the word is held for a person, never refused. Rare languages
+  are the least reliable. Speakers' reviews are the most welcome
   contribution (see CONTRIBUTING.md).
 - Use it to judge meaning: it recognises words, not intentions.
 
 ## Known limits
 
-- Wiktionary's own weight: English has 11,045 entries, Polish 2,618, many languages a handful.
+- Wiktionary's own weight: English has 12,069 entries, Polish 4,076, many languages a handful.
 - Reclaimed uses are flagged only when Wiktionary says so.
 - A collision in a rare language counts as much as one in Spanish.
 
