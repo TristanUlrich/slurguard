@@ -8,14 +8,14 @@
 const RANK = Object.freeze(Object.assign(Object.create(null), { allow: 0, review: 1, refuse: 2 }));
 const own = (o, k) => o != null && Object.prototype.hasOwnProperty.call(o, k);
 const MATCH_KINDS = new Set(['anywhere', 'word', 'phrase', 'script', 'code', 'symbol', 'echo']);
-const MAX_INPUT = 4096;
-const MAX_CENSOR = 65536;       // characters censor() accepts in one call         // code points; past this only the beginning is judged
+const MAX_INPUT = 4096;         // code points; past this only the beginning is judged
+const MAX_CENSOR = 65536;       // characters censor() accepts in one call
 const MIN_ANYWHERE = 5;         // below this, a run of letters hides in too many words
 const MAX_VARIANTS = 8;         // leetspeak readings tried per word
-const MIN_GLUED_PHRASE = 9;
-const MAX_HITS_PER_ENTRY = 32;
+const MIN_GLUED_PHRASE = 9;      // a slogan this long is sought inside words too
+const MAX_HITS_PER_ENTRY = 32;  // occurrences of one entry worth reporting
 const TYPO_MIN = 6;              // letters; a typo is only forgiven in a slur this long or longer
-const LONG_TOKEN = 64;         // letters; past this a word gets one reading only   // occurrences of one entry worth reporting     // a slogan this long is sought inside words too
+const LONG_TOKEN = 64;           // letters; past this a word gets one reading only
 
 const VOWELS = /[aeiouy]/;
 const SCRIPT_NAMES = ['latin', 'cyrillic', 'greek', 'armenian', 'cherokee'];
