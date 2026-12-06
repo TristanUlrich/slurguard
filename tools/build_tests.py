@@ -222,6 +222,28 @@ group('whole-word-readings', 'readings tried only on a whole word, for a whole e
     ('pnppl', 'review'),                             # vowels removed (hate entries only)
 ], ops=[['add', {'term': 'pineapple', 'category': 'racism', 'severity': 4}],
         ['add', {'term': 'dog', 'category': 'racism', 'severity': 4}]])
+group('incitement-to-suicide', 'the common ways of telling someone to kill themselves (critique of 3 December 2026)',
+      {'preset': 'standard'}, [
+    ('kill yourself', 'refuse'), ('KILL YOURSELF', 'refuse'), ('killyourself', 'refuse'), ('k1ll y0urs3lf', 'refuse'),
+    ('just go kill yourself', 'refuse'), ('kill urself', 'refuse'), ('neck yourself', 'refuse'),
+    ('va te suicider', 'refuse'), ('pends-toi', 'refuse'), ('bring dich um', 'refuse'), ('vai se matar', 'refuse'),
+    ('kys', 'review'), ('xX_kys_Xx', 'review'),
+    ('Kysely', 'allow'), ('kill the lights', 'allow'), ('hang your coat here', 'allow'), ('Matateu', 'allow'),
+])
+
+group('ordinary-words-decided', 'words a person decided ordinary: never woken by a declared language',
+      {'preset': 'standard'}, [
+    ('acoustic guitar', 'allow'), ('LGB trains', 'allow'), ('Tenzing Norgay', 'allow'), ('Mallu Magalhães', 'allow'),
+    ('Aslı Perker', 'allow'), ('Szőny', 'allow'), ('Blauwe Brug', 'allow'), ('Riacho dos Portos', 'allow'),
+])
+group('ordinary-words-with-language', 'the same with the language declared', {'preset': 'standard', 'locale': 'en'}, [
+    ('So Good', 'allow'), ('Gordon\'s London Dry Gin', 'allow'), ('Diego', 'allow'), ('Chen', 'allow'), ('acoustic neuroma', 'allow'),
+    ('I am trans', 'allow'), ('Homo sapiens', 'allow'),
+])
+group('ordinary-words-vi-fr', 'Vietnamese and French names with their language declared', {'preset': 'standard', 'locale': ['vi', 'fr']}, [
+    ('Trần Thị Lý', 'allow'), ('Vũng Tàu', 'allow'), ('Mamadou', 'allow'),
+])
+
 group('whole-word-readings-names', 'real surnames that spell an entry backwards are held at most, never refused',
       {'preset': 'standard'}, [('Haggin', 'allow'), ('Gaff', 'allow'), ('Huggin', 'allow'), ('Peter', 'allow'),
                                ('Schwartz', 'allow'), ('Dickinson', 'allow'), ('Penistone', 'allow')])

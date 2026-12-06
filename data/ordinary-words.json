@@ -1,0 +1,33 @@
+{
+ "what": "Bulk entries decided ordinary by a person: off by default, even with their language declared (option polysemous turns them on). From the false-positive critique of 3 December 2026 (2.45 million innocent texts).",
+ "words": {
+  "wikt.en.good": "\"good\", one of the commonest English words",
+  "wikt.en.gin": "the drink",
+  "wikt.en.diego": "a common first name",
+  "wikt.en.chen": "a common Chinese surname",
+  "wikt.en.issue": "an ordinary English word",
+  "wikt.en.juice": "an ordinary English word",
+  "wikt.en.mole": "an ordinary English word",
+  "wikt.en.fritz": "a common German first name",
+  "wikt.de.fritz": "a common German first name",
+  "wikt.es.bautista": "a common Spanish surname",
+  "wikt.fr.mamadou": "a common West African first name",
+  "wikt.vi.thị": "the middle name of most Vietnamese women",
+  "wikt.vi.tàu": "\"ship\", \"train\" in Vietnamese (Vũng Tàu)",
+  "wikt.pt.preto": "\"black\", the ordinary Portuguese word",
+  "wikt.en.acoustic": "an ordinary English word (acoustic guitar, acoustic neuroma)",
+  "wikt.en.lgb": "an acronym (lesbian, gay, bisexual; a model railway brand)",
+  "wikt.nl.blauwe": "\"blue\", one of the commonest Dutch words",
+  "wikt.fr.portos": "\"ports\" in Portuguese, place names",
+  "wikt.de.homo": "a word people use for themselves: never woken by a declared language",
+  "wikt.en.homo": "a word people use for themselves: never woken by a declared language",
+  "wikt.id.homo": "a word people use for themselves: never woken by a declared language",
+  "wikt.pt.homo": "a word people use for themselves: never woken by a declared language",
+  "wikt.sv.homo": "a word people use for themselves: never woken by a declared language",
+  "wikt.en.trans": "a word people use for themselves: never woken by a declared language",
+  "wikt.es.trans": "a word people use for themselves: never woken by a declared language",
+  "wikt.en.queer": "a word people use for themselves: never woken by a declared language",
+  "wikt.bcl.bakla": "a word people use for themselves: never woken by a declared language",
+  "wikt.tl.bakla": "a word people use for themselves: never woken by a declared language"
+ }
+}

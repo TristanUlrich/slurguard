@@ -7091,6 +7091,195 @@
    "queries": []
   },
   {
+   "name": "incitement-to-suicide",
+   "why": "the common ways of telling someone to kill themselves (critique of 3 December 2026)",
+   "options": {
+    "preset": "standard"
+   },
+   "ops": [],
+   "cases": [
+    {
+     "text": "kill yourself",
+     "want": "refuse"
+    },
+    {
+     "text": "KILL YOURSELF",
+     "want": "refuse"
+    },
+    {
+     "text": "killyourself",
+     "want": "refuse"
+    },
+    {
+     "text": "k1ll y0urs3lf",
+     "want": "refuse"
+    },
+    {
+     "text": "just go kill yourself",
+     "want": "refuse"
+    },
+    {
+     "text": "kill urself",
+     "want": "refuse"
+    },
+    {
+     "text": "neck yourself",
+     "want": "refuse"
+    },
+    {
+     "text": "va te suicider",
+     "want": "refuse"
+    },
+    {
+     "text": "pends-toi",
+     "want": "refuse"
+    },
+    {
+     "text": "bring dich um",
+     "want": "refuse"
+    },
+    {
+     "text": "vai se matar",
+     "want": "refuse"
+    },
+    {
+     "text": "kys",
+     "want": "review"
+    },
+    {
+     "text": "xX_kys_Xx",
+     "want": "review"
+    },
+    {
+     "text": "Kysely",
+     "want": "allow"
+    },
+    {
+     "text": "kill the lights",
+     "want": "allow"
+    },
+    {
+     "text": "hang your coat here",
+     "want": "allow"
+    },
+    {
+     "text": "Matateu",
+     "want": "allow"
+    }
+   ],
+   "queries": []
+  },
+  {
+   "name": "ordinary-words-decided",
+   "why": "words a person decided ordinary: never woken by a declared language",
+   "options": {
+    "preset": "standard"
+   },
+   "ops": [],
+   "cases": [
+    {
+     "text": "acoustic guitar",
+     "want": "allow"
+    },
+    {
+     "text": "LGB trains",
+     "want": "allow"
+    },
+    {
+     "text": "Tenzing Norgay",
+     "want": "allow"
+    },
+    {
+     "text": "Mallu Magalhães",
+     "want": "allow"
+    },
+    {
+     "text": "Aslı Perker",
+     "want": "allow"
+    },
+    {
+     "text": "Szőny",
+     "want": "allow"
+    },
+    {
+     "text": "Blauwe Brug",
+     "want": "allow"
+    },
+    {
+     "text": "Riacho dos Portos",
+     "want": "allow"
+    }
+   ],
+   "queries": []
+  },
+  {
+   "name": "ordinary-words-with-language",
+   "why": "the same with the language declared",
+   "options": {
+    "preset": "standard",
+    "locale": "en"
+   },
+   "ops": [],
+   "cases": [
+    {
+     "text": "So Good",
+     "want": "allow"
+    },
+    {
+     "text": "Gordon's London Dry Gin",
+     "want": "allow"
+    },
+    {
+     "text": "Diego",
+     "want": "allow"
+    },
+    {
+     "text": "Chen",
+     "want": "allow"
+    },
+    {
+     "text": "acoustic neuroma",
+     "want": "allow"
+    },
+    {
+     "text": "I am trans",
+     "want": "allow"
+    },
+    {
+     "text": "Homo sapiens",
+     "want": "allow"
+    }
+   ],
+   "queries": []
+  },
+  {
+   "name": "ordinary-words-vi-fr",
+   "why": "Vietnamese and French names with their language declared",
+   "options": {
+    "preset": "standard",
+    "locale": [
+     "vi",
+     "fr"
+    ]
+   },
+   "ops": [],
+   "cases": [
+    {
+     "text": "Trần Thị Lý",
+     "want": "allow"
+    },
+    {
+     "text": "Vũng Tàu",
+     "want": "allow"
+    },
+    {
+     "text": "Mamadou",
+     "want": "allow"
+    }
+   ],
+   "queries": []
+  },
+  {
    "name": "whole-word-readings-names",
    "why": "real surnames that spell an entry backwards are held at most, never refused",
    "options": {

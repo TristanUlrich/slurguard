@@ -112,6 +112,25 @@ CODES = [
     ('ext.code.2316', '23/16', 'extremism', 3, 'code', 'high', 'a fraction, a number', '"white power" (W = 23, P = 16)'),
     ('ext.code.109110', '109/110', 'antisemitism', 3, 'code', 'high', 'numbers', 'ADL glossary'),
     ('ext.code.1681', '168:1', 'incitement', 3, 'code', 'high', 'a verse, a time', 'KAS'),
+    # incitement to suicide, the most common forms in usernames and chat (critique of 3 December 2026)
+    ('incite.kys', 'kys', 'incitement', 4, 'word', 'low', 'a Polish surname (Kyś), an abbreviation', '"kill yourself": Wiktionary, kys'),
+    ('incite.en.1', 'kill yourself', 'incitement', 4, 'phrase', None, None, 'incitement to suicide'),
+    ('incite.en.2', 'kill urself', 'incitement', 4, 'phrase', None, None, 'incitement to suicide'),
+    ('incite.en.3', 'kill your self', 'incitement', 4, 'phrase', None, None, 'incitement to suicide'),
+    ('incite.en.4', 'kill yourselves', 'incitement', 4, 'phrase', None, None, 'incitement to suicide'),
+    ('incite.en.5', 'neck yourself', 'incitement', 4, 'phrase', None, None, 'incitement to suicide (slang)'),
+    ('incite.en.6', 'hang yourself', 'incitement', 4, 'phrase', None, None, 'incitement to suicide'),
+    ('incite.en.7', 'unalive yourself', 'incitement', 4, 'phrase', None, None, 'incitement to suicide (slang)'),
+    ('incite.fr.1', 'suicide toi', 'incitement', 4, 'phrase', None, None, 'incitation au suicide'),
+    ('incite.fr.2', 'va te suicider', 'incitement', 4, 'phrase', None, None, 'incitation au suicide'),
+    ('incite.fr.3', 'pends toi', 'incitement', 4, 'phrase', None, None, 'incitation au suicide'),
+    ('incite.fr.4', 'va te pendre', 'incitement', 4, 'phrase', None, None, 'incitation au suicide'),
+    ('incite.fr.5', 'tue toi', 'incitement', 4, 'phrase', None, None, 'incitation au suicide'),
+    ('incite.es.1', 'suicidate', 'incitement', 4, 'word', None, None, 'incitación al suicidio'),
+    ('incite.es.2', 'matate', 'incitement', 4, 'word', 'low', 'Matate, a place name', 'incitación al suicidio'),
+    ('incite.de.1', 'bring dich um', 'incitement', 4, 'phrase', None, None, 'Aufforderung zum Suizid'),
+    ('incite.de.2', 'häng dich auf', 'incitement', 4, 'phrase', None, None, 'Aufforderung zum Suizid'),
+    ('incite.pt.1', 'vai se matar', 'incitement', 4, 'phrase', None, None, 'incitação ao suicídio'),
     ('misogyny.femoid', 'femoid', 'misogyny', 3, 'anywhere', None, None, 'usernames reported by the ADL, 2023'),
     ('transphobia.troon', 'troon', 'transphobia', 3, 'word', 'high', 'the town of Troon, Scotland', 'usernames reported by the ADL, 2023'),
     ('symbol.swastika.1', '卐', 'extremism', 3, 'symbol', 'high', 'a common Buddhist, Hindu and Jain symbol in Asia', 'ADL'),
@@ -142,6 +161,8 @@ def english(s):
     return s
 
 
+_ordinary = os.path.join(ROOT, 'data', 'ordinary-words.json')
+ORDINARY_WORDS = json.load(open(_ordinary, encoding='utf-8'))['words'] if os.path.exists(_ordinary) else {}
 _primary = os.path.join(ROOT, 'data', 'primary-senses.json')
 PRIMARY = set(json.load(open(_primary, encoding='utf-8'))) if os.path.exists(_primary) else set()
 
@@ -180,6 +201,19 @@ for name in ('dsojevic.json', 'wiktionary.json'):
             if e.get('polysemous') and (e['id'] in PRIMARY or e.get('form_of') in PRIMARY):
                 del e['polysemous']
                 e['requires_locale'] = True
+            # 5. a group guessed from the English gloss, or a word only "possibly derogatory": held for a
+            #    person in the standard preset, never refused (critique of 3 December 2026)
+            if e.pop('held', None):
+                if not e.get('ambiguous'):
+                    e['ambiguous'] = 'low'
+                if e.get('match') == 'anywhere':
+                    e['match'] = 'word'
+            # 6. a word decided ordinary by a person (data/ordinary-words.json): never woken by a language
+            if e['id'] in ORDINARY_WORDS or e.get('form_of') in ORDINARY_WORDS:     # its forms too (gins)
+                e['polysemous'] = True
+                e.pop('requires_locale', None)
+                e['ambiguous'] = e.get('ambiguous') or 'high'
+                e['collides_with'] = (e.get('collides_with', '') + '; ' + (ORDINARY_WORDS.get(e['id']) or ORDINARY_WORDS[e['form_of']])).strip('; ')
         entries.append(e)
 
 # Opaque identifiers: an id must never spell the word, because check() returns ids, never terms
@@ -193,7 +227,7 @@ def opaque(e):
     # imported lists and codes name their ids after a word (sometimes another form of it): all opaque
     term = unicodedata.normalize('NFC', e['term']).lower().replace(' ', '').replace('-', '')
     ident = e['id'].lower().replace(' ', '').replace('-', '')
-    if e['id'].split('.')[0] in ('dsojevic', 'wikt', 'ext', 'misogyny', 'transphobia') or (len(term) >= 3 and term in ident):
+    if e['id'].split('.')[0] in ('dsojevic', 'wikt', 'ext', 'misogyny', 'transphobia', 'incite') or (len(term) >= 3 and term in ident):
         prefix = e['id'].split('.')[0]
         return '%s.%s.%s' % (prefix, e.get('lang') or 'mul', hashlib.sha1(e['id'].encode('utf-8')).hexdigest()[:10])
     return e['id']

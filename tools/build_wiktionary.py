@@ -50,14 +50,18 @@ TARGETS = [
     ('ableism', r'disabl|intellectual disab|mentally (?:ill|disab|retard)|\bretard|cripple|down syndrome|'
                 r'mental(?:ly)? handicap|\bdeaf\b|autis|\bspastics?\b|\bmongoloids?\b'),
     ('misogyny', r'\b(?:a )?(?:wom[ae]n|female|girl)s?\b.*(?:promiscu|contempt|derog)|prostitute|promiscuous woman|slut|whore'),
-    ('racism', r'\bblack (?:person|people|man|woman|men|women)|african|\bnegro|person of colou?r|asian|chinese|japanese|'
-               r'korean|vietnam|mexican|hispanic|latin[oa]|\barab|\bindians?\b|pakistan|native american|aborigin|'
-               r'indigenous|\broma\b|romani|gypsy|gypsies|irish|italian|\bpol(?:e|ish)\b|german|white (?:person|people)|'
-               r'caucasian|\bslav|\bturk|foreigner|immigrant|\bethnic|\brace\b|mixed-race|mulatto|filipin|thai\b|'
-               r'malay|persian|kurd|albanian|serb|croat|ukrain|russian|armenian|greek|portugues|brazil|somali|'
-               r'nigeria|ethiopia|caribbean|jamaica|haiti|inuit|eskimo|descent|nationality|of \w+ origin|'
+    ('racism', r'\bblack (?:person|people|man|woman|men|women)|\bnegro|person of colou?r|native american|aborigin|'
+               r'\broma\b|romani|gypsy|gypsies|white (?:person|people)|mixed-race|mulatto|'
                r'\bniggers?\b|\bwetbacks?\b|\bragheads?\b|\btowelheads?\b|\bgooks?\b|\bspics?\b|\bwogs?\b'),
 ]
+# Nationalities, countries and "race" name a group only when Wiktionary also says the word is an
+# ethnic slur: alone they made racism of "rat race", of a political insult against a president's
+# supporters, of an anime fans' word (critique of 3 December 2026, 3-vocabulaire.md).
+NATIONS = re.compile(r'african|asian|chinese|japanese|korean|vietnam|mexican|hispanic|latin[oa]|\barab|\bindians?\b|'
+                     r'pakistan|indigenous|irish|italian|\bpol(?:e|ish)\b|german|caucasian|\bslav|\bturk|foreigner|'
+                     r'immigrant|\bethnic|filipin|thai\b|malay|persian|kurd|albanian|serb|croat|ukrain|russian|'
+                     r'armenian|greek|portugues|brazil|somali|nigeria|ethiopia|caribbean|jamaica|haiti|inuit|eskimo')
+EXPLICIT = {'ethnic slurs', 'religious slurs', 'anti-LGBTQ slurs', 'ableist slurs', 'misogynistic slurs'}
 SEXUAL = re.compile(r'penis|vagina|vulva|genital|sexual|intercourse|masturbat|breast|\banus|testic|semen|'
                     r'orgasm|erection|fellatio|cunnilingus|pubic|copulat|fornicat|\bsex\b|buttocks', re.I)
 MAX_EXCEPTIONS = 40
@@ -160,6 +164,17 @@ def plain_form(f, lemma):
     return w
 
 
+# Scripts that write most vowels as signs on a consonant: the signs count as letters
+# (209 words marked offensive in Hindi, Bengali, Thai... were lost by counting consonants only)
+VOWEL_SIGNS = re.compile(r'^(DEVANAGARI|BENGALI|GURMUKHI|GUJARATI|ORIYA|TAMIL|TELUGU|KANNADA|MALAYALAM|SINHALA|'
+                         r'THAI|LAO|TIBETAN|MYANMAR|KHMER|JAVANESE|BALINESE|SUNDANESE) ')
+
+
+def letter_count(word):
+    return sum(1 for ch in word if unicodedata.category(ch).startswith('L') or
+               (unicodedata.category(ch) in ('Mn', 'Mc') and VOWEL_SIGNS.match(unicodedata.name(ch, ''))))
+
+
 def min_letters(word):
     if any(unicodedata.category(ch) == 'Cn' for ch in word):
         return 10 ** 6      # a character this Unicode version does not know: the engines would not read it alike
@@ -233,41 +248,77 @@ def main():
     doubtful = {compact(e['term']) for e in existing['entries']
                 if not str(e['id']).startswith('wikt.') and (e.get('ambiguous') or e.get('ordinary_in'))}
 
+    HATE_CATS = {'racism', 'antisemitism', 'religious', 'homophobia', 'transphobia', 'ableism', 'misogyny'}
+    ANCHORS = {}
+    for x in existing['entries']:
+        t = x['term'].lower()
+        if not str(x['id']).startswith('wikt.') and x.get('lang') == 'en' and x['category'] in HATE_CATS and \
+                not x.get('ambiguous') and ' ' not in t and len(t) >= 4:
+            ANCHORS[t] = max(ANCHORS.get(t, 0), x.get('severity', 3))
+
+    def anchor(w):
+        """The severity of the hand-written English slur a gloss word is, or a form of (faggots, retarded)."""
+        if w in ANCHORS:
+            return ANCHORS[w]
+        for cut in (1, 2, 3):
+            if len(w) - cut >= 5 and w[:-cut] in ANCHORS:
+                return ANCHORS[w[:-cut]]
+        return 0
+
     def classify(c):
+        """Category, severity, hate, and whether the group comes from Wiktionary itself.
+        The group is taken from Wiktionary's slur categories first; a pattern on the English gloss only
+        refines it inside that category, or, alone, gives a group that is held for review, never refused."""
         g = ' '.join(c['glosses']).lower()
-        cat = None
-        for name, pattern in TARGETS:
-            if re.search(pattern, g):
-                cat = name
-                break
-        k = c['kinds']
+        k, tags = c['kinds'], c['tags']
+        found = [name for name, pattern in TARGETS if re.search(pattern, g)]
+        if 'ethnic slurs' in k or tags & {'ethnic', 'slur'}:
+            if NATIONS.search(g) and 'racism' not in found:
+                found.append('racism')
+        explicit = bool(k & EXPLICIT)
+        pick = lambda allowed, default: next((f for f in found if f in allowed), default)
         if 'ethnic slurs' in k:
-            cat = cat if cat in ('antisemitism', 'racism', 'religious') else 'racism'
+            cat = pick(('antisemitism', 'racism', 'religious'), 'racism')
+            if cat == 'religious' and 'racism' in found:
+                cat = 'racism'          # both: an ethnic slur is racist first (order of the patterns no longer decides)
         elif 'religious slurs' in k:
-            cat = cat if cat in ('antisemitism', 'religious') else 'religious'
+            cat = pick(('antisemitism', 'religious'), 'religious')
         elif 'anti-LGBTQ slurs' in k:
-            cat = cat if cat in ('homophobia', 'transphobia') else 'homophobia'
+            cat = pick(('homophobia', 'transphobia'), 'homophobia')
         elif 'ableist slurs' in k:
             cat = 'ableism'
         elif 'misogynistic slurs' in k:
             cat = 'misogyny'
+        else:
+            cat = found[0] if found else None
         if cat is None:
-            if k & {'vulgarities', 'swear words'} or 'vulgar' in c['tags']:
+            if k & {'vulgarities', 'swear words'} or 'vulgar' in tags:
                 cat = 'sexual' if SEXUAL.search(g) else 'profanity'
             else:
                 cat = 'insult'
         hate = cat not in ('insult', 'profanity', 'sexual')
-        strong = k & {'ethnic slurs', 'religious slurs', 'anti-LGBTQ slurs', 'ableist slurs', 'misogynistic slurs'} or \
-            c['tags'] & {'slur', 'offensive', 'ethnic'}
+        # "possibly derogatory", or only dated and derogatory: never a clear slur
+        weak = not explicit and not tags & {'slur', 'offensive', 'ethnic', 'vulgar'} and \
+            ('possibly' in tags or tags & {'dated', 'archaic', 'obsolete', 'historical'})
         if hate:
-            sev = 4 if strong else 3
-        elif 'vulgar' in c['tags'] or k & {'vulgarities', 'swear words'}:
+            # severity from the slur the gloss names (the English words written by hand are the anchors:
+            # 147 words glossed with the same homophobic slur were graded 3 or 4 by the label a
+            # contributor chose); otherwise 3 until a person reads it
+            sev = max([anchor(w) for w in re.findall(r"[a-z][a-z'-]+", g)] + [0]) or 3
+            if weak:
+                sev = 2
+        elif 'vulgar' in tags or k & {'vulgarities', 'swear words'}:
             sev = 2
         else:
             sev = 1          # merely pejorative: never filtered by a preset, available on request
-        return cat, sev, hate
+        named = any(anchor(w) for w in re.findall(r"[a-z][a-z'-]+", g))
+        # Wiktionary's own label (slur, offensive, ethnic) and a single group named by the gloss's group words
+        # (never by a nationality alone, see NATIONS): clear enough to refuse
+        labelled = bool(tags & {'slur', 'offensive', 'ethnic'}) and len(set(found)) == 1
+        held = hate and (weak or not (explicit or named or labelled))
+        return cat, sev, hate, explicit, held
 
-    def make(word, code, c, cat, sev, hate):
+    def make(word, code, c, cat, sev, hate, explicit=False, held=False):
         bare = _bare_term(word, _BASE)
         e = {'id': 'wikt.%s.%s' % (code, compact(word)), 'term': word, 'lang': code, 'category': cat,
              'severity': sev, 'source': 'Wiktionary (%s)' % c['lang']}
@@ -276,14 +327,22 @@ def main():
         elif ' ' in word.strip() or '-' in word.strip('-'):
             e['match'] = 'phrase'
             e['term'] = word.replace('-', ' ')
-        elif sev >= 4 and hate and len(bare) >= 7:
+        elif hate and not held and (sev >= 4 or explicit) and len(bare) >= 7:
             e['match'] = 'anywhere'     # only the most serious and longest slurs are searched inside words
         else:
             e['match'] = 'word'         # the rest as whole words: "temeier" must not hit Bultemeier
         if c['n_ordinary']:
             e['ambiguous'] = 'high'
-            e['polysemous'] = True
-            e['collides_with'] = 'also has an ordinary sense in %s' % c['lang']
+            if explicit and c['n_ordinary'] <= c['n_slur']:
+                # filed by Wiktionary under a slur category, with no more ordinary senses than offensive ones:
+                # an ordinary sense listed beside it (the Russian slur that also means "log") must not switch
+                # it off; it stays contextual. Apple (16 ordinary senses, 1 offensive) stays off.
+                e['collides_with'] = 'an ordinary sense too in %s' % c['lang']
+            else:
+                e['polysemous'] = True
+                e['collides_with'] = 'also has an ordinary sense in %s' % c['lang']
+        if held:
+            e['held'] = True            # group guessed from the gloss, or only possibly derogatory: held, never refused
         e['_bare'] = key(word)
         return e
 
@@ -292,10 +351,10 @@ def main():
     for (word, code), c in cand.items():
         if len(word.split()) > 4 or compact(word) in doubtful:
             continue
-        if sum(1 for ch in word if unicodedata.category(ch).startswith('L')) < min_letters(word):
+        if letter_count(word) < min_letters(word) or sum(1 for ch in word if unicodedata.category(ch).startswith('L')) < 2:
             continue
-        cat, sev, hate = classify(c)
-        e = make(word, code, c, cat, sev, hate)
+        cat, sev, hate, explicit, held = classify(c)
+        e = make(word, code, c, cat, sev, hate, explicit, held)
         if compact(word) not in already:            # written by hand: only its forms are added
             prev = entries.get(e['id'])
             # two spellings, one id ("homo" and the suffix "-homo"): the plain word wins, then the more serious
@@ -313,16 +372,16 @@ def main():
             k = key(v)
             if k and k not in seen:          # one entry per written form: case endings, vowel signs, accents fold
                 seen.add(k)
-                derived.append((v, code, c, cat, sev, hate, e['id']))
+                derived.append((v, code, c, cat, sev, hate, e['id'], explicit, held))
     print(len(entries), 'entries after sorting', flush=True)
     # A variant inherits its lemma's category, severity and ordinary senses, never replaces a word
     # Wiktionary describes on its own page, and gets its own collision check below (pass 2).
     n_derived = 0
-    for v, code, c, cat, sev, hate, lemma in derived:
+    for v, code, c, cat, sev, hate, lemma, explicit, held in derived:
         if len(v.split()) > 4 or compact(v) in already or \
-                sum(1 for ch in v if unicodedata.category(ch).startswith('L')) < min_letters(v):
+                letter_count(v) < min_letters(v) or sum(1 for ch in v if unicodedata.category(ch).startswith('L')) < 2:
             continue
-        e = make(v, code, c, cat, sev, hate)
+        e = make(v, code, c, cat, sev, hate, explicit, held)
         if e['match'] == 'anywhere':
             e['match'] = 'word'         # only a lemma is sought inside words: "Mamadous" must not hit a first name
         if e['id'] in entries and entries[e['id']].get('form_of') is None:
