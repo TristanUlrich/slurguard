@@ -15,9 +15,9 @@ from slurguard import create_guard
 guard = create_guard('standard', locale='en', max_length=64)
 ```
 
-Build a guard once and reuse it. The first guard compiles the vocabulary (about 2 seconds in
-Node and longer in Python, once per process); every later guard with the same languages shares
-that work and is ready in a few milliseconds. All the options are described in
+Build a guard once and reuse it. The first guard compiles the vocabulary (about 0.2 s in Node and
+1.1 s in Python, including the import, measured on a laptop); every later guard with the same
+languages shares that work and is ready in a few milliseconds. All the options are described in
 [configuration.md](configuration.md).
 
 ## Checking
