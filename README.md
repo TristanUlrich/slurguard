@@ -757,6 +757,10 @@ and what it cannot do: [docs/threat-model.md](docs/threat-model.md).
 
 ## Questions
 
+**I already use bad-words, obscenity, leo-profanity or better_profanity.** The calls translate one
+to one, and the only real decision is what your product does with a name held for a person:
+[Moving from another filter](docs/migration.md).
+
 **Why not a machine-learning model?** A model reads meaning, which no word list can, but it also
 needs a server or a large download, can change its answers after an update, is hard to explain to
 the person it refuses, and models are known to flag identity terms such as *gay*, *Black* or
@@ -798,7 +802,7 @@ and the whole benchmark run through both, where they disagree on none of the 234
 | [A slur list for 325 languages](docs/articles/vocabulary.md) | two passes over 11 million Wiktionary records, and the collision checks |
 | [Three verdicts](docs/articles/three-verdicts.md) | why `review` exists, and the tools around a verdict |
 
-Reference: [how it works](docs/how-it-works.md) · [API](docs/api.md) ·
+Reference: [how it works](docs/how-it-works.md) · [API](docs/api.md) · [moving from another filter](docs/migration.md) ·
 [configuration](docs/configuration.md) · [severity](docs/severity.md) · [data](docs/data.md) ·
 [threat model](docs/threat-model.md) · [roadmap](ROADMAP.md) · [changelog](CHANGELOG.md)
 
