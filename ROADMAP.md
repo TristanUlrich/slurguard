@@ -28,8 +28,9 @@ On the vocabulary:
 - Slurs in the half of HateCheck the vocabulary never reads: 30.2 % caught in the standard preset,
   41.9 % when the project's language is declared. That number is low and is the main thing to raise.
 
-- **Worst-case speed**: an adversarial 64-character username can take about 270 ms in Python
-  (70 ms in JavaScript). See [SECURITY.md](SECURITY.md).
+- **Worst-case speed**: an adversarial 64-character username can take about 180 ms in JavaScript
+  (25 ms in Python since its matcher was indexed on 7 December 2026; the same indexes are still to
+  be brought to JavaScript). See [SECURITY.md](SECURITY.md).
 
 ## Next
 

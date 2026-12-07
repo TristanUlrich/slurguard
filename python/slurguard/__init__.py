@@ -14,6 +14,7 @@ import copy
 import json
 import os
 import re
+import sys
 import unicodedata
 
 __all__ = ['create_guard', 'check', 'is_allowed', 'PRESETS', 'Guard', 'SlurguardError', 'available_languages']
@@ -454,6 +455,7 @@ def _has_triple(s):
     return any(s[k] == s[k + 1] == s[k + 2] for k in range(len(s) - 2))
 
 
+_TRIGRAMS = re.compile(r'(?=(...))', re.S)   # every three characters in a row, overlapping
 _RUNS = re.compile(r'(.)\1+')    # runs of one letter, collapsed by _RUNS.sub(r'\1', s): the fast fold
 
 
@@ -470,6 +472,24 @@ def _fold_runs(r):
         at.append(src[k] if src else None)
         ends.append(src[k] if src else None)
     return {'s': ''.join(s), 'at': at, 'ends': ends}
+
+
+def _grams_of(bare, folded):
+    """The distinct three-letter pieces of an entry's bare and folded forms, as small tuples of
+    shared strings (kept on the compiled entry: one pair per entry ever tried)."""
+    gb = tuple(dict.fromkeys(sys.intern(bare[k:k + 3]) for k in range(len(bare) - 2)))
+    if folded == bare:
+        return gb, gb
+    return gb, tuple(dict.fromkeys(sys.intern(folded[k:k + 3]) for k in range(len(folded) - 2)))
+
+
+def _starts(readings, text_of):
+    """Where each reading starts in the readings joined by one separator."""
+    out, o = [], 0
+    for r in readings:
+        out.append(o)
+        o += len(text_of(r)) + 1
+    return out
 
 
 def _bare_term(term, t):
@@ -1020,6 +1040,8 @@ def _find(text, compiled, policy, t):
         if len(at) > 1 and at[0] > at[-1]:
             at = sorted(at)
         start0, end0 = items[at[0]]['i'], items[at[-1]]['j']
+        if (c['id'], start0, end0) in seen:
+            return          # already reported: whatever the action, nothing more to do
         raw = '' if text is None else str(text)
         exact = False
         # "written exactly" lifts the language restriction only for Latin words with their accents
@@ -1055,29 +1077,50 @@ def _find(text, compiled, policy, t):
 
     # The letters of the exception around the slur must be real letters: a digit or a symbol read
     # as a letter does not complete an exception ("slurs" excused, "slur5" not).
+    def covers(r, p, n_x, first, last):
+        if r['at'][p] <= first and r['at'][p + n_x - 1] >= last:
+            for k in range(p, p + n_x):
+                it = items[r['at'][k]]
+                if (r['at'][k] < first or r['at'][k] > last) and not (it['az'] and it['SL']):
+                    return False
+            return True
+        return False
+
     def covered(r, first, last, lst):
         for x in lst:
             p = r['s'].find(x)
             while p != -1:
-                if r['at'][p] <= first and r['at'][p + len(x) - 1] >= last:
-                    real = True
-                    for k in range(p, p + len(x)):
-                        it = items[r['at'][k]]
-                        if (r['at'][k] < first or r['at'][k] > last) and not (it['az'] and it['SL']):
-                            real = False
-                            break
-                    if real:
-                        return True
+                if covers(r, p, len(x), first, last):
+                    return True
                 p = r['s'].find(x, p + 1)
         return False
+
+    # where the exceptions of an entry lie in the readings of a word, found once per word and
+    # entry: an entry found many times in one word asks the same question each time
+    excuse_at, word_text = {}, {}
 
     def excused(c, first, last):
         n = owner[first]
         lst = c['excuses'] + policy['allowBare'] if policy['allowBare'] else c['excuses']
         if n < 0 or not lst or owner[last] != n:
             return False
-        # an exception must be written out, not squeezed out of a stretched word
-        return any(not r.get('sq') and covered(r, first, last, lst) for r in views[n]['all'])
+        occ = excuse_at.get((n, id(c)))
+        if occ is None:
+            # an exception must be written out, not squeezed out of a stretched word
+            rs_ = [r for r in views[n]['all'] if not r.get('sq')]
+            joined = word_text.get(n)
+            if joined is None:
+                joined = word_text[n] = '|'.join(r['s'] for r in rs_)
+            occ = excuse_at[(n, id(c))] = []
+            for x in lst:
+                if x not in joined:     # in no reading of the word
+                    continue
+                for r in rs_:
+                    p = r['s'].find(x)
+                    while p != -1:
+                        occ.append((r, p, len(x)))
+                        p = r['s'].find(x, p + 1)
+        return any(covers(r, p, n_x, first, last) for r, p, n_x in occ)
 
     glued, glued_at, seams = '', [], {0}
     for v in views:
@@ -1111,21 +1154,34 @@ def _find(text, compiled, policy, t):
         cur['s'] += v['primary']['s']
         cur['at'].extend(v['primary']['at'])
     pool = ([g for g in segments if g['s']] + all_readings) if policy['mode'] == 'name' else all_readings
-    fold_pool = None            # computed only when an entry needs the folded view (rarely)
+    fold_pool = {}              # folded readings, computed only where an entry is found folded
+    hay_starts = fold_starts = None     # where each reading starts in hay and fold_hay
     # a masked letter is read only in a realistic word: 40 letters at most, 3 masks at most
     masked = [r for r in all_readings if len(r['s']) <= 40 and '*' in r['s'] and r['s'].count('*') <= 6][:32]
+    # runs folded once per distinct reading: an adversarial text repeats the same readings
+    run_fold = {}
+
+    def fold_of(s):
+        f = run_fold.get(s)
+        if f is None:
+            f = run_fold[s] = _RUNS.sub(r'\1', s)
+        return f
     exact, exact_fold = {}, {}
     for w in words:
         for r in w['all']:
             # every occurrence, not only the first: a plain copy written before must not hide the exact one
             exact.setdefault(r['s'], []).append((r, w))
-            exact_fold.setdefault(_RUNS.sub(r'\1', r['s']), []).append((r, w))
+            exact_fold.setdefault(fold_of(r['s']), []).append((r, w))
     hay = '|'.join(r['s'] for r in pool)
-    fold_hay = '|'.join(_RUNS.sub(r'\1', r['s']) for r in pool)
+    fold_hay = '|'.join(fold_of(r['s']) for r in pool)
 
     by_word, tri, mask_word, mask_any, skeleton, typo = compiled['index']
     cand = {}
-    grams = {h[k:k + 3] for h in (hay, fold_hay, glued, *[g['s'] for g in glued_alts]) for k in range(len(h) - 2)}
+    # every three letters of the text, taken once from each distinct reading. Readings hold only
+    # letters, digits and masks, never the "|" that joins them in hay, so no entry spans two of
+    # them; the pieces that straddle the NUL joining them here match no entry either
+    grams = set(_TRIGRAMS.findall('\x00'.join(
+        {r['s'] for r in pool}.union(run_fold.values(), (glued,), (g['s'] for g in glued_alts)))))
     for gram in grams:
         for c in tri.get(gram, ()):
             cand[id(c)] = c
@@ -1138,13 +1194,44 @@ def _find(text, compiled, policy, t):
     # a masked word is tried only against entries of its exact length and first letter, plus the
     # long entries that are sought inside words; each entry only against the masked words that
     # proposed it (32 masked words per text at most: decoys cannot push the real one out)
-    masked_for = {}
+    masked_for, mask_starts = {}, {}
+    if masked:
+        # the long entries indexed by their first letter, and by the letter at each of their first
+        # seven places: a masked window starts with the entry's first letter, or with masks at the
+        # very start of the word only (see below), so only those entries can match
+        mi = compiled.get('maskAnyIndex')
+        if mi is None:
+            mi = ({}, {}, {})
+            for c in mask_any:
+                b = c['bare']
+                mi[0].setdefault(b[0], []).append(c)
+                mi[2].setdefault(b[:2], []).append(c)
+                for j in range(min(7, len(b))):
+                    mi[1].setdefault((j, b[j]), []).append(c)
+            compiled['maskAnyIndex'] = mi
     for r in masked:
-        for c in mask_word.get('%d:%s' % (len(r['s']), r['s'][0]), ()):
+        s = r['s']
+        for c in mask_word.get('%d:%s' % (len(s), s[0]), ()):
             cand[id(c)] = c
             masked_for.setdefault(id(c), []).append(r)
-        for c in mask_any:
-            if len(c['bare']) <= len(r['s']):
+        picked = {}
+        # a window holds a mask, so it starts at the last mask or before, and holds five letters
+        # at least; it starts with the entry's first letter, then its second letter or a mask
+        keys = set()
+        for p in range(1 if s[0] == '*' else 0, min(s.rfind('*'), len(s) - MIN_ANYWHERE) + 1):
+            if s[p] != '*':
+                keys.add(s[p] if s[p + 1] == '*' else s[p:p + 2])
+        for key in keys:
+            for c in (mi[0] if len(key) == 1 else mi[2]).get(key, ()):
+                picked[id(c)] = c
+        if s[0] == '*':
+            # at most six masks: the first letter lies among the first seven places
+            j = next((k for k, ch in enumerate(s) if ch != '*'), None)
+            if j is not None:
+                for c in mi[1].get((j, s[j]), ()):
+                    picked[id(c)] = c
+        for c in picked.values():
+            if len(c['bare']) <= len(s):
                 cand[id(c)] = c
                 masked_for.setdefault(id(c), []).append(r)
 
@@ -1152,33 +1239,62 @@ def _find(text, compiled, policy, t):
     for c in sorted(cand.values(), key=lambda c: c['order']):
         m = c['match']
         bare, folded = c['bare'], c['folded']
+        # an entry whose three-letter pieces are not all in the text (hay, glued and its variants)
+        # cannot be in it: checked on the set of pieces before scanning the whole text
+        g3 = c.get('grams')
+        if g3 is None:
+            g3 = c['grams'] = _grams_of(bare, folded)
+        bare_may = grams.issuperset(g3[0])
         if m == 'anywhere' and len(bare) >= MIN_ANYWHERE:
-            in_bare = bare in hay
-            in_fold = not c['entry'].get('nofold') and len(folded) >= MIN_ANYWHERE and folded in fold_hay
-            if in_bare or in_fold or masked:
-                if in_fold and fold_pool is None:
-                    fold_pool = [_fold_runs(r) for r in pool]
-                for lst, needle, pass_ in ((pool if in_bare else [], bare, 'bare'),
-                                           (fold_pool if in_fold else [], folded, 'folded')):
-                    for r in lst:
-                        p = r['s'].find(needle)
-                        while p != -1 and not full(c):
-                            at = r['at'][p:p + len(needle)]
-                            first = r['ends'][p] if r.get('ends') else at[0]
-                            if not excused(c, first, at[-1]):
-                                hit(c, at, None, pass_)
-                            p = r['s'].find(needle, p + 1)
+            in_bare = bare_may and bare in hay
+            in_fold = not c['entry'].get('nofold') and len(folded) >= MIN_ANYWHERE and grams.issuperset(g3[1]) and \
+                folded in fold_hay
+            # the occurrences are found in the joined text, then traced back to their reading, in the
+            # order of the readings: the same hits as a search reading by reading, without trying
+            # each of thousands of readings
+            for on, h, needle, pass_ in ((in_bare, hay, bare, 'bare'), (in_fold, fold_hay, folded, 'folded')):
+                if not on:
+                    continue
+                if pass_ == 'bare':
+                    if hay_starts is None:
+                        hay_starts = _starts(pool, lambda r: r['s'])
+                    st_ = hay_starts
+                else:
+                    if fold_starts is None:
+                        fold_starts = _starts(pool, lambda r: fold_of(r['s']))
+                    st_ = fold_starts
+                P = h.find(needle)
+                while P != -1 and not full(c):
+                    i = bisect.bisect_right(st_, P) - 1
+                    p = P - st_[i]
+                    if pass_ == 'bare':
+                        r = pool[i]
+                    else:
+                        r = fold_pool.get(i)
+                        if r is None:
+                            r = fold_pool[i] = _fold_runs(pool[i])
+                    at = r['at'][p:p + len(needle)]
+                    first = r['ends'][p] if r.get('ends') else at[0]
+                    if not excused(c, first, at[-1]):
+                        hit(c, at, None, pass_)
+                    P = h.find(needle, P + 1)
         elif m == 'phrase':
             for r_, w_ in exact.get(bare, ()):
                 hit(c, r_['at'], w_['how'] + ['glued-words'], 'phrase')
-            if len(bare) >= MIN_GLUED_PHRASE and bare in hay:
-                for r in all_readings:
-                    p = r['s'].find(bare)
-                    while p != -1 and not full(c):
-                        at = r['at'][p:p + len(bare)]
-                        if not excused(c, at[0], at[-1]):
-                            hit(c, at, how_at(at) + ['glued-words'], 'phrase')
-                        p = r['s'].find(bare, p + 1)
+            if len(bare) >= MIN_GLUED_PHRASE and bare_may and bare in hay:
+                # all_readings ends pool: search hay from the first of them
+                if hay_starts is None:
+                    hay_starts = _starts(pool, lambda r: r['s'])
+                n0 = len(pool) - len(all_readings)
+                P = hay.find(bare, hay_starts[n0]) if n0 < len(pool) else -1
+                while P != -1 and not full(c):
+                    i = bisect.bisect_right(hay_starts, P) - 1
+                    p = P - hay_starts[i]
+                    r = pool[i]
+                    at = r['at'][p:p + len(bare)]
+                    if not excused(c, at[0], at[-1]):
+                        hit(c, at, how_at(at) + ['glued-words'], 'phrase')
+                    P = hay.find(bare, P + 1)
         elif m in ('word', 'anywhere'):
             if not (c['bare'] in policy['allowSet']):
                 for r_, w_ in exact.get(bare, ()):
@@ -1207,8 +1323,21 @@ def _find(text, compiled, policy, t):
             most = max(1, L // 4)
             for r in masked_for.get(id(c), ()):
                 s = r['s']
-                last = (0 if len(s) == L else -1) if m == 'word' else len(s) - L
-                for p in range(0, last + 1):
+                # only the windows that can match: a window holds a mask (so it starts at the last
+                # mask or before) and starts with the entry's first letter, or with a mask at the
+                # very start of the word (checked below)
+                if m == 'word':
+                    starts = (0,) if len(s) == L else ()
+                else:
+                    fp = mask_starts.get(id(r))
+                    if fp is None:
+                        fp = mask_starts[id(r)] = {}
+                        for k in range(s.rfind('*') + 1):
+                            if s[k] != '*':
+                                fp.setdefault(s[k], []).append(k)
+                    starts = [0] if s[0] == '*' else []
+                    starts += [p for p in fp.get(bare[0], ()) if p <= len(s) - L]
+                for p in starts:
                     # the first letter masked ("*igger"): only for entries of six letters or more, held
                     first = s[p] == '*'
                     if first and (p != 0 or L < 6):
@@ -1237,13 +1366,13 @@ def _find(text, compiled, policy, t):
                     if ok and stars:
                         at = r['at'][p:p + L]
                         hit(c, at, how_at(at) + ['masked-letters'], 'masked', 'review' if first else None)
-        if m == 'phrase' and bare and bare in glued:
+        if m == 'phrase' and bare and bare_may and bare in glued:
             p = glued.find(bare)
             while p != -1 and not full(c):
                 if p in seams and p + len(bare) in seams:
                     hit(c, glued_at[p:p + len(bare)], None, 'phrase')
                 p = glued.find(bare, p + 1)
-        if m == 'phrase' and bare:
+        if m == 'phrase' and bare and bare_may:
             for g in glued_alts:
                 p = g['s'].find(bare)
                 while p != -1 and not full(c):
