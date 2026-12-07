@@ -372,8 +372,8 @@ it, and its held slurs for it.
 
 | | real names and places stopped (of 233,614) | identity usernames stopped (of 720) | neutral phrases stopped (of 3,847) | unseen slurs stopped (of 215) | disguised slurs stopped (of 6,956) |
 |---|---|---|---|---|---|
-| **slurguard** (standard) | **36** (5 refused, 31 held) | **0** | 205 | **33.5 %** (14.9 % refused) | **32.8 %** |
-| slurguard (strict) | 67 | 0 | 217 | 34.9 % (19.5 % refused) | 34.1 % |
+| **slurguard** (standard) | **36** (5 refused, 31 held) | **0** | 205 | **33.5 %** (14.9 % refused) | **33.4 %** |
+| slurguard (strict) | 68 | 0 | 217 | 34.9 % (19.5 % refused) | 34.7 % |
 | namespace-guard | 371 | 60 | 427 | 16.3 % | 21.3 % |
 | obscenity | 595 | 5 | 185 | 7.9 % | 3.7 % |
 | glin-profanity (24 languages) | 930 | 8 | 388 | 14.0 % | 13.2 % |
@@ -423,15 +423,15 @@ The four presets trade these failures differently:
 
 | preset | names and places refused | held for a person | unseen slurs stopped | disguised slurs stopped | swear words refused |
 |---|---|---|---|---|---|
-| relaxed | 5 | 0 | 14.9 % | 15.5 % | 0.4 % |
-| **standard** | **5** | **31** | **33.5 %** | **32.8 %** | 0.8 % |
-| strict | 15 | 52 | 34.9 % | 34.1 % | 32.1 % |
-| kids | 32 | 38 | 34.9 % | 51.0 % | 32.1 % |
+| relaxed | 5 | 0 | 14.9 % | 15.6 % | 0.4 % |
+| **standard** | **5** | **31** | **33.5 %** | **33.4 %** | 0.8 % |
+| strict | 15 | 53 | 34.9 % | 34.7 % | 32.7 % |
+| kids | 33 | 38 | 34.9 % | 51.4 % | 32.7 % |
 
 Two more sets push the disguises further. The **attack bench** (`node bench/attacks.mjs`) applies
 61 techniques gathered from research papers, Unicode security reports and the tricks people use
 against game filters (right-to-left overrides, braille, `|\|` for *n*, a word typed on a Russian
-keyboard), and counts how many disguised versions each filter still catches: **slurguard 88.7 %**,
+keyboard), and counts how many disguised versions each filter still catches: **slurguard 88.8 %**,
 namespace-guard 66.0 %, glin-profanity 56.5 %, obscenity 40.9 %, allprofanity 38.0 %,
 @2toad/profanity 19.9 %, bad-words 4.8 %. We wrote this bench, and its seed words include our own
 list.

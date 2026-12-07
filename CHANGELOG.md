@@ -10,7 +10,7 @@ Four outside reviews (a red team, a benchmark auditor, a newcomer developer, a s
 search) were run against the published version. What they found and what was done:
 
 - Benchmark: one counting rule for every column (refused or held), a neutral-phrases column, the
-  share of all disguised HateCheck slurs stopped (slurguard 32.8 %, namespace-guard 21.3 %), and
+  share of all disguised HateCheck slurs stopped (slurguard 33.4 %, namespace-guard 21.3 %), and
   the reading of disguises on the sealed half's words alone (84.2 % against 86.8 %, within noise).
   The headline figure follows the same rule. Half B is now described as what it became, a
   validation set counted at every version; the 41.9 % "with the language declared" figure, which
@@ -19,6 +19,18 @@ search) were run against the published version. What they found and what was don
   into the spellings people type, with the plural and oblique forms of nouns: 197 spellings, held
   for a person, never refused in standard. Decided on half A and the names only: no name and no
   neutral phrase more in standard, half A Hindi 0 to 2 of 12; half B, counted afterwards, unchanged.
+- Red team, reading: a country flag inside a word no longer hides it, and a name next to its own
+  flag stays a name (1,308 first names next to 258 flags: 24 refused and 25 held before, none
+  after); TM, copyright and registered signs at a word's edge are a break; emoji that stand for a
+  letter are read as that letter; new lookalikes (vertical bars, n and o shapes, insular letters).
+- Red team, matching: a slur split across `first_name` and `last_name` (or a Map of fields) is read
+  as one name; `censor()` no longer leaves a word whole where a long text is cut into pieces; a
+  word split in two inside a message is held at most, and not at all when both halves are ordinary
+  words (`data/sources/split-words.json`), so eight ordinary sentences that were refused now pass;
+  845 hate entries rated 1 or 2 by their source are rated 3, so `standard` keeps refusing them;
+  a phrase entry can have phrase exceptions ("Uncle Tom's Cabin"); "spick" and "chinks" are held
+  like their singular ("spick and span", "chinks in the armour"); an exception excuses a slur only
+  when the slur itself is in plain letters ("sn1gger" is refused).
 - Command line: `--locale` and `--max-length`; exit code 0 allow, 1 review, 2 refuse, 64 misuse.
 - `checkFields` raises `BAD_VALUE` for a field that is not a string (a list sent in a JSON body was
   skipped). Python takes the settings as one dict like JavaScript, and suggests the closest name

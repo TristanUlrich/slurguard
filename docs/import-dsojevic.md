@@ -189,7 +189,7 @@ Produced by `tools/import_dsojevic.py`.
 | ching-chong | already in our list |
 | ching chong | already in our list |
 | chink | already in our list |
-| chinks | racism, anywhere, severity 3 |
+| chinks | racism, word, severity 3, ambiguous high |
 | chinky | racism, anywhere, severity 3 |
 | chocolate rosebud | sexual, phrase, severity 3 |
 | chocolate rosebuds | sexual, phrase, severity 3 |
@@ -709,7 +709,7 @@ Produced by `tools/import_dsojevic.py`.
 | spearchucker | already in our list |
 | spic | racism, word, severity 3, ambiguous high |
 | spics | racism, anywhere, severity 3 |
-| spick | racism, anywhere, severity 3 |
+| spick | racism, word, severity 3, ambiguous high |
 | spicks | racism, anywhere, severity 3 |
 | spicy gringo | sexual, phrase, severity 3 |
 | splooge | sexual, anywhere, severity 3 |
