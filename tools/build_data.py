@@ -167,7 +167,7 @@ _primary = os.path.join(ROOT, 'data', 'primary-senses.json')
 PRIMARY = set(json.load(open(_primary, encoding='utf-8'))) if os.path.exists(_primary) else set()
 
 
-for name in ('dsojevic.json', 'wiktionary.json'):
+for name in ('dsojevic.json', 'wiktionary.json', 'romanized.json'):
     path = os.path.join(SRC, name)
     if not os.path.exists(path):
         continue
