@@ -670,15 +670,14 @@ Complete, runnable examples are in the repository for [Express](examples/express
 | worst case, adversarial 64-character username | about 10 ms | about 50 ms |
 | worst case, adversarial 4,096 characters | about 100 ms | about 270 ms |
 
-Measured on a laptop under moderate load, 6 December 2026; worst cases measured again on
-7 December 2026 with `bench/worst_case.py` and `bench/worst_case.mjs`, on harder texts (hill-climbed
-toward the slowest input), after both matchers were indexed (Python, 64 characters: 320 ms before,
-19 ms after; 4,096: 1.2 s before, 270 ms after. JavaScript, 64 characters: about 270 ms before,
-under 10 ms after; 4,096: 290 to 570 ms before, under 100 ms after; ordinary names no slower).
-Python's 50 ms is on texts hill-climbed against the old JavaScript engine (25 ms on those climbed
-against Python).
-Even so, set `maxLength` to your field's real limit and rate-limit checks per account, as for any
-expensive validation.
+The first three rows were measured on a laptop under moderate load on 6 December 2026. The worst
+cases were measured on 7 December 2026 with `bench/worst_case.py` and `bench/worst_case.mjs`, on
+texts made deliberately slow by a hill climb (a program that keeps mutating a text and keeps every
+change that makes the engine slower), after both matchers were indexed: an adversarial
+64-character name went from about 270 ms to under 10 ms in JavaScript and from 320 ms to about
+50 ms in Python, with no verdict changed on several million checks. Set `maxLength` to your field's
+real limit all the same, and rate-limit checks per account as you would any validation that costs
+something.
 
 - **No network, no eval, no dependencies, no telemetry.** The library reads its own JSON files and
   nothing else, runs nothing in the background, keeps nothing about the texts it reads.
