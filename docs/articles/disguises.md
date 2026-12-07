@@ -127,7 +127,7 @@ by family, on the half we are allowed to study:
   <img alt="Share of independent disguises caught by family: separators, invisible characters, stretching and fancy text 100 %, combinations 78 %, leetspeak 59 %, phonetic spellings 31 %, kerning 25 %, an emoji for the idea 13 %, reversed words, vowels removed and pig latin 12 %, transliteration 5 %" src="../figures/disguise-families-light.svg" width="100%">
 </picture>
 
-The sealed half, never studied, is caught at 79.9 % in `standard` and 83.3 % in `strict`, whose
+The sealed half, never studied, is caught at 80.5 % in `standard` and 84.1 % in `strict`, whose
 wide reading also holds typos and short words written backwards.
 
 Everything Unicode offers (lookalikes, fancy text, invisible characters,

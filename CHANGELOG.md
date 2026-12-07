@@ -4,6 +4,22 @@
 
 First version, published on GitHub on 6 December 2026. Not yet on npm or PyPI.
 
+### Symbols, numbers and the release chain (7 December 2026, night)
+
+- Letters drawn with several symbols (`|_|` for u, `|2` for r) now keep every value of an
+  ambiguous sign next to them, as single words already did: `+|_||2t|e` read `turtie` and passed,
+  it now also reads with `|` as l. A caret alone reads a (and nothing, as a separator), the
+  currency sign ¤ reads o.
+- The typo reading of strict and kids leaves out a number at the end of a username (`Turdle698`).
+- Measured on the open half of the independent set and the real names: standard stops 1,094 of 1,308
+  disguises instead of 1,083, strict 1,169 instead of 1,158 (sealed half, counted afterwards:
+  80.5 % and 84.1 %, from 79.9 % and 83.3 %); real names refused or held, and innocent controls, unchanged. The Cyrillic
+  п read n everywhere was tried and dropped: a word made only of Cyrillic lookalikes was then
+  refused instead of held.
+- `.github/workflows/release.yml` and `RELEASING.md`: both packages are published from a GitHub
+  release through trusted publishing, with no stored token, npm provenance, the tested files
+  published as they are, and a maintainer's approval before anything goes out.
+
 ### Outside critique (7 December 2026, afternoon)
 
 Four outside reviews (a red team, a benchmark auditor, a newcomer developer, a state-of-the-art

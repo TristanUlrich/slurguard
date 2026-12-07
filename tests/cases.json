@@ -9009,6 +9009,113 @@
    "queries": []
   },
   {
+   "name": "symbol-letters-every-value",
+   "why": "letters drawn with symbols keep every value of an ambiguous sign; ^ reads a; ¤ reads o",
+   "options": {
+    "preset": "standard"
+   },
+   "ops": [
+    [
+     "add",
+     {
+      "term": "turtle",
+      "category": "custom"
+     }
+    ],
+    [
+     "add",
+     {
+      "term": "banana",
+      "category": "custom"
+     }
+    ],
+    [
+     "add",
+     {
+      "term": "pineapple",
+      "category": "custom"
+     }
+    ],
+    [
+     "add",
+     {
+      "term": "cobra",
+      "category": "custom"
+     }
+    ]
+   ],
+   "cases": [
+    {
+     "text": "+|_||2t|e",
+     "want": "refuse"
+    },
+    {
+     "text": "7|_||2+1€",
+     "want": "refuse"
+    },
+    {
+     "text": "6@n@/\\/a",
+     "want": "refuse"
+    },
+    {
+     "text": "8@^/4И^",
+     "want": "refuse"
+    },
+    {
+     "text": "p^i^n^e^a^p^p^l^e",
+     "want": "refuse"
+    },
+    {
+     "text": "ban^ana",
+     "want": "refuse"
+    },
+    {
+     "text": "c¤bra",
+     "want": "refuse"
+    },
+    {
+     "text": "Smith^2",
+     "want": "allow"
+    },
+    {
+     "text": "|_|nder",
+     "want": "allow"
+    }
+   ],
+   "queries": []
+  },
+  {
+   "name": "typo-before-a-number",
+   "why": "the wide reading compares a typo without the number a username adds",
+   "options": {
+    "preset": "strict"
+   },
+   "ops": [
+    [
+     "add",
+     {
+      "term": "turtle",
+      "category": "custom"
+     }
+    ]
+   ],
+   "cases": [
+    {
+     "text": "Turdle698",
+     "want": "review"
+    },
+    {
+     "text": "Turdle",
+     "want": "review"
+    },
+    {
+     "text": "Myrtle1990",
+     "want": "allow"
+    }
+   ],
+   "queries": []
+  },
+  {
    "name": "exception-real-letters",
    "why": "an exception is a real word: written in plain letters inside the slur too",
    "options": {

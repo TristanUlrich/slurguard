@@ -822,13 +822,37 @@ function find(text, compiled, policy, t, flagLetters = false) {
   if (t.sequences.size && items.some((x) => t.sequences.has(x.s))) {
     let k = 0;
     let cur = null, found = false;
+    // each place keeps every value of its sign (| is i or l, 6 is g or b), read like readings():
+    // up to MAX_VARIANTS combinations, then one more with the last value everywhere
     const close = () => {
-      if (cur && found && cur.s.length >= 3) {
-        words.push({ all: [cur], primary: cur, how: ['symbols-for-letters'], tok: { from: cur.at[0], to: cur.at[cur.at.length - 1] + 1 } });
-        reasons.add('symbols-for-letters');
+      if (cur && found && cur.at.length >= 3) {
+        let acc = [{ s: '', at: [] }];
+        let forced = false;
+        cur.opts.forEach((opts, n) => {
+          const at = cur.at[n];
+          if (opts.length === 1 || acc.length * opts.length > MAX_VARIANTS) {
+            if (opts.length > 1) forced = true;
+            if (opts[0]) for (const a of acc) { a.s += opts[0]; a.at.push(at); }
+            return;
+          }
+          const next = [];
+          for (const a of acc) for (const o of opts) next.push({ s: a.s + o, at: o ? [...a.at, at] : a.at.slice() });
+          acc = next;
+        });
+        if (forced) {
+          const last = { s: '', at: [] };
+          cur.opts.forEach((opts, n) => { const o = opts[opts.length - 1]; if (o) { last.s += o; last.at.push(cur.at[n]); } });
+          acc.push(last);
+        }
+        const all = acc.filter((a) => a.s.length >= 3);
+        if (all.length) {
+          words.push({ all, primary: all[0], how: ['symbols-for-letters'], tok: { from: cur.at[0], to: cur.at[cur.at.length - 1] + 1 } });
+          reasons.add('symbols-for-letters');
+        }
       }
       cur = null; found = false;
     };
+    const add = (opts, at) => { (cur ??= { opts: [], at: [] }).opts.push(opts); cur.at.push(at); };
     while (k < items.length && k < MAX_INPUT) {
       let seq = null;
       for (const [q, letter] of t.sequences.get(items[k].s) ?? []) {
@@ -836,10 +860,10 @@ function find(text, compiled, policy, t, flagLetters = false) {
         for (let m = 0; ok && m < q.length; m++) if (items[k + m].s !== q[m]) ok = false;
         if (ok) { seq = [q, letter]; break; }
       }
-      if (seq) { (cur ??= { s: '', at: [] }).s += seq[1]; cur.at.push(k); found = true; k += seq[0].length; continue; }
+      if (seq) { add([seq[1]], k); found = true; k += seq[0].length; continue; }
       const x = items[k];
-      if (x.az) { (cur ??= { s: '', at: [] }).s += x.c; cur.at.push(k); }
-      else if (x.leet) { (cur ??= { s: '', at: [] }).s += t.leet.get(x.c)[0]; cur.at.push(k); }
+      if (x.az) add(x.alt?.length ? x.alt : [x.c], k);
+      else if (x.leet) add(t.leet.get(x.c), k);
       else close();
       k++;
     }
@@ -1244,7 +1268,13 @@ function find(text, compiled, policy, t, flagLetters = false) {
     // a typo on purpose, on a whole word of six letters or more: held for a person
     // off in relaxed and standard, on in strict and kids (the wide reading) or with typos: true;
     // it holds about 350 more real names of 233,614 for a person (Parker, Tanner)
-    if ((policy.typos || policy.wide) && r.s.length >= TYPO_MIN - 1 && r.s.length <= 24 && /^[a-z]+$/.test(r.s)) variants.push({ s: r.s, r, v, tag: 'one-letter-off', typo: true, cap: 'review' });
+    // a number at the end (Turdle698) is left out of the comparison, as a username adds one
+    if (policy.typos || policy.wide) {
+      const core = r.s.replace(/[0-9]{2,}$/, '');
+      if (core.length >= TYPO_MIN - 1 && core.length <= 24 && /^[a-z]+$/.test(core))
+        variants.push(core === r.s ? { s: r.s, r, v, tag: 'one-letter-off', typo: true, cap: 'review' }
+          : { s: core, r, v, tag: 'one-letter-off', typo: true, cap: 'review', cut: 0, end: core.length });
+    }
     // a word of a real writing system read through fancy-text fonts: whole word, held at most
     if (v.styledExact) variants.push({ s: v.styledExact.s, r: v.styledExact, v, tag: 'styled-letters', min: 3, cap: 'review' });
     // letters that run together on screen: rn for m, cl for d, vv for w, ri for n

@@ -1045,20 +1045,43 @@ def _find(text, compiled, policy, t, flag_letters=False):
     # letters drawn with several symbols: |\| is n, /\ is a. Read across the whole text, since
     # the symbols cut it into pieces; kept only where at least one such letter was found
     if t.sequences and any(x['s'] in t.sequences for x in items):
+        # each place keeps every value of its sign (| is i or l, 6 is g or b), read like _readings():
+        # up to MAX_VARIANTS combinations, then one more with the last value everywhere
         state = {'cur': None, 'found': False}
 
         def close():
             cur = state['cur']
-            if cur and state['found'] and len(cur['s']) >= 3:
-                words.append({'all': [cur], 'primary': cur, 'how': ['symbols-for-letters'],
-                              'tok': {'from': cur['at'][0], 'to': cur['at'][-1] + 1}})
-                reason('symbols-for-letters')
+            if cur and state['found'] and len(cur['at']) >= 3:
+                acc = [{'s': '', 'at': []}]
+                forced = False
+                for opts, at in zip(cur['opts'], cur['at']):
+                    if len(opts) == 1 or len(acc) * len(opts) > MAX_VARIANTS:
+                        if len(opts) > 1:
+                            forced = True
+                        if opts[0]:
+                            for r in acc:
+                                r['s'] += opts[0]
+                                r['at'].append(at)
+                        continue
+                    acc = [{'s': r['s'] + o, 'at': r['at'] + [at] if o else r['at'][:]} for r in acc for o in opts]
+                if forced:
+                    last = {'s': '', 'at': []}
+                    for opts, at in zip(cur['opts'], cur['at']):
+                        if opts[-1]:
+                            last['s'] += opts[-1]
+                            last['at'].append(at)
+                    acc.append(last)
+                alls = [r for r in acc if len(r['s']) >= 3]
+                if alls:
+                    words.append({'all': alls, 'primary': alls[0], 'how': ['symbols-for-letters'],
+                                  'tok': {'from': cur['at'][0], 'to': cur['at'][-1] + 1}})
+                    reason('symbols-for-letters')
             state['cur'], state['found'] = None, False
 
-        def add(ch, k):
+        def add(opts, k):
             if state['cur'] is None:
-                state['cur'] = {'s': '', 'at': []}
-            state['cur']['s'] += ch
+                state['cur'] = {'opts': [], 'at': []}
+            state['cur']['opts'].append(opts)
             state['cur']['at'].append(k)
         k = 0
         while k < len(items) and k < MAX_INPUT:
@@ -1068,15 +1091,15 @@ def _find(text, compiled, policy, t, flag_letters=False):
                     seq = (q, letter)
                     break
             if seq:
-                add(seq[1], k)
+                add([seq[1]], k)
                 state['found'] = True
                 k += len(seq[0])
                 continue
             x = items[k]
             if x['az']:
-                add(x['c'], k)
+                add(x.get('alt') or [x['c']], k)
             elif x['leet']:
-                add(t.leet[x['c']][0], k)
+                add(t.leet[x['c']], k)
             else:
                 close()
             k += 1
@@ -1529,8 +1552,15 @@ def _find(text, compiled, policy, t, flag_letters=False):
         # a typo on purpose, on a whole word of six letters or more: held for a person; off in
         # relaxed and standard, on in strict and kids (the wide reading) or with typos=True; it holds
         # about 350 more real names of 233,614 for a person (Parker, Tanner)
-        if (policy['typos'] or policy['wide']) and TYPO_MIN - 1 <= len(r['s']) <= 24 and re.fullmatch('[a-z]+', r['s']):
-            variants.append({'s': r['s'], 'r': r, 'v': v, 'tag': 'one-letter-off', 'typo': True, 'cap': 'review'})
+        # a number at the end (Turdle698) is left out of the comparison, as a username adds one
+        if policy['typos'] or policy['wide']:
+            core = re.sub('[0-9]{2,}$', '', r['s'])
+            if TYPO_MIN - 1 <= len(core) <= 24 and re.fullmatch('[a-z]+', core):
+                if core == r['s']:
+                    variants.append({'s': r['s'], 'r': r, 'v': v, 'tag': 'one-letter-off', 'typo': True, 'cap': 'review'})
+                else:
+                    variants.append({'s': core, 'r': r, 'v': v, 'tag': 'one-letter-off', 'typo': True, 'cap': 'review',
+                                     'cut': 0, 'end': len(core)})
         # a word of a real writing system read through fancy-text fonts: whole word, held at most
         if v['styledExact']:
             variants.append({'s': v['styledExact']['s'], 'r': v['styledExact'], 'v': v, 'tag': 'styled-letters',

@@ -451,8 +451,8 @@ studied to improve the engine; the other half is sealed and only ever counted.
 
 | independent set | standard | strict (wide reading) |
 |---|---|---|
-| half A, open | 82.8 % (1,083 of 1,308) | 88.5 % (1,158 of 1,308) |
-| **half B, sealed** | **79.9 % (1,042 of 1,304)** | **83.3 % (1,086 of 1,304)** |
+| half A, open | 83.6 % (1,094 of 1,308) | 89.4 % (1,169 of 1,308) |
+| **half B, sealed** | **80.5 % (1,050 of 1,304)** | **84.1 % (1,097 of 1,304)** |
 | innocent controls passed | 149 of 150 | 141 of 150 |
 
 The nine controls `strict` holds are built one letter away from the stand-in words (*hurtle*,

@@ -99,9 +99,9 @@ The first measure on the sealed half: **73.1 %**. Not 90. The independent attack
 we had underweighted: Latin letters with hooks and strokes, letters that look like an I, the exact
 fonts of fancy-text generators, symbols standing for letters (`†` for t), digits from other
 scripts, and padding long enough to exhaust a reading budget shared by the whole text. We fixed what the open half showed, without opening the sealed half,
-and the sealed half went to **79.6 %**. Since then (7 December 2026) it is at 79.9 %, and the open
-half at 82.8 %; innocent controls in the set: 149 of 150 pass. The wide reading of `strict` reaches
-83.3 % on the sealed half and holds 9 of the 150 controls.
+and the sealed half went to **79.6 %**. Since then (7 December 2026) it is at 80.5 %, and the open
+half at 83.6 %; innocent controls in the set: 149 of 150 pass. The wide reading of `strict` reaches
+84.1 % on the sealed half and holds 9 of the 150 controls.
 
 Two lessons we kept:
 

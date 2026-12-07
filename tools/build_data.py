@@ -486,6 +486,12 @@ for ch in 'µμ':
     IL_LIKE[ch] = ['u', 'm']
 LEET['6'] = ['g', 'b']
 SEQUENCES['^/'] = 'n'
+# Second pass on the open half (7 December 2026, evening), measured the same way: a caret alone
+# draws an a (8@^/4И^), also read as nothing since it is a separator too; the currency sign ¤
+# reads o. (The Cyrillic п read n everywhere was tried: a word made only of Cyrillic lookalikes
+# was then refused instead of held, and a real Cyrillic word can read so.)
+LEET['^'] = ['a', '']
+LEET['¤'] = ['o']
 # No lookalike may read a letter other than the one it decomposes to (checked on every build).
 for k, v in lookalikes.items():
     base = ''.join(c for c in unicodedata.normalize('NFD', k) if not unicodedata.category(c).startswith('M')).lower()

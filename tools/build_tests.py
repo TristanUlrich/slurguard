@@ -409,6 +409,16 @@ group('strictest-reading-wins', 'the same place read twice keeps the strictest v
 group('symbol-readings', 'the micro sign for u, 6 for b, ^/ for n', {'preset': 'standard'},
       [('tµrtle', 'refuse'), ('6anana', 'refuse'), ('ba^/ana', 'refuse'), ('Smith6', 'allow')],
       ops=[['add', {'term': 'turtle', 'category': 'custom'}], ['add', {'term': 'banana', 'category': 'custom'}]])
+group('symbol-letters-every-value', 'letters drawn with symbols keep every value of an ambiguous sign; ^ reads a; ¤ reads o',
+      {'preset': 'standard'},
+      [('+|_||2t|e', 'refuse'), ('7|_||2+1€', 'refuse'), ('6@n@/\\/a', 'refuse'), ('8@^/4И^', 'refuse'),
+       ('p^i^n^e^a^p^p^l^e', 'refuse'), ('ban^ana', 'refuse'), ('c¤bra', 'refuse'),
+       ('Smith^2', 'allow'), ('|_|nder', 'allow')],
+      ops=[['add', {'term': 'turtle', 'category': 'custom'}], ['add', {'term': 'banana', 'category': 'custom'}],
+           ['add', {'term': 'pineapple', 'category': 'custom'}], ['add', {'term': 'cobra', 'category': 'custom'}]])
+group('typo-before-a-number', 'the wide reading compares a typo without the number a username adds', {'preset': 'strict'},
+      [('Turdle698', 'review'), ('Turdle', 'review'), ('Myrtle1990', 'allow')],
+      ops=[['add', {'term': 'turtle', 'category': 'custom'}]])
 group('exception-real-letters', 'an exception is a real word: written in plain letters inside the slur too',
       {'preset': 'standard'},
       [('xpineapple', 'allow'), ('XPINEAPPLES', 'allow'), ('xp1neapple', 'refuse'), ('xpіneapple', 'refuse'), ('pineapple', 'refuse')],

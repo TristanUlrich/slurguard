@@ -15,7 +15,7 @@ Scunthorpe, a user called `proud_gay` or `juive_et_fiere`.
 | attacker | what they do | what slurguard does |
 |---|---|---|
 | **casual** | types the word, maybe with capitals or digits | caught: the plain vocabulary, digits glued on, stretched letters |
-| **practiced** | leetspeak, separators, lookalike letters from other alphabets, fancy-text generators, invisible characters, zalgo, upside-down text | caught for most techniques: 62 techniques are measured on the attack bench, and an independent set written by someone who never read the code is caught at 79.9 % on its sealed half (83.3 % in `strict`) |
+| **practiced** | leetspeak, separators, lookalike letters from other alphabets, fancy-text generators, invisible characters, zalgo, upside-down text | caught for most techniques: 62 techniques are measured on the attack bench, and an independent set written by someone who never read the code is caught at 80.5 % on its sealed half (84.1 % in `strict`) |
 | **adaptive** | tries spellings until one passes | `fingerprint()` gives every disguise of a word the same key, so you can count distinct attempts per account and act on the pattern; `message()` never says what was caught |
 | **using an AI to find a bypass** | asks a model for spellings a filter will miss | the techniques such a model proposes (transliteration, phonetic respellings, words split across fields, a letter per line) are in the attack bench; many are caught, some are not (see below) |
 | **reading the code** | studies the readings and their limits | budgets are per word, not per text, so filling a text with junk does not switch the reading off; truncation is reported (`TOO_LONG`) and held |
