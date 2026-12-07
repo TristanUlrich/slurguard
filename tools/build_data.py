@@ -410,7 +410,54 @@ LEET = {'0': ['o'], '1': ['i', 'l'], '3': ['e'], '4': ['a'], '5': ['s'], '6': ['
         '8': ['b'], '9': ['g'], '@': ['a'], '$': ['s'], '€': ['e'], '!': ['i'], '|': ['i', 'l'],
         '+': ['t'], '(': ['c'], '<': ['c']}
 LEET.update({'£': ['l', 'e'], '¢': ['c'], '©': ['c'], '†': ['t'], '✝': ['t'], '®': ['r'], '¥': ['y'], '§': ['s'],
-             '°': ['o'], '○': ['o'], '⭕': ['o'], '❌': ['x'], '✖': ['x'], '💲': ['s']})
+             '°': ['o'], '○': ['o'], '💲': ['s']})
+# Emoji that stand for a letter (red team of 7 December 2026): read as that letter, and also as
+# nothing, like any other emoji between two letters ("pine🔴apple" stays "pineapple"). The empty
+# reading comes last, so a word with too many of them still reads the letter first.
+EMOJI_LETTERS = {'❗': ['i', 'l'], '❕': ['i', 'l'], '📧': ['e'], '❌': ['x'], '❎': ['x'], '✖': ['x']}
+for ch in '⭕⚪⚫🔴🔵🟠🟡🟢🟣🟤⚽⚾🍩💿📀🔘🌕':      # round emoji, filled or hollow
+    EMOJI_LETTERS[ch] = ['o']
+for ch, letters in EMOJI_LETTERS.items():
+    LEET[ch] = letters + ['']
+
+# A pair of regional indicators that spells one of these codes is shown as a flag, not as two
+# letters: ISO 3166-1 alpha-2 (the 249 assigned codes) plus the codes Unicode also draws as flags
+# (AC, CP, DG, EA, EU, IC, TA, UN, XK). Such a pair is an emoji, skipped like 🔥.
+FLAGS = ('AD AE AF AG AI AL AM AO AQ AR AS AT AU AW AX AZ BA BB BD BE BF BG BH BI BJ BL BM BN BO BQ BR BS BT BV '
+         'BW BY BZ CA CC CD CF CG CH CI CK CL CM CN CO CR CU CV CW CX CY CZ DE DJ DK DM DO DZ EC EE EG EH ER ES ET '
+         'FI FJ FK FM FO FR GA GB GD GE GF GG GH GI GL GM GN GP GQ GR GS GT GU GW GY HK HM HN HR HT HU ID IE IL IM '
+         'IN IO IQ IR IS IT JE JM JO JP KE KG KH KI KM KN KP KR KW KY KZ LA LB LC LI LK LR LS LT LU LV LY MA MC MD '
+         'ME MF MG MH MK ML MM MN MO MP MQ MR MS MT MU MV MW MX MY MZ NA NC NE NF NG NI NL NO NP NR NU NZ OM PA PE '
+         'PF PG PH PK PL PM PN PR PS PT PW PY QA RE RO RS RU RW SA SB SC SD SE SG SH SI SJ SK SL SM SN SO SR SS ST '
+         'SV SX SY SZ TC TD TF TG TH TJ TK TL TM TN TO TR TT TV TW TZ UA UG UM US UY UZ VA VC VE VG VI VN VU WF WS '
+         'YE YT ZA ZM ZW').split()
+assert len(FLAGS) == 249 and len(set(FLAGS)) == 249, len(FLAGS)
+FLAGS = sorted(set(FLAGS) | {'AC', 'CP', 'DG', 'EA', 'EU', 'IC', 'TA', 'UN', 'XK'})
+
+# Symbols that hold letters (™ is "tm", © is c): at the edge of a word they are also read as a
+# break, so "word™" or "©word" is still the whole word; inside a word they stay letters.
+EDGE_BREAKS = '™℠№℡©®'
+
+# Lookalikes found by the red team of 7 December 2026, each measured on real names before it was
+# kept. Vertical bars are read i or l, like |.
+lookalikes.update({'ㅣ': 'i', 'ᅵ': 'i', 'ⵏ': 'i', 'ǃ': 'i',
+                   '∩': 'n', 'ח': 'n', 'Ⴖ': 'n', 'ⴖ': 'n', '口': 'o', 'ロ': 'o', 'ʘ': 'o', '∂': 'a'})
+for ch in 'ㅣᅵⵏǃ':
+    IL_LIKE[ch] = ['i', 'l']
+LEET['│'] = ['i', 'l']          # a box-drawing bar, like |
+LEET['┼'] = ['t']               # a box-drawing cross, like +
+# insular letters (ꞃ ꝛ ᵹ ꝼ ꞇ) and the schwa (ə, ɘ): read as their Latin letter
+FOLD.update({'ꞃ': 'r', 'Ꞃ': 'r', 'ꝛ': 'r', 'Ꝛ': 'r', 'ᵹ': 'g', 'Ᵹ': 'g', 'ꝼ': 'f', 'Ꝼ': 'f', 'ꞇ': 't', 'Ꞇ': 't',
+             'ə': 'e', 'Ə': 'e', 'ɘ': 'e'})
+# ǫ (o with ogonek) was read q by the table of small capitals, while its decomposed form o + ogonek
+# read o: the same text had two verdicts depending on its normalisation. It reads both.
+lookalikes['ǫ'] = 'o'
+IL_LIKE['ǫ'] = ['o', 'q']
+# No lookalike may read a letter other than the one it decomposes to (checked on every build).
+for k, v in lookalikes.items():
+    base = ''.join(c for c in unicodedata.normalize('NFD', k) if not unicodedata.category(c).startswith('M')).lower()
+    if len(base) == 1 and 'a' <= base <= 'z' and base != v.lower() and base not in IL_LIKE.get(k, []):
+        sys.exit('lookalike %r (U+%04X) reads %r but decomposes to %r' % (k, ord(k[0]), v, base))
 
 # ---------------------------------------------------------------- messages to show the user
 MESSAGES = {
@@ -487,7 +534,7 @@ tables = {
     # never inside a machine-made code (the default alphabet has no vowels: these forms are the ones it makes)
     'code_blocklist': ['kkk', 'fck', 'fgt', 'fgg', 'nggr', 'ngr', 'cnt', 'sht', 'fvck', 'fuk', 'fkn', 'dck', 'kys', 'zzz88'],
     'unicode': {k: v for k, v in UNICODE.items() if k != 'what'},
-    'il_like': IL_LIKE, 'styled': STYLED, 'latin_to_cyrillic': LATIN_TO_CYRILLIC, 'script_fold': SCRIPT_FOLD,
+    'il_like': IL_LIKE, 'styled': STYLED, 'flags': FLAGS, 'edge_breaks': EDGE_BREAKS, 'latin_to_cyrillic': LATIN_TO_CYRILLIC, 'script_fold': SCRIPT_FOLD,
     # skipped without counting as a disguise: the Arabic stretching stroke (tatweel)
     'silent': [0x0640],
     # combining Latin small letters (U+0363 to U+036F): drawn above the previous letter, read as letters

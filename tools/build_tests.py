@@ -250,7 +250,56 @@ group('ordinary-words-vi-fr', 'Vietnamese and French names with their language d
     ('Trần Thị Lý', 'allow'), ('Vũng Tàu', 'allow'), ('Mamadou', 'allow'),
 ])
 
-group('whole-word-readings-names', 'real surnames that spell an entry backwards are held at most, never refused',
+# 9c. Unicode reading holes found by the red team of 7 December 2026, on neutral stand-in words.
+FLAG = lambda cc: ''.join(chr(0x1F1E6 + ord(c) - 65) for c in cc)
+UNICODE_OPS = [['add', {'term': 'pineapple', 'category': 'racism', 'severity': 4}],
+               ['add', {'term': 'turtle', 'category': 'racism', 'severity': 4}],
+               ['add', {'term': 'dog', 'category': 'racism', 'severity': 4}],
+               ['add', {'term': 'zork', 'category': 'racism', 'severity': 4, 'match': 'word'}]]
+group('flags', 'a pair of regional indicators that spells a country is a flag, an emoji: skipped, never two letters; '
+      'a longer run is also read as letters on its own (a word spelled in flag letters)', {'preset': 'standard'}, [
+    ('pine' + FLAG('FR') + 'apple', 'refuse'),       # a flag inside the word no longer hides it
+    ('tur' + FLAG('IE') + 'tle', 'refuse'),
+    (FLAG('PINEAPPLE'), 'refuse'),                    # spelled in flag letters (NE and PL are flags)
+    (FLAG('DOG'), 'refuse'),                          # DO is a flag, G is a letter
+    ('dog ' + FLAG('FR') + FLAG('DE'), 'refuse'),
+    ('Sam ' + FLAG('FR'), 'allow'), ('Sam' + FLAG('FR'), 'allow'),
+], ops=UNICODE_OPS)
+group('flags-names', 'a first name next to the flag of a country stays a name (they were glued to two letters)',
+      {'preset': 'standard'}, [
+    ('Tran ' + FLAG('IE'), 'allow'), (FLAG('BR') + ' Oscar', 'allow'), (FLAG('TR') + ' Annie', 'allow'),
+    ('Tran' + FLAG('IE'), 'allow'), (FLAG('BR') + 'Oscar', 'allow'), (FLAG('TR') + 'Annie', 'allow'),
+    (FLAG('IN') + ' Jun', 'allow'), ('Les ' + FLAG('BO'), 'allow'), ('Kiki ' + FLAG('SH'), 'allow'), ('Russ ' + FLAG('KI'), 'allow'),
+])
+group('flags-names-text', 'the same in a message', {'preset': 'standard', 'mode': 'text'}, [
+    ('hello Tran ' + FLAG('IE') + ' !', 'allow'), ('hello ' + FLAG('BR') + ' Oscar !', 'allow'),
+    ('hello ' + FLAG('TR') + ' Annie !', 'allow'),
+])
+group('edge-symbols', 'a symbol that holds letters (™ ℠ № ℡ © ®) at the edge of a word, and an address, '
+      'also read as a break; inside a word it stays a letter', {'preset': 'standard'}, [
+    ('zork™', 'refuse'), ('zork℠', 'refuse'), ('zork№', 'refuse'), ('zork℡', 'refuse'),
+    ('zork©', 'refuse'), ('zork®', 'refuse'), ('©zork', 'refuse'),
+    ('zork@gmail.com', 'refuse'), ('zork@me', 'refuse'), ('zo®k', 'refuse'),
+    ('Zorkon', 'allow'), ('zorkon™', 'allow'), ('sam@gmail.com', 'allow'),
+], ops=UNICODE_OPS)
+group('emoji-letters', 'an emoji that stands for a letter is read as that letter, and also as nothing', {'preset': 'standard'}, [
+    ('p❗neapple', 'refuse'), ('p❕neapple', 'refuse'), ('pin\U0001f4e7apple', 'refuse'),
+    ('d⚪g', 'refuse'), ('d\U0001f534g', 'refuse'), ('d⚽g', 'refuse'), ('d\U0001f369g', 'refuse'),
+    ('d⭕️g', 'refuse'), ('pine\U0001f534apple', 'refuse'), ('cool⚽guy', 'allow'),
+], ops=UNICODE_OPS)
+group('lookalikes-2026-12-07', 'lookalikes added after the red team of 7 December 2026', {'preset': 'standard'}, [
+    ('pㅣneapple', 'refuse'), ('pᅵneapple', 'refuse'), ('pⵏneapple', 'refuse'), ('pǃneapple', 'refuse'),
+    ('pineapp│e', 'refuse'), ('pi∩eapple', 'refuse'), ('piחeapple', 'refuse'), ('piႶeapple', 'refuse'),
+    ('d口g', 'refuse'), ('dロg', 'refuse'), ('dʘg', 'refuse'), ('pine∂pple', 'refuse'),
+    ('tuꞃtle', 'refuse'), ('tuꝛtle', 'refuse'), ('doᵹ', 'refuse'), ('ꞇurtle', 'refuse'),
+    ('pineapplə', 'refuse'), ('pineapplɘ', 'refuse'),
+    ('dǫg', 'refuse'), ('dǫg', 'refuse'),           # o with ogonek, composed or not: the same verdict
+], ops=UNICODE_OPS)
+group('lookalikes-2026-12-07-names', 'real names written with those letters stay free', {'preset': 'standard'}, [
+    ('Əliyev', 'allow'), ('Məmmədov', 'allow'), ('Hüseynəliyev', 'allow'),
+])
+
+group('whole-word-readings-names','real surnames that spell an entry backwards are held at most, never refused',
       {'preset': 'standard'}, [('Haggin', 'allow'), ('Gaff', 'allow'), ('Huggin', 'allow'), ('Peter', 'allow'),
                                ('Schwartz', 'allow'), ('Dickinson', 'allow'), ('Penistone', 'allow')])
 

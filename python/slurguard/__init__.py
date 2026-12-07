@@ -176,6 +176,8 @@ class _Tables:
         self.twin = dict(data.get('latin_to_cyrillic') or {})
         self.sfold = dict(data.get('script_fold') or {})
         self.silent = set(data.get('silent') or [])
+        self.flags = set(data.get('flags') or [])
+        self.breaks = set(data.get('edge_breaks') or '')
         self.memo = {}
 
 
@@ -274,14 +276,29 @@ def _char_info(ch, t):
                     'above': above is not None,
                     # letters of the fancy-text fonts that copy-paste sites offer (卩 for p, ᑎ for n)
                     'st': st or None,
+                    # a symbol that holds letters (™, ©): at the edge of a word, also read as a break
+                    'brk': ch in t.breaks,
                 })
-        info = {'invisible': False, 'styled': _in_ranges(cp, _U['K']) and _is_letter(ch), 'out': out}
+        info = {'invisible': False, 'styled': _in_ranges(cp, _U['K']) and _is_letter(ch), 'out': out,
+                'pict': _is_pict(cp, t)}
     if len(t.memo) < 50000:
         t.memo[ch] = info
     return info
 
 
-def _stream(text, t, max_len=MAX_INPUT):
+_FLAG = {'invisible': True, 'emoji': True, 'out': []}
+
+
+def _is_ri(cp):
+    return 0x1F1E6 <= cp <= 0x1F1FF
+
+
+def _ri_pair(a, b):
+    """The two letters of a pair of regional indicators, "FR" for the flag of France."""
+    return chr(a - 0x1F1E6 + 65) + chr(b - 0x1F1E6 + 65)
+
+
+def _stream(text, t, max_len=MAX_INPUT, flag_letters=False):
     """One item per character the matcher sees. The budget is counted on what is seen: invisible
     characters and marks cost nothing toward max_len, while the raw work stays bounded (16 code
     points read per visible one at most). Past the budget, the result says so (truncated)."""
@@ -289,6 +306,9 @@ def _stream(text, t, max_len=MAX_INPUT):
     hidden = styled = rtl = truncated = last_emoji = control = False
     raw = visible = 0
     raw_max = 16 * max_len
+    # regional indicators pair up from the start of their run; a pair that spells a country code is
+    # shown as a flag, an emoji, unless flag_letters asks for the letters (see _flag_runs)
+    ri, flag_next = 0, False
     for i, ch in enumerate(text):
         if raw >= raw_max:
             truncated = True
@@ -300,7 +320,18 @@ def _stream(text, t, max_len=MAX_INPUT):
             rtl = True
         elif cp in _RTL_END or ch == '\n':
             rtl = False
-        info = _char_info(ch, t)
+        if _is_ri(cp):
+            nxt = ord(text[i + 1]) if i + 1 < len(text) else 0
+            if flag_next:
+                info, flag_next = _FLAG, False
+            elif ri % 2 == 0 and not flag_letters and _is_ri(nxt) and _ri_pair(cp, nxt) in t.flags:
+                info, flag_next = _FLAG, True
+            else:
+                info = _char_info(ch, t)
+            ri += 1
+        else:
+            ri, flag_next = 0, False
+            info = _char_info(ch, t)
         if (cp < 0x20 and cp not in (9, 10, 13)) or 0x7F <= cp <= 0x9F:
             control = True
         if info['invisible']:
@@ -312,7 +343,7 @@ def _stream(text, t, max_len=MAX_INPUT):
                 hidden = True
             last_emoji = bool(info.get('emoji')) or (last_emoji and (cp == 0x200D or 0xFE00 <= cp <= 0xFE0F))
             continue
-        last_emoji = False
+        last_emoji = bool(info.get('pict'))   # an emoji read as a letter (⭕): its joiners and selectors are not hidden
         if info['out']:
             if visible >= max_len or len(out) >= 4 * max_len:
                 truncated = True
@@ -393,7 +424,8 @@ def _readings(items, a, b, t, max_variants=MAX_VARIANTS, with_above=False):
                 r[0] += opts[0]
                 r[1].append(k)
             continue
-        acc = [[r[0] + o, r[1] + [k]] for r in acc for o in opts]
+        # an empty option (an emoji that stands for a letter, also read as nothing) adds no letter
+        acc = [[r[0] + o, r[1] + [k] if o else list(r[1])] for r in acc for o in opts]
     # past the cap every further ambiguous character took its first value (i): one more reading
     # takes the last value everywhere (l), so three capital I in front cannot hide an l
     if forced and max_variants > 1:
@@ -416,8 +448,9 @@ def _readings(items, a, b, t, max_variants=MAX_VARIANTS, with_above=False):
                 opts = t.leet[x['c']]
             else:
                 continue
-            ls += opts[-1]
-            lat.append(k)
+            if opts[-1]:
+                ls += opts[-1]
+                lat.append(k)
         acc.append([ls, lat])
     return [{'s': s, 'at': at} for s, at in acc]
 
@@ -426,7 +459,7 @@ def _trimmed(items, tok):
     a, b = tok['from'], tok['to']
 
     def edge(x):
-        return (not x['L']) or x['mask']
+        return (not x['L']) or x['mask'] or x['brk']
     while a < b and edge(items[a]):
         a += 1
     while b > a and edge(items[b - 1]):
@@ -707,13 +740,35 @@ def _action_for(c, policy, exact=False):
 
 # ------------------------------------------------------------------ matching
 
-def _find(text, compiled, policy, t):
+def _flag_runs(text, t):
+    """Runs of three regional indicators or more that hold at least one flag: (start, end) in the
+    text. Read as flags first; read again on their own as letters (a word spelled in flag letters,
+    which some screens show as letters). Two flags or fewer are only flags: a name next to its
+    country's flag ("Tran 🇮🇪") must not be glued to two letters."""
+    runs = []
+    start, n, flag = -1, 0, False
+    for i, ch in enumerate(text + ' '):
+        cp = ord(ch)
+        if _is_ri(cp) and i < len(text):
+            if start < 0:
+                start = i
+            if n % 2 == 1 and _ri_pair(ord(text[i - 1]), cp) in t.flags:
+                flag = True        # the second of a pair, which spells a country
+            n += 1
+        elif start >= 0:
+            if n >= 3 and flag and len(runs) < 16:
+                runs.append((start, i))
+            start, n, flag = -1, 0, False
+    return runs
+
+
+def _find(text, compiled, policy, t, flag_letters=False):
     # judge at most max_length code points (4,096 by default; lower it for usernames): the rest
     # is cut before any work, so no input can cost more than that
     text = '' if text is None else str(text)
     cut = len(text) > 16 * policy['maxLength']
     text = text[:16 * policy['maxLength']]
-    items, styled, over, control = _stream(text, t, policy['maxLength'])
+    items, styled, over, control = _stream(text, t, policy['maxLength'], flag_letters)
     truncated = over or cut
     tokens = _tokenize(items)
     starts_i = [x['i'] for x in items]
@@ -747,6 +802,12 @@ def _find(text, compiled, policy, t):
         rs = _readings(items, tok['from'], tok['to'], t, mv)
         tr = _trimmed(items, tok)
         all_r = rs + (_readings(items, tr[0], tr[1], t, mv) if tr else [])
+        # an address ("word@gmail.com", "word@me"): an @ followed by a letter is also read as a break
+        for k in range(tok['from'] + 1, tok['to'] - 1):
+            if items[k]['c'] != '@' or not items[k + 1]['L']:
+                continue
+            all_r.extend(_readings(items, tok['from'], k, t, mv) + _readings(items, k + 1, tok['to'], t, mv))
+            break
         scripts = set()
         leet = masked = flipped = rtl = above = st = False
         for k in range(tok['from'], tok['to']):
@@ -1694,6 +1755,18 @@ def _find(text, compiled, policy, t):
             if at:
                 hit(by_category('personal-data', 'personal.' + kind), at, [], 'personal-data')
 
+    # a word spelled in flag letters: each long run of regional indicators read again as letters, alone
+    if not flag_letters:
+        for a, b in _flag_runs(text, t):
+            sub, sub_reasons = _find(text[a:b], compiled, policy, t, True)
+            for m in sub:
+                key = (m['id'], m['start'] + a, m['end'] + a)
+                if key in seen:
+                    continue
+                seen.add(key)
+                matches.append(dict(m, start=m['start'] + a, end=m['end'] + a))
+            for r in sub_reasons:
+                reason(r)
     return matches, reasons
 
 

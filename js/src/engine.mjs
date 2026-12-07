@@ -82,6 +82,8 @@ function compileData(data) {
     silent: new Set(data.silent ?? []),
     styledMap: new Map(Object.entries(data.styled ?? {})),
     invisibleExtra: new Set(data.invisible_extra),
+    flags: new Set(data.flags ?? []),
+    breaks: new Set([...(data.edge_breaks ?? '')]),
     memo: new Map(),
   };
 }
@@ -161,10 +163,12 @@ function charInfo(cp, ch, t) {
           above: !!above,
           // letters of the fancy-text fonts that copy-paste sites offer (卩 for p, ᑎ for n, ₱ for p)
           st: st ?? null,
+          // a symbol that holds letters (™, ©): at the edge of a word, also read as a break
+          brk: t.breaks.has(ch),
         });
       }
     }
-    info = { invisible: false, styled: inRanges(cp, U.K) && isL(ch), out };
+    info = { invisible: false, styled: inRanges(cp, U.K) && isL(ch), out, pict: isPict(cp, t) };
   }
   if (t.memo.size < 50000) t.memo.set(cp, info);
   return info;
@@ -176,10 +180,18 @@ function charInfo(cp, ch, t) {
 // maxLength (4,096 of them before a slur once pushed it out of reach), while the raw work stays
 // bounded (16 code points read per visible one at most). When the text goes past the budget, the
 // result says so (reason "truncated").
-function stream(text, t, max = MAX_INPUT) {
+const FLAG = Object.freeze({ invisible: true, emoji: true, out: [] });
+const isRI = (cp) => cp >= 0x1F1E6 && cp <= 0x1F1FF;
+// The two letters of a pair of regional indicators, "FR" for the flag of France
+const riPair = (a, b) => String.fromCharCode(a - 0x1F1E6 + 65, b - 0x1F1E6 + 65);
+
+function stream(text, t, max = MAX_INPUT, flagLetters = false) {
   const out = [];
   let i = 0, raw = 0, visible = 0, hidden = false, styled = false, rtl = false, truncated = false;
   let lastEmoji = false, control = false;
+  // regional indicators pair up from the start of their run; a pair that spells a country code is
+  // shown as a flag, an emoji, unless flagLetters asks for the letters (see flagRuns)
+  let ri = 0, flagNext = false;
   const rawMax = 16 * max;
   for (const ch of text) {
     if (raw++ >= rawMax) { truncated = true; break; }
@@ -188,7 +200,13 @@ function stream(text, t, max = MAX_INPUT) {
     // a right-to-left override shows the letters after it backwards: stored "god", displayed "dog"
     if (cp === 0x202E) rtl = true;
     else if (cp === 0x202C || cp === 0x202D || cp === 0x202A || cp === 0x2069 || ch === '\n') rtl = false;
-    const info = charInfo(cp, ch, t);
+    let info;
+    if (isRI(cp)) {
+      if (flagNext) { info = FLAG; flagNext = false; }
+      else if (ri % 2 === 0 && !flagLetters && isRI(text.codePointAt(end) ?? 0) && t.flags.has(riPair(cp, text.codePointAt(end)))) { info = FLAG; flagNext = true; }
+      else info = charInfo(cp, ch, t);
+      ri++;
+    } else { ri = 0; flagNext = false; info = charInfo(cp, ch, t); }
     if (cp < 0x20 ? cp !== 9 && cp !== 10 && cp !== 13 : cp >= 0x7F && cp <= 0x9F) control = true;
     if (info.invisible) {
       // joiners that a script needs (Persian, Indic) or that build an emoji are not a disguise
@@ -199,7 +217,7 @@ function stream(text, t, max = MAX_INPUT) {
       i = end;
       continue;
     }
-    lastEmoji = false;
+    lastEmoji = !!info.pict;      // an emoji read as a letter (⭕): its joiners and selectors are not hidden
     if (info.out.length) {
       if (visible >= max || out.length >= 4 * max) { truncated = true; break; }
       visible++;
@@ -207,7 +225,7 @@ function stream(text, t, max = MAX_INPUT) {
     if (info.styled) styled = true;
     for (const o of info.out) {
       out.push({ c: o.c, s: o.s, flipped: o.flipped, az: o.az, L: o.L, D: o.D, d09: o.d09, SL: o.SL, sym: o.sym,
-        mask: o.mask, leet: o.leet, script: o.script, alt: o.alt, above: o.above, st: o.st, sf: o.sf, i, j: end, afterHidden: hidden, rtl });
+        mask: o.mask, leet: o.leet, script: o.script, alt: o.alt, above: o.above, st: o.st, sf: o.sf, brk: o.brk, i, j: end, afterHidden: hidden, rtl });
       hidden = false;
     }
     i = end;
@@ -262,7 +280,8 @@ function readings(items, from, to, t, maxVariants = MAX_VARIANTS, withAbove = fa
       continue;
     }
     const next = [];
-    for (const a of acc) for (const o of opts) next.push({ s: a.s + o, at: [...a.at, k] });
+    // an empty option (an emoji that stands for a letter, also read as nothing) adds no letter
+    for (const a of acc) for (const o of opts) next.push({ s: a.s + o, at: o ? [...a.at, k] : a.at.slice() });
     acc = next;
   }
   // past the cap every further ambiguous character took its first value (i): one more reading
@@ -275,7 +294,8 @@ function readings(items, from, to, t, maxVariants = MAX_VARIANTS, withAbove = fa
       if (x.above && !withAbove) continue;
       const opts = x.az && !x.alt ? [x.c] : x.alt ? x.alt : x.mask ? ['*'] : x.leet ? t.leet.get(x.c) : null;
       if (!opts) continue;
-      last.s += opts[opts.length - 1]; last.at.push(k);
+      const o = opts[opts.length - 1];
+      if (o) { last.s += o; last.at.push(k); }
     }
     acc.push(last);
   }
@@ -284,7 +304,7 @@ function readings(items, from, to, t, maxVariants = MAX_VARIANTS, withAbove = fa
 
 function trimmed(items, tok) {
   let a = tok.from, b = tok.to;
-  const edge = (x) => !x.L || x.mask;
+  const edge = (x) => !x.L || x.mask || x.brk;
   while (a < b && edge(items[a])) a++;
   while (b > a && edge(items[b - 1])) b--;
   return a === tok.from && b === tok.to ? null : { from: a, to: b };
@@ -560,14 +580,39 @@ function maskAnyIndex(list) {
   return mi;
 }
 
-function find(text, compiled, policy, t) {
+// Runs of three regional indicators or more that hold at least one flag: [start, end) in the text.
+// Read as flags first; read again on their own as letters (a word spelled in flag letters, which
+// some screens show as letters). Two flags or fewer are only flags: a name next to its country's
+// flag ("Tran 🇮🇪") must not be glued to two letters.
+function flagRuns(text, t) {
+  const runs = [];
+  let start = -1, n = 0, flag = false, i = 0;
+  const close = (end) => { if (n >= 3 && flag && runs.length < 16) runs.push([start, end]); start = -1; n = 0; flag = false; };
+  for (const ch of text) {
+    const cp = ch.codePointAt(0);
+    if (isRI(cp)) {
+      if (start < 0) start = i;
+      if (n % 2 === 1) {
+        // the second of a pair: does the pair spell a country?
+        const prev = text.codePointAt(i - 2);
+        if (t.flags.has(riPair(prev, cp))) flag = true;
+      }
+      n++;
+    } else if (start >= 0) close(i);
+    i += ch.length;
+  }
+  if (start >= 0) close(i);
+  return runs;
+}
+
+function find(text, compiled, policy, t, flagLetters = false) {
   // judge at most maxLength code points (4,096 by default; lower it for usernames): the rest is
   // cut before any work, so no input can cost more than that
   const max = policy.maxLength;
   text = String(text ?? '');
   const cut = text.length > 32 * max;
   if (cut) text = text.slice(0, 32 * max);
-  const { items, styled, truncated: over, control } = stream(text, t, max);
+  const { items, styled, truncated: over, control } = stream(text, t, max, flagLetters);
   const truncated = over || cut;
   // the stream items lying inside [a, b) of the original text, found by binary search
   const itemsIn = (a, b) => {
@@ -592,6 +637,12 @@ function find(text, compiled, policy, t) {
     const rs = readings(items, tok.from, tok.to, t, long ? 1 : MAX_VARIANTS);
     const tr = trimmed(items, tok);
     const all = tr ? [...rs, ...readings(items, tr.from, tr.to, t, long ? 1 : MAX_VARIANTS)] : rs.slice();
+    // an address ("word@gmail.com", "word@me"): an @ followed by a letter is also read as a break
+    for (let k = tok.from + 1; k < tok.to - 1; k++) {
+      if (items[k].c !== '@' || !items[k + 1].L) continue;
+      all.push(...readings(items, tok.from, k, t, long ? 1 : MAX_VARIANTS), ...readings(items, k + 1, tok.to, t, long ? 1 : MAX_VARIANTS));
+      break;
+    }
     const scripts = new Set();
     let leet = false, masked = false, flipped = false, rtl = false, above = false, st = false;
     for (let k = tok.from; k < tok.to; k++) {
@@ -1382,6 +1433,19 @@ function find(text, compiled, policy, t) {
     }
   }
 
+  // a word spelled in flag letters: each long run of regional indicators read again as letters, alone
+  if (!flagLetters) {
+    for (const [a, b] of flagRuns(text, t)) {
+      const sub = find(text.slice(a, b), compiled, policy, t, true);
+      for (const m of sub.matches) {
+        const key = m.id + ':' + (m.start + a) + ':' + (m.end + a);
+        if (seen.has(key)) continue;
+        seen.add(key);
+        matches.push({ ...m, start: m.start + a, end: m.end + a });
+      }
+      for (const r of sub.reasons) reasons.add(r);
+    }
+  }
   return { matches, reasons: [...reasons] };
 }
 
