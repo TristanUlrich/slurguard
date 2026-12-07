@@ -83,9 +83,10 @@ def main(argv=None):
     if '--version' in flags:
         from importlib.metadata import version, PackageNotFoundError
         try:
-            print(version('slurguard'))
+            v = version('slurguard')
         except PackageNotFoundError:
-            print('0.1.0')
+            v = '0.1.0'
+        print('%s (data %s)' % (v, Guard().data_version))
         return 0
     cmd, rest = (args[0], args[1:]) if args else (None, [])
 

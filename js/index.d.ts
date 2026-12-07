@@ -104,6 +104,8 @@ export interface Guard {
   message(result: Result, lang?: string, mode?: 'name' | 'text'): string | null;
   /** The same key for every disguise of the same word: count distinct attempts to see probing. */
   fingerprint(text: string): string;
+  /** The version of the built-in data, twelve hexadecimal digits: log it next to verdicts. */
+  readonly dataVersion: string;
   /** A whole profile: each field in its mode, and the name fields read together (held at most). */
   checkFields(record: Record<string, unknown>, opts?: { modes?: Record<string, 'name' | 'text'> }): {
     verdict: Verdict; fields: Record<string, Result>; cross: Result | null;

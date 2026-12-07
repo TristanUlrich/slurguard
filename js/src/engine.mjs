@@ -1720,6 +1720,9 @@ function createGuardWith(BASE, options = {}) {
   };
 
   return {
+    /** The version of the built-in data (12 hexadecimal digits): log it next to verdicts, so that a
+     *  change of verdicts after an update can be traced to the list that gave them. */
+    dataVersion: t.data.data_version ?? null,
     /** The verdict for a name or a short text: allow, review or refuse, and why. Never echoes the word. */
     check(text, opts) {
       const r = run(text, opts);

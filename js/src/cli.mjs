@@ -55,7 +55,7 @@ const bool = (name) => { const k = args.indexOf(name); if (k === -1) return fals
 
 if (bool('--help') || bool('-h')) { console.log(HELP); process.exit(0); }
 if (bool('--version')) {
-  console.log(createRequire(import.meta.url)('../package.json').version);
+  console.log(`${createRequire(import.meta.url)('../package.json').version} (data ${createGuard().dataVersion})`);
   process.exit(0);
 }
 const config = flag('--config');

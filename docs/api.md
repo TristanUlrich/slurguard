@@ -165,6 +165,7 @@ the command line: `slurguard learn decisions.jsonl` (one JSON object per line).
 | `audit(names)` | runs a list of existing names and returns those that would be refused or held, with the ids |
 | `export()` | the settings as plain JSON; `createGuard(saved)` rebuilds the same guard |
 | `packs` | the language packs this guard was given (`slurguard/lite`) |
+| `dataVersion` / `data_version` | the version of the built-in data, twelve hexadecimal digits (`slurguard --version` prints it too). Log it next to verdicts: when verdicts change after an update, it says which list gave them. Your own `add`, `remove` and `allow` are not part of it |
 
 `add`, `remove` and `allow` take a few tens of milliseconds: the shared vocabulary is not
 recompiled, only the guard's own layer.

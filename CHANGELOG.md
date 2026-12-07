@@ -31,6 +31,9 @@ search) were run against the published version. What they found and what was don
   a phrase entry can have phrase exceptions ("Uncle Tom's Cabin"); "spick" and "chinks" are held
   like their singular ("spick and span", "chinks in the armour"); an exception excuses a slur only
   when the slur itself is in plain letters ("sn1gger" is refused).
+- `guard.dataVersion` (`data_version` in Python, and `slurguard --version`): the version of the
+  built-in data, a digest of every table and entry, the same in both languages. Logged next to
+  verdicts, it says which list gave them.
 - New reason code `POSSIBLE_HATE`: a hate word held only because it may be innocent (*Van Dyke*, a
   slur of an undeclared language, a typo read wide). `HATE` stays for what the project's rules
   hold or refuse as hate, so a dashboard counting `HATE` no longer counts surnames.

@@ -52,5 +52,8 @@ for (const g of table.groups) {
     if (!ok) fail(g, `query ${q.op} ${JSON.stringify(q.arg)}`);
   }
 }
+// the version of the built-in data: twelve hexadecimal digits, the same as Python's (same file)
+n++;
+if (!/^[0-9a-f]{12}$/.test(createGuard().dataVersion ?? '')) { bad++; console.log('MISMATCH dataVersion', createGuard().dataVersion); }
 console.log(`JavaScript: ${n - bad} of ${n} correct`);
 process.exit(bad ? 1 : 0);

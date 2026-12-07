@@ -1,6 +1,7 @@
 """Runs tests/cases.json against the Python engine. Output: each mismatch, then the total."""
 import json
 import os
+import re
 import sys
 import types
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -85,5 +86,10 @@ for g in table['groups']:
         if not ok:
             bad += 1
             print('MISMATCH', g['name'], 'query', op, arg)
+# the version of the built-in data: twelve hexadecimal digits, the same as JavaScript's (same file)
+n += 1
+if not re.fullmatch('[0-9a-f]{12}', Guard().data_version or ''):
+    bad += 1
+    print('MISMATCH data_version', Guard().data_version)
 print('Python: %d of %d correct' % (n - bad, n))
 sys.exit(1 if bad else 0)

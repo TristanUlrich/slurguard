@@ -17,6 +17,7 @@ What this adds to the raw sources, without removing anything:
   - the forms of every entry, precomputed by the Python engine (tests/forms.mjs checks that
     JavaScript computes exactly the same ones).
 """
+import hashlib
 import json
 import os
 import re
@@ -626,6 +627,10 @@ for e in entries:
         if cuts:
             e['split_ordinary'] = cuts
 
+# The version of the built-in data: a digest of every table and entry, the same in JavaScript and
+# Python, so that a verdict in a log can be traced to the list that gave it (guard.dataVersion)
+tables['data_version'] = hashlib.sha256(json.dumps(dict(tables, entries=sorted(entries, key=lambda e: str(e['id']))),
+                                                   sort_keys=True, ensure_ascii=False).encode('utf-8')).hexdigest()[:12]
 core = [e for e in entries if not str(e['id']).startswith('wikt.')]
 packs = {}
 for e in entries:

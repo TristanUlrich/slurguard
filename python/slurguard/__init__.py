@@ -2047,6 +2047,12 @@ class Guard:
         self._policy = _merge_policy(options, self._t.data)
         self._rebuild()
 
+    @property
+    def data_version(self):
+        """The version of the built-in data (12 hexadecimal digits): log it next to verdicts, so that a
+        change of verdicts after an update can be traced to the list that gave them."""
+        return self._t.data.get('data_version')
+
     def _validate(self, e, k):
         if not isinstance(e, dict) or not isinstance(e.get('term'), str) or not e['term'].strip() or len(e['term']) > 200:
             raise SlurguardError('BAD_ENTRY', 'an added entry needs a "term" (a string of 1 to 200 characters)', 'add')
