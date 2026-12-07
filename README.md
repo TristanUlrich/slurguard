@@ -524,12 +524,15 @@ guard.safeCode(8)                   // 'BHQCCXW9': a random code with no offensi
 | `explain(text)` | the result plus the listed term, for the moderator who needs it |
 | `safeCode(length)` | order numbers, invite and promo codes with no offensive word inside, digits read as letters |
 
-Why these exist, and what is left to your product: [Three verdicts](docs/articles/three-verdicts.md).
-Every function: [API reference](docs/api.md).
+Why each of these exists, and what is left for your product to decide, is explained in
+[Three verdicts](docs/articles/three-verdicts.md); every function is documented in the
+[API reference](docs/api.md).
 
 ## Managing the list
 
-See it, search it, change it, and test it on your users' names before switching it on:
+The list is not a black box: from the command line or from code you can see what is in force, find
+which entry a word triggers and why, change it, and test it on your own users' names before you
+switch anything on:
 
 ```console
 $ slurguard find n3gr0
@@ -548,10 +551,11 @@ $ slurguard learn decisions.jsonl          # what your moderators keep overturni
 $ slurguard export > rules.json            # your settings, to edit and pass back with --config
 ```
 
-The same functions exist in code: `list`, `find`, `explain`, `add`, `remove`, `allow`, `audit`,
-`export`. `--terms` and `--why` print slurs and exist for moderation only. Before switching
-slurguard on for a community that already exists, run `audit` on the names you have: it tells you
-how many will land in your queue.
+The same functions exist in code under the same names (`list`, `find`, `explain`, `add`, `remove`,
+`allow`, `audit`, `export`). The `--terms` and `--why` flags print slurs, so they are meant for
+moderators only. Before switching slurguard on for a community that already exists, run `audit` on
+the names you already have: it tells you how many will be refused and how many will land in your
+moderation queue.
 
 ## Languages
 
@@ -579,6 +583,30 @@ antisemitism, religion, homophobia, transphobia, ableism, misogyny, extremism, i
 list was built, and what it is still bad at (transliterated slurs, caste slurs, severity anchored
 on English): [A slur list for 325 languages](docs/articles/vocabulary.md).
 
+Entry counts say little about how well a language is covered, so here is what the vocabulary
+catches of the slurs researchers wrote for HateCheck and Multilingual HateCheck, in the eleven
+languages they cover (both halves together, standard preset). The third column is the same project
+with its language declared:
+
+| language | slurs | caught, no language declared | caught, language declared |
+|---|---|---|---|
+| French | 32 | 20 (62 %) | 21 (66 %) |
+| English | 35 | 20 (57 %) | 21 (60 %) |
+| German | 22 | 5 (23 %) | 13 (59 %) |
+| Polish | 90 | 43 (48 %) | 46 (51 %) |
+| Portuguese | 28 | 10 (36 %) | 14 (50 %) |
+| Dutch | 34 | 9 (26 %) | 16 (47 %) |
+| Italian | 26 | 9 (35 %) | 11 (42 %) |
+| Chinese | 15 | 6 (40 %) | 6 (40 %) |
+| Spanish | 30 | 5 (17 %) | 11 (37 %) |
+| Arabic | 37 | 8 (22 %) | 9 (24 %) |
+| Hindi | 24 | 0 (0 %) | 0 (0 %) |
+
+Hindi is at zero because people type it in Latin letters while Wiktionary files it in Devanagari,
+and German, Spanish and Dutch lose the most when the language is not declared,
+because many of their slurs are ordinary words in a neighbouring language. Both are on the
+[roadmap](ROADMAP.md).
+
 You can load only what you need. All the data together is about 13 MB, but the core (hand-written
 entries, codes and symbols) is about 510 kB and every language is a separate pack, which matters in
 browsers, workers and edge functions:
@@ -599,7 +627,8 @@ guard = create_guard('standard', languages=['fr', 'es'])   # reads only those pa
 
 ## Integrations
 
-Sign-up with Express, refusing hate and holding what is ambiguous:
+Here is a sign-up route in Express that refuses hate, tells the person in neutral words, and sends
+what is ambiguous to a moderation queue:
 
 ```js
 const guard = createGuard({ preset: 'standard', locale: 'en', reserved: true, maxLength: 64 });
@@ -614,7 +643,7 @@ app.post('/signup', (req, res) => {
 });
 ```
 
-The same with FastAPI:
+And the same route with FastAPI:
 
 ```python
 guard = create_guard('standard', locale='en', reserved=True, max_length=64)
@@ -627,7 +656,7 @@ def signup(body: Signup):
     return {'username': body.username, 'needs_review': result['verdict'] == 'review'}
 ```
 
-Complete examples: [Express](examples/express-signup.mjs) ·
+Complete, runnable examples are in the repository for [Express](examples/express-signup.mjs) ·
 [FastAPI](examples/fastapi_signup.py) · [Django validator](examples/django_validator.py) ·
 [Discord nicknames](examples/discord-nicknames.mjs) · [in the browser](examples/browser-lite.html)
 
@@ -755,6 +784,7 @@ python3 tools/build_tests.py        # the shared test table
 node tests/run.mjs                  # 1,702 cases, JavaScript
 python3 tests/test_cases.py         # the same, Python
 node tests/forms.mjs                # precomputed forms agree with the engine
+node tests/readme.mjs               # every verdict printed in this README is real
 
 python3 tests/fuzz.py > /tmp/f.json # parity on 20,000 random texts
 node tests/parity.mjs /tmp/f.json /tmp/fj.json && python3 tests/parity.py /tmp/f.json /tmp/fj.json
@@ -773,10 +803,11 @@ identical; no dependency; numbers measured, never estimated) are in
 
 ## Contributing, data and licences
 
-**The help that matters most**: a real name that gets refused, or a slur in your language that gets
-through. [Open an issue](https://github.com/TristanUlrich/slurguard/issues/new/choose) with the
-templates; each report becomes a test. Reviewing the list for your language is the most useful
-thing anyone can do for this project: see [CONTRIBUTING.md](CONTRIBUTING.md).
+The help that matters most is a report of a real name that gets refused, or of a slur in your
+language that gets through. [Open an issue](https://github.com/TristanUlrich/slurguard/issues/new/choose)
+with the templates and each report becomes a test in the benchmark. Reviewing the list for your own
+language is the most useful thing anyone can do for this project, and
+[CONTRIBUTING.md](CONTRIBUTING.md) explains how.
 
 **Licences**: code MIT, word data CC BY-SA 4.0. Sources and attributions in
 [NOTICE.md](NOTICE.md), how the data was built in [docs/data.md](docs/data.md).
