@@ -37,7 +37,7 @@ export interface Match {
 
 /** Why, in one word, never which word: for logs, metrics and the message shown to the user. */
 export type ReasonCode =
-  | 'HATE' | 'HATE_DISGUISED' | 'OFFENSIVE' | 'OFFENSIVE_DISGUISED' | 'CUSTOM' | 'CUSTOM_DISGUISED'
+  | 'HATE' | 'HATE_DISGUISED' | 'POSSIBLE_HATE' | 'OFFENSIVE' | 'OFFENSIVE_DISGUISED' | 'CUSTOM' | 'CUSTOM_DISGUISED'
   | 'RESERVED' | 'IMPERSONATION' | 'PERSONAL_DATA' | 'DISGUISE_ATTEMPT' | 'TOO_LONG' | 'CONTROL_CHARACTERS';
 
 export interface Result {

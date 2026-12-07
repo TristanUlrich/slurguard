@@ -62,6 +62,7 @@ code points in Python (like Python slicing): each is right for its own language.
 | code | when |
 |---|---|
 | `HATE` / `HATE_DISGUISED` | a slur or hate term, written plainly or disguised |
+| `POSSIBLE_HATE` | held for a person because the word may be innocent: a name that is also a slur (*Van Dyke*), a slur of an undeclared language, a typo read by the wide reading. Count it apart from `HATE` |
 | `OFFENSIVE` / `OFFENSIVE_DISGUISED` | profanity, sexual words or insults (only when the preset filters them) |
 | `CUSTOM` / `CUSTOM_DISGUISED` | one of your own entries |
 | `RESERVED` | a name you reserved (`admin`, `support`...) |

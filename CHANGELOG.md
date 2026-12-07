@@ -31,6 +31,9 @@ search) were run against the published version. What they found and what was don
   a phrase entry can have phrase exceptions ("Uncle Tom's Cabin"); "spick" and "chinks" are held
   like their singular ("spick and span", "chinks in the armour"); an exception excuses a slur only
   when the slur itself is in plain letters ("sn1gger" is refused).
+- New reason code `POSSIBLE_HATE`: a hate word held only because it may be innocent (*Van Dyke*, a
+  slur of an undeclared language, a typo read wide). `HATE` stays for what the project's rules
+  hold or refuse as hate, so a dashboard counting `HATE` no longer counts surnames.
 - Presets now differ in how hard they read. The wide reading of `strict` and `kids` (`wide`, an
   option in any preset) holds a slur typed one letter off on purpose and words written backwards
   from five letters; it reads typos only against certain slurs (not a collision, not a slur of

@@ -316,6 +316,14 @@ groups.append({'name': 'queries', 'why': 'view, find, export, censor', 'options'
                     {'op': 'export_roundtrip', 'arg': ['Negro', 'nigger', 'Scunthorpe', 'coon']},
                 ]})
 
+# A project that holds hate instead of refusing it: the held word is HATE, not POSSIBLE_HATE (the
+# hold comes from the project's rule, not from a doubt about the word)
+groups.append({'name': 'code-held-by-rule', 'why': 'POSSIBLE_HATE only when the word is in doubt',
+               'options': {'preset': 'standard', 'categories': {'racism': 'review'}},
+               'ops': [['add', {'term': 'pineapple', 'category': 'racism', 'severity': 4}]],
+               'cases': [], 'queries': [{'op': 'code', 'arg': 'pineapple', 'want': 'HATE'},
+                                        {'op': 'code', 'arg': 'p1n3apple', 'want': 'HATE_DISGUISED'}]})
+
 # The tools around the verdict: reason codes, messages for the user, fingerprints, profiles, learning.
 groups.append({'name': 'tools', 'why': 'reason codes, user messages, fingerprints, whole profiles, learning from moderators',
                'options': {'preset': 'standard', 'reserved': True}, 'ops': [['add', {'term': 'pineapple', 'category': 'racism', 'severity': 4}]],
@@ -324,6 +332,8 @@ groups.append({'name': 'tools', 'why': 'reason codes, user messages, fingerprint
                    {'op': 'code', 'arg': 'p1n3apple', 'want': 'HATE_DISGUISED'},
                    {'op': 'code', 'arg': 'Dickinson', 'want': None},
                    {'op': 'code', 'arg': 'admin', 'want': 'RESERVED'},
+                   # held because the word may be innocent: its own code, never counted as HATE
+                   {'op': 'code', 'arg': 'Van Dyke', 'want': 'POSSIBLE_HATE'},
                    {'op': 'code', 'arg': 'pine\u0008apple', 'want': 'HATE_DISGUISED'},
                    {'op': 'message', 'arg': ['pineapple', 'fr', 'name'], 'want': "Ce nom n'est pas disponible. Merci d'en choisir un autre."},
                    {'op': 'message', 'arg': ['pineapple', 'xx', 'text'], 'want': 'This message cannot be posted.'},

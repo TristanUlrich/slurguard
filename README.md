@@ -89,7 +89,8 @@ logged, stored and shown in a moderation tool:
 ```
 
 This one is for `xX_r4ghеad_Xx`, whose `е` is Cyrillic. The `code` sums up the reason in one word
-for your logs and metrics (`HATE`, `HATE_DISGUISED`, `OFFENSIVE`, `CUSTOM`, `RESERVED`,
+for your logs and metrics (`HATE`, `HATE_DISGUISED`, `POSSIBLE_HATE` for a word held because it
+may be innocent, `OFFENSIVE`, `CUSTOM`, `RESERVED`,
 `IMPERSONATION`, `PERSONAL_DATA`, `DISGUISE_ATTEMPT`, `TOO_LONG` or `CONTROL_CHARACTERS`). Each
 match carries an opaque `id` instead of the word, its category and severity, where it sits in the
 original text, and in `how` the disguises that were seen through. `evasive` says that someone
@@ -178,7 +179,7 @@ guard.check('r4ghead')['code']         # 'HATE_DISGUISED'
 $ node js/src/cli.mjs check Scunthorpe r4ghead "Van Dyke"
 allow   Scunthorpe
 refuse  r4ghead  (HATE_DISGUISED)
-review  Van Dyke  (HATE)
+review  Van Dyke  (POSSIBLE_HATE)
 ```
 
 `PYTHONPATH=python python3 -m slurguard` takes the same commands, and both accept `--locale` and

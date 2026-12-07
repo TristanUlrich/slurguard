@@ -7911,6 +7911,39 @@
    ]
   },
   {
+   "name": "code-held-by-rule",
+   "why": "POSSIBLE_HATE only when the word is in doubt",
+   "options": {
+    "preset": "standard",
+    "categories": {
+     "racism": "review"
+    }
+   },
+   "ops": [
+    [
+     "add",
+     {
+      "term": "pineapple",
+      "category": "racism",
+      "severity": 4
+     }
+    ]
+   ],
+   "cases": [],
+   "queries": [
+    {
+     "op": "code",
+     "arg": "pineapple",
+     "want": "HATE"
+    },
+    {
+     "op": "code",
+     "arg": "p1n3apple",
+     "want": "HATE_DISGUISED"
+    }
+   ]
+  },
+  {
    "name": "tools",
    "why": "reason codes, user messages, fingerprints, whole profiles, learning from moderators",
    "options": {
@@ -7948,6 +7981,11 @@
      "op": "code",
      "arg": "admin",
      "want": "RESERVED"
+    },
+    {
+     "op": "code",
+     "arg": "Van Dyke",
+     "want": "POSSIBLE_HATE"
     },
     {
      "op": "code",

@@ -517,6 +517,12 @@ function mergePolicy(raw, data) {
   };
 }
 
+// What the category of an entry asks for, before any doubt about the word lowers it.
+function categoryRule(c, policy) {
+  const rule = own(policy.categories, c.entry.category) ? policy.categories[c.entry.category] : 'refuse';
+  return typeof rule === 'object' ? (rule.action ?? 'refuse') : rule;
+}
+
 function actionFor(c, policy, exact = false) {
   const e = c.entry;
   let rule = own(policy.categories, e.category) ? policy.categories[e.category] : 'refuse';
@@ -886,7 +892,10 @@ function find(text, compiled, policy, t, flagLetters = false) {
     // already reported here: a stricter reading of the same place wins (a typo held, then the
     // lookalikes refused: refused)
     if (prev) {
-      if (RANK[action] > RANK[prev.action]) { prev.action = action; prev.how = [...new Set(how ?? howAt(at))]; prev.pass = pass; }
+      if (RANK[action] > RANK[prev.action]) {
+        prev.action = action; prev.how = [...new Set(how ?? howAt(at))]; prev.pass = pass;
+        prev.doubt = RANK[action] < RANK[categoryRule(c, policy)];
+      }
       return;
     }
     if (action === 'allow') return;
@@ -895,7 +904,9 @@ function find(text, compiled, policy, t, flagLetters = false) {
     // counted once decided: an occurrence that turns out allowed must not use up the budget
     seenPerEntry.set(c.id, (seenPerEntry.get(c.id) ?? 0) + 1);
     const m = { id: c.id, category: c.entry.category, severity: c.entry.severity ?? 4, action,
-      start, end, how: [...new Set(how ?? howAt(at))], pass, entry: c };
+      start, end, how: [...new Set(how ?? howAt(at))], pass, entry: c,
+      // held because the word is in doubt (a collision, a guess), not because the project holds hate
+      doubt: RANK[action] < RANK[categoryRule(c, policy)] };
     byKey.set(key, m);
     matches.push(m);
   };
@@ -1522,7 +1533,9 @@ function reasonCode(verdict, matches, reasons) {
     if (m.category === 'reserved') return 'RESERVED';
     if (m.category === 'impersonation') return 'IMPERSONATION';
     if (m.category === 'personal-data') return 'PERSONAL_DATA';
-    if (HATE_CODE.has(m.category)) return 'HATE' + disguised;
+    // a hate word held only because it may be innocent (Van Dyke, a typo read wide): its own code, so
+    // that a dashboard counting HATE does not count surnames
+    if (HATE_CODE.has(m.category)) return verdict === 'review' && m.doubt ? 'POSSIBLE_HATE' : 'HATE' + disguised;
     if (m.category === 'custom') return 'CUSTOM' + disguised;
     return 'OFFENSIVE' + disguised;
   }

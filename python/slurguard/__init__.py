@@ -1152,6 +1152,7 @@ def _find(text, compiled, policy, t, flag_letters=False):
                 prev['action'] = action
                 prev['how'] = list(dict.fromkeys(how if how is not None else how_at(at)))
                 prev['pass'] = pass_
+                prev['doubt'] = RANK[action] < RANK[_category_rule(c, policy)]
             return
         if action == 'allow':
             return
@@ -1165,7 +1166,9 @@ def _find(text, compiled, policy, t, flag_letters=False):
         h = how if how is not None else how_at(at)
         m = {'id': c['id'], 'category': c['entry'].get('category'),
              'severity': c['entry'].get('severity', 4), 'action': action,
-             'start': start, 'end': end, 'how': list(dict.fromkeys(h)), 'pass': pass_, 'entry': c}
+             'start': start, 'end': end, 'how': list(dict.fromkeys(h)), 'pass': pass_, 'entry': c,
+             # held because the word is in doubt (a collision, a guess), not because the project holds hate
+             'doubt': RANK[action] < RANK[_category_rule(c, policy)]}
         by_key[key] = m
         matches.append(m)
 
@@ -1901,6 +1904,13 @@ def _is_name_field(k):
     return re.sub(r'[_-]', '', str(k).lower()) in _NAME_FIELDS
 
 
+def _category_rule(c, policy):
+    """What the category of an entry asks for, before any doubt about the word lowers it."""
+    cats = policy['categories']
+    rule = cats[c['entry'].get('category')] if c['entry'].get('category') in cats else 'refuse'
+    return rule.get('action', 'refuse') if isinstance(rule, dict) else rule
+
+
 def _reason_code(verdict, matches, reasons):
     """One code per verdict, for logs, metrics and the message shown to the user: why, never which word."""
     if verdict == 'allow':
@@ -1915,8 +1925,10 @@ def _reason_code(verdict, matches, reasons):
             return 'IMPERSONATION'
         if cat == 'personal-data':
             return 'PERSONAL_DATA'
+        # a hate word held only because it may be innocent (Van Dyke, a typo read wide): its own code,
+        # so that a dashboard counting HATE does not count surnames
         if cat in _HATE_CODE:
-            return 'HATE' + disguised
+            return 'POSSIBLE_HATE' if verdict == 'review' and m.get('doubt') else 'HATE' + disguised
         if cat == 'custom':
             return 'CUSTOM' + disguised
         return 'OFFENSIVE' + disguised
