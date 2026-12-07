@@ -26,12 +26,12 @@ cases a filter wins:
 | towns | GeoNames, every town above 15,000 people | 39,175 |
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../figures/names-refused-dark.svg">
-  <img alt="Real names and places refused by each filter: slurguard 5, other filters from 62 to 1,440" src="../figures/names-refused-light.svg" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="../figures/benchmark-dark.svg">
+  <img alt="For each filter, real names and places refused (left) and disguised slurs caught (right): slurguard 5 refused and 31 held, 88 %; other filters from 62 to 1,440 names refused" src="../figures/benchmark-light.svg" width="100%">
 </picture>
 
 A name is "refused" when the filter's answer is a block. For slurguard the bar has two parts:
-5 names refused, and 23 more *held for a person* (the `review` verdict), which in practice means a
+5 names refused, and 31 more *held for a person* (the `review` verdict), which in practice means a
 moderator sees the account before it goes live. We count both. Holding *Coon* or *Dyke* for a
 moderator is a cost, a smaller one than refusing them, and we do not want to hide it.
 
@@ -113,7 +113,7 @@ by one: the benchmark lists are never used to tune the vocabulary, or they would
 anything. They get fixed when the rule that produced them is fixed, or when someone outside the
 benchmark reports the same name.
 
-The 23 held are names like *Coon* and *Dyke*, surnames and slurs at once, where no rule at the
+The 31 held are names like *Coon* and *Dyke*, surnames and slurs at once, where no rule at the
 level of the string can be right for everyone. And the neutral phrases of HateCheck (sentences
 that name a group without hate, or quote a slur to condemn it) are held 200 times out of 3,847 in
 standard and refused 5 times: a sentence condemning a slur by naming it looks, to a reader of

@@ -115,7 +115,7 @@ text for a person:
 ## What the numbers say
 
 The attack bench applies 61 techniques to the same slurs and runs every filter on them. In the
-standard preset slurguard sees through 87.3 % of the disguised versions; the next best,
+standard preset slurguard sees through 88.7 % of the disguised versions; the next best,
 namespace-guard, 66.0 %.
 
 A bench written by the people it measures is suspect, so a second set was written by an attacker

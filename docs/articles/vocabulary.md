@@ -100,7 +100,7 @@ not the world's hate.
   slur it is glossed by, not from speakers of its language.
 - **Reclaimed uses** are flagged only when Wiktionary says so.
 
-The unseen half of HateCheck shows the result of all this: 30.2 % caught in standard, 41.9 % with
+The unseen half of HateCheck shows the result of all this: 33.5 % caught in standard, 41.9 % with
 the language declared. Better than any filter we measured, and the number we most want to raise.
 
 ## How it gets better

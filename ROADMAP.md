@@ -25,7 +25,7 @@ On the vocabulary:
   native speaker. Transliterated slurs (Hindi, Arabic, Russian, Chinese typed in Latin letters)
   and caste slurs are mostly missing.
 - Severity comes from Wiktionary's labels and a few anchor slurs, not from speakers.
-- Slurs in the half of HateCheck the vocabulary never reads: 30.2 % caught in the standard preset,
+- Slurs in the half of HateCheck the vocabulary never reads: 33.5 % caught in the standard preset,
   41.9 % when the project's language is declared. That number is low and is the main thing to raise.
 
 - **Worst-case speed**: an adversarial 64-character username can take about 180 ms in JavaScript

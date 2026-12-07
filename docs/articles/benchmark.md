@@ -48,7 +48,7 @@ harshest on names. A rival configured differently will score differently, and th
 
 **Held counts as blocked.** slurguard's `review` verdict keeps a name out until a person looks at
 it. On the "should pass" side we count it as a failure, which is why the README says "5 refused,
-23 held" instead of "5". On the "should block" side it counts as a catch. A variant "refusals
+31 held" instead of "5". On the "should block" side it counts as a catch. A variant "refusals
 only" is in the report for readers who disagree.
 
 **A disguise is only measured on a slur the filter knows.** If a filter does not catch a word
@@ -66,7 +66,7 @@ vocabulary existed. Half A may be read to find what is missing. Half B is never 
 or a tool: its 215 slurs are only counted.
 
 The gap between the halves is the honest measure of generalisation. On half B, slurguard catches
-30.2 % in standard, and 41.9 % when the project's language is declared. The next best filter
+33.5 % in standard, and 41.9 % when the project's language is declared. The next best filter
 catches 16.3 %. That is the weakest number in the project and we put it in the first table.
 
 The same rule protects the real names. The tool that hunts false positives

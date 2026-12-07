@@ -16,12 +16,12 @@ verdicts, no dependencies, and a vocabulary of 48,869 entries in 325 languages.
 
 On a public benchmark of 233,614 real names and places, slurguard refuses 5 of them, while the most
 used filters on npm and PyPI refuse between 62 and 1,440. On the same benchmark it sees through
-87 % of disguised slurs, more than any of them. Each line below is one filter, with both numbers
+88 % of disguised slurs, more than any of them. Each line below is one filter, with both numbers
 side by side:
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/figures/benchmark-dark.svg">
-  <img alt="Mirrored bar chart, one row per filter. On the left, real names and places refused out of 233,614; on the right, the share of disguised slurs caught. slurguard: 5 refused and 23 held for a person, 87 % caught. namespace-guard: 371 refused, 87 %. glin-profanity: 930, 73 %. allprofanity: 427, 71 %. obscenity: 595, 42 %. better_profanity: 206, 39 %. @2toad/profanity: 1,440, 28 %. LDNOOBW list: 423, 10 %. alt-profanity-check: 176, 8 %. bad-words: 113, 7 %. leo-profanity: 62, 5 %." src="docs/figures/benchmark-light.svg" width="100%">
+  <img alt="Mirrored bar chart, one row per filter. On the left, real names and places refused out of 233,614; on the right, the share of disguised slurs caught. slurguard: 5 refused and 31 held for a person, 88 % caught. namespace-guard: 371 refused, 87 %. glin-profanity: 930, 73 %. allprofanity: 427, 71 %. obscenity: 595, 42 %. better_profanity: 206, 39 %. @2toad/profanity: 1,440, 28 %. LDNOOBW list: 423, 10 %. alt-profanity-check: 176, 8 %. bad-words: 113, 7 %. leo-profanity: 62, 5 %." src="docs/figures/benchmark-light.svg" width="100%">
 </picture>
 
 Every filter runs at its widest documented setting, the benchmark counts a name held for a person
@@ -358,13 +358,14 @@ severity threshold or per word, as the [Recipes](#recipes) show; the full grid i
 
 ## Benchmark
 
-On 234,988 texts, measured on 6 December 2026 with this version. `sh bench/run.sh` runs it again
-(about 40 minutes); the full report is [bench/results/report.md](bench/results/report.md), the
-sources [bench/SOURCES.md](bench/SOURCES.md).
+The benchmark runs every filter over 234,988 texts drawn from public sources, and the numbers on
+this page come from its run of 7 December 2026 with this version of slurguard. `sh bench/run.sh` runs it
+again in about 40 minutes; the full report is in [bench/results/report.md](bench/results/report.md)
+and the sources are listed in [bench/SOURCES.md](bench/SOURCES.md).
 
 | | real names and places refused (of 233,614) | identity usernames refused (of 720) | disguises seen through | slurs never seen, 11 languages (215) |
 |---|---|---|---|---|
-| **slurguard** (standard) | **5** | **0** | **87.2 %** | **30.2 %**, or **41.9 %** with the language declared |
+| **slurguard** (standard) | **5** | **0** | **88.0 %** | **33.5 %**, or **41.9 %** with the language declared |
 | namespace-guard | 371 | 60 | 86.7 % | 16.3 % |
 | obscenity | 595 | 5 | 42.3 % | 7.9 % |
 | glin-profanity (24 languages) | 930 | 8 | 72.6 % | 14.0 % |
@@ -372,46 +373,47 @@ sources [bench/SOURCES.md](bench/SOURCES.md).
 | @2toad/profanity (12 languages) | 1,440 | 27 | 27.6 % | 15.3 % |
 | better_profanity (Python) | 206 | 84 | 39.0 % | 5.6 % |
 
-How to read it:
+The columns measure the two ways a filter fails, and each one is built so that no filter can be
+flattered by the choice of cases:
 
-- **Real names and places**: 151,671 US surnames (US Census), 36,963 French first names (INSEE),
-  first names and surnames from 106 countries, 39,175 towns (GeoNames). Whole public lists, not
-  samples, so nobody could pick the cases a filter wins. slurguard also *holds* 23 of them for a
-  person (names like *Coon* and *Dyke*); the benchmark counts held names as failures too.
-- **Identity usernames**: 720, in four languages, written the way people write them.
-- **Disguises**: 22 kinds applied to every slur a filter catches when written plainly, so a filter
-  is not punished twice for a word it does not know.
-- **Slurs never seen**: half of HateCheck and Multilingual HateCheck (Röttger et al., 2021 and
-  2022), set aside by a hash before the vocabulary was built and never read since. The weakest
-  number here, and the one we most want to raise.
-- Each filter runs at its widest documented setting: more languages catch more slurs and refuse
-  more names.
+- **Real names and places** are whole public lists, not samples: 151,671 US surnames from the
+  Census, 36,963 French first names from INSEE, first names and surnames from 106 countries, and
+  39,175 towns from GeoNames. Besides the 5 it refuses, slurguard holds 31 of these names for a
+  person (names such as *Coon* and *Dyke*, which are also slurs), and the benchmark counts a held
+  name as a failure too.
+- **Identity usernames** are 720 names that state an identity with pride, in four languages, written
+  the way people write them (`proud_gay`, `juive_et_fiere`, `deaf4life`).
+- **Disguises** are 22 kinds of disguise applied to every slur a filter catches when it is written
+  plainly, so that a filter with a small list is not punished a second time for words it does not
+  know.
+- **Slurs never seen** are the half of HateCheck and Multilingual HateCheck (Röttger et al., 2021
+  and 2022) that was set aside by a hash before the vocabulary was built and has never been read
+  since. It is the weakest number on this page and the one we most want to raise. With only 215
+  slurs, its 95 % interval for slurguard runs from 27.5 to 40.0 %, which the report gives for every
+  filter.
+- Every filter runs at its widest documented setting. Switching on more languages catches more
+  slurs and refuses more names, so this is the kindest setting for them on slurs and the harshest on
+  names; the report shows the default settings as well.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/figures/names-refused-dark.svg">
-  <img alt="Bar chart of real names and places refused: slurguard 5 refused and 23 held; leo-profanity 62, bad-words 113, alt-profanity-check 176, better_profanity 206, namespace-guard 371, LDNOOBW list 423, allprofanity 427, obscenity 595, glin-profanity 930, @2toad/profanity 1,440." src="docs/figures/names-refused-light.svg" width="100%">
-</picture>
-
-**By preset**:
+The four presets trade these failures differently:
 
 | preset | names and places refused | held for a person | unseen slurs blocked | disguises seen through | swear words refused |
 |---|---|---|---|---|---|
 | relaxed | 5 | 0 | 14.9 % | 88.9 % | 0.4 % |
-| **standard** | **5** | **23** | **30.2 %** | **87.2 %** | 0.8 % |
-| strict | 15 | 44 | 31.6 % | 87.3 % | 32.1 % |
-| kids | 32 | 30 | 31.6 % | 87.6 % | 32.1 % |
+| **standard** | **5** | **31** | **33.5 %** | **88.0 %** | 0.8 % |
+| strict | 15 | 52 | 34.9 % | 88.1 % | 32.1 % |
+| kids | 32 | 38 | 34.9 % | 88.3 % | 32.1 % |
 
-**Two attack sets.** The disguise column above uses 22 techniques we chose. Two more sets go
-further:
+The disguise column above uses 22 techniques that we chose ourselves, so two more sets push
+further. The **attack bench** (`node bench/attacks.mjs`) applies 61 techniques gathered from
+research papers, Unicode security reports and the tricks people use against game filters
+(right-to-left overrides, braille, `|\|` for *n*, a word typed on a Russian keyboard), and counts
+how many disguised versions each filter still catches: **slurguard 88.7 %**, namespace-guard 66.0 %, glin-profanity 56.5 %, obscenity 40.9 %, allprofanity 38.0 %, @2toad/profanity 19.9 %, bad-words 4.8 %.
 
-- **The attack bench** (`node bench/attacks.mjs`): 61 techniques from research papers, Unicode
-  security reports and the tricks used against game filters (right-to-left overrides, braille,
-  `|\|` for *n*, a word typed on a Russian keyboard...). Disguised versions still caught:
-  **slurguard 87.3 %**, namespace-guard 66.0 %, glin-profanity 56.5 %, obscenity 40.9 %,
-  allprofanity 38.0 %, @2toad/profanity 19.9 %, bad-words 4.8 %.
-- **The independent set** (`node bench/blind.mjs`): 2,612 disguises in 170 techniques, written by
-  an attacker who never saw the code, the tests or the benchmark, on ten neutral stand-in words.
-  Half of it may be studied; the other half is sealed and only counted.
+The **independent set** (`node bench/blind.mjs`) was written by an attacker who never saw the code,
+the tests or the benchmark: 2,612 disguises in 170 techniques, on ten neutral stand-in words added
+as custom entries, so that it measures the reading of disguises and nothing else. Half of it may be
+studied to improve the engine; the other half is sealed and only ever counted.
 
 | independent set | blocked |
 |---|---|
@@ -419,19 +421,21 @@ further:
 | **half B, sealed** | **79.6 % (1,038 of 1,304)** |
 | innocent controls passed | 149 of 150 |
 
+Grouped by family, the open half shows where the remaining weaknesses are. Everything Unicode
+offers is handled; what still passes is what changes the word itself (phonetic respellings, typos,
+reversals, transliteration, letters drawn with several symbols), and those families come first on
+the [roadmap](ROADMAP.md).
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/figures/disguise-families-dark.svg">
   <img alt="Open half of the independent set by family: separators, invisible characters, stretched and masked words, fancy text and lookalikes 100 %; two techniques combined 74 %; leetspeak 48 %; phonetic spellings and typos 29 %; kerning 25 %; an emoji for the idea 13 %; transliteration 5 %; reversed words, vowels removed and pig latin 0 %." src="docs/figures/disguise-families-light.svg" width="100%">
 </picture>
 
-Everything Unicode offers is handled. What still passes changes the word itself: phonetic
-respellings, typos, reversals, transliteration, letters drawn with several symbols. Those are the
-first items of the [roadmap](ROADMAP.md).
-
-Our own attack bench said 87 to 90 % while the independent set said 73.1 % on its sealed half,
-before we fixed what its open half showed. A benchmark written by the people it measures flatters
-them; that is why both are here, with the gap. The whole method, its fair and unfair choices, and
-what it does not do yet: [How the benchmark is built](docs/articles/benchmark.md).
+Before the independent set existed, our own attack bench said that slurguard saw through 87 to
+90 % of disguises, while the sealed half of the independent set said 73.1 %. A benchmark written by
+the people it measures flatters them, which is why both measures are published here with the gap
+between them, and why the sealed half stays sealed. The method, its fair and unfair choices, and
+what it does not do yet are in [How the benchmark is built](docs/articles/benchmark.md).
 
 ---
 
