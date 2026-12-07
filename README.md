@@ -380,7 +380,7 @@ it, and its held slurs for it.
 | | real names and places stopped (of 233,614) | identity usernames stopped (of 720) | neutral phrases stopped (of 3,847) | unseen slurs stopped (of 215) | disguised slurs stopped (of 6,956) |
 |---|---|---|---|---|---|
 | **slurguard** (standard) | **36** (4 refused, 32 held) | **0** | 205 | **33.5 %** (14.9 % refused) | **33.4 %** |
-| slurguard (strict) | 68 | 0 | 217 | 34.9 % (19.5 % refused) | 34.7 % |
+| slurguard (strict) | 108 | 0 | 229 | 34.9 % (19.5 % refused) | 34.8 % |
 | namespace-guard | 371 | 60 | 427 | 16.3 % | 21.3 % |
 | obscenity | 595 | 5 | 185 | 7.9 % | 3.7 % |
 | glin-profanity (24 languages) | 930 | 8 | 388 | 14.0 % | 13.2 % |
@@ -432,8 +432,8 @@ The four presets trade these failures differently:
 |---|---|---|---|---|---|
 | relaxed | 4 | 0 | 14.9 % | 15.5 % | 0.4 % |
 | **standard** | **4** | **32** | **33.5 %** | **33.4 %** | 0.8 % |
-| strict | 15 | 53 | 34.9 % | 34.7 % | 32.7 % |
-| kids | 33 | 38 | 34.9 % | 51.4 % | 32.7 % |
+| strict | 15 | 93 | 34.9 % | 34.8 % | 32.7 % |
+| kids | 33 | 78 | 34.9 % | 51.5 % | 32.7 % |
 
 Two more sets push the disguises further. The **attack bench** (`node bench/attacks.mjs`) applies
 61 techniques gathered from research papers, Unicode security reports and the tricks people use
@@ -448,11 +448,15 @@ the tests or the benchmark: 2,612 disguises in 170 techniques, on ten neutral st
 as custom entries, so that it measures the reading of disguises and nothing else. Half of it may be
 studied to improve the engine; the other half is sealed and only ever counted.
 
-| independent set | blocked |
-|---|---|
-| half A, open | 81.5 % (1,066 of 1,308) |
-| **half B, sealed** | **79.6 % (1,038 of 1,304)** |
-| innocent controls passed | 149 of 150 |
+| independent set | standard | strict (wide reading) |
+|---|---|---|
+| half A, open | 82.8 % (1,083 of 1,308) | 88.5 % (1,158 of 1,308) |
+| **half B, sealed** | **79.9 % (1,042 of 1,304)** | **83.3 % (1,086 of 1,304)** |
+| innocent controls passed | 149 of 150 | 141 of 150 |
+
+The nine controls `strict` holds are built one letter away from the stand-in words (*hurtle*,
+*lizard*, *Bandana*): the price of reading typos, paid only in `strict` and `kids`, and only as a
+hold.
 
 The halves are split by word, not by technique: 165 of the 168 techniques of the sealed half also
 appear in the open half, so the sealed half measures how fixes carry over to new words, not how
@@ -464,7 +468,7 @@ transliteration, letters drawn with several symbols), and those families come fi
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/figures/disguise-families-dark.svg">
-  <img alt="Open half of the independent set by family: separators, invisible characters, stretched and masked words, fancy text and lookalikes 100 %; two techniques combined 74 %; leetspeak 48 %; phonetic spellings and typos 29 %; kerning 25 %; an emoji for the idea 13 %; transliteration 5 %; reversed words, vowels removed and pig latin 0 %." src="docs/figures/disguise-families-light.svg" width="100%">
+  <img alt="Open half of the independent set by family, standard preset: separators, invisible characters, stretched and masked words, fancy text and lookalikes 100 %; two techniques combined 78 %; leetspeak 59 %; phonetic spellings and typos 31 %; kerning 25 %; an emoji for the idea 13 %; reversed words, vowels removed and pig latin 12 %; transliteration 5 %." src="docs/figures/disguise-families-light.svg" width="100%">
 </picture>
 
 Before the independent set existed, our own attack bench said that slurguard saw through 87 to
@@ -770,6 +774,10 @@ and what it cannot do: [docs/threat-model.md](docs/threat-model.md).
 to one, and the only real decision is what your product does with a name held for a person:
 [Moving from another filter](docs/migration.md).
 
+**Perspective API stops on 31 December 2026. Does slurguard replace it?** For usernames and short
+names, yes, and it runs in your own process; for the tone of a conversation, no, a list cannot read
+tone. [After Perspective API](docs/perspective-api.md) compares the two and shows the code.
+
 **Why not a machine-learning model?** A model reads meaning, which no word list can, but it also
 needs a server or a large download, can change its answers after an update, is hard to explain to
 the person it refuses, and models are known to flag identity terms such as *gay*, *Black* or
@@ -811,7 +819,7 @@ and the whole benchmark run through both, where they disagree on none of the 234
 | [A slur list for 325 languages](docs/articles/vocabulary.md) | two passes over 11 million Wiktionary records, and the collision checks |
 | [Three verdicts](docs/articles/three-verdicts.md) | why `review` exists, and the tools around a verdict |
 
-Reference: [how it works](docs/how-it-works.md) · [API](docs/api.md) · [moving from another filter](docs/migration.md) ·
+Reference: [how it works](docs/how-it-works.md) · [API](docs/api.md) · [moving from another filter](docs/migration.md) · [after Perspective API](docs/perspective-api.md) ·
 [configuration](docs/configuration.md) · [severity](docs/severity.md) · [data](docs/data.md) ·
 [threat model](docs/threat-model.md) · [roadmap](ROADMAP.md) · [changelog](CHANGELOG.md)
 

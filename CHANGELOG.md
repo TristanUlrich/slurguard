@@ -31,6 +31,19 @@ search) were run against the published version. What they found and what was don
   a phrase entry can have phrase exceptions ("Uncle Tom's Cabin"); "spick" and "chinks" are held
   like their singular ("spick and span", "chinks in the armour"); an exception excuses a slur only
   when the slur itself is in plain letters ("sn1gger" is refused).
+- Presets now differ in how hard they read. The wide reading of `strict` and `kids` (`wide`, an
+  option in any preset) holds a slur typed one letter off on purpose and words written backwards
+  from five letters; it reads typos only against certain slurs (not a collision, not a slur of
+  another language, not the bulk vocabulary). Strict: real names held 53 to 93 of 233,614, the
+  independent set's sealed half 79.9 % to 83.3 %, and 9 of its 150 controls held (built one letter
+  from its stand-in words). A sound key was tried and left out (1,205 more names held, no slur of
+  the open half caught).
+- A place read two ways keeps the strictest verdict: a held typo no longer hides the same word
+  refused through its lookalikes. Custom words are read as closely as the worst slurs.
+- New readings: the micro sign and Greek mu for u, 6 for b, `^/` for n. Independent set, standard:
+  open half 81.5 % to 82.8 %, sealed half (counted after) 79.6 % to 79.9 %; nothing else moved.
+- `docs/perspective-api.md`: Perspective API stops on 31 December 2026; what slurguard replaces
+  and what it does not, the code, and a second tier for held names.
 - snigger, fagot and the bassoon (Fagott, fagotto, contrafagotto) follow the preset instead of
   being refused everywhere: relaxed lets them through, standard holds them for a person, strict
   and kids refuse them; fagot and the bassoon pass when a language where they are ordinary words

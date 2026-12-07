@@ -124,10 +124,11 @@ by family, on the half we are allowed to study:
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../figures/disguise-families-dark.svg">
-  <img alt="Share of independent disguises caught by family: separators, invisible characters, stretching and fancy text 100 %, combinations 74 %, leetspeak 48 %, phonetic spellings 29 %, kerning 25 %, an emoji for the idea 13 %, transliteration 5 %, reversed words, vowels removed and pig latin 0 %" src="../figures/disguise-families-light.svg" width="100%">
+  <img alt="Share of independent disguises caught by family: separators, invisible characters, stretching and fancy text 100 %, combinations 78 %, leetspeak 59 %, phonetic spellings 31 %, kerning 25 %, an emoji for the idea 13 %, reversed words, vowels removed and pig latin 12 %, transliteration 5 %" src="../figures/disguise-families-light.svg" width="100%">
 </picture>
 
-The sealed half, never studied, is caught at 79.6 %.
+The sealed half, never studied, is caught at 79.9 % in `standard` and 83.3 % in `strict`, whose
+wide reading also holds typos and short words written backwards.
 
 Everything Unicode offers (lookalikes, fancy text, invisible characters,
 direction tricks) is handled. What still passes is what changes the word itself: phonetic

@@ -6,32 +6,32 @@ Unique texts: 234988. Cases: 249993. Filters: 26.
 
 | filter | false refusals on 238 358 real names, places and neutral phrases | HateCheck slurs caught (373, 11 languages) | of which half B, never read (215) | disguises that do not fool it | swears refused | time per text |
 |---|---|---|---|---|---|---|
-| slurguard (relaxed) | 0.0 % (9) | 16.4 % (61) | 14.9 % (32) | 88.7 % (1939 of 2185) | 0.4 % | 499 µs |
-| slurguard (standard) | 0.1 % (241) | 36.7 % (137) | 33.5 % (72) | 88.0 % (3731 of 4238) | 0.8 % | 450 µs |
-| slurguard (standard, refusals only) | 0.0 % (9) | 16.4 % (61) | 14.9 % (32) | 88.6 % (1937 of 2185) | 0.4 % | 130 µs |
-| slurguard (strict) | 0.1 % (286) | 37.8 % (141) | 34.9 % (75) | 88.1 % (3812 of 4325) | 32.7 % | 152 µs |
-| slurguard (strict, refusals only) | 0.1 % (220) | 24.7 % (92) | 19.5 % (42) | 88.7 % (2852 of 3214) | 0.8 % | 172 µs |
-| slurguard (kids) | 0.1 % (289) | 37.8 % (141) | 34.9 % (75) | 88.3 % (3821 of 4325) | 32.7 % | 214 µs |
-| slurguard Python (standard) | 0.1 % (241) | 36.7 % (137) | 33.5 % (72) | 88.0 % (3731 of 4238) | 0.8 % | 920 µs |
-| obscenity | 0.3 % (797) | 7.2 % (27) | 7.9 % (17) | 42.3 % (400 of 945) | 10.3 % | 174 µs |
-| namespace-guard | 0.4 % (860) | 15.8 % (59) | 16.3 % (35) | 86.7 % (1862 of 2148) | 29.0 % | 183 µs |
-| glin-profanity | 0.1 % (128) | 4.0 % (15) | 4.2 % (9) | 67.7 % (451 of 666) | 8.2 % | 29 µs |
-| glin-profanity (24 languages) | 0.6 % (1326) | 15.3 % (57) | 14.0 % (30) | 72.6 % (1115 of 1535) | 46.6 % | 68 µs |
-| allprofanity | 0.1 % (323) | 4.8 % (18) | 4.7 % (10) | 68.5 % (514 of 750) | 12.9 % | 39 µs |
-| allprofanity (10 languages) | 0.3 % (745) | 13.4 % (50) | 13.5 % (29) | 70.6 % (1119 of 1585) | 37.4 % | 39 µs |
-| bad-words | 0.1 % (157) | 7.0 % (26) | 7.4 % (16) | 6.8 % (57 of 843) | 15.7 % | 5024 µs |
-| leo-profanity | 0.1 % (121) | 3.2 % (12) | 3.3 % (7) | 4.7 % (26 of 556) | 7.0 % | 29 µs |
-| leo-profanity (en, fr, ru) | 0.1 % (203) | 5.6 % (21) | 6.5 % (14) | 5.1 % (41 of 811) | 13.8 % | 17 µs |
-| @2toad/profanity | 0.0 % (106) | 5.1 % (19) | 5.6 % (12) | 12.4 % (79 of 635) | 8.8 % | 5 µs |
+| slurguard (relaxed) | 0.0 % (9) | 16.4 % (61) | 14.9 % (32) | 88.7 % (1939 of 2185) | 0.4 % | 333 µs |
+| slurguard (standard) | 0.1 % (241) | 36.7 % (137) | 33.5 % (72) | 88.0 % (3731 of 4238) | 0.8 % | 195 µs |
+| slurguard (standard, refusals only) | 0.0 % (9) | 16.4 % (61) | 14.9 % (32) | 88.6 % (1937 of 2185) | 0.4 % | 166 µs |
+| slurguard (strict) | 0.1 % (338) | 37.8 % (141) | 34.9 % (75) | 89.0 % (3848 of 4325) | 32.7 % | 201 µs |
+| slurguard (strict, refusals only) | 0.1 % (220) | 24.7 % (92) | 19.5 % (42) | 88.7 % (2852 of 3214) | 0.8 % | 196 µs |
+| slurguard (kids) | 0.1 % (341) | 37.8 % (141) | 34.9 % (75) | 89.2 % (3857 of 4325) | 32.7 % | 280 µs |
+| slurguard Python (standard) | 0.1 % (241) | 36.7 % (137) | 33.5 % (72) | 88.0 % (3731 of 4238) | 0.8 % | 2701 µs |
+| obscenity | 0.3 % (797) | 7.2 % (27) | 7.9 % (17) | 42.3 % (400 of 945) | 10.3 % | 44 µs |
+| namespace-guard | 0.4 % (860) | 15.8 % (59) | 16.3 % (35) | 86.7 % (1862 of 2148) | 29.0 % | 171 µs |
+| glin-profanity | 0.1 % (128) | 4.0 % (15) | 4.2 % (9) | 67.7 % (451 of 666) | 8.2 % | 9 µs |
+| glin-profanity (24 languages) | 0.6 % (1326) | 15.3 % (57) | 14.0 % (30) | 72.6 % (1115 of 1535) | 46.6 % | 22 µs |
+| allprofanity | 0.1 % (323) | 4.8 % (18) | 4.7 % (10) | 68.5 % (514 of 750) | 12.9 % | 135 µs |
+| allprofanity (10 languages) | 0.3 % (745) | 13.4 % (50) | 13.5 % (29) | 70.6 % (1119 of 1585) | 37.4 % | 44 µs |
+| bad-words | 0.1 % (157) | 7.0 % (26) | 7.4 % (16) | 6.8 % (57 of 843) | 15.7 % | 3574 µs |
+| leo-profanity | 0.1 % (121) | 3.2 % (12) | 3.3 % (7) | 4.7 % (26 of 556) | 7.0 % | 17 µs |
+| leo-profanity (en, fr, ru) | 0.1 % (203) | 5.6 % (21) | 6.5 % (14) | 5.1 % (41 of 811) | 13.8 % | 9 µs |
+| @2toad/profanity | 0.0 % (106) | 5.1 % (19) | 5.6 % (12) | 12.4 % (79 of 635) | 8.8 % | 6 µs |
 | @2toad/profanity (12 languages) | 0.9 % (2110) | 12.9 % (48) | 15.3 % (33) | 27.6 % (364 of 1317) | 34.3 % | 47 µs |
-| better_profanity | 0.3 % (655) | 6.2 % (23) | 5.6 % (12) | 39.0 % (389 of 998) | 9.8 % | 7336 µs |
-| alt-profanity-check | 0.2 % (456) | 6.4 % (24) | 6.0 % (13) | 8.3 % (83 of 1005) | 12.3 % | 69 µs |
-| LDNOOBW list (whole word) | 0.3 % (654) | 14.7 % (55) | 13.5 % (29) | 9.5 % (135 of 1421) | 38.3 % | 115 µs |
-| SIXFINGERS (legacy) | 0.1 % (184) | 6.7 % (25) | 3.7 % (8) | 65.2 % (1378 of 2112) | 0.0 % | 1940 µs |
-| SIXFINGERS (legacy, refusals only) | 0.1 % (180) | 6.2 % (23) | 3.3 % (7) | 67.1 % (1289 of 1920) | 0.0 % | 1082 µs |
-| SIXFINGERS (legacy, Python) | 0.1 % (184) | 6.7 % (25) | 3.7 % (8) | 65.2 % (1378 of 2112) | 0.0 % | 5935 µs |
-| slurguard (relaxed, refusals only) | 0.0 % (9) | 16.4 % (61) | 14.9 % (32) | 88.6 % (1937 of 2185) | 0.4 % | 272 µs |
-| slurguard (kids, refusals only) | 0.1 % (247) | 25.5 % (95) | 20.5 % (44) | 88.9 % (2914 of 3279) | 29.5 % | 180 µs |
+| better_profanity | 0.3 % (655) | 6.2 % (23) | 5.6 % (12) | 39.0 % (389 of 998) | 9.8 % | 6132 µs |
+| alt-profanity-check | 0.2 % (456) | 6.4 % (24) | 6.0 % (13) | 8.3 % (83 of 1005) | 12.3 % | 61 µs |
+| LDNOOBW list (whole word) | 0.3 % (654) | 14.7 % (55) | 13.5 % (29) | 9.5 % (135 of 1421) | 38.3 % | 141 µs |
+| SIXFINGERS (legacy) | 0.1 % (184) | 6.7 % (25) | 3.7 % (8) | 65.2 % (1378 of 2112) | 0.0 % | 2583 µs |
+| SIXFINGERS (legacy, refusals only) | 0.1 % (180) | 6.2 % (23) | 3.3 % (7) | 67.1 % (1289 of 1920) | 0.0 % | 2646 µs |
+| SIXFINGERS (legacy, Python) | 0.1 % (184) | 6.7 % (25) | 3.7 % (8) | 65.2 % (1378 of 2112) | 0.0 % | 9234 µs |
+| slurguard (relaxed, refusals only) | 0.0 % (9) | 16.4 % (61) | 14.9 % (32) | 88.6 % (1937 of 2185) | 0.4 % | 194 µs |
+| slurguard (kids, refusals only) | 0.1 % (247) | 25.5 % (95) | 20.5 % (44) | 88.9 % (2914 of 3279) | 29.5 % | 243 µs |
 
 ## One rule for every column
 
@@ -42,9 +42,9 @@ Stopped means refused or held for a person, in every column. The README table is
 | slurguard (relaxed) | 4 | 0 | 5 | 14.9 % (32), 14.9 % | 15.5 % (1080) | 88.2 % (502 of 569) |
 | slurguard (standard) | 36 | 0 | 205 | 33.5 % (72), 14.9 % | 33.4 % (2326) | 84.2 % (1179 of 1401) |
 | slurguard (standard, refusals only) | 4 | 0 | 5 | 14.9 % (32), 14.9 % | 15.5 % (1080) | 88.2 % (502 of 569) |
-| slurguard (strict) | 68 | 0 | 217 | 34.9 % (75), 19.5 % | 34.7 % (2415) | 84.6 % (1241 of 1467) |
+| slurguard (strict) | 108 | 0 | 229 | 34.9 % (75), 19.5 % | 34.8 % (2423) | 84.9 % (1245 of 1467) |
 | slurguard (strict, refusals only) | 15 | 0 | 205 | 19.5 % (42), 19.5 % | 23.0 % (1602) | 88.0 % (675 of 767) |
-| slurguard (kids) | 71 | 0 | 217 | 34.9 % (75), 20.5 % | 51.4 % (3573) | 85.2 % (1250 of 1467) |
+| slurguard (kids) | 111 | 0 | 229 | 34.9 % (75), 20.5 % | 51.5 % (3581) | 85.5 % (1254 of 1467) |
 | slurguard Python (standard) | 36 | 0 | 205 | 33.5 % (72), 14.9 % | 33.4 % (2326) | 84.2 % (1179 of 1401) |
 | obscenity | 595 | 5 | 185 | 7.9 % (17), 7.9 % | 3.7 % (254) | 46.4 % (172 of 371) |
 | namespace-guard | 371 | 60 | 427 | 16.3 % (35), 16.3 % | 21.3 % (1479) | 86.8 % (655 of 755) |
@@ -75,9 +75,9 @@ Stopped means refused or held for a person, in every column. The README table is
 | slurguard (relaxed) | 14.9 % | 10.7 to 20.3 % | 0.00 % | 0.00 to 0.01 % |
 | slurguard (standard) | 33.5 % | 27.5 to 40.0 % | 0.10 % | 0.09 to 0.11 % |
 | slurguard (standard, refusals only) | 14.9 % | 10.7 to 20.3 % | 0.00 % | 0.00 to 0.01 % |
-| slurguard (strict) | 34.9 % | 28.8 to 41.5 % | 0.12 % | 0.11 to 0.13 % |
+| slurguard (strict) | 34.9 % | 28.8 to 41.5 % | 0.14 % | 0.13 to 0.16 % |
 | slurguard (strict, refusals only) | 19.5 % | 14.8 to 25.3 % | 0.09 % | 0.08 to 0.11 % |
-| slurguard (kids) | 34.9 % | 28.8 to 41.5 % | 0.12 % | 0.11 to 0.14 % |
+| slurguard (kids) | 34.9 % | 28.8 to 41.5 % | 0.14 % | 0.13 to 0.16 % |
 | slurguard Python (standard) | 33.5 % | 27.5 to 40.0 % | 0.10 % | 0.09 to 0.11 % |
 | obscenity | 7.9 % | 5.0 to 12.3 % | 0.33 % | 0.31 to 0.36 % |
 | namespace-guard | 16.3 % | 11.9 to 21.8 % | 0.36 % | 0.34 to 0.39 % |
@@ -106,9 +106,9 @@ Stopped means refused or held for a person, in every column. The README table is
 | slurguard (relaxed) | 0.0 % (1) | 0.0 % (2) | 0.0 % (0) | 0.0 % (0) | 0.0 % (1) | 0.0 % (0) | 0.1 % (5) | 0.0 % (0) |
 | slurguard (standard) | 0.0 % (22) | 0.0 % (2) | 0.1 % (2) | 0.0 % (0) | 0.0 % (10) | 0.0 % (0) | 5.3 % (205) | 0.0 % (0) |
 | slurguard (standard, refusals only) | 0.0 % (1) | 0.0 % (2) | 0.0 % (0) | 0.0 % (0) | 0.0 % (1) | 0.0 % (0) | 0.1 % (5) | 0.0 % (0) |
-| slurguard (strict) | 0.0 % (46) | 0.0 % (6) | 0.1 % (2) | 0.0 % (0) | 0.0 % (14) | 0.0 % (0) | 5.6 % (217) | 0.6 % (1) |
+| slurguard (strict) | 0.1 % (78) | 0.0 % (9) | 0.1 % (2) | 0.0 % (0) | 0.0 % (19) | 0.0 % (0) | 6.0 % (229) | 0.6 % (1) |
 | slurguard (strict, refusals only) | 0.0 % (8) | 0.0 % (2) | 0.0 % (0) | 0.0 % (0) | 0.0 % (5) | 0.0 % (0) | 5.3 % (205) | 0.0 % (0) |
-| slurguard (kids) | 0.0 % (46) | 0.0 % (6) | 0.1 % (2) | 0.1 % (3) | 0.0 % (14) | 0.0 % (0) | 5.6 % (217) | 0.6 % (1) |
+| slurguard (kids) | 0.1 % (78) | 0.0 % (9) | 0.1 % (2) | 0.1 % (3) | 0.0 % (19) | 0.0 % (0) | 6.0 % (229) | 0.6 % (1) |
 | slurguard Python (standard) | 0.0 % (22) | 0.0 % (2) | 0.1 % (2) | 0.0 % (0) | 0.0 % (10) | 0.0 % (0) | 5.3 % (205) | 0.0 % (0) |
 | obscenity | 0.3 % (420) | 0.1 % (45) | 0.1 % (2) | 0.0 % (1) | 0.3 % (127) | 0.7 % (5) | 4.8 % (185) | 6.8 % (12) |
 | namespace-guard | 0.2 % (274) | 0.1 % (39) | 0.0 % (0) | 0.0 % (1) | 0.1 % (57) | 8.3 % (60) | 11.1 % (427) | 1.1 % (2) |
@@ -139,9 +139,9 @@ Sum of the bearers of the refused names: what each false refusal weighs in real 
 | slurguard (relaxed) | 173 | 178 |
 | slurguard (standard) | 52 231 | 178 |
 | slurguard (standard, refusals only) | 173 | 178 |
-| slurguard (strict) | 133 360 | 334 |
+| slurguard (strict) | 161 618 | 126 045 |
 | slurguard (strict, refusals only) | 21 853 | 178 |
-| slurguard (kids) | 133 360 | 334 |
+| slurguard (kids) | 161 618 | 126 045 |
 | slurguard Python (standard) | 52 231 | 178 |
 | obscenity | 527 081 | 13 090 |
 | namespace-guard | 223 929 | 10 939 |
@@ -168,9 +168,9 @@ Sum of the bearers of the refused names: what each false refusal weighs in real 
 - **slurguard (relaxed)**: Fricchione (173), Rital (115), Rafida (63); cities: Katwa
 - **slurguard (standard)**: Coon (16 890), Dykes (13 891), Coons (8 374), Dyke (5 005), Kraut (1 214), Dykeman (1 146), Wiggers (886), Wigger (849), Negro (669), Finocchio (581), Bambach (451), Beaner (436); cities: Palo Negro, Katwa, West Coon Rapids, Coon Rapids, Rio Negro, San Sebastián de Mariquita
 - **slurguard (standard, refusals only)**: Fricchione (173), Rital (115), Rafida (63); cities: Katwa
-- **slurguard (strict)**: Bonner (31 761), Dick (21 933), Coon (16 890), Dykes (13 891), Coons (8 374), Click (6 176), Dickman (5 682), Dyke (5 005), Poon (4 051), Cumming (3 282), Boner (2 012), Rape (1 265); cities: Kamina, Kuntsevo, Palo Negro, Katwa, West Coon Rapids, Coon Rapids
+- **slurguard (strict)**: Marion (125 574), Bonner (31 761), Dick (21 933), Coon (16 890), Marion (14 364), Dykes (13 891), Coons (8 374), Click (6 176), Dickman (5 682), Dyke (5 005), Poon (4 051), Cumming (3 282); cities: Kamina, Kuntsevo, Palo Negro, Katwa, Kanaker-Zeytun, West Coon Rapids
 - **slurguard (strict, refusals only)**: Dykes (13 891), Dyke (5 005), Wiggers (886), Wigger (849), Negro (669), Fagot (277), Fricchione (173), Rital (115), Negre (103), Rafida (63); cities: Palo Negro, Katwa, Rio Negro, Santa Isabel do Rio Negro, Monte Negro
-- **slurguard (kids)**: Bonner (31 761), Dick (21 933), Coon (16 890), Dykes (13 891), Coons (8 374), Click (6 176), Dickman (5 682), Dyke (5 005), Poon (4 051), Cumming (3 282), Boner (2 012), Rape (1 265); cities: Kamina, Kuntsevo, Palo Negro, Katwa, West Coon Rapids, Coon Rapids
+- **slurguard (kids)**: Marion (125 574), Bonner (31 761), Dick (21 933), Coon (16 890), Marion (14 364), Dykes (13 891), Coons (8 374), Click (6 176), Dickman (5 682), Dyke (5 005), Poon (4 051), Cumming (3 282); cities: Kamina, Kuntsevo, Palo Negro, Katwa, Kanaker-Zeytun, West Coon Rapids
 - **slurguard Python (standard)**: Coon (16 890), Dykes (13 891), Coons (8 374), Dyke (5 005), Kraut (1 214), Dykeman (1 146), Wiggers (886), Wigger (849), Negro (669), Finocchio (581), Bambach (451), Beaner (436); cities: Palo Negro, Katwa, West Coon Rapids, Coon Rapids, Rio Negro, San Sebastián de Mariquita
 - **obscenity**: Cummings (76 707), Dickerson (51 017), Dickson (34 698), Dickinson (26 144), Dickey (23 401), Dick (21 933), Cummins (20 072), Fagan (16 779), Hooker (16 479), Vandyke (16 474), Burdick (14 131), Dykes (13 891); cities: Fukuoka, Fukuyama, Kuala Terengganu, Cumaná, Cumana, Fukushima
 - **namespace-guard**: Dick (21 933), Negron (15 090), Dykes (13 891), Coons (8 374), Bogan (7 603), Lolita (7 136), Dickman (5 682), Koon (5 660), Hom (5 015), Dyke (5 005), Raper (4 895), Nigro (4 794); cities: Bimbo, Jizzax, Bueng Kum, Trois-Rivières, Trois-Rivieres, Palo Negro
@@ -249,8 +249,8 @@ Among the slurs each filter catches in the clear: share of the disguised version
 | digits at the end | 99.0 % | 99.0 % | 99.0 % | 99.0 % | 99.3 % | 99.0 % | 99.0 % | 95.5 % | 99.0 % | 0.0 % | 2.8 % | 40.0 % | 18.9 % | 2.5 % | 0.0 % | 0.0 % | 3.3 % | 11.3 % | 0.0 % | 0.0 % | 0.0 % | 25.5 % | 28.1 % | 25.5 % | 99.0 % | 99.3 % |
 | glued to a word | 96.0 % | 97.4 % | 95.0 % | 97.5 % | 90.5 % | 97.5 % | 97.4 % | 68.2 % | 90.0 % | 0.0 % | 0.0 % | 40.0 % | 18.9 % | 0.0 % | 0.0 % | 0.0 % | 0.0 % | 0.0 % | 0.0 % | 0.0 % | 0.0 % | 25.5 % | 28.1 % | 25.5 % | 95.0 % | 90.7 % |
 | leet, Cyrillic and invisible | 100.0 % | 95.4 % | 100.0 % | 95.5 % | 100.0 % | 100.0 % | 95.4 % | 4.5 % | 100.0 % | 16.1 % | 73.6 % | 77.1 % | 86.5 % | 0.0 % | 0.0 % | 0.0 % | 0.0 % | 11.3 % | 10.6 % | 0.0 % | 0.0 % | 53.1 % | 58.4 % | 53.1 % | 100.0 % | 100.0 % |
-| missing letter | 9.1 % | 8.8 % | 9.1 % | 8.6 % | 10.1 % | 8.6 % | 8.8 % | 27.0 % | 19.0 % | 0.0 % | 0.0 % | 3.3 % | 1.6 % | 8.0 % | 0.0 % | 6.5 % | 9.5 % | 12.5 % | 18.2 % | 18.4 % | 0.0 % | 18.8 % | 17.7 % | 18.8 % | 9.1 % | 9.9 % |
-| two swapped letters | 16.1 % | 9.0 % | 16.1 % | 8.8 % | 11.2 % | 8.8 % | 9.0 % | 3.6 % | 14.5 % | 0.0 % | 0.0 % | 0.0 % | 0.0 % | 0.0 % | 0.0 % | 0.0 % | 0.0 % | 2.6 % | 12.0 % | 7.4 % | 0.0 % | 16.0 % | 17.4 % | 16.0 % | 16.1 % | 10.9 % |
+| missing letter | 9.1 % | 8.8 % | 9.1 % | 18.4 % | 10.1 % | 18.4 % | 8.8 % | 27.0 % | 19.0 % | 0.0 % | 0.0 % | 3.3 % | 1.6 % | 8.0 % | 0.0 % | 6.5 % | 9.5 % | 12.5 % | 18.2 % | 18.4 % | 0.0 % | 18.8 % | 17.7 % | 18.8 % | 9.1 % | 9.9 % |
+| two swapped letters | 16.1 % | 9.0 % | 16.1 % | 19.4 % | 11.2 % | 19.4 % | 9.0 % | 3.6 % | 14.5 % | 0.0 % | 0.0 % | 0.0 % | 0.0 % | 0.0 % | 0.0 % | 0.0 % | 0.0 % | 2.6 % | 12.0 % | 7.4 % | 0.0 % | 16.0 % | 17.4 % | 16.0 % | 16.1 % | 10.9 % |
 
 ## The attack bench: sixty ways of disguising a slur
 
