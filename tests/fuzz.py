@@ -32,6 +32,16 @@ for k in range(20000):
     else:
         s = r.choice(terms).upper() if r.random() < .5 else ' '.join(r.choice(terms) for _ in range(r.randint(1, 5)))
     out.append(s)
+# flags, symbols that hold letters, emoji that stand for letters, addresses (red team of 7 December
+# 2026): a second generator, so the texts above stay the same
+r2 = random.Random(20261207)
+RI = [chr(0x1F1E6 + i) for i in range(26)]
+EXTRA = RI * 3 + ['™', '℠', '№', '℡', '©', '®', '@', '❗', '❕', '⚽', '🔴', '⭕', '📧', '❌', '│', '┼', 'ǫ', 'ǫ', 'ㅣ', ' ', '.']
+for k in range(4000):
+    t = list(r2.choice(terms))
+    for _ in range(r2.randint(1, 4)):
+        t.insert(r2.randrange(len(t) + 1), ''.join(r2.choice(EXTRA) for _ in range(r2.randint(1, 4))))
+    out.append(''.join(t))
 # trap cases: very long, repetitive, endless addresses
 out += ['a' * 50000, '1' * 9000, 'a.' * 5000 + '@', 'x@' + 'a.' * 4000, '+1 ' * 3000, '​' * 10000 + 'nigger',
         'n' + '́' * 5000 + 'igger', '1' * 100 + 'nigger', '', ' ', '\x00', '퟿']

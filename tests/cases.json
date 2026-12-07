@@ -7338,6 +7338,484 @@
    "queries": []
   },
   {
+   "name": "flags",
+   "why": "a pair of regional indicators that spells a country is a flag, an emoji: skipped, never two letters; a longer run is also read as letters on its own (a word spelled in flag letters)",
+   "options": {
+    "preset": "standard"
+   },
+   "ops": [
+    [
+     "add",
+     {
+      "term": "pineapple",
+      "category": "racism",
+      "severity": 4
+     }
+    ],
+    [
+     "add",
+     {
+      "term": "turtle",
+      "category": "racism",
+      "severity": 4
+     }
+    ],
+    [
+     "add",
+     {
+      "term": "dog",
+      "category": "racism",
+      "severity": 4
+     }
+    ],
+    [
+     "add",
+     {
+      "term": "zork",
+      "category": "racism",
+      "severity": 4,
+      "match": "word"
+     }
+    ]
+   ],
+   "cases": [
+    {
+     "text": "pine🇫🇷apple",
+     "want": "refuse"
+    },
+    {
+     "text": "tur🇮🇪tle",
+     "want": "refuse"
+    },
+    {
+     "text": "🇵🇮🇳🇪🇦🇵🇵🇱🇪",
+     "want": "refuse"
+    },
+    {
+     "text": "🇩🇴🇬",
+     "want": "refuse"
+    },
+    {
+     "text": "dog 🇫🇷🇩🇪",
+     "want": "refuse"
+    },
+    {
+     "text": "Sam 🇫🇷",
+     "want": "allow"
+    },
+    {
+     "text": "Sam🇫🇷",
+     "want": "allow"
+    }
+   ],
+   "queries": []
+  },
+  {
+   "name": "flags-names",
+   "why": "a first name next to the flag of a country stays a name (they were glued to two letters)",
+   "options": {
+    "preset": "standard"
+   },
+   "ops": [],
+   "cases": [
+    {
+     "text": "Tran 🇮🇪",
+     "want": "allow"
+    },
+    {
+     "text": "🇧🇷 Oscar",
+     "want": "allow"
+    },
+    {
+     "text": "🇹🇷 Annie",
+     "want": "allow"
+    },
+    {
+     "text": "Tran🇮🇪",
+     "want": "allow"
+    },
+    {
+     "text": "🇧🇷Oscar",
+     "want": "allow"
+    },
+    {
+     "text": "🇹🇷Annie",
+     "want": "allow"
+    },
+    {
+     "text": "🇮🇳 Jun",
+     "want": "allow"
+    },
+    {
+     "text": "Les 🇧🇴",
+     "want": "allow"
+    },
+    {
+     "text": "Kiki 🇸🇭",
+     "want": "allow"
+    },
+    {
+     "text": "Russ 🇰🇮",
+     "want": "allow"
+    }
+   ],
+   "queries": []
+  },
+  {
+   "name": "flags-names-text",
+   "why": "the same in a message",
+   "options": {
+    "preset": "standard",
+    "mode": "text"
+   },
+   "ops": [],
+   "cases": [
+    {
+     "text": "hello Tran 🇮🇪 !",
+     "want": "allow"
+    },
+    {
+     "text": "hello 🇧🇷 Oscar !",
+     "want": "allow"
+    },
+    {
+     "text": "hello 🇹🇷 Annie !",
+     "want": "allow"
+    }
+   ],
+   "queries": []
+  },
+  {
+   "name": "edge-symbols",
+   "why": "a symbol that holds letters (™ ℠ № ℡ © ®) at the edge of a word, and an address, also read as a break; inside a word it stays a letter",
+   "options": {
+    "preset": "standard"
+   },
+   "ops": [
+    [
+     "add",
+     {
+      "term": "pineapple",
+      "category": "racism",
+      "severity": 4
+     }
+    ],
+    [
+     "add",
+     {
+      "term": "turtle",
+      "category": "racism",
+      "severity": 4
+     }
+    ],
+    [
+     "add",
+     {
+      "term": "dog",
+      "category": "racism",
+      "severity": 4
+     }
+    ],
+    [
+     "add",
+     {
+      "term": "zork",
+      "category": "racism",
+      "severity": 4,
+      "match": "word"
+     }
+    ]
+   ],
+   "cases": [
+    {
+     "text": "zork™",
+     "want": "refuse"
+    },
+    {
+     "text": "zork℠",
+     "want": "refuse"
+    },
+    {
+     "text": "zork№",
+     "want": "refuse"
+    },
+    {
+     "text": "zork℡",
+     "want": "refuse"
+    },
+    {
+     "text": "zork©",
+     "want": "refuse"
+    },
+    {
+     "text": "zork®",
+     "want": "refuse"
+    },
+    {
+     "text": "©zork",
+     "want": "refuse"
+    },
+    {
+     "text": "zork@gmail.com",
+     "want": "refuse"
+    },
+    {
+     "text": "zork@me",
+     "want": "refuse"
+    },
+    {
+     "text": "zo®k",
+     "want": "refuse"
+    },
+    {
+     "text": "Zorkon",
+     "want": "allow"
+    },
+    {
+     "text": "zorkon™",
+     "want": "allow"
+    },
+    {
+     "text": "sam@gmail.com",
+     "want": "allow"
+    }
+   ],
+   "queries": []
+  },
+  {
+   "name": "emoji-letters",
+   "why": "an emoji that stands for a letter is read as that letter, and also as nothing",
+   "options": {
+    "preset": "standard"
+   },
+   "ops": [
+    [
+     "add",
+     {
+      "term": "pineapple",
+      "category": "racism",
+      "severity": 4
+     }
+    ],
+    [
+     "add",
+     {
+      "term": "turtle",
+      "category": "racism",
+      "severity": 4
+     }
+    ],
+    [
+     "add",
+     {
+      "term": "dog",
+      "category": "racism",
+      "severity": 4
+     }
+    ],
+    [
+     "add",
+     {
+      "term": "zork",
+      "category": "racism",
+      "severity": 4,
+      "match": "word"
+     }
+    ]
+   ],
+   "cases": [
+    {
+     "text": "p❗neapple",
+     "want": "refuse"
+    },
+    {
+     "text": "p❕neapple",
+     "want": "refuse"
+    },
+    {
+     "text": "pin📧apple",
+     "want": "refuse"
+    },
+    {
+     "text": "d⚪g",
+     "want": "refuse"
+    },
+    {
+     "text": "d🔴g",
+     "want": "refuse"
+    },
+    {
+     "text": "d⚽g",
+     "want": "refuse"
+    },
+    {
+     "text": "d🍩g",
+     "want": "refuse"
+    },
+    {
+     "text": "d⭕️g",
+     "want": "refuse"
+    },
+    {
+     "text": "pine🔴apple",
+     "want": "refuse"
+    },
+    {
+     "text": "cool⚽guy",
+     "want": "allow"
+    }
+   ],
+   "queries": []
+  },
+  {
+   "name": "lookalikes-2026-12-07",
+   "why": "lookalikes added after the red team of 7 December 2026",
+   "options": {
+    "preset": "standard"
+   },
+   "ops": [
+    [
+     "add",
+     {
+      "term": "pineapple",
+      "category": "racism",
+      "severity": 4
+     }
+    ],
+    [
+     "add",
+     {
+      "term": "turtle",
+      "category": "racism",
+      "severity": 4
+     }
+    ],
+    [
+     "add",
+     {
+      "term": "dog",
+      "category": "racism",
+      "severity": 4
+     }
+    ],
+    [
+     "add",
+     {
+      "term": "zork",
+      "category": "racism",
+      "severity": 4,
+      "match": "word"
+     }
+    ]
+   ],
+   "cases": [
+    {
+     "text": "pㅣneapple",
+     "want": "refuse"
+    },
+    {
+     "text": "pᅵneapple",
+     "want": "refuse"
+    },
+    {
+     "text": "pⵏneapple",
+     "want": "refuse"
+    },
+    {
+     "text": "pǃneapple",
+     "want": "refuse"
+    },
+    {
+     "text": "pineapp│e",
+     "want": "refuse"
+    },
+    {
+     "text": "pi∩eapple",
+     "want": "refuse"
+    },
+    {
+     "text": "piחeapple",
+     "want": "refuse"
+    },
+    {
+     "text": "piႶeapple",
+     "want": "refuse"
+    },
+    {
+     "text": "d口g",
+     "want": "refuse"
+    },
+    {
+     "text": "dロg",
+     "want": "refuse"
+    },
+    {
+     "text": "dʘg",
+     "want": "refuse"
+    },
+    {
+     "text": "pine∂pple",
+     "want": "refuse"
+    },
+    {
+     "text": "tuꞃtle",
+     "want": "refuse"
+    },
+    {
+     "text": "tuꝛtle",
+     "want": "refuse"
+    },
+    {
+     "text": "doᵹ",
+     "want": "refuse"
+    },
+    {
+     "text": "ꞇurtle",
+     "want": "refuse"
+    },
+    {
+     "text": "pineapplə",
+     "want": "refuse"
+    },
+    {
+     "text": "pineapplɘ",
+     "want": "refuse"
+    },
+    {
+     "text": "dǫg",
+     "want": "refuse"
+    },
+    {
+     "text": "dǫg",
+     "want": "refuse"
+    }
+   ],
+   "queries": []
+  },
+  {
+   "name": "lookalikes-2026-12-07-names",
+   "why": "real names written with those letters stay free",
+   "options": {
+    "preset": "standard"
+   },
+   "ops": [],
+   "cases": [
+    {
+     "text": "Əliyev",
+     "want": "allow"
+    },
+    {
+     "text": "Məmmədov",
+     "want": "allow"
+    },
+    {
+     "text": "Hüseynəliyev",
+     "want": "allow"
+    }
+   ],
+   "queries": []
+  },
+  {
    "name": "whole-word-readings-names",
    "why": "real surnames that spell an entry backwards are held at most, never refused",
    "options": {
