@@ -1095,12 +1095,16 @@ def _find(text, compiled, policy, t):
                         'start': start, 'end': end, 'how': list(dict.fromkeys(h)), 'pass': pass_, 'entry': c})
 
     # The letters of the exception around the slur must be real letters: a digit or a symbol read
-    # as a letter does not complete an exception ("slurs" excused, "slur5" not).
+    # as a letter does not complete an exception ("slurs" excused, "slur5" not). Inside the slur too,
+    # an exception needs plain Latin letters: one letter added to a disguised slur is not a real word
+    # (snigger is excused, sn1gger and a Cyrillic і in it are not).
     def covers(r, p, n_x, first, last):
         if r['at'][p] <= first and r['at'][p + n_x - 1] >= last:
             for k in range(p, p + n_x):
                 it = items[r['at'][k]]
-                if (r['at'][k] < first or r['at'][k] > last) and not (it['az'] and it['SL']):
+                if not (it['az'] and it['SL']):
+                    return False
+                if first <= r['at'][k] <= last and it['script'] != 'latin':
                     return False
             return True
         return False

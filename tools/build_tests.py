@@ -316,6 +316,10 @@ group('ordinary-words-red-team', 'ordinary words, idioms and titles found by the
     # the idiom is held like its singular, never refused
     ('spick and span', 'review'), ('chinks in the armor', 'review'), ('a chink in the armour', 'review'),
 ])
+group('exception-real-letters', 'an exception is a real word: written in plain letters inside the slur too',
+      {'preset': 'standard'},
+      [('xpineapple', 'allow'), ('XPINEAPPLES', 'allow'), ('xp1neapple', 'refuse'), ('xpіneapple', 'refuse'), ('pineapple', 'refuse')],
+      ops=[['add', {'term': 'pineapple', 'category': 'racism', 'severity': 4, 'exceptions': ['xpineapple']}]])
 groups.append({'name': 'fields-name-keys', 'why': 'first and last name are read together, keys compared without case, "_" or "-"',
                'options': {'preset': 'standard'}, 'ops': [['add', {'term': 'pineapple', 'category': 'racism', 'severity': 4}]],
                'cases': [], 'queries': [

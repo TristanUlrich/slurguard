@@ -840,12 +840,15 @@ function find(text, compiled, policy, t) {
   // An exception excuses a hit only when it is written out, letter for letter, around it:
   // "Niger" excuses the folded hit, "niiiggger" is not excused by anything.
   // The letters of the exception around the slur must be real letters: a digit or a symbol read as
-  // a letter does not complete an exception ("slurs" excused, "slur5" not).
+  // a letter does not complete an exception ("slurs" excused, "slur5" not). Inside the slur too, an
+  // exception needs plain Latin letters: one letter added to a disguised slur is not a real word
+  // (snigger is excused, sn1gger and a Cyrillic і in it are not).
   const covers = (r, p, nx, first, last) => {
     if (r.at[p] <= first && r.at[p + nx - 1] >= last) {
       for (let k = p; k < p + nx; k++) {
         const it = items[r.at[k]];
-        if ((r.at[k] < first || r.at[k] > last) && !(it.az && it.SL)) return false;
+        if (!(it.az && it.SL)) return false;
+        if (r.at[k] >= first && r.at[k] <= last && it.script !== 'latin') return false;
       }
       return true;
     }
