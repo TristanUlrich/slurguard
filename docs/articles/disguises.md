@@ -107,10 +107,10 @@ text for a person:
 | whole word in one other alphabet | whole entry only | refuse |
 | phonetic transliteration from Cyrillic, Russian keyboard layout | whole entry only | refuse |
 | split in two by a space, glued behind `iam`, `the`, `lil` | short entries | hold |
-| written backwards | seven letters or more | hold |
+| written backwards | seven letters or more (five in the wide reading of `strict` and `kids`) | hold |
 | every vowel removed | hate entries | hold |
-| one wrong letter (`typos: true`) | long hate entries, off by default | hold |
-| sound key (phonetic) | not used | |
+| one wrong letter (the wide reading of `strict` and `kids`) | certain hate entries of six letters or more | hold |
+| sound key (phonetic) | not used: 1,205 more real names held in `strict` for no slur of the open half caught (7 December 2026) | |
 
 ## What the numbers say
 

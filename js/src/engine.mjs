@@ -409,7 +409,7 @@ export class SlurguardError extends Error {
 }
 
 const OPTION_KEYS = ['preset', 'mode', 'categories', 'ambiguous', 'evasive', 'locale', 'languages', 'packs',
-  'polysemous', 'typos', 'maxLength', 'allow', 'remove', 'add', 'reserved', 'protect', 'data'];
+  'polysemous', 'typos', 'wide', 'maxLength', 'allow', 'remove', 'add', 'reserved', 'protect', 'data'];
 
 // The closest known name, for "did you mean": two edits at most, case ignored.
 function closest(word, names) {
@@ -483,7 +483,7 @@ function mergePolicy(raw, data) {
   }
   const evasive = options.evasive ?? preset.evasive;
   if (!isStr(evasive) || !own(RANK, evasive)) throw new SlurguardError('BAD_VALUE', 'evasive must be "allow", "review" or "refuse"', 'evasive');
-  for (const k of ['polysemous', 'typos']) if (options[k] != null && typeof options[k] !== 'boolean') throw new SlurguardError('BAD_VALUE', `${k} must be true or false`, k);
+  for (const k of ['polysemous', 'typos', 'wide']) if (options[k] != null && typeof options[k] !== 'boolean') throw new SlurguardError('BAD_VALUE', `${k} must be true or false`, k);
   const maxLength = options.maxLength ?? MAX_INPUT;
   if (!Number.isInteger(maxLength) || maxLength < 1 || maxLength > MAX_INPUT)
     throw new SlurguardError('BAD_VALUE', `maxLength must be a whole number from 1 to ${MAX_INPUT}`, 'maxLength');
@@ -506,6 +506,8 @@ function mergePolicy(raw, data) {
     protect: strings(options.protect, 'protect'),
     polysemous: options.polysemous === true,
     typos: options.typos === true,
+    // wide reading (strict and kids): a letter off on purpose, shorter words backwards; held at most
+    wide: options.wide != null ? options.wide === true : preset.wide === true,
     maxLength,
     // only these languages' entries (entries with no language always stay): ['en', 'fr']
     languages: options.languages != null ? strings(options.languages, 'languages').map((x) => x.toLowerCase()) : null,
@@ -844,6 +846,7 @@ function find(text, compiled, policy, t, flagLetters = false) {
 
   const matches = [];
   const seen = new Set();
+  const byKey = new Map();   // the match already reported at a place, to keep the strictest reading
   // what disguises cover each stream item, so that a match's "how" costs its own length only
   const howByItem = new Array(items.length);
   for (const w of words) for (let k = w.tok.from; k < w.tok.to; k++) (howByItem[k] ??= []).push(w.how);
@@ -864,7 +867,8 @@ function find(text, compiled, policy, t, flagLetters = false) {
     if (at.length > 1 && at[0] > at[at.length - 1]) at = [...at].sort((x, y) => x - y);
     const start0 = items[at[0]].i, end0 = items[at[at.length - 1]].j;
     const key = c.id + ':' + start0 + ':' + end0;
-    if (seen.has(key)) return;      // already reported: whatever the action, nothing more to do
+    const prev = byKey.get(key);
+    if (!prev && seen.has(key)) return;
     let exact = false;
     // "written exactly" lifts the language restriction only for Latin words with their accents
     // (pédé, pedał): a word of another script is always written in it (عبد, the start of Abdallah)
@@ -879,13 +883,21 @@ function find(text, compiled, policy, t, flagLetters = false) {
     }
     let action = actionFor(c, policy, exact);
     if (cap && RANK[action] > RANK[cap]) action = cap;
+    // already reported here: a stricter reading of the same place wins (a typo held, then the
+    // lookalikes refused: refused)
+    if (prev) {
+      if (RANK[action] > RANK[prev.action]) { prev.action = action; prev.how = [...new Set(how ?? howAt(at))]; prev.pass = pass; }
+      return;
+    }
     if (action === 'allow') return;
     const start = start0, end = end0;
     seen.add(key);
     // counted once decided: an occurrence that turns out allowed must not use up the budget
     seenPerEntry.set(c.id, (seenPerEntry.get(c.id) ?? 0) + 1);
-    matches.push({ id: c.id, category: c.entry.category, severity: c.entry.severity ?? 4, action,
-      start, end, how: [...new Set(how ?? howAt(at))], pass, entry: c });
+    const m = { id: c.id, category: c.entry.category, severity: c.entry.severity ?? 4, action,
+      start, end, how: [...new Set(how ?? howAt(at))], pass, entry: c };
+    byKey.set(key, m);
+    matches.push(m);
   };
 
   // An exception excuses a hit only when it is written out, letter for letter, around it:
@@ -1194,8 +1206,10 @@ function find(text, compiled, policy, t, flagLetters = false) {
     const r = v.primary;
     if (v.tok.to - v.tok.from > LONG_TOKEN) continue;
     // backwards: long words only, exactly, held for a person (a real surname read backwards can
-    // spell a slur: Haggin, Gaff; measured on 238,358 real names)
-    if (r.s.length >= 7) variants.push({ s: [...r.s].reverse().join(''), r, v, tag: 'reversed', rev: true, min: 7, exactOnly: true, cap: 'review' });
+    // spell a slur: Haggin, Gaff; measured on 238,358 real names). The wide reading (strict, kids)
+    // reads them from five letters: 18 more real names held of 233,614
+    const revMin = policy.wide ? 5 : 7;
+    if (r.s.length >= revMin) variants.push({ s: [...r.s].reverse().join(''), r, v, tag: 'reversed', rev: true, min: revMin, exactOnly: true, cap: 'review' });
     // a whole-word entry glued to a usual word, in front or behind (iamdog, dogboy, xXdogXx)
     if (r.s.length >= 4) {
       const heads = [0, ...t.glue.filter((g) => r.s.length - g.length >= 3 && r.s.startsWith(g)).map((g) => g.length)];
@@ -1217,8 +1231,9 @@ function find(text, compiled, policy, t, flagLetters = false) {
     }
     if (r.s.length >= 4 && !VOWELS.test(r.s) && /[a-z]{4}/.test(r.s)) variants.push({ s: r.s, r, v, tag: 'vowels-removed', skeleton: true, cap: 'review' });
     // a typo on purpose, on a whole word of six letters or more: held for a person
-    // off by default: it held 756 more real surnames for a person on the benchmark (Parker, Tanner)
-    if (policy.typos && r.s.length >= TYPO_MIN - 1 && r.s.length <= 24 && /^[a-z]+$/.test(r.s)) variants.push({ s: r.s, r, v, tag: 'one-letter-off', typo: true, cap: 'review' });
+    // off in relaxed and standard, on in strict and kids (the wide reading) or with typos: true;
+    // it holds about 350 more real names of 233,614 for a person (Parker, Tanner)
+    if ((policy.typos || policy.wide) && r.s.length >= TYPO_MIN - 1 && r.s.length <= 24 && /^[a-z]+$/.test(r.s)) variants.push({ s: r.s, r, v, tag: 'one-letter-off', typo: true, cap: 'review' });
     // a word of a real writing system read through fancy-text fonts: whole word, held at most
     if (v.styledExact) variants.push({ s: v.styledExact.s, r: v.styledExact, v, tag: 'styled-letters', min: 3, cap: 'review' });
     // letters that run together on screen: rn for m, cl for d, vv for w, ri for n
@@ -1296,6 +1311,11 @@ function find(text, compiled, policy, t, flagLetters = false) {
     if (!found) continue;
     for (const c of [...found].sort((x, y) => x.order - y.order)) {
       if ((c.match !== 'anywhere' && c.match !== 'word') || policy.allowSet.has(c.bare) || c.bare.length < (v.min ?? 3)) continue;
+      // a letter off is read only against words that are certain: a typo of a word that is already a
+      // collision, or a slur only in another language, is two doubts on top of each other (Niger);
+      // nor against the bulk Wiktionary vocabulary, whose inflections are one letter from real
+      // names (the Czech negryni, one letter from Negroni)
+      if (v.typo && (c.entry.requires_locale || c.entry.ambiguous || c.entry.polysemous || String(c.id).startsWith('wikt.'))) continue;
       if (c.excuses.includes(v.s) || policy.allowBare.includes(v.s)) continue;
       let cap = v.cap ?? (v.capShort && c.bare.length < MIN_ANYWHERE ? 'review' : undefined);
       if (v.pair && policy.mode === 'text') {
@@ -1545,7 +1565,8 @@ function compileLayer(entries, t, startOrder) {
       if (c.match === 'anywhere' && c.bare.length >= MIN_ANYWHERE) idx.maskAny.push(c);
       else put(idx.maskWord, c.bare.length + ':' + c.bare[0], c);
     }
-    if (c.match === 'phrase' || !hate.has(c.entry.category) || (c.entry.severity ?? 4) < 4) continue;
+    // (a project's own words, category custom, are read as closely as the worst slurs)
+    if (c.match === 'phrase' || !(hate.has(c.entry.category) || c.entry.category === 'custom') || (c.entry.severity ?? 4) < 4) continue;
     // consonant skeletons of hate entries of four letters or more, for words written without vowels
     if (c.bare.length >= 4) {
       const sk = c.bare.replace(/[aeiouy]/g, '');

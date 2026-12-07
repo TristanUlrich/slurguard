@@ -334,12 +334,19 @@ The second is **certainty**, whether the word is really an insult in the text at
 A preset decides what each combination of the two becomes, and the four presets are written for
 four kinds of community:
 
-| preset | written for | clear hate | hate that collides with a name or word | swear and sexual words | disguise with no known word |
-|---|---|---|---|---|---|
-| `relaxed` | adult communities | refuse | allow | allow | allow |
-| `standard` (default) | social apps, games | refuse | **review** | allow | allow |
-| `strict` | brands, public services | refuse | refuse (rare) or review (frequent) | review | allow |
-| `kids` | under 13 | refuse | refuse or review | refuse | review |
+| preset | written for | clear hate | hate that collides with a name or word | swear and sexual words | disguise with no known word | wide reading |
+|---|---|---|---|---|---|---|
+| `relaxed` | adult communities | refuse | allow | allow | allow | no |
+| `standard` (default) | social apps, games | refuse | **review** | allow | allow | no |
+| `strict` | brands, public services | refuse | refuse (rare) or review (frequent) | review | allow | review |
+| `kids` | under 13 | refuse | refuse or review | refuse | review | review |
+
+The **wide reading** of `strict` and `kids` also looks for a slur typed one letter off on purpose
+(six letters or more) and for words written backwards from five letters (seven otherwise). Each is
+a guess, so it holds for a person and never refuses; it reads only the slurs that are certain, never
+a word that is already a collision or a slur only in another language. On the benchmark it holds 40
+more real names out of 233,614 in `strict`. `wide: false` turns it off, `wide: true` turns it on in
+any preset.
 
 Here are eight real texts through the four presets, as the engine answers today:
 
@@ -527,7 +534,7 @@ createGuard({
   allow: ['Scunthorpe United', 'Cockburn'],               // always pass
   remove: ['en.slur.01'],                                 // take an entry out, by id or by word
   add: [{ term: 'yourrivalbrand', category: 'custom' }],  // your own words, disguises included
-  typos: true,                                            // forgive one wrong letter, held (off by default)
+  wide: true,                                             // read typos and short backwards words, held (strict and kids do)
 });
 ```
 
@@ -746,12 +753,14 @@ and what it cannot do: [docs/threat-model.md](docs/threat-model.md).
   Hindi and Urdu in Latin letters are covered for the words Wiktionary lists, and held for a person
   in the standard preset, never refused.
 - **Some disguises still pass**, mainly the ones that change the word itself: short words written
-  backwards or without their vowels, pig latin, `ri` drawn for `n` and `l` for `i`, phonetic
+  backwards (shorter than five letters in `strict` and `kids`, seven elsewhere) or without their vowels, pig latin, `ri` drawn for `n` and `l` for `i`, phonetic
   respellings, about a quarter of advanced leetspeak, and transliteration into another script.
   `node bench/blind.mjs --techniques` lists them one technique at a time.
-- **Typos are not forgiven by default**, because a word one letter away from a slur is also one
-  letter away from a real word or surname. `typos: true` forgives one letter on long hate slurs and
-  only ever holds, at the cost of about 750 more real surnames held on the benchmark.
+- **Typos are not forgiven in `relaxed` and `standard`**, because a word one letter away from a
+  slur is also one letter away from a real word or surname. The wide reading of `strict` and `kids`
+  forgives one letter on the certain slurs of six letters or more and only ever holds; on the
+  independent set it also holds 8 of its 150 innocent controls, which are built one letter away
+  from its stand-in words (*hurtle*, *lizard*).
 - **Determined people will always find a spelling no list knows**, which is why slurguard belongs
   next to reporting and human review, never in their place.
 

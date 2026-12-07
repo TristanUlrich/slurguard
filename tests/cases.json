@@ -8678,6 +8678,299 @@
    "queries": []
   },
   {
+   "name": "wide-reading-relaxed",
+   "why": "a letter off and a word backwards, read wide in strict and kids",
+   "options": {
+    "preset": "relaxed"
+   },
+   "ops": [
+    [
+     "add",
+     {
+      "term": "turtle",
+      "category": "custom"
+     }
+    ]
+   ],
+   "cases": [
+    {
+     "text": "raghaed",
+     "want": "allow"
+    },
+    {
+     "text": "eltrut",
+     "want": "allow"
+    },
+    {
+     "text": "tertle",
+     "want": "allow"
+    },
+    {
+     "text": "Smith",
+     "want": "allow"
+    },
+    {
+     "text": "Niger",
+     "want": "allow"
+    },
+    {
+     "text": "Kanak",
+     "want": "allow"
+    }
+   ],
+   "queries": []
+  },
+  {
+   "name": "wide-reading-standard",
+   "why": "a letter off and a word backwards, read wide in strict and kids",
+   "options": {
+    "preset": "standard"
+   },
+   "ops": [
+    [
+     "add",
+     {
+      "term": "turtle",
+      "category": "custom"
+     }
+    ]
+   ],
+   "cases": [
+    {
+     "text": "raghaed",
+     "want": "allow"
+    },
+    {
+     "text": "eltrut",
+     "want": "allow"
+    },
+    {
+     "text": "tertle",
+     "want": "allow"
+    },
+    {
+     "text": "Smith",
+     "want": "allow"
+    },
+    {
+     "text": "Niger",
+     "want": "allow"
+    },
+    {
+     "text": "Kanak",
+     "want": "allow"
+    }
+   ],
+   "queries": []
+  },
+  {
+   "name": "wide-reading-strict",
+   "why": "a letter off and a word backwards, read wide in strict and kids",
+   "options": {
+    "preset": "strict"
+   },
+   "ops": [
+    [
+     "add",
+     {
+      "term": "turtle",
+      "category": "custom"
+     }
+    ]
+   ],
+   "cases": [
+    {
+     "text": "raghaed",
+     "want": "review"
+    },
+    {
+     "text": "eltrut",
+     "want": "review"
+    },
+    {
+     "text": "tertle",
+     "want": "review"
+    },
+    {
+     "text": "Smith",
+     "want": "allow"
+    },
+    {
+     "text": "Niger",
+     "want": "allow"
+    },
+    {
+     "text": "Kanak",
+     "want": "allow"
+    }
+   ],
+   "queries": []
+  },
+  {
+   "name": "wide-reading-kids",
+   "why": "a letter off and a word backwards, read wide in strict and kids",
+   "options": {
+    "preset": "kids"
+   },
+   "ops": [
+    [
+     "add",
+     {
+      "term": "turtle",
+      "category": "custom"
+     }
+    ]
+   ],
+   "cases": [
+    {
+     "text": "raghaed",
+     "want": "review"
+    },
+    {
+     "text": "eltrut",
+     "want": "review"
+    },
+    {
+     "text": "tertle",
+     "want": "review"
+    },
+    {
+     "text": "Smith",
+     "want": "allow"
+    },
+    {
+     "text": "Niger",
+     "want": "allow"
+    },
+    {
+     "text": "Kanak",
+     "want": "allow"
+    }
+   ],
+   "queries": []
+  },
+  {
+   "name": "wide-reading-off",
+   "why": "wide: false keeps strict to the standard reading",
+   "options": {
+    "preset": "strict",
+    "wide": false
+   },
+   "ops": [
+    [
+     "add",
+     {
+      "term": "turtle",
+      "category": "custom"
+     }
+    ]
+   ],
+   "cases": [
+    {
+     "text": "raghaed",
+     "want": "allow"
+    },
+    {
+     "text": "eltrut",
+     "want": "allow"
+    }
+   ],
+   "queries": []
+  },
+  {
+   "name": "wide-reading-on",
+   "why": "wide: true reads standard wide too",
+   "options": {
+    "preset": "standard",
+    "wide": true
+   },
+   "ops": [
+    [
+     "add",
+     {
+      "term": "turtle",
+      "category": "custom"
+     }
+    ]
+   ],
+   "cases": [
+    {
+     "text": "raghaed",
+     "want": "review"
+    },
+    {
+     "text": "eltrut",
+     "want": "review"
+    }
+   ],
+   "queries": []
+  },
+  {
+   "name": "strictest-reading-wins",
+   "why": "the same place read twice keeps the strictest verdict",
+   "options": {
+    "preset": "strict"
+   },
+   "ops": [
+    [
+     "add",
+     {
+      "term": "banana",
+      "category": "custom"
+     }
+    ]
+   ],
+   "cases": [
+    {
+     "text": "Ьапana",
+     "want": "refuse"
+    }
+   ],
+   "queries": []
+  },
+  {
+   "name": "symbol-readings",
+   "why": "the micro sign for u, 6 for b, ^/ for n",
+   "options": {
+    "preset": "standard"
+   },
+   "ops": [
+    [
+     "add",
+     {
+      "term": "turtle",
+      "category": "custom"
+     }
+    ],
+    [
+     "add",
+     {
+      "term": "banana",
+      "category": "custom"
+     }
+    ]
+   ],
+   "cases": [
+    {
+     "text": "tµrtle",
+     "want": "refuse"
+    },
+    {
+     "text": "6anana",
+     "want": "refuse"
+    },
+    {
+     "text": "ba^/ana",
+     "want": "refuse"
+    },
+    {
+     "text": "Smith6",
+     "want": "allow"
+    }
+   ],
+   "queries": []
+  },
+  {
    "name": "exception-real-letters",
    "why": "an exception is a real word: written in plain letters inside the slur too",
    "options": {

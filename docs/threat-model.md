@@ -34,9 +34,10 @@ must sit beside reporting and human moderation, never replace them.
 - **The concept, drawn.** An emoji or a sequence of emoji standing for a slur, ASCII art, a slur
   written one letter per line or one letter per message.
 - **Truncations and near misses.** Half a word, or a word one letter off. One letter away from a
-  slur is also one letter away from a real word or name, so this is off by default. `typos: true`
-  forgives one letter on long hate slurs, held for a person, and costs about 750 more real
-  surnames held on the benchmark.
+  slur is also one letter away from a real word or name, so this is off in `relaxed` and
+  `standard`. The wide reading of `strict` and `kids` (`wide: true` anywhere) forgives one letter on
+  the certain hate slurs of six letters or more, held for a person, and costs 40 more real names
+  held on the benchmark.
 - **Quoting is not using.** A sentence condemning a slur by naming it is treated like one using it.
 - **Another language.** A slur in a language whose vocabulary is thin (most of the 325 have only
   a few entries, read from Wiktionary without a native speaker's review) will often pass. So will

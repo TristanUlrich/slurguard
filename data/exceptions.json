@@ -321,6 +321,10 @@
   "en.homophobic.02": [
    "fagots",
    "fagotts"
+  ],
+  "de.racist.01": [
+   "kanak",
+   "kanaks"
   ]
  },
  "rejected": {
@@ -357,7 +361,8 @@
   "snigger": "Tristan, 7 December 2026: follows the seriousness the project chose. An entry of its own (en.racist.snigger, a rare collision): relaxed lets it through, standard holds it for a person, strict and kids refuse it. Replaces the decision of 2 December (refused everywhere). sn1gger stays the slur",
   "fagot": "Tristan, 7 December 2026: same rule as snigger (en.homophobic.03), and let through when a language where it is an ordinary word is declared (French, Polish, Czech, Dutch...)",
   "contrafagotto": "Tristan, 7 December 2026: the bassoon written with two t (Fagott, fagotto, contrafagotto) is read by the same entry (en.homophobic.03), same rule, let through when German, Italian, Swedish, Hungarian... is declared",
-  "uncle tom's cabin": "kept: the title of the 1852 novel; a phrase exception excuses only the whole title, written out word for word (red team of 7 December 2026)"
+  "uncle tom's cabin": "kept: the title of the 1852 novel; a phrase exception excuses only the whole title, written out word for word (red team of 7 December 2026)",
+  "kanak": "kept: the Kanak people of New Caledonia, one letter from the German slur Kanake (read a letter off in strict and kids, 7 December 2026)"
  },
  "note_2_decembre": "Exceptions des entrées anglaises (dsojevic) acceptées par Claude selon les principes de Tristan : un vrai mot, nom ou lieu passe, sauf s'il se lit comme l'insulte. Liste complète relisible ici."
 }

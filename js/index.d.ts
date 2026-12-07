@@ -69,9 +69,12 @@ export interface Options {
   maxLength?: number;
   /** Words whose own language mostly uses them innocently (apple, banana): off unless true. */
   polysemous?: boolean;
-  /** Forgive a typo made on purpose (one letter off, on hate slurs of six letters or more), held for
-   *  a person. Off by default: it held 756 more real surnames on the benchmark (Parker, Tanner). */
+  /** Forgive a typo made on purpose (one letter off, on the certain hate slurs of six letters or more
+   *  and your custom words), held for a person. Part of the wide reading. */
   typos?: boolean;
+  /** The wide reading: typos, plus words written backwards from five letters; held for a person,
+   *  never refused. On in strict and kids, off in relaxed and standard. */
+  wide?: boolean;
   allow?: string[];
   remove?: string[];
   add?: Entry[];

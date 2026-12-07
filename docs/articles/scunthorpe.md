@@ -99,10 +99,13 @@ default:
 | reading | disguises it would catch | what it costs on the benchmark |
 |---|---|---|
 | a sound key (`bigga` as a respelling) | 21 more | 218 more real surnames held (Schwartz, House, Peter) |
-| forgiving one wrong letter (`typos: true`) | the typo family | about 750 more real surnames held |
+| forgiving one wrong letter on any entry | the typo family | about 750 more real surnames held |
 | reading short words backwards | backwards slurs | real surnames spell slurs backwards (Haggin, Gaff) |
 
-`typos: true` exists for projects that accept the cost; it only ever holds, never refuses.
+Forgiving one wrong letter is now the **wide reading** of `strict` and `kids`, restricted to the
+slurs that are certain (not a collision, not a slur only in another language, not the bulk
+Wiktionary vocabulary): there it costs 40 real names held instead of about 750, and it only ever
+holds, never refuses.
 
 ## What is left
 

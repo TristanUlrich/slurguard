@@ -28,7 +28,8 @@ See [severity.md](severity.md) for exactly what each preset does with each kind 
 | `languages` | list | all | load only these languages' entries (nazi slogans always stay) |
 | `packs` | list | none | (`slurguard/lite`) language packs to add: `import fr from 'slurguard/packs/fr.json'` |
 | `polysemous` | boolean | `false` | also use words their own language mostly uses innocently (apple, banana) |
-| `typos` | boolean | `false` | forgive a deliberate typo (one letter off) on hate slurs of six letters or more, held for a person; off by default because it held about 750 more real surnames on the benchmark |
+| `typos` | boolean | `false` | forgive a deliberate typo (one letter off) on the certain hate slurs of six letters or more (and your own `custom` words), held for a person; the wide reading includes it |
+| `wide` | boolean | `true` in `strict` and `kids`, else `false` | the wide reading: `typos`, plus words written backwards from five letters instead of seven; held for a person, never refused; 40 more real names held of 233,614 on the benchmark in `strict` |
 | `maxLength` | number | 4096 | judge at most this many characters; set it to your field's limit (64 for usernames) so no input can cost more |
 | `allow` | list | none | words that always pass (your town, a surname, your brand) |
 | `remove` | list | none | entries to take out, by id or by word |

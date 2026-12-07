@@ -572,7 +572,7 @@ class SlurguardError(ValueError):
 
 
 _OPTION_KEYS = ['preset', 'mode', 'categories', 'ambiguous', 'evasive', 'locale', 'languages', 'packs',
-                'polysemous', 'typos', 'maxLength', 'allow', 'remove', 'add', 'reserved', 'protect', 'data']
+                'polysemous', 'typos', 'wide', 'maxLength', 'allow', 'remove', 'add', 'reserved', 'protect', 'data']
 _SNAKE = {'max_length': 'maxLength'}
 
 
@@ -670,7 +670,7 @@ def _merge_policy(raw, data):
     evasive = options.get('evasive') if options.get('evasive') is not None else preset['evasive']
     if not isinstance(evasive, str) or evasive not in RANK:
         raise SlurguardError('BAD_VALUE', 'evasive must be "allow", "review" or "refuse"', 'evasive')
-    for k in ('polysemous', 'typos'):
+    for k in ('polysemous', 'typos', 'wide'):
         if options.get(k) is not None and not isinstance(options[k], bool):
             raise SlurguardError('BAD_VALUE', '%s must be true or false' % k, k)
     max_length = options.get('maxLength') if options.get('maxLength') is not None else MAX_INPUT
@@ -698,6 +698,8 @@ def _merge_policy(raw, data):
         'protect': _strings(options.get('protect'), 'protect'),
         'polysemous': options.get('polysemous') is True,
         'typos': options.get('typos') is True,
+        # wide reading (strict and kids): a letter off on purpose, shorter words backwards; held at most
+        'wide': options.get('wide') is True if options.get('wide') is not None else preset.get('wide') is True,
         'maxLength': max_length,
         # only these languages' entries (entries with no language always stay): ['en', 'fr']
         'languages': [x.lower() for x in _strings(options['languages'], 'languages')] if options.get('languages') is not None else None,
@@ -1086,6 +1088,7 @@ def _find(text, compiled, policy, t, flag_letters=False):
             owner[k] = n
 
     matches, seen = [], set()
+    by_key = {}     # the match already reported at a place, to keep the strictest reading
 
     # what disguises cover each stream item, so that a match's "how" costs its own length only
     how_by_item = [None] * len(items)
@@ -1120,8 +1123,9 @@ def _find(text, compiled, policy, t, flag_letters=False):
         if len(at) > 1 and at[0] > at[-1]:
             at = sorted(at)
         start0, end0 = items[at[0]]['i'], items[at[-1]]['j']
-        if (c['id'], start0, end0) in seen:
-            return          # already reported: whatever the action, nothing more to do
+        prev = by_key.get((c['id'], start0, end0))
+        if prev is None and (c['id'], start0, end0) in seen:
+            return
         raw = '' if text is None else str(text)
         exact = False
         # "written exactly" lifts the language restriction only for Latin words with their accents
@@ -1141,6 +1145,14 @@ def _find(text, compiled, policy, t, flag_letters=False):
         action = _action_for(c, policy, exact)
         if cap and RANK[action] > RANK[cap]:
             action = cap
+        # already reported here: a stricter reading of the same place wins (a typo held, then the
+        # lookalikes refused: refused)
+        if prev is not None:
+            if RANK[action] > RANK[prev['action']]:
+                prev['action'] = action
+                prev['how'] = list(dict.fromkeys(how if how is not None else how_at(at)))
+                prev['pass'] = pass_
+            return
         if action == 'allow':
             return
         start, end = items[at[0]]['i'], items[at[-1]]['j']
@@ -1151,9 +1163,11 @@ def _find(text, compiled, policy, t, flag_letters=False):
         # counted once decided: an occurrence that turns out allowed must not use up the budget
         seen_per_entry[c['id']] = seen_per_entry.get(c['id'], 0) + 1
         h = how if how is not None else how_at(at)
-        matches.append({'id': c['id'], 'category': c['entry'].get('category'),
-                        'severity': c['entry'].get('severity', 4), 'action': action,
-                        'start': start, 'end': end, 'how': list(dict.fromkeys(h)), 'pass': pass_, 'entry': c})
+        m = {'id': c['id'], 'category': c['entry'].get('category'),
+             'severity': c['entry'].get('severity', 4), 'action': action,
+             'start': start, 'end': end, 'how': list(dict.fromkeys(h)), 'pass': pass_, 'entry': c}
+        by_key[key] = m
+        matches.append(m)
 
     # The letters of the exception around the slur must be real letters: a digit or a symbol read
     # as a letter does not complete an exception ("slurs" excused, "slur5" not). Inside the slur too,
@@ -1482,9 +1496,11 @@ def _find(text, compiled, policy, t, flag_letters=False):
         if v['tok']['to'] - v['tok']['from'] > LONG_TOKEN:
             continue
         # backwards: long words only, exactly, held for a person (a real surname read backwards
-        # can spell a slur: Haggin, Gaff; measured on 238,358 real names)
-        if len(r['s']) >= 7:
-            variants.append({'s': r['s'][::-1], 'r': r, 'v': v, 'tag': 'reversed', 'rev': True, 'min': 7,
+        # can spell a slur: Haggin, Gaff; measured on 238,358 real names). The wide reading (strict,
+        # kids) reads them from five letters: 18 more real names held of 233,614
+        rev_min = 5 if policy['wide'] else 7
+        if len(r['s']) >= rev_min:
+            variants.append({'s': r['s'][::-1], 'r': r, 'v': v, 'tag': 'reversed', 'rev': True, 'min': rev_min,
                              'exactOnly': True, 'cap': 'review'})
         # a whole-word entry glued to a usual word, in front or behind (iamdog, dogboy, xXdogXx)
         n_r = len(r['s'])
@@ -1507,9 +1523,10 @@ def _find(text, compiled, policy, t, flag_letters=False):
                 frm = cut
         if len(r['s']) >= 4 and not _VOWELS.search(r['s']) and re.search('[a-z]{4}', r['s']):
             variants.append({'s': r['s'], 'r': r, 'v': v, 'tag': 'vowels-removed', 'skeleton': True, 'cap': 'review'})
-        # a typo on purpose, on a whole word of six letters or more: held for a person; off by
-        # default: it held 756 more real surnames for a person on the benchmark (Parker, Tanner)
-        if policy['typos'] and TYPO_MIN - 1 <= len(r['s']) <= 24 and re.fullmatch('[a-z]+', r['s']):
+        # a typo on purpose, on a whole word of six letters or more: held for a person; off in
+        # relaxed and standard, on in strict and kids (the wide reading) or with typos=True; it holds
+        # about 350 more real names of 233,614 for a person (Parker, Tanner)
+        if (policy['typos'] or policy['wide']) and TYPO_MIN - 1 <= len(r['s']) <= 24 and re.fullmatch('[a-z]+', r['s']):
             variants.append({'s': r['s'], 'r': r, 'v': v, 'tag': 'one-letter-off', 'typo': True, 'cap': 'review'})
         # a word of a real writing system read through fancy-text fonts: whole word, held at most
         if v['styledExact']:
@@ -1615,6 +1632,14 @@ def _find(text, compiled, policy, t, flag_letters=False):
                             found[id(c)] = c
         for c in sorted(found.values(), key=lambda c: c['order']):
             if c['match'] not in ('anywhere', 'word') or (c['bare'] in policy['allowSet']) or len(c['bare']) < v.get('min', 3):
+                continue
+            # a letter off is read only against words that are certain: a typo of a word that is already
+            # a collision, or a slur only in another language, is two doubts on top of each other (Niger);
+            # nor against the bulk Wiktionary vocabulary, whose inflections are one letter from real
+            # names (the Czech negryni, one letter from Negroni)
+            e = c['entry']
+            if v.get('typo') and (e.get('requires_locale') or e.get('ambiguous') or e.get('polysemous')
+                                  or str(c['id']).startswith('wikt.')):
                 continue
             if v['s'] in c['excuses'] or v['s'] in policy['allowBare']:
                 continue
@@ -1941,7 +1966,9 @@ def _compile_layer(entries, t, start):
                 mask_any.append(c)
             else:
                 put(mask_word, '%d:%s' % (len(c['bare']), c['bare'][0]), c)
-        if c['match'] == 'phrase' or c['entry'].get('category') not in hate or c['entry'].get('severity', 4) < 4:
+        # (a project's own words, category custom, are read as closely as the worst slurs)
+        cat = c['entry'].get('category')
+        if c['match'] == 'phrase' or not (cat in hate or cat == 'custom') or c['entry'].get('severity', 4) < 4:
             continue
         # consonant skeletons of hate entries of four letters or more, for words written without vowels
         if len(c['bare']) >= 4:

@@ -478,6 +478,13 @@ FOLD.update({'ꞃ': 'r', 'Ꞃ': 'r', 'ꝛ': 'r', 'Ꝛ': 'r', 'ᵹ': 'g', 'Ᵹ': 
 # read o: the same text had two verdicts depending on its normalisation. It reads both.
 lookalikes['ǫ'] = 'o'
 IL_LIKE['ǫ'] = ['o', 'q']
+# Found on the open half of the independent set (7 December 2026), each measured on the real names
+# before it was kept: the micro sign and the Greek mu read u (tµrtle), 6 reads b as well as g
+# (6anana), and ^/ draws an n (ba^/ana).
+for ch in 'µμ':
+    IL_LIKE[ch] = ['u', 'm']
+LEET['6'] = ['g', 'b']
+SEQUENCES['^/'] = 'n'
 # No lookalike may read a letter other than the one it decomposes to (checked on every build).
 for k, v in lookalikes.items():
     base = ''.join(c for c in unicodedata.normalize('NFD', k) if not unicodedata.category(c).startswith('M')).lower()
@@ -523,12 +530,13 @@ RESERVED = ['admin', 'administrator', 'moderator', 'mod', 'modteam', 'support', 
 RESERVED_EXTENDED = json.load(open(os.path.join(SRC, 'reserved-usernames.json'), encoding='utf-8'))
 
 
-def preset(optional, amb_low, amb_high, evasive, note, personal='allow'):
+def preset(optional, amb_low, amb_high, evasive, note, personal='allow', wide=False):
     cats = {c: 'refuse' for c in HATE}
     # severity 1 (merely pejorative, like "nerd") is never filtered by a preset
     cats.update({c: (optional if optional == 'allow' else {'action': optional, 'minSeverity': 2}) for c in OPTIONAL})
     cats.update({'reserved': 'refuse', 'impersonation': 'refuse', 'personal-data': personal})
-    return {'note': note, 'categories': cats, 'ambiguous': {'low': amb_low, 'high': amb_high}, 'evasive': evasive}
+    return {'note': note, 'categories': cats, 'ambiguous': {'low': amb_low, 'high': amb_high}, 'evasive': evasive,
+            'wide': wide}
 
 
 PRESETS = {
@@ -536,9 +544,11 @@ PRESETS = {
     'standard': preset('allow', 'review', 'review', 'allow',
                        'default: a word that collides with a real name or an ordinary word is held for a person, never refused'),
     'strict': preset('review', 'refuse', 'review', 'allow',
-                     'brands, public services: rare collisions are refused, profanity is held', 'review'),
+                     'brands, public services: rare collisions are refused, profanity is held, disguises are read wide',
+                     'review', True),
     'kids': preset('refuse', 'refuse', 'review', 'review',
-                   'under 13: everything that can hurt is refused; frequent collisions and disguises are held', 'refuse'),
+                   'under 13: everything that can hurt is refused; frequent collisions and disguises are held, and read wide',
+                 'refuse', True),
 }
 
 tables = {

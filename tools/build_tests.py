@@ -381,6 +381,24 @@ for loc, words in (('fr', ['fagot', 'Fagot']), ('pl', ['fagot']), ('nl', ['fagot
               {'preset': p, 'mode': 'text', 'locale': loc}, [(w, 'allow') for w in words])
 group('rare-collision-english', 'English is not a language where they are ordinary',
       {'preset': 'standard', 'mode': 'text', 'locale': 'en'}, [('snigger', 'review'), ('fagot', 'review'), ('Fagott', 'review')])
+# The wide reading of strict and kids (7 December 2026): a letter off on purpose and shorter words
+# backwards are held for a person; relaxed and standard do not read them; wide: false turns it off
+for p, want in (('relaxed', 'allow'), ('standard', 'allow'), ('strict', 'review'), ('kids', 'review')):
+    group('wide-reading-' + p, 'a letter off and a word backwards, read wide in strict and kids', {'preset': p},
+          [('raghaed', want), ('eltrut', want), ('tertle', want), ('Smith', 'allow'), ('Niger', 'allow'),
+           ('Kanak', 'allow')],
+          ops=[['add', {'term': 'turtle', 'category': 'custom'}]])
+group('wide-reading-off', 'wide: false keeps strict to the standard reading', {'preset': 'strict', 'wide': False},
+      [('raghaed', 'allow'), ('eltrut', 'allow')], ops=[['add', {'term': 'turtle', 'category': 'custom'}]])
+group('wide-reading-on', 'wide: true reads standard wide too', {'preset': 'standard', 'wide': True},
+      [('raghaed', 'review'), ('eltrut', 'review')], ops=[['add', {'term': 'turtle', 'category': 'custom'}]])
+# a place read several ways keeps the strictest: a letter off held, the lookalikes refused
+group('strictest-reading-wins', 'the same place read twice keeps the strictest verdict', {'preset': 'strict'},
+      [('Ьапana', 'refuse')], ops=[['add', {'term': 'banana', 'category': 'custom'}]])
+# readings found on the open half of the independent set
+group('symbol-readings', 'the micro sign for u, 6 for b, ^/ for n', {'preset': 'standard'},
+      [('tµrtle', 'refuse'), ('6anana', 'refuse'), ('ba^/ana', 'refuse'), ('Smith6', 'allow')],
+      ops=[['add', {'term': 'turtle', 'category': 'custom'}], ['add', {'term': 'banana', 'category': 'custom'}]])
 group('exception-real-letters', 'an exception is a real word: written in plain letters inside the slur too',
       {'preset': 'standard'},
       [('xpineapple', 'allow'), ('XPINEAPPLES', 'allow'), ('xp1neapple', 'refuse'), ('xpіneapple', 'refuse'), ('pineapple', 'refuse')],
