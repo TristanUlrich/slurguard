@@ -18,7 +18,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.join(HERE, '..')
-SRC = os.path.join(ROOT, 'bench', 'data', 'raw', 'lists', 'dsojevic', 'en.json')
+SRC = os.environ.get('DSOJEVIC') or os.path.join(ROOT, 'bench', 'data', 'raw', 'lists', 'dsojevic', 'en.json')
 
 REMOVED = {
     'cishet': 'descriptive word, not a slur', 'enby': 'non-binary people use this word for themselves',
@@ -46,7 +46,13 @@ REMOVED = {
 TRANSPHOBIC = {'shemale', 'tranny', 'ladyboy', 'dickgirl', 'cuntboy', 'hermie'}
 # Ordinary words or names (frequent ambiguity): never refused in the standard preset.
 FREQUENT = {'coons': 'family name Coons (8,374 Americans)', 'pansy': 'a flower', 'sissy': 'ordinary word', 'cissy': 'first name', 'poof': 'onomatopoeia',
-            'spic': 'spick and span', 'kraut': 'sauerkraut', 'jap': 'common abbreviation', 'wog': 'family name',
+            'spic': 'spick and span',
+            # a form whose sibling's collision is about this very form (red team of 7 December 2026):
+            # the collision is written per form, never copied to the whole group, because "spics",
+            # "wogs" or "krauts" collide with nothing and must stay refused
+            'spick': 'spick and span (spick, not spic, is the word in the idiom)',
+            'chinks': 'the idiom "chinks in the armour" (the singular, en.racist.08, is held for the same reason)',
+            'kraut': 'sauerkraut', 'jap': 'common abbreviation', 'wog': 'family name',
             'golliwog': 'name of a doll', 'chinaman': 'place names', 'ladyboy': 'used without hate in Thailand',
             'darkie': 'family name', 'honkey': 'family name Honkey', 'eyetie': 'rare', 'greaseball': 'ordinary word',
             'frogeater': 'mocking nickname', 'pikey': 'family name Pike', 'leso': 'Spanish word',

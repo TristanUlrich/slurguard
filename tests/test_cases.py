@@ -2,6 +2,7 @@
 import json
 import os
 import sys
+import types
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '..', 'python'))
 from slurguard import Guard, SlurguardError
@@ -63,6 +64,12 @@ for g in table['groups']:
         elif op == 'fields':
             r = guard.check_fields(arg)
             ok = r['verdict'] == q['want'] and (r['cross'] is not None) == q['want_cross']
+        elif op == 'fields_map':
+            # any mapping is read (a JavaScript Map in the other engine)
+            r = guard.check_fields(types.MappingProxyType(arg))
+            ok = r['verdict'] == q['want'] and (r['cross'] is not None) == q['want_cross']
+        elif op == 'hate_severity_min':
+            ok = all(e.get('severity', 4) >= q['want'] for e in guard.list() if e['category'] in arg)
         elif op == 'fields_error':
             try:
                 guard.check_fields(arg)

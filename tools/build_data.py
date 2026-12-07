@@ -499,12 +499,50 @@ tables = {
                           'confusables.' % len(added),
 }
 
+# Severity follows the documented scale: an entry aimed at a group (a hate category) is 3 or 4.
+# Imported ratings sometimes put one at 1 or 2 (845 entries; `standard` refused them all the same,
+# since hate categories have no severity threshold, while their severity said "vulgar"). Raised to 3 rather than moved to `insult`: they are group slurs, and
+# `standard` must keep refusing them; a word among them that is mostly ordinary is decided in
+# data/ordinary-words.json instead (red team of 7 December 2026).
+for e in entries:
+    if e['category'] in HATE and e.get('severity', 4) < 3:
+        e['severity'] = 3
+
 # Precompute every entry's forms with the Python engine, so start-up does not redo it.
 sys.path.insert(0, os.path.join(ROOT, 'python'))
 import slurguard as engine  # noqa: E402
 t = engine._Tables(dict(tables, entries=[]))
 for e in entries:
     e['_k'] = engine.precompute(e, t)
+
+# The split-word reading of a message glues two neighbouring words to catch a slur cut by a space.
+# It is not tried where both pieces are ordinary words of the entry's language: "in dogs", "white
+# skin", "hot not", "crack a" (red team of 7 December 2026). Each entry carries the cuts of its bare
+# form where that is so. Ordinary: a word of tools/build_split_words.py (three letters or more), or a
+# short function word below; never a piece that is itself an active slur of that language (the
+# first half of the commonest slur is a Wiktionary word too, and must not open the gate).
+# Short pieces: only a closed list, because Wiktionary lists almost every pair of letters as a word.
+# "i" is left out: a lone i is how a split slur often ends.
+SHORT_WORDS = {'en': set('a am an as at be by do go he hi if in is it me my no of oh ok on or so to up us we'.split())}
+_split = os.path.join(SRC, 'split-words.json')
+SPLIT_WORDS = {k: set(v) for k, v in json.load(open(_split, encoding='utf-8'))['words'].items()} if os.path.exists(_split) else {}
+ACTIVE_SLURS = {(e.get('lang') or 'en', e['_k'][0]) for e in entries
+                if e['category'] in HATE and e.get('severity', 4) >= 3 and not e.get('polysemous')}
+
+
+def ordinary_piece(lang, p):
+    if (lang, p) in ACTIVE_SLURS:
+        return False
+    return p in SHORT_WORDS.get(lang, ()) if len(p) < 3 else p in SPLIT_WORDS.get(lang, ())
+
+
+for e in entries:
+    b = e['_k'][0]
+    if e.get('match') in ('anywhere', 'word') and 3 <= len(b) <= 24:
+        lang = e.get('lang') or 'en'
+        cuts = [k for k in range(1, len(b)) if ordinary_piece(lang, b[:k]) and ordinary_piece(lang, b[k:])]
+        if cuts:
+            e['split_ordinary'] = cuts
 
 core = [e for e in entries if not str(e['id']).startswith('wikt.')]
 packs = {}

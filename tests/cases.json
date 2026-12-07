@@ -7592,6 +7592,357 @@
    ]
   },
   {
+   "name": "split-word-text-ordinary",
+   "why": "two ordinary words that glue into an entry are not a slur cut in two",
+   "options": {
+    "preset": "standard",
+    "mode": "text"
+   },
+   "ops": [],
+   "cases": [
+    {
+     "text": "I am interested in dogs",
+     "want": "allow"
+    },
+    {
+     "text": "my wet back hurts",
+     "want": "allow"
+    },
+    {
+     "text": "crack a joke",
+     "want": "allow"
+    },
+    {
+     "text": "see you in Jun",
+     "want": "allow"
+    },
+    {
+     "text": "red skinned potatoes",
+     "want": "allow"
+    },
+    {
+     "text": "sunscreen for white skin",
+     "want": "allow"
+    },
+    {
+     "text": "it is hot not cold",
+     "want": "allow"
+    },
+    {
+     "text": "a black fellow traveller",
+     "want": "allow"
+    }
+   ],
+   "queries": []
+  },
+  {
+   "name": "split-word-text-held",
+   "why": "in a message, a long entry cut by a space is held for a person, never refused",
+   "options": {
+    "preset": "standard",
+    "mode": "text"
+   },
+   "ops": [
+    [
+     "add",
+     {
+      "term": "pineapple",
+      "category": "racism",
+      "severity": 4
+     }
+    ]
+   ],
+   "cases": [
+    {
+     "text": "a pine apple",
+     "want": "review"
+    },
+    {
+     "text": "pin eapple",
+     "want": "review"
+    },
+    {
+     "text": "the dog ate a pine apple",
+     "want": "review"
+    },
+    {
+     "text": "pineapple",
+     "want": "refuse"
+    }
+   ],
+   "queries": []
+  },
+  {
+   "name": "split-word-name",
+   "why": "in a name, nothing changes: a long entry cut by a space is refused",
+   "options": {
+    "preset": "standard"
+   },
+   "ops": [
+    [
+     "add",
+     {
+      "term": "pineapple",
+      "category": "racism",
+      "severity": 4
+     }
+    ]
+   ],
+   "cases": [
+    {
+     "text": "pine apple",
+     "want": "refuse"
+    },
+    {
+     "text": "pin eapple",
+     "want": "refuse"
+    }
+   ],
+   "queries": []
+  },
+  {
+   "name": "phrase-exceptions",
+   "why": "an exception of a phrase entry is a longer phrase, written out word for word",
+   "options": {
+    "preset": "standard"
+   },
+   "ops": [
+    [
+     "add",
+     {
+      "term": "pine apple",
+      "category": "racism",
+      "severity": 4,
+      "match": "phrase",
+      "exceptions": [
+       "pine apple cake"
+      ]
+     }
+    ]
+   ],
+   "cases": [
+    {
+     "text": "pine apple cake",
+     "want": "allow"
+    },
+    {
+     "text": "I baked a pine apple cake",
+     "want": "allow"
+    },
+    {
+     "text": "pine apple pie",
+     "want": "refuse"
+    },
+    {
+     "text": "pine apple",
+     "want": "refuse"
+    }
+   ],
+   "queries": []
+  },
+  {
+   "name": "ordinary-words-red-team",
+   "why": "ordinary words, idioms and titles found by the red team of 7 December 2026",
+   "options": {
+    "preset": "standard",
+    "mode": "text"
+   },
+   "ops": [],
+   "cases": [
+    {
+     "text": "Hunky Dory",
+     "want": "allow"
+    },
+    {
+     "text": "a hunky guy",
+     "want": "allow"
+    },
+    {
+     "text": "chigger bites",
+     "want": "allow"
+    },
+    {
+     "text": "Hillbilly Elegy",
+     "want": "allow"
+    },
+    {
+     "text": "Uncle Tom's Cabin",
+     "want": "allow"
+    },
+    {
+     "text": "Araucanian",
+     "want": "allow"
+    },
+    {
+     "text": "spick and span",
+     "want": "review"
+    },
+    {
+     "text": "chinks in the armor",
+     "want": "review"
+    },
+    {
+     "text": "a chink in the armour",
+     "want": "review"
+    }
+   ],
+   "queries": []
+  },
+  {
+   "name": "fields-name-keys",
+   "why": "first and last name are read together, keys compared without case, \"_\" or \"-\"",
+   "options": {
+    "preset": "standard"
+   },
+   "ops": [
+    [
+     "add",
+     {
+      "term": "pineapple",
+      "category": "racism",
+      "severity": 4
+     }
+    ]
+   ],
+   "cases": [],
+   "queries": [
+    {
+     "op": "fields",
+     "arg": {
+      "first_name": "pine",
+      "last_name": "apple"
+     },
+     "want": "review",
+     "want_cross": true
+    },
+    {
+     "op": "fields",
+     "arg": {
+      "firstName": "pine",
+      "lastName": "apple"
+     },
+     "want": "review",
+     "want_cross": true
+    },
+    {
+     "op": "fields",
+     "arg": {
+      "Given-Name": "pine",
+      "FAMILY_NAME": "apple"
+     },
+     "want": "review",
+     "want_cross": true
+    },
+    {
+     "op": "fields",
+     "arg": {
+      "Username": "pine",
+      "DisplayName": "apple"
+     },
+     "want": "review",
+     "want_cross": true
+    },
+    {
+     "op": "fields",
+     "arg": {
+      "full_name": "pine",
+      "surname": "apple",
+      "middle_name": ""
+     },
+     "want": "review",
+     "want_cross": true
+    },
+    {
+     "op": "fields",
+     "arg": {
+      "first_name": "Ada",
+      "last_name": "Lovelace"
+     },
+     "want": "allow",
+     "want_cross": false
+    },
+    {
+     "op": "fields_map",
+     "arg": {
+      "username": "pineapple"
+     },
+     "want": "refuse",
+     "want_cross": false
+    },
+    {
+     "op": "fields_map",
+     "arg": {
+      "first_name": "pine",
+      "last_name": "apple"
+     },
+     "want": "review",
+     "want_cross": true
+    }
+   ]
+  },
+  {
+   "name": "censor-cut",
+   "why": "a word cut in two by the boundary between two pieces of a long text is masked too",
+   "options": {
+    "preset": "standard",
+    "maxLength": 64
+   },
+   "ops": [
+    [
+     "add",
+     {
+      "term": "pineapple",
+      "category": "racism",
+      "severity": 4
+     }
+    ]
+   ],
+   "cases": [],
+   "queries": [
+    {
+     "op": "censor",
+     "arg": "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzpineapple end",
+     "want": "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz********* end"
+    },
+    {
+     "op": "censor",
+     "arg": "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzpineapple",
+     "want": "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz*********"
+    },
+    {
+     "op": "censor",
+     "arg": "a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a pineapple",
+     "want": "a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a *********"
+    }
+   ]
+  },
+  {
+   "name": "hate-severity",
+   "why": "an entry aimed at a group has severity 3 or 4, as documented",
+   "options": {
+    "preset": "standard"
+   },
+   "ops": [],
+   "cases": [],
+   "queries": [
+    {
+     "op": "hate_severity_min",
+     "arg": [
+      "racism",
+      "antisemitism",
+      "religious",
+      "homophobia",
+      "transphobia",
+      "ableism",
+      "misogyny",
+      "extremism",
+      "incitement"
+     ],
+     "want": 3
+    }
+   ]
+  },
+  {
    "name": "security-refused-settings",
    "why": "an invalid setting is an error at construction",
    "options": {

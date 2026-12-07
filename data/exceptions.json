@@ -308,6 +308,9 @@
   ],
   "wikt.pt.chinoca": [
    "echinocaris"
+  ],
+  "wikt.en.uncletom": [
+   "uncle tom's cabin"
   ]
  },
  "rejected": {
@@ -345,7 +348,8 @@
  "decided": {
   "craghead": "gardé (Tristan : « ça me dérange pas trop »)",
   "penistone": "gardé (Tristan : « garder »)",
-  "coonse": "gardé : c'est un vrai nom de famille américain (Coonse), refusé par erreur le 2 décembre"
+  "coonse": "gardé : c'est un vrai nom de famille américain (Coonse), refusé par erreur le 2 décembre",
+  "uncle tom's cabin": "kept: the title of the 1852 novel; a phrase exception excuses only the whole title, written out word for word (red team of 7 December 2026)"
  },
  "note_2_decembre": "Exceptions des entrées anglaises (dsojevic) acceptées par Claude selon les principes de Tristan : un vrai mot, nom ou lieu passe, sauf s'il se lit comme l'insulte. Liste complète relisible ici."
 }
