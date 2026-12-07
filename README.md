@@ -667,15 +667,18 @@ Complete, runnable examples are in the repository for [Express](examples/express
 | first guard (compiling the vocabulary, once per process) | about 0.2 s | about 1.1 s, import included |
 | every later guard, and `allow()`, `add()`, `remove()` | a few milliseconds | tens of milliseconds |
 | an ordinary name | about 50 µs | about 170 µs |
-| worst case, adversarial 64-character username | about 180 ms | about 25 ms |
-| worst case, adversarial 4,096 characters | about 530 ms | about 270 ms |
+| worst case, adversarial 64-character username | about 10 ms | about 50 ms |
+| worst case, adversarial 4,096 characters | about 100 ms | about 270 ms |
 
 Measured on a laptop under moderate load, 6 December 2026; worst cases measured again on
 7 December 2026 with `bench/worst_case.py` and `bench/worst_case.mjs`, on harder texts (hill-climbed
-toward the slowest input), after the Python matcher was indexed (64 characters: 320 ms before,
-19 ms after; 4,096: 1.2 s before, 270 ms after). The JavaScript engine is next. Meanwhile, set
-`maxLength` to your field's real limit and rate-limit checks per account, as for any expensive
-validation.
+toward the slowest input), after both matchers were indexed (Python, 64 characters: 320 ms before,
+19 ms after; 4,096: 1.2 s before, 270 ms after. JavaScript, 64 characters: about 270 ms before,
+under 10 ms after; 4,096: 290 to 570 ms before, under 100 ms after; ordinary names no slower).
+Python's 50 ms is on texts hill-climbed against the old JavaScript engine (25 ms on those climbed
+against Python).
+Even so, set `maxLength` to your field's real limit and rate-limit checks per account, as for any
+expensive validation.
 
 - **No network, no eval, no dependencies, no telemetry.** The library reads its own JSON files and
   nothing else, runs nothing in the background, keeps nothing about the texts it reads.
@@ -790,7 +793,7 @@ python3 tests/fuzz.py > /tmp/f.json # parity on 20,000 random texts
 node tests/parity.mjs /tmp/f.json /tmp/fj.json && python3 tests/parity.py /tmp/f.json /tmp/fj.json
 
 python3 bench/worst_case.py --texts /tmp/wc.json && node bench/worst_case.mjs /tmp/wc.json
-                                    # worst-case timings on adversarial input
+                                    # worst-case timings on adversarial input (--climb 60: hill climb)
 sh bench/run.sh                     # the whole benchmark, about 40 minutes
 node bench/blind.mjs --techniques   # the independent set, technique by technique
 python3 tools/figures.py            # the figures on this page, from the benchmark report

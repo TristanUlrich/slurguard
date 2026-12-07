@@ -521,6 +521,45 @@ function actionFor(c, policy, exact = false) {
 
 // ------------------------------------------------------------------ matching
 
+// The distinct three-letter pieces of an entry's bare and folded forms (kept on the compiled
+// entry: one pair per entry ever tried).
+function gramsOf(bare, folded) {
+  const of = (s) => { const g = new Set(); for (let k = 0; k + 3 <= s.length; k++) g.add(s.slice(k, k + 3)); return [...g]; };
+  const gb = of(bare);
+  return [gb, folded === bare ? gb : of(folded)];
+}
+const hasAll = (set, xs) => { for (const x of xs) if (!set.has(x)) return false; return true; };
+// Where each reading starts in the readings joined by one separator.
+function startsOf(strings) {
+  const out = [];
+  let o = 0;
+  for (const s of strings) { out.push(o); o += s.length + 1; }
+  return out;
+}
+// The last index whose value is at most x, in an ascending array (binary search).
+function lastAtMost(a, x) {
+  let lo = 0, hi = a.length;
+  while (lo < hi) { const m = (lo + hi) >> 1; if (a[m] <= x) lo = m + 1; else hi = m; }
+  return lo - 1;
+}
+// The long entries sought inside words, indexed by first letter, first two letters, and the letter
+// at each of their first seven places; built once per list of entries.
+const MASK_ANY_INDEX = new WeakMap();
+function maskAnyIndex(list) {
+  let mi = MASK_ANY_INDEX.get(list);
+  if (mi) return mi;
+  mi = { first: new Map(), two: new Map(), at: new Map() };
+  const put = (m, k, c) => { let l = m.get(k); if (!l) m.set(k, (l = [])); l.push(c); };
+  for (const c of list) {
+    const b = c.bare;
+    put(mi.first, b[0], c);
+    put(mi.two, b.slice(0, 2), c);
+    for (let j = 0; j < Math.min(7, b.length); j++) put(mi.at, j + ':' + b[j], c);
+  }
+  MASK_ANY_INDEX.set(list, mi);
+  return mi;
+}
+
 function find(text, compiled, policy, t) {
   // judge at most maxLength code points (4,096 by default; lower it for usernames): the rest is
   // cut before any work, so no input can cost more than that
@@ -772,6 +811,8 @@ function find(text, compiled, policy, t) {
     // a reading taken backwards (upside down, right to left) lists its letters in reverse
     if (at.length > 1 && at[0] > at[at.length - 1]) at = [...at].sort((x, y) => x - y);
     const start0 = items[at[0]].i, end0 = items[at[at.length - 1]].j;
+    const key = c.id + ':' + start0 + ':' + end0;
+    if (seen.has(key)) return;      // already reported: whatever the action, nothing more to do
     let exact = false;
     // "written exactly" lifts the language restriction only for Latin words with their accents
     // (pédé, pedał): a word of another script is always written in it (عبد, the start of Abdallah)
@@ -787,9 +828,7 @@ function find(text, compiled, policy, t) {
     let action = actionFor(c, policy, exact);
     if (cap && RANK[action] > RANK[cap]) action = cap;
     if (action === 'allow') return;
-    const start = items[at[0]].i, end = items[at[at.length - 1]].j;
-    const key = c.id + ':' + start + ':' + end;
-    if (seen.has(key)) return;
+    const start = start0, end = end0;
     seen.add(key);
     // counted once decided: an occurrence that turns out allowed must not use up the budget
     seenPerEntry.set(c.id, (seenPerEntry.get(c.id) ?? 0) + 1);
@@ -801,30 +840,53 @@ function find(text, compiled, policy, t) {
   // "Niger" excuses the folded hit, "niiiggger" is not excused by anything.
   // The letters of the exception around the slur must be real letters: a digit or a symbol read as
   // a letter does not complete an exception ("slurs" excused, "slur5" not).
+  const covers = (r, p, nx, first, last) => {
+    if (r.at[p] <= first && r.at[p + nx - 1] >= last) {
+      for (let k = p; k < p + nx; k++) {
+        const it = items[r.at[k]];
+        if ((r.at[k] < first || r.at[k] > last) && !(it.az && it.SL)) return false;
+      }
+      return true;
+    }
+    return false;
+  };
   const covered = (r, first, last, list) => {
     for (const x of list) {
       let p = r.s.indexOf(x);
       while (p !== -1) {
-        if (r.at[p] <= first && r.at[p + x.length - 1] >= last) {
-          let real = true;
-          for (let k = p; k < p + x.length && real; k++) {
-            const it = items[r.at[k]];
-            if ((r.at[k] < first || r.at[k] > last) && !(it.az && it.SL)) real = false;
-          }
-          if (real) return true;
-        }
+        if (covers(r, p, x.length, first, last)) return true;
         p = r.s.indexOf(x, p + 1);
       }
     }
     return false;
   };
+  // where the exceptions of an entry lie in the readings of a word, found once per word and
+  // entry: an entry found many times in one word asks the same question each time
+  const excuseAt = new Map(), wordText = new Map();
   const excused = (c, first, last) => {
     const n = owner[first];
     const list = policy.allowBare.length ? [...c.excuses, ...policy.allowBare] : c.excuses;
     if (n < 0 || !list.length) return false;
-    const w = views[n];
     if (owner[last] !== n) return false;
-    for (const r of w.all) if (!r.sq && covered(r, first, last, list)) return true;   // an exception must be written, not squeezed out
+    let byEntry = excuseAt.get(n);
+    if (!byEntry) excuseAt.set(n, (byEntry = new Map()));
+    let occ = byEntry.get(c);
+    if (!occ) {
+      // an exception must be written out, not squeezed out of a stretched word
+      const rs = views[n].all.filter((r) => !r.sq);
+      let joined = wordText.get(n);
+      if (joined === undefined) wordText.set(n, (joined = rs.map((r) => r.s).join('|')));
+      occ = [];
+      for (const x of list) {
+        if (!joined.includes(x)) continue;     // in no reading of the word
+        for (const r of rs) {
+          let p = r.s.indexOf(x);
+          while (p !== -1) { occ.push([r, p, x.length]); p = r.s.indexOf(x, p + 1); }
+        }
+      }
+      byEntry.set(c, occ);
+    }
+    for (const [r, p, nx] of occ) if (covers(r, p, nx, first, last)) return true;
     return false;
   };
 
@@ -856,7 +918,11 @@ function find(text, compiled, policy, t) {
     });
   }
   const pool = policy.mode === 'name' ? [...segments.filter((g) => g.s), ...allReadings] : allReadings;
-  const foldPool = pool.map(foldRuns);
+  // runs folded once per distinct reading: an adversarial text repeats the same readings
+  const runFold = new Map();
+  const foldOf = (x) => { let f = runFold.get(x); if (f === undefined) runFold.set(x, (f = foldRuns({ s: x, at: [] }).s)); return f; };
+  const foldPool = new Map();     // folded readings, computed only where an entry is found folded
+  let hayStarts = null, foldStarts = null;    // where each reading starts in hay and foldHay
   // a masked letter is read only in a realistic word: 40 letters at most, 3 masks at most
   const masked = allReadings.filter((r) => r.s.length <= 40 && r.s.includes('*') && r.s.split('*').length <= 7).slice(0, 32);
   const exact = new Map(), exactFold = new Map();
@@ -864,60 +930,103 @@ function find(text, compiled, policy, t) {
     // every occurrence, not only the first: a plain copy written before must not hide the exact one
     if (!exact.has(r.s)) exact.set(r.s, []);
     exact.get(r.s).push({ r, w });
-    const f = foldRuns(r).s;
+    const f = foldOf(r.s);
     if (!exactFold.has(f)) exactFold.set(f, []);
     exactFold.get(f).push({ r, w });
   }
 
   // one haystack per view: an entry absent from it is skipped without further work
   const hay = pool.map((r) => r.s).join('|');
-  const foldHay = foldPool.map((r) => r.s).join('|');
+  const foldHay = pool.map((r) => foldOf(r.s)).join('|');
 
   const cand = new Set();
   const { byWord, tri } = compiled.index;
-  for (const h of [hay, foldHay, glued, ...gluedAlts.map((g) => g.s)]) for (let k = 0; k + 3 <= h.length; k++) { const e = tri.get(h.slice(k, k + 3)); if (e) for (const c of e) cand.add(c); }
+  // every three letters of the text, taken once from each distinct reading. Readings hold only
+  // letters, digits and masks, never the "|" that joins them in hay, so no entry spans two of them
+  const grams = new Set();
+  {
+    const done = new Set();
+    const add = (h) => { if (done.has(h)) return; done.add(h); for (let k = 0; k + 3 <= h.length; k++) grams.add(h.slice(k, k + 3)); };
+    for (const r of pool) { add(r.s); add(foldOf(r.s)); }
+    add(glued);
+    for (const g of gluedAlts) add(g.s);
+  }
+  for (const gram of grams) { const e = tri.get(gram); if (e) for (const c of e) cand.add(c); }
   for (const key of exact.keys()) { const e = byWord.get(key); if (e) for (const c of e) cand.add(c); }
   for (const key of exactFold.keys()) { const e = byWord.get('~' + key); if (e) for (const c of e) cand.add(c); }
   // a masked word is tried only against entries of its exact length and first letter, plus the
   // long entries that are sought inside words; each entry only against the masked words that
   // proposed it (32 masked words per text at most: decoys cannot push the real one out)
-  const maskedFor = new Map();
+  const maskedFor = new Map(), maskStarts = new Map();
+  // the long entries indexed by their first letter, by their first two, and by the letter at each
+  // of their first seven places: a masked window starts with the entry's first letter, or with
+  // masks at the very start of the word only (see below), so only those entries can match
+  const mi = masked.length ? maskAnyIndex(compiled.index.maskAny) : null;
   for (const r of masked) {
+    const s = r.s;
     const add = (c) => { cand.add(c); let l = maskedFor.get(c); if (!l) maskedFor.set(c, (l = [])); l.push(r); };
-    for (const c of compiled.index.maskWord.get(r.s.length + ':' + r.s[0]) ?? []) add(c);
-    for (const c of compiled.index.maskAny) if (c.bare.length <= r.s.length) add(c);
+    for (const c of compiled.index.maskWord.get(s.length + ':' + s[0]) ?? []) add(c);
+    const picked = new Set();
+    // a window holds a mask, so it starts at the last mask or before, and holds five letters at
+    // least; it starts with the entry's first letter, then its second letter or a mask
+    const keys = new Set();
+    for (let p = s[0] === '*' ? 1 : 0, end = Math.min(s.lastIndexOf('*'), s.length - MIN_ANYWHERE); p <= end; p++) {
+      if (s[p] !== '*') keys.add(s[p + 1] === '*' ? s[p] : s.slice(p, p + 2));
+    }
+    for (const key of keys) for (const c of (key.length === 1 ? mi.first : mi.two).get(key) ?? []) picked.add(c);
+    if (s[0] === '*') {
+      // at most six masks: the first letter lies among the first seven places
+      let j = 0;
+      while (j < s.length && s[j] === '*') j++;
+      if (j < s.length) for (const c of mi.at.get(j + ':' + s[j]) ?? []) picked.add(c);
+    }
+    for (const c of picked) if (c.bare.length <= s.length) add(c);
   }
 
   // only the candidates, in the order of the list, so both engines report matches the same way
   for (const c of [...cand].sort((a, b) => a.order - b.order)) {
     const m = c.match;
+    // an entry whose three-letter pieces are not all in the text (hay, glued and its variants)
+    // cannot be in it: checked on the set of pieces before scanning the whole text
+    const g3 = (c.grams ??= gramsOf(c.bare, c.folded));
+    const bareMay = hasAll(grams, g3[0]);
     if (m === 'anywhere' && c.bare.length >= MIN_ANYWHERE) {
-      const inBare = hay.includes(c.bare);
-      const inFold = !c.entry.nofold && c.folded.length >= MIN_ANYWHERE && foldHay.includes(c.folded);
-      if (!inBare && !inFold && !masked.length) continue;
-      for (const [list, needle, pass] of [[inBare ? pool : [], c.bare, 'bare'], [inFold ? foldPool : [], c.folded, 'folded']]) {
-        for (const r of list) {
-          let p = r.s.indexOf(needle);
-          while (p !== -1 && !full(c)) {
-            const at = r.at.slice(p, p + needle.length);
-            const first = r.ends ? r.ends[p] : at[0];
-            if (!excused(c, first, at[at.length - 1])) hit(c, at, null, pass);
-            p = r.s.indexOf(needle, p + 1);
-          }
+      const inBare = bareMay && hay.includes(c.bare);
+      const inFold = !c.entry.nofold && c.folded.length >= MIN_ANYWHERE && hasAll(grams, g3[1]) && foldHay.includes(c.folded);
+      // the occurrences are found in the joined text, then traced back to their reading, in the
+      // order of the readings: the same hits as a search reading by reading, without trying each
+      // of thousands of readings
+      for (const [on, h, needle, pass] of [[inBare, hay, c.bare, 'bare'], [inFold, foldHay, c.folded, 'folded']]) {
+        if (!on) continue;
+        const st = pass === 'bare' ? (hayStarts ??= startsOf(pool.map((r) => r.s))) : (foldStarts ??= startsOf(pool.map((r) => foldOf(r.s))));
+        let P = h.indexOf(needle);
+        while (P !== -1 && !full(c)) {
+          const i = lastAtMost(st, P);
+          const p = P - st[i];
+          let r = pool[i];
+          if (pass === 'folded') { const f = foldPool.get(i); if (f) r = f; else foldPool.set(i, (r = foldRuns(r))); }
+          const at = r.at.slice(p, p + needle.length);
+          const first = r.ends ? r.ends[p] : at[0];
+          if (!excused(c, first, at[at.length - 1])) hit(c, at, null, pass);
+          P = h.indexOf(needle, P + 1);
         }
       }
     } else if (m === 'phrase') {
       // a slogan glued into one word: "whitepower", "xX_whitepower_Xx", "whitepower1999"
       for (const e of exact.get(c.bare) ?? []) hit(c, e.r.at, [...e.w.how, 'glued-words'], 'phrase');
       // a long slogan inside a word: "iamwhitepower". Short ones never (race war, race warmup).
-      if (c.bare.length >= MIN_GLUED_PHRASE && hay.includes(c.bare)) {
-        for (const r of allReadings) {
-          let p = r.s.indexOf(c.bare);
-          while (p !== -1 && !full(c)) {
-            const at = r.at.slice(p, p + c.bare.length);
-            if (!excused(c, at[0], at[at.length - 1])) hit(c, at, [...howAt(at), 'glued-words'], 'phrase');
-            p = r.s.indexOf(c.bare, p + 1);
-          }
+      if (c.bare.length >= MIN_GLUED_PHRASE && bareMay && hay.includes(c.bare)) {
+        // allReadings ends pool: search hay from the first of them
+        hayStarts ??= startsOf(pool.map((r) => r.s));
+        const n0 = pool.length - allReadings.length;
+        let P = n0 < pool.length ? hay.indexOf(c.bare, hayStarts[n0]) : -1;
+        while (P !== -1 && !full(c)) {
+          const i = lastAtMost(hayStarts, P);
+          const p = P - hayStarts[i];
+          const r = pool[i];
+          const at = r.at.slice(p, p + c.bare.length);
+          if (!excused(c, at[0], at[at.length - 1])) hit(c, at, [...howAt(at), 'glued-words'], 'phrase');
+          P = hay.indexOf(c.bare, P + 1);
         }
       }
     } else if (m === 'word' || m === 'anywhere') {
@@ -944,8 +1053,26 @@ function find(text, compiled, policy, t) {
     if (masked.length && (m === 'anywhere' || m === 'word') && c.bare.length >= MIN_ANYWHERE) {
       const L = c.bare.length, most = Math.max(1, Math.floor(L / 4));
       for (const r of maskedFor.get(c) ?? []) {
-        const last = m === 'word' ? (r.s.length === L ? 0 : -1) : r.s.length - L;
-        for (let p = 0; p <= last; p++) {
+        // only the windows that can match: a window holds a mask (so it starts at the last mask or
+        // before) and starts with the entry's first letter, or with a mask at the very start of
+        // the word (checked below)
+        let starts;
+        if (m === 'word') starts = r.s.length === L ? [0] : [];
+        else {
+          let fp = maskStarts.get(r);
+          if (!fp) {
+            maskStarts.set(r, (fp = new Map()));
+            for (let k = 0, e = r.s.lastIndexOf('*'); k <= e; k++) {
+              if (r.s[k] === '*') continue;
+              let l = fp.get(r.s[k]);
+              if (!l) fp.set(r.s[k], (l = []));
+              l.push(k);
+            }
+          }
+          starts = r.s[0] === '*' ? [0] : [];
+          for (const p of fp.get(c.bare[0]) ?? []) if (p <= r.s.length - L) starts.push(p);
+        }
+        for (const p of starts) {
           // the first letter masked ("*igger"): only for entries of six letters or more, held
           const first = r.s[p] === '*';
           if (first && (p !== 0 || L < 6)) continue;
@@ -964,14 +1091,14 @@ function find(text, compiled, policy, t) {
         }
       }
     }
-    if (m === 'phrase' && c.bare && glued.includes(c.bare)) {
+    if (m === 'phrase' && c.bare && bareMay && glued.includes(c.bare)) {
       let p = glued.indexOf(c.bare);
       while (p !== -1 && !full(c)) {
         if (seams.has(p) && seams.has(p + c.bare.length)) hit(c, gluedAt.slice(p, p + c.bare.length), null, 'phrase');
         p = glued.indexOf(c.bare, p + 1);
       }
     }
-    if (m === 'phrase' && c.bare) {
+    if (m === 'phrase' && c.bare && bareMay) {
       for (const g of gluedAlts) {
         let p = g.s.indexOf(c.bare);
         while (p !== -1 && !full(c)) {
