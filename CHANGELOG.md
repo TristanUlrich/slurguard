@@ -28,6 +28,14 @@ entry, pairs masked words only with the long entries whose first letters fit, an
 an occurrence already reported. Adversarial 64 characters: 320 ms to 19 ms; 4,096 characters:
 1.2 s to 270 ms; ordinary names unchanged. New: `bench/worst_case.py` and `bench/worst_case.mjs`.
 
+### Worst-case speed, JavaScript (7 December 2026)
+
+The same changes as in Python, brought to the JavaScript matcher. Same verdicts, matches, actions,
+disguises, passes and reasons as the previous JavaScript engine on 2,388,232 checks (the fuzz set,
+the benchmark texts, the attack bench and the adversarial texts, in every preset and both modes). Adversarial 64 characters: about 270 ms to under 10 ms; 4,096 characters: 290 to 570 ms
+to under 100 ms; ordinary names 31 to 34 µs before, 22 to 27 µs after.
+`bench/worst_case.mjs --climb` hill-climbs against the JavaScript engine, `--save` keeps the texts.
+
 ### After an outside critique (3 to 6 December 2026)
 
 Five reviewers attacked the project (a red team that read the code, an audit of the benchmark, an

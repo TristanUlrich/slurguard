@@ -11,22 +11,28 @@
   `bench/worst_case.py` and `bench/worst_case.mjs`: 360 adversarial texts built from the most
   expensive characters (separators, multi-symbol letters, lookalikes, ambiguous symbols, invisible
   characters, letters drawn above, right-to-left overrides, masks, upside-down letters), at 64 and
-  4,096 characters, plus 64-character texts found by hill-climbing toward the slowest input. On a
-  laptop under load (load average 5 to 8), 7 December 2026:
+  4,096 characters, plus 64-character texts found by hill-climbing toward the slowest input
+  (`--climb` in either script, against that engine). On a laptop under load (load average 3 to 8),
+  7 December 2026:
 
   | | JavaScript | Python |
   |---|---|---|
-  | adversarial 64-character username | about 180 ms | about 25 ms |
-  | adversarial 4,096 characters | about 530 ms | about 270 ms |
+  | adversarial 64-character username | about 10 ms | about 50 ms |
+  | adversarial 4,096 characters | about 100 ms | about 270 ms |
   | an ordinary name | about 50 µs | about 190 µs |
 
   Python before and after the changes of 7 December 2026, same machine, same texts: 64 characters,
   320 ms to 19 ms on the texts hill-climbed against the old engine (slowest of the fixed set:
   37 ms to 18 ms); 4,096 characters, 1,181 ms to 268 ms; an ordinary name unchanged (187 and
-  189 µs). The JavaScript engine has not received the same changes yet and is now the slower one
-  on these texts. Meanwhile, rate-limit checks per account, as you would for any expensive
-  validation. **Set `maxLength` to your field's real limit** (64 for usernames): the cost falls
-  with it.
+  189 µs). JavaScript received the same changes the same day; before and after, same machine, same
+  texts, three runs back to back: 64 characters, 258 to 290 ms down to 8 to 10 ms on 24 texts
+  hill-climbed against the old JavaScript engine, the old Python engine and the new JavaScript one
+  (slowest of the fixed set: 11 to 13 ms down to 5 to 6 ms); 4,096 characters, 288 to 574 ms down
+  to 71 to 98 ms; an ordinary name 31 to 34 µs before, 22 to 27 µs after. The texts climbed
+  against the old JavaScript engine are harder for Python too: 50 and 54 ms in two runs, hence
+  the 50 ms above (25 ms on the texts climbed against Python itself). Meanwhile, rate-limit
+  checks per account, as you would for any expensive validation. **Set `maxLength` to your field's
+  real limit** (64 for usernames): the cost falls with it.
 - **Hostile settings.** Settings may come from a file you do not fully trust: unknown actions,
   presets and entry fields are rejected when the guard is built, never at check time; category
   names are plain keys (`__proto__` or `constructor` change nothing).
