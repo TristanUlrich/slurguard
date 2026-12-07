@@ -2,7 +2,8 @@
 
     python -m slurguard --help
 
-Exit code: 0 when everything passes, 1 when something is refused or held, 2 on misuse.
+Exit code of check and audit: 0 when everything passes, 1 when the worst verdict is review
+(held for a person), 2 when something is refused; 64 on misuse.
 Never call it from a server with a file path that came from a user: it reads the files it is given.
 """
 import json
@@ -23,6 +24,9 @@ usage:
 
 options:
   --preset NAME     relaxed, standard (default), strict or kids
+  --locale CODES    the project's languages, comma-separated (es or hi,ur): wakes the words that
+                    are slurs only there, and lets through the ordinary words of those languages
+  --max-length N    longest accepted text (default 4096; a username field wants about 30)
   --config FILE     settings saved with export
   --text            judge sentences (word by word) instead of names
   --json            one JSON object per line
@@ -32,15 +36,19 @@ options:
   --terms           with list and find: include the words themselves (moderation only)
   --help, --version
 
+exit code of check and audit: 0 all allowed, 1 something held for review, 2 something refused,
+64 misuse.
+
 Note: --terms and --why print slurs and hate symbols; they exist for moderation only."""
 
-KNOWN = {'--preset', '--config', '--category', '--lang', '--text', '--json', '--why', '--terms', '--help', '--version', '-h'}
-VALUED = {'--preset', '--config', '--category', '--lang'}
+KNOWN = {'--preset', '--locale', '--max-length', '--config', '--category', '--lang', '--text', '--json', '--why', '--terms', '--help', '--version', '-h'}
+VALUED = {'--preset', '--locale', '--max-length', '--config', '--category', '--lang'}
+RANK = {'allow': 0, 'review': 1, 'refuse': 2}
 
 
 def fail(msg):
     sys.stderr.write('slurguard: %s\nRun slurguard --help.\n' % msg)
-    sys.exit(2)
+    sys.exit(64)
 
 
 def read_text(path):
@@ -89,6 +97,12 @@ def main(argv=None):
             fail('"%s" is not valid JSON (%s)' % (opts['--config'], e))
     if '--preset' in opts:
         options['preset'] = opts['--preset']
+    if '--locale' in opts:
+        options['locale'] = [x.strip() for x in opts['--locale'].split(',') if x.strip()]
+    if '--max-length' in opts:
+        if not opts['--max-length'].isdigit() or int(opts['--max-length']) < 1:
+            fail('--max-length needs a whole number above 0')
+        options['maxLength'] = int(opts['--max-length'])
     try:
         guard = Guard(options)
     except SlurguardError as e:
@@ -106,8 +120,7 @@ def main(argv=None):
         worst = 0
         for t in items:
             r = guard.explain(t, mode) if '--why' in flags else guard.check(t, mode)
-            if r['verdict'] != 'allow':
-                worst = 1
+            worst = max(worst, RANK[r['verdict']])
             if as_json or '--why' in flags:
                 show(dict(text=t, **r))
             else:
@@ -129,7 +142,7 @@ def main(argv=None):
         for o in out:
             show(o) if as_json else print('%-7s %s  (%s)' % (o['verdict'], o['text'], ', '.join(o['ids'])))
         sys.stderr.write('%d of %d names would be refused or held\n' % (len(out), len(names)))
-        return 1 if out else 0
+        return max([0] + [RANK[o['verdict']] for o in out])
     if cmd == 'learn':
         if not rest:
             fail('learn needs a file of decisions, one JSON object per line')

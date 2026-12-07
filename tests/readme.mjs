@@ -1,5 +1,6 @@
 // Checks that the verdicts printed in README.md are the engine's real answers, so the page cannot
-// drift from the code: every `guard.check('...').verdict // '...'` line, and every row of the
+// drift from the code: every `guard.check('...').verdict // '...'` line, every `chat.censor` line of
+// the recipes, and every row of the
 // tables in the Examples section.
 //
 //   node tests/readme.mjs
@@ -22,6 +23,18 @@ function expect(guard, input, verdict, where) {
 // 1. code lines
 for (const m of readme.matchAll(/guard\.check\('([^']+)'\)\.verdict\s*\/\/\s*'(\w+)'/g)) {
   expect(name, m[1], m[2], 'code');
+}
+
+// 1b. censor lines of the recipes, with the guards those recipes build
+const censors = {
+  chat: createGuard({ preset: 'standard', mode: 'text', maxLength: 2000 }),
+  gameChat: createGuard({ preset: 'standard', mode: 'text', maxLength: 2000, categories: { profanity: 'refuse', sexual: 'refuse' } }),
+};
+for (const m of readme.matchAll(/(\w+)\.censor\('([^']+)'\)\s*\/\/\s*'([^']*)'/g)) {
+  checked++;
+  const g = censors[m[1]];
+  const got = g ? g.censor(m[2]) : '(unknown guard ' + m[1] + ')';
+  if (got !== m[3]) failures.push(`censor: ${JSON.stringify(m[2])} expected ${JSON.stringify(m[3])}, got ${JSON.stringify(got)}`);
 }
 
 // 2. the Examples tables: first cell holds the texts, the verdict is the first known word of a

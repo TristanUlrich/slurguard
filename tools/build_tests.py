@@ -282,6 +282,9 @@ groups.append({'name': 'tools', 'why': 'reason codes, user messages, fingerprint
                    {'op': 'same_fingerprint', 'arg': ['pineapple', 'Dickinson'], 'want': False},
                    {'op': 'fields', 'arg': {'username': 'pine', 'displayName': 'apple', 'bio': 'hello'}, 'want': 'review', 'want_cross': True},
                    {'op': 'fields', 'arg': {'username': 'Dickinson', 'bio': 'I grow pineapple at home'}, 'want': 'refuse', 'want_cross': False},
+                   # a field sent as a list (["..."] from a JSON body) is an error, never skipped
+                   {'op': 'fields_error', 'arg': {'username': ['pineapple']}, 'want': 'BAD_VALUE'},
+                   {'op': 'fields', 'arg': {'username': 'Ada', 'bio': None}, 'want': 'allow', 'want_cross': False},
                    {'op': 'learn', 'arg': [{'text': 'p1neapple', 'decision': 'allow'}, {'text': 'p1neapple', 'decision': 'allow'},
                                            {'text': 'pinapple', 'decision': 'refuse'}, {'text': 'pinapple', 'decision': 'refuse'},
                                            {'text': 'Dickinson', 'decision': 'allow'}], 'want': [1, 1, 1]},

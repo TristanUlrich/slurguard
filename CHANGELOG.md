@@ -4,6 +4,31 @@
 
 First version, published on GitHub on 6 December 2026. Not yet on npm or PyPI.
 
+### Outside critique (7 December 2026, afternoon)
+
+Four outside reviews (a red team, a benchmark auditor, a newcomer developer, a state-of-the-art
+search) were run against the published version. What they found and what was done:
+
+- Benchmark: one counting rule for every column (refused or held), a neutral-phrases column, the
+  share of all disguised HateCheck slurs stopped (slurguard 32.8 %, namespace-guard 21.3 %), and
+  the reading of disguises on the sealed half's words alone (84.2 % against 86.8 %, within noise).
+  The headline figure follows the same rule. Half B is now described as what it became, a
+  validation set counted at every version; the 41.9 % "with the language declared" figure, which
+  no script produced, is removed. `bench/report.py` writes the new table.
+- Hindi and Urdu in Latin letters: `tools/build_romanized.py` turns Wiktionary's romanizations
+  into the spellings people type, with the plural and oblique forms of nouns: 197 spellings, held
+  for a person, never refused in standard. Decided on half A and the names only: no name and no
+  neutral phrase more in standard, half A Hindi 0 to 2 of 12; half B, counted afterwards, unchanged.
+- Command line: `--locale` and `--max-length`; exit code 0 allow, 1 review, 2 refuse, 64 misuse.
+- `checkFields` raises `BAD_VALUE` for a field that is not a string (a list sent in a JSON body was
+  skipped). Python takes the settings as one dict like JavaScript, and suggests the closest name
+  for a misspelt snake_case setting.
+- Package descriptions no longer say the filter never refuses a real name.
+- Examples run from a clone, show `message()` instead of returning the category to the client, and
+  the Django example says where held names go.
+- README: chat speed and memory measured, the chat recipe says what `standard` leaves alone, real
+  CLI output, `tests/readme.mjs` also checks `censor` lines.
+
 ### After publication (7 December 2026)
 
 - Unseen slurs: when a project declares no language at all, a severe slur (severity 4, aimed at a

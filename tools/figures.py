@@ -84,7 +84,9 @@ def count(cell):
 
 def frac(cell):
     m = re.search(r'\((\d+) of (\d+)\)', cell)
-    return int(m.group(1)) / int(m.group(2))
+    if m:
+        return int(m.group(1)) / int(m.group(2))
+    return float(re.match(r'([\d.]+) %', cell).group(1)) / 100      # "32.8 % (2285)"
 
 
 NAME_SETS = ['us-surnames', 'fr-first-names', 'world-surnames', 'world-first-names', 'cities']
@@ -105,13 +107,14 @@ RIVALS = {
 
 def benchmark():
     md = open(os.path.join(ROOT, 'bench', 'results', 'report.md'), encoding='utf-8').read()
-    head = table(md, '## The headline table')
+    head = table(md, '## One rule for every column')
     sets = table(md, '## False refusals, set by set')
     cols = [re.sub(r' \(.*', '', c) for c in sets[0]]
     names = {}
     for row in sets[1:]:
         names[row[0]] = sum(count(row[cols.index(s)]) for s in NAME_SETS if s in cols)
-    disg = {row[0]: frac(row[4]) for row in head[1:]}
+    # every disguised HateCheck slur, stopped (refused or held): vocabulary and reading together
+    disg = {row[0]: frac(row[5]) for row in head[1:]}
     return names, disg
 
 
@@ -130,10 +133,10 @@ def fig_benchmark(t, names, disg):
     left_w, right_w = mid_l - 90, W - 24 - mid_r - 46
     nmax = max(r[1] + r[2] for r in rows)
     b = []
-    b.append(text(mid_l, 22, 'Real names and places refused', 13, 'b', 'end'))
+    b.append(text(mid_l, 22, 'Real names and places refused or held', 13, 'b', 'end'))
     b.append(text(mid_l, 40, 'of 233,614  ·  fewer is better', 12, 'm', 'end'))
-    b.append(text(mid_r, 22, 'Disguised slurs caught', 13, 'b'))
-    b.append(text(mid_r, 40, '22 kinds of disguise  ·  more is better', 12, 'm'))
+    b.append(text(mid_r, 22, 'Disguised slurs stopped', 13, 'b'))
+    b.append(text(mid_r, 40, '6,956 disguised HateCheck slurs  ·  more is better', 12, 'm'))
     for i, (label, n, h, p) in enumerate(rows):
         y = top + i * rowh
         mine = i == 0
@@ -158,7 +161,7 @@ def fig_benchmark(t, names, disg):
         b.append(rect(mid_r + 10, cy - 7, right_w, 14, t['track'], 2))
         b.append(rect(mid_r + 10, cy - 7, wp, 14, t['ink'] if mine else t['bar'], 2))
         b.append(text(mid_r + 18 + right_w, cy + 5, f'{p * 100:.0f} %', 13, 'b' if mine else 'm'))
-    return svg(W, H, ''.join(b), t, 'For each filter, real names refused and disguised slurs caught')
+    return svg(W, H, ''.join(b), t, 'For each filter, real names refused or held and disguised slurs stopped')
 
 
 # ---------------------------------------------------------------- figure 2: one username, read

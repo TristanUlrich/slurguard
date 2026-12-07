@@ -58,16 +58,23 @@ small lists would be punished twice and the disguise column would really measure
 **One version, one date.** The report is dated by the run that produced it, and the README quotes
 that run.
 
-## The half nobody reads
+## The half nobody reads, and what it became
 
 The vocabulary was built while looking at data, and a vocabulary tuned on its own test can score
 anything. So the HateCheck slurs were split in two **by a hash of the text**, before any of the
 vocabulary existed. Half A may be read to find what is missing. Half B is never read, by a person
 or a tool: its 215 slurs are only counted.
 
-The gap between the halves is the honest measure of generalisation. On half B, slurguard catches
-33.5 % in standard, and 41.9 % when the project's language is declared. The next best filter
-catches 16.3 %. That is the weakest number in the project and we put it in the first table.
+On half B, slurguard stops 33.5 % in standard (14.9 % refused, the rest held for a person); the
+next best filter stops 16.3 %. Nobody has read half B, but it has been counted at every version,
+and at least seven decisions about the engine followed a count, the last one being the rule that
+holds a severe slur when no language is declared (65 to 72 of 215). A set that guides decisions,
+even through totals, becomes a validation set (Dwork et al., *Science*, 2015, on adaptive reuse of
+a holdout), so 33.5 % is probably optimistic. An outside audit on 7 December 2026 pointed this
+out. From that day, changes are decided on half A and the names only, and half B is counted after
+the decision, for the record: the romanized Hindi added that day moved half A from 0 to 2 of 12
+Hindi slurs and half B not at all. A fresh sealed set, from another source and split by root
+across languages, is the next step.
 
 The same rule protects the real names. The tool that hunts false positives
 (`tools/find_false_positives.py`) works on 670,742 names, places and words that are **not** in the
@@ -103,9 +110,19 @@ Two lessons we kept:
 
 ## What the benchmark does not do yet
 
-- **No confidence intervals.** 215 unseen slurs is a small sample: a difference of a few points
-  between two filters on that column is not meaningful. Intervals are on the
-  [roadmap](../../ROADMAP.md).
+- **Intervals on two columns only.** The report gives 95 % Wilson intervals for unseen slurs and
+  false refusals. The disguise columns treat thousands of texts as independent while they come
+  from a few hundred words, so their real uncertainty is larger, and no paired test (McNemar)
+  compares two filters on the same cases yet.
+- **The identity usernames were written by us**, and leave out words slurguard holds without a
+  declared language (*negro*, *homos*). They should come from HateCheck's target groups and from
+  documented reclaimed words instead.
+- **The name lists leak into the learning sources.** The false-positive finder never reads the
+  benchmark, but its Wikidata surnames contain 91 % of the US surnames of the benchmark, and 78
+  of the 252 names in `data/collisions-names.json` are benchmark names. The US-surname figure is
+  therefore lower than it would be on names nobody has seen.
+- **The independent set is split by word, not by technique**: 165 of the 168 techniques of its
+  sealed half also appear in the open half.
 - **Results per language** exist in the report for HateCheck but not for false positives.
 - **Three tiers of data** (development, validation, a test set opened once per release) would be
   better than two halves.

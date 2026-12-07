@@ -4,7 +4,7 @@ import os
 import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '..', 'python'))
-from slurguard import Guard
+from slurguard import Guard, SlurguardError
 
 table = json.load(open(os.path.join(HERE, 'cases.json'), encoding='utf-8'))
 n = bad = 0
@@ -63,6 +63,12 @@ for g in table['groups']:
         elif op == 'fields':
             r = guard.check_fields(arg)
             ok = r['verdict'] == q['want'] and (r['cross'] is not None) == q['want_cross']
+        elif op == 'fields_error':
+            try:
+                guard.check_fields(arg)
+                ok = False
+            except SlurguardError as e:
+                ok = e.code == q['want']
         elif op == 'learn':
             r = guard.learn(arg)
             ok = [len(r['allow']), len(r['add']), len(r['entries'])] == q['want']

@@ -22,11 +22,15 @@ the open half shows where disguises still get through:
 On the vocabulary:
 
 - Most of the 325 languages have only a few entries, taken from Wiktionary and never read by a
-  native speaker. Transliterated slurs (Hindi, Arabic, Russian, Chinese typed in Latin letters)
-  and caste slurs are mostly missing.
+  native speaker. Transliterated slurs (Arabic, Russian, Chinese typed in Latin letters) and
+  caste slurs are mostly missing. Hindi and Urdu in Latin letters cover only the words Wiktionary
+  lists (197 spellings, held for a person), which caught 2 more of the 12 Hindi slurs of the open
+  half of HateCheck and none of the sealed half.
 - Severity comes from Wiktionary's labels and a few anchor slurs, not from speakers.
-- Slurs in the half of HateCheck the vocabulary never reads: 33.5 % caught in the standard preset,
-  41.9 % when the project's language is declared. That number is low and is the main thing to raise.
+- Slurs in the half of HateCheck the vocabulary never reads: 33.5 % stopped in the standard preset,
+  14.9 % refused outright. That number is low and is the main thing to raise. That half has been
+  measured at every version and has guided decisions, so a fresh sealed set (from another source
+  than HateCheck, split by root across languages) is needed before the next published figure.
 
 - **Worst-case speed**: an adversarial 64-character username can take about 50 ms in Python and
   10 ms in JavaScript, 4,096 characters about 270 ms and 100 ms (both matchers indexed on

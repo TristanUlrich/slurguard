@@ -3,7 +3,7 @@
 *Part of the [slurguard articles](README.md). The datasheet is [docs/data.md](../data.md); the
 counts are in [docs/vocabulary.md](../vocabulary.md).*
 
-slurguard knows 48,869 entries in 325 languages. Nobody wrote them all one by one: a core of 795 was
+slurguard knows 49,066 entries in 325 languages. Nobody wrote them all one by one: a core of 795 was
 written by hand or curated form by form (with codes and symbols), and 48,074 were extracted from
 Wiktionary by a program. This article explains how, why the hard part was not finding slurs but finding
 where they are innocent, and what the result is still bad at.
@@ -93,15 +93,20 @@ not the world's hate.
 
 - **Nobody has read 48,000 entries.** The rules were checked on samples and on the benchmark, not
   word by word. Rare languages are the least reliable.
-- **Transliterations are mostly missing.** Hindi, Urdu, Arabic, Russian and Chinese slurs typed
-  in Latin letters, which is how they appear in most usernames, are rarely in Wiktionary as such.
+- **Transliterations are mostly missing.** Arabic, Russian and Chinese slurs typed in Latin
+  letters, which is how they appear in most usernames, are rarely in Wiktionary as such. For Hindi
+  and Urdu, `tools/build_romanized.py` turns the scholarly romanization Wiktionary gives each entry
+  (cūtiyā) into the spellings people type (chutiya, chootiya), with the plural and oblique forms of
+  nouns: 197 spellings, all held for a person, none refused. Verbs, mild insults and words that
+  are mostly innocent are left out, as are spellings that are also English words or real names.
 - **Caste slurs** are mostly missing for the same reason.
 - **Severity is anchored on English.** A word's severity comes from labels and from the English
   slur it is glossed by, not from speakers of its language.
 - **Reclaimed uses** are flagged only when Wiktionary says so.
 
-The unseen half of HateCheck shows the result of all this: 33.5 % caught in standard, 41.9 % with
-the language declared. Better than any filter we measured, and the number we most want to raise.
+The unseen half of HateCheck shows the result of all this: 33.5 % stopped in standard, 14.9 %
+refused outright. More than any filter we measured, probably optimistic (see
+[How the benchmark is built](benchmark.md)), and the number we most want to raise.
 
 ## How it gets better
 

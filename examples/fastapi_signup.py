@@ -1,5 +1,7 @@
 """Refuse a hateful username at sign-up, hold an ambiguous one for a moderator.
 pip install fastapi uvicorn slurguard
+Not on PyPI yet: from a clone, build the data once (python3 tools/build_data.py) and run with
+PYTHONPATH=python.
 """
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field

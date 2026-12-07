@@ -1,12 +1,14 @@
 <!doctype html>
 <meta charset="utf-8">
 <title>slurguard in the browser</title>
-<!-- The core is about 200 kB; add only the language packs you need. -->
+<!-- The core is about 510 kB; add only the language packs you need.
+     Not on npm yet: from a clone, build the data (python3 tools/build_data.py), serve the
+     repository root (python3 -m http.server) and open /examples/browser-lite.html. -->
 <input id="name" placeholder="Type a username" autofocus>
 <p id="out"></p>
 <script type="module">
-  import { createGuard } from 'https://cdn.jsdelivr.net/npm/slurguard@0.1.0/src/lite.mjs';
-  const fr = await (await fetch('https://cdn.jsdelivr.net/npm/slurguard@0.1.0/data/packs/fr.json')).json();
+  import { createGuard } from '../js/src/lite.mjs';
+  const fr = await (await fetch('../js/data/packs/fr.json')).json();
   const guard = createGuard({ packs: [fr], locale: 'fr' });
   const out = document.getElementById('out');
   document.getElementById('name').addEventListener('input', (e) => {

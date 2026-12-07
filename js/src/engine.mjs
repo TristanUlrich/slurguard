@@ -1,6 +1,6 @@
 // slurguard engine. Entry points: index.mjs (all languages), lite.mjs (core only).
 // slurguard: keeps slurs out of usernames and short public text, sees through
-// disguised letters, and never refuses a real name because of the letters inside it.
+// disguised letters, and holds a name it is unsure of for a person instead of refusing it.
 // MIT licence. Zero dependencies. The Python port (python/slurguard) gives the same
 // verdict on every case of the shared test table and of the public bench.
 
@@ -1633,7 +1633,9 @@ function createGuardWith(BASE, options = {}) {
       const names = [];
       for (const k of Object.keys(record)) {
         const v = record[k];
-        if (typeof v !== 'string') continue;
+        if (v === null || v === undefined) continue;
+        // a field sent as a list or an object (["slur"] from a JSON body) is an error, never skipped
+        if (typeof v !== 'string') throw new SlurguardError('BAD_VALUE', 'a field must be a string (or null)', k);
         const mode = own(modes, k) ? modes[k] : NAME_FIELDS.has(k) ? 'name' : 'text';
         if (mode !== 'name' && mode !== 'text') throw new SlurguardError('BAD_VALUE', 'a field mode must be "name" or "text"', 'modes.' + k);
         const r = this.check(v, { mode });

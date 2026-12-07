@@ -1,7 +1,7 @@
 {
   "name": "slurguard",
   "version": "0.1.0",
-  "description": "Keeps slurs out of usernames and short public text, sees through disguised letters, and never refuses a real name.",
+  "description": "Keeps slurs out of usernames and short public text, sees through disguised letters, and holds names it is unsure of for a person instead of refusing them.",
   "homepage": "https://github.com/TristanUlrich/slurguard#readme",
   "repository": {
     "type": "git",

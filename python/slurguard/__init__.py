@@ -1,5 +1,5 @@
 """slurguard: keeps slurs out of usernames and short public text, sees through
-disguised letters, and never refuses a real name because of the letters inside it.
+disguised letters, and holds a name it is unsure of for a person instead of refusing it.
 
 MIT licence. Zero dependencies. This is the Python port of js/slurguard.mjs: both
 read the same data file and give the same verdict on every case of the shared test
@@ -571,7 +571,9 @@ def _own_options(options):
     for k, v in options.items():
         k = _SNAKE.get(k, k)
         if k not in _OPTION_KEYS:
-            raise SlurguardError('UNKNOWN_OPTION', 'unknown setting "%s"%s' % (k, _did_you_mean(k, _OPTION_KEYS)), k)
+            # a misspelt snake_case name is compared in camelCase (max_lenght -> maxLength)
+            camel = re.sub(r'_([a-z])', lambda m: m.group(1).upper(), k)
+            raise SlurguardError('UNKNOWN_OPTION', 'unknown setting "%s"%s' % (k, _did_you_mean(camel, _OPTION_KEYS)), k)
         out[k] = v
     return out
 
@@ -2008,8 +2010,11 @@ class Guard:
         modes = modes or {}
         fields, verdict, names = {}, 'allow', []
         for k, v in record.items():
-            if not isinstance(v, str):
+            if v is None:
                 continue
+            # a field sent as a list or an object (["slur"] from a JSON body) is an error, never skipped
+            if not isinstance(v, str):
+                raise SlurguardError('BAD_VALUE', 'a field must be a string (or null)', k)
             mode = modes[k] if k in modes else ('name' if k in _NAME_FIELDS else 'text')
             if mode not in ('name', 'text'):
                 raise SlurguardError('BAD_VALUE', 'a field mode must be "name" or "text"', 'modes.' + k)
@@ -2194,7 +2199,11 @@ class Guard:
 
 
 def create_guard(preset='standard', **options):
-    """A guard with a preset (relaxed, standard, strict, kids) and any overrides."""
+    """A guard with a preset (relaxed, standard, strict, kids) and any overrides. The settings can
+    also be given as one dict, as in JavaScript: create_guard({'preset': 'strict', 'maxLength': 30})."""
+    if isinstance(preset, dict):
+        options = dict(preset, **options)
+        preset = options.pop('preset', 'standard')
     data = options.pop('data', None)
     options['preset'] = preset
     return Guard(options, data)

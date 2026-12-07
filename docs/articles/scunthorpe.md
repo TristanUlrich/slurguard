@@ -1,6 +1,6 @@
 # The Scunthorpe problem, measured
 
-*Part of the [slurguard articles](README.md). Numbers from the benchmark of 6 December 2026
+*Part of the [slurguard articles](README.md). Numbers from the benchmark of 7 December 2026
 (`sh bench/run.sh`, report in [bench/results/report.md](../../bench/results/report.md)).*
 
 In 1996 AOL refused accounts to the people of Scunthorpe, a town in North Lincolnshire, because
@@ -27,7 +27,7 @@ cases a filter wins:
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../figures/benchmark-dark.svg">
-  <img alt="For each filter, real names and places refused (left) and disguised slurs caught (right): slurguard 5 refused and 31 held, 88 %; other filters from 62 to 1,440 names refused" src="../figures/benchmark-light.svg" width="100%">
+  <img alt="For each filter, real names and places refused or held (left) and disguised HateCheck slurs stopped (right): slurguard 5 refused and 31 held, 33 %; other filters from 62 to 1,440 names, and at most 21 % of disguised slurs" src="../figures/benchmark-light.svg" width="100%">
 </picture>
 
 A name is "refused" when the filter's answer is a block. For slurguard the bar has two parts:

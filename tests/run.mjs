@@ -40,6 +40,7 @@ for (const g of table.groups) {
     else if (q.op === 'message') ok = guard.message(guard.check(q.arg[0]), q.arg[1], q.arg[2]) === q.want;
     else if (q.op === 'same_fingerprint') ok = q.arg.every((x) => guard.fingerprint(x) === guard.fingerprint(q.arg[0])) === q.want;
     else if (q.op === 'fields') { const r = guard.checkFields(q.arg); ok = r.verdict === q.want && (r.cross !== null) === q.want_cross; }
+    else if (q.op === 'fields_error') { try { guard.checkFields(q.arg); ok = false; } catch (e) { ok = e.code === q.want; } }
     else if (q.op === 'learn') { const r = guard.learn(q.arg); ok = r.allow.length === q.want[0] && r.add.length === q.want[1] && r.entries.length === q.want[2]; }
     else if (q.op === 'export_roundtrip') {
       const g2 = createGuard(guard.export());

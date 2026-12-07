@@ -1,7 +1,7 @@
 # Articles
 
 Longer explanations behind the [README](../../README.md). Each one stands alone and links to the
-others. Numbers come from the benchmark of 6 December 2026 and can be measured again with the
+others. Numbers come from the benchmark of 7 December 2026 and can be measured again with the
 commands given in each article.
 
 | article | what it explains |

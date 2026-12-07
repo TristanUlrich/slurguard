@@ -12,7 +12,7 @@ abstract: >-
   a person sees them (Unicode lookalikes, leetspeak, invisible characters, fancy-text fonts) and
   records where each entry's letters are innocent (ordinary words in other languages, real names),
   so that real names are not refused. JavaScript and Python engines with identical verdicts, no
-  dependencies, 48,869 entries in 325 languages, and a public benchmark against other filters.
+  dependencies, 49,066 entries in 325 languages, and a public benchmark against other filters.
 keywords:
   - content moderation
   - slur filter

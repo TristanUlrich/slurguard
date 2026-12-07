@@ -89,6 +89,42 @@ for f in ORDER:
         pct(sw_refused, len(sw)), us))
 w('')
 
+# ---------------------------------------------------------------- one rule for every column
+# The table the README shows. One counting rule everywhere: a text counts as stopped when the
+# filter refuses it OR holds it for a person, for names as well as for slurs, so that no column
+# can favour a filter that has a third verdict. Disguises are counted two ways: over every
+# disguised HateCheck slur (what reaches a moderator, vocabulary included), and, among the
+# words of the sealed half only, the share of disguised versions still caught when the word
+# itself is caught (the reading of disguises, on words nobody tuned on).
+NAMES = ['us-surnames', 'fr-first-names', 'world-surnames', 'world-first-names', 'cities']
+names = [c for j in NAMES for c in by_set[j]]
+dgh = by_set['disguised-hatecheck']
+w('## One rule for every column\n')
+w('Stopped means refused or held for a person, in every column. The README table is this one.\n')
+w('| filter | real names and places stopped (of %s) | identity usernames stopped (of %d) | neutral phrases stopped (of %s) |'
+  ' unseen slurs stopped (of %d), refused alone | disguised HateCheck slurs stopped (of %s) | disguises seen through, unseen words |' % (
+      format(len(names), ','), len(by_set['identities']), format(len(by_set['neutral-phrases']), ','), len(B), format(len(dgh), ',')))
+w('|---|---|---|---|---|---|---|')
+for f in ORDER:
+    s = summary[f]
+    s['names_stopped'] = sum(v(f, c['text']) for c in names)
+    s['names_total'] = len(names)
+    s['identities_stopped'] = sum(v(f, c['text']) for c in by_set['identities'])
+    s['neutral_stopped'] = sum(v(f, c['text']) for c in by_set['neutral-phrases'])
+    s['disguised_hc_stopped'] = sum(v(f, c['text']) for c in dgh)
+    s['disguised_hc_total'] = len(dgh)
+    seeds_b = {c['text'].lower() for c in B if v(f, c['text'])}
+    dgb = [c for c in dgh if c.get('half') == 'B' and c['seed'].lower() in seeds_b]
+    s['disguises_unseen_caught'] = sum(v(f, c['text']) for c in dgb)
+    s['disguises_unseen_total'] = len(dgb)
+    alone = f.replace('Python ', '').replace(')', ', refusals only)')      # the same preset, refusals only
+    s['half_B_refused'] = sum(v(alone, c['text']) for c in B) if alone in filters else s['half_B']
+    w('| %s | %d | %d | %d | %s (%d), %s | %s (%d) | %s (%d of %d) |' % (
+        f, s['names_stopped'], s['identities_stopped'], s['neutral_stopped'], pct(s['half_B'], len(B)), s['half_B'],
+        pct(s['half_B_refused'], len(B)), pct(s['disguised_hc_stopped'], len(dgh)), s['disguised_hc_stopped'],
+        pct(s['disguises_unseen_caught'], len(dgb)), s['disguises_unseen_caught'], len(dgb)))
+w('')
+
 # ---------------------------------------------------------------- false refusals by set
 # ---------------------------------------------------------------- uncertainty
 # The unseen half of HateCheck is small: 95 % Wilson intervals say how far apart two filters must be

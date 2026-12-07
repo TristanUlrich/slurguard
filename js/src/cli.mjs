@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // slurguard on the command line. Run `slurguard --help`.
 //
-// Exit code: 0 when everything passes, 1 when something is refused or held, 2 on misuse.
+// Exit code of check and audit: 0 when everything passes, 1 when the worst verdict is review
+// (held for a person), 2 when something is refused; 64 on misuse.
 // Never call it from a server with a file path that came from a user: it reads the files it is given.
 
 import { readFileSync } from 'node:fs';
@@ -21,6 +22,9 @@ usage:
 
 options:
   --preset NAME     relaxed, standard (default), strict or kids
+  --locale CODES    the project's languages, comma-separated (es or hi,ur): wakes the words that
+                    are slurs only there, and lets through the ordinary words of those languages
+  --max-length N    longest accepted text (default 4096; a username field wants about 30)
   --config FILE     settings saved with export
   --text            judge sentences (word by word) instead of names
   --json            one JSON object per line
@@ -30,11 +34,14 @@ options:
   --terms           with list and find: include the words themselves (moderation only)
   --help, --version
 
+exit code of check and audit: 0 all allowed, 1 something held for review, 2 something refused,
+64 misuse.
+
 Note: --terms and --why print slurs and hate symbols; they exist for moderation only.`;
 
-const fail = (msg) => { console.error('slurguard: ' + msg + '\nRun slurguard --help.'); process.exit(2); };
+const fail = (msg) => { console.error('slurguard: ' + msg + '\nRun slurguard --help.'); process.exit(64); };
 const args = process.argv.slice(2);
-const KNOWN = new Set(['--preset', '--config', '--category', '--lang', '--text', '--json', '--why', '--terms', '--help', '--version', '-h']);
+const KNOWN = new Set(['--preset', '--locale', '--max-length', '--config', '--category', '--lang', '--text', '--json', '--why', '--terms', '--help', '--version', '-h']);
 for (const a of args) if (a.startsWith('-') && a !== '-' && !KNOWN.has(a)) fail(`unknown option "${a}"`);
 const flag = (name) => {
   const k = args.indexOf(name);
@@ -53,6 +60,8 @@ if (bool('--version')) {
 }
 const config = flag('--config');
 const preset = flag('--preset');
+const locale = flag('--locale');
+const maxLength = flag('--max-length');
 const category = flag('--category');
 const lang = flag('--lang');
 const text = bool('--text');
@@ -65,6 +74,12 @@ const readText = (path) => { try { return readFileSync(path, 'utf8'); } catch (e
 let options = {};
 if (config) { try { options = JSON.parse(readText(config)); } catch (e) { fail(`"${config}" is not valid JSON (${e.message})`); } }
 if (preset) options.preset = preset;
+if (locale) options.locale = locale.split(',').map((x) => x.trim()).filter(Boolean);
+if (maxLength !== undefined) {
+  if (!/^\d+$/.test(maxLength) || +maxLength < 1) fail('--max-length needs a whole number above 0');
+  options.maxLength = +maxLength;
+}
+const RANK = { allow: 0, review: 1, refuse: 2 };
 let guard;
 try { guard = createGuard(options); } catch (e) {
   if (e instanceof SlurguardError) fail(e.message.replace(/^slurguard: /, '') + ` (presets: ${PRESETS.join(', ')})`);
@@ -81,7 +96,7 @@ switch (cmd) {
     let worst = 0;
     for (const t of items) {
       const r = why ? guard.explain(t, { mode }) : guard.check(t, { mode });
-      if (r.verdict !== 'allow') worst = 1;
+      worst = Math.max(worst, RANK[r.verdict]);
       if (json || why) show({ text: t, ...r });
       else console.log(`${r.verdict.padEnd(7)} ${t}${r.code ? '  (' + r.code + ')' : ''}`);
     }
@@ -100,7 +115,7 @@ switch (cmd) {
     const out = guard.audit(names, { mode });
     for (const o of out) json ? show(o) : console.log(`${o.verdict.padEnd(7)} ${o.text}  (${o.ids.join(', ')})`);
     console.error(`${out.length} of ${names.length} names would be refused or held`);
-    process.exit(out.length ? 1 : 0);
+    process.exit(Math.max(0, ...out.map((o) => RANK[o.verdict])));
   }
   case 'learn': {
     if (!rest[0]) fail('learn needs a file of decisions, one JSON object per line');

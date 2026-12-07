@@ -1,6 +1,8 @@
 // A Discord bot that checks nicknames when members join or change them, and asks moderators
 // to look at the ambiguous ones instead of acting on its own.
 // npm install discord.js slurguard
+// Not on npm yet: from a clone, build the data once (python3 tools/build_data.py) and import
+// from '../js/src/index.mjs' instead of 'slurguard'.
 import { Client, GatewayIntentBits, Events } from 'discord.js';
 import { createGuard } from 'slurguard';
 

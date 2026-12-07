@@ -33,6 +33,39 @@ Unique texts: 234988. Cases: 249993. Filters: 26.
 | slurguard (relaxed, refusals only) | 0.0 % (10) | 16.4 % (61) | 14.9 % (32) | 88.8 % (1941 of 2185) | 0.4 % | 58 µs |
 | slurguard (kids, refusals only) | 0.1 % (246) | 24.9 % (93) | 20.5 % (44) | 88.8 % (2874 of 3235) | 29.0 % | 59 µs |
 
+## One rule for every column
+
+Stopped means refused or held for a person, in every column. The README table is this one.
+
+| filter | real names and places stopped (of 233,614) | identity usernames stopped (of 720) | neutral phrases stopped (of 3,847) | unseen slurs stopped (of 215), refused alone | disguised HateCheck slurs stopped (of 6,956) | disguises seen through, unseen words |
+|---|---|---|---|---|---|---|
+| slurguard (relaxed) | 5 | 0 | 5 | 14.9 % (32), 14.9 % | 15.5 % (1081) | 88.2 % (502 of 569) |
+| slurguard (standard) | 36 | 0 | 205 | 33.5 % (72), 14.9 % | 32.8 % (2285) | 84.2 % (1179 of 1401) |
+| slurguard (standard, refusals only) | 5 | 0 | 5 | 14.9 % (32), 14.9 % | 15.5 % (1081) | 88.2 % (502 of 569) |
+| slurguard (strict) | 67 | 0 | 217 | 34.9 % (75), 19.5 % | 34.1 % (2374) | 84.6 % (1241 of 1467) |
+| slurguard (strict, refusals only) | 15 | 0 | 205 | 19.5 % (42), 19.5 % | 22.4 % (1561) | 88.0 % (675 of 767) |
+| slurguard (kids) | 70 | 0 | 217 | 34.9 % (75), 20.5 % | 51.0 % (3545) | 85.2 % (1250 of 1467) |
+| slurguard Python (standard) | 36 | 0 | 205 | 33.5 % (72), 14.9 % | 32.8 % (2285) | 84.2 % (1179 of 1401) |
+| obscenity | 595 | 5 | 185 | 7.9 % (17), 7.9 % | 3.7 % (254) | 46.4 % (172 of 371) |
+| namespace-guard | 371 | 60 | 427 | 16.3 % (35), 16.3 % | 21.3 % (1479) | 86.8 % (655 of 755) |
+| glin-profanity | 39 | 0 | 89 | 4.2 % (9), 4.2 % | 3.5 % (244) | 68.2 % (131 of 192) |
+| glin-profanity (24 languages) | 930 | 8 | 388 | 14.0 % (30), 14.0 % | 13.2 % (921) | 73.3 % (419 of 572) |
+| allprofanity | 221 | 0 | 101 | 4.7 % (10), 4.7 % | 4.6 % (317) | 69.2 % (148 of 214) |
+| allprofanity (10 languages) | 427 | 6 | 311 | 13.5 % (29), 13.5 % | 13.7 % (952) | 71.0 % (439 of 618) |
+| bad-words | 113 | 0 | 42 | 7.4 % (16), 7.4 % | 0.6 % (42) | 8.5 % (29 of 341) |
+| leo-profanity | 35 | 0 | 86 | 3.3 % (7), 3.3 % | 0.2 % (12) | 4.7 % (7 of 148) |
+| leo-profanity (en, fr, ru) | 62 | 0 | 141 | 6.5 % (14), 6.5 % | 0.3 % (22) | 5.1 % (15 of 293) |
+| @2toad/profanity | 73 | 0 | 31 | 5.6 % (12), 5.6 % | 0.8 % (58) | 15.2 % (39 of 257) |
+| @2toad/profanity (12 languages) | 1440 | 27 | 639 | 15.3 % (33), 15.3 % | 17.8 % (1236) | 34.9 % (244 of 700) |
+| better_profanity | 206 | 84 | 361 | 5.6 % (12), 5.6 % | 8.5 % (594) | 38.5 % (99 of 257) |
+| alt-profanity-check | 176 | 4 | 272 | 6.0 % (13), 6.0 % | 0.9 % (60) | 9.6 % (27 of 280) |
+| LDNOOBW list (whole word) | 423 | 60 | 170 | 13.5 % (29), 13.5 % | 5.4 % (377) | 9.5 % (52 of 547) |
+| SIXFINGERS (legacy) | 14 | 0 | 170 | 3.7 % (8), 3.3 % | 5.0 % (350) | 71.7 % (124 of 173) |
+| SIXFINGERS (legacy, refusals only) | 10 | 0 | 170 | 3.3 % (7), 3.3 % | 4.7 % (330) | 75.2 % (115 of 153) |
+| SIXFINGERS (legacy, Python) | 14 | 0 | 170 | 3.7 % (8), 3.7 % | 5.0 % (350) | 71.7 % (124 of 173) |
+| slurguard (relaxed, refusals only) | 5 | 0 | 5 | 14.9 % (32), 14.9 % | 15.5 % (1081) | 88.2 % (502 of 569) |
+| slurguard (kids, refusals only) | 32 | 0 | 213 | 20.5 % (44), 20.5 % | 23.4 % (1631) | 88.5 % (718 of 811) |
+
 ## How sure these numbers are
 
 95 % Wilson intervals on the unseen half of HateCheck (215 slurs) and on real names refused. Two filters whose intervals overlap may not really differ on that column.

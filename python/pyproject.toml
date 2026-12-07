@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "slurguard"
 version = "0.1.0"
-description = "Keeps slurs out of usernames and short public text, sees through disguised letters, and never refuses a real name."
+description = "Keeps slurs out of usernames and short public text, sees through disguised letters, and holds names it is unsure of for a person instead of refusing them."
 readme = "README.md"
 requires-python = ">=3.9"
 license = "MIT AND CC-BY-SA-4.0"

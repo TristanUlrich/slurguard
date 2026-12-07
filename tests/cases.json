@@ -7542,6 +7542,24 @@
      "want_cross": false
     },
     {
+     "op": "fields_error",
+     "arg": {
+      "username": [
+       "pineapple"
+      ]
+     },
+     "want": "BAD_VALUE"
+    },
+    {
+     "op": "fields",
+     "arg": {
+      "username": "Ada",
+      "bio": null
+     },
+     "want": "allow",
+     "want_cross": false
+    },
+    {
      "op": "learn",
      "arg": [
       {
