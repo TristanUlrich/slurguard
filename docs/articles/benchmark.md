@@ -47,8 +47,8 @@ harshest on names. A rival configured differently will score differently, and th
 (`bench/run_js.mjs`, `bench/run_py.py`) is there to check.
 
 **Held counts as blocked.** slurguard's `review` verdict keeps a name out until a person looks at
-it. On the "should pass" side we count it as a failure, which is why the README says "5 refused,
-31 held" instead of "5". On the "should block" side it counts as a catch. A variant "refusals
+it. On the "should pass" side we count it as a failure, which is why the README says "4 refused,
+32 held" instead of "4". On the "should block" side it counts as a catch. A variant "refusals
 only" is in the report for readers who disagree.
 
 **A disguise is only measured on a slur the filter knows.** If a filter does not catch a word

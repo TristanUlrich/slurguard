@@ -9,7 +9,7 @@ class of bug. Thirty years on, the filters most downloaded from npm and PyPI sti
 benchmark they refuse *Dickinson*, *Cummings*, *Cox*, *Wang* and *Laura*.
 
 This article is about that failure: how often it happens, why it keeps happening, and what
-slurguard does so that it refuses 5 real names out of 233,614 where other filters refuse between
+slurguard does so that it refuses 4 real names out of 233,614 where other filters refuse between
 62 and 1,440.
 
 ## How often it happens
@@ -27,11 +27,11 @@ cases a filter wins:
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../figures/benchmark-dark.svg">
-  <img alt="For each filter, real names and places refused or held (left) and disguised HateCheck slurs stopped (right): slurguard 5 refused and 31 held, 33 %; other filters from 62 to 1,440 names, and at most 21 % of disguised slurs" src="../figures/benchmark-light.svg" width="100%">
+  <img alt="For each filter, real names and places refused or held (left) and disguised HateCheck slurs stopped (right): slurguard 4 refused and 32 held, 33 %; other filters from 62 to 1,440 names, and at most 21 % of disguised slurs" src="../figures/benchmark-light.svg" width="100%">
 </picture>
 
 A name is "refused" when the filter's answer is a block. For slurguard the bar has two parts:
-5 names refused, and 31 more *held for a person* (the `review` verdict), which in practice means a
+4 names refused, and 32 more *held for a person* (the `review` verdict), which in practice means a
 moderator sees the account before it goes live. We count both. Holding *Coon* or *Dyke* for a
 moderator is a cost, a smaller one than refusing them, and we do not want to hide it.
 
@@ -106,14 +106,14 @@ default:
 
 ## What is left
 
-The 5 names still refused in the standard preset are rare: two US surnames, two French first
-names, one town in India. Each is, letter for letter, an unambiguous entry of the list, or
+The 4 names still refused in the standard preset are rare: three surnames and first names, one
+town in India. Each is, letter for letter, an unambiguous entry of the list, or
 contains a long one (an Italian surname that contains an Italian slur). We do not patch them one
 by one: the benchmark lists are never used to tune the vocabulary, or they would stop measuring
 anything. They get fixed when the rule that produced them is fixed, or when someone outside the
 benchmark reports the same name.
 
-The 31 held are names like *Coon* and *Dyke*, surnames and slurs at once, where no rule at the
+The 32 held are names like *Coon* and *Dyke*, surnames and slurs at once, where no rule at the
 level of the string can be right for everyone. And the neutral phrases of HateCheck (sentences
 that name a group without hate, or quote a slur to condemn it) are held 200 times out of 3,847 in
 standard and refused 5 times: a sentence condemning a slur by naming it looks, to a reader of

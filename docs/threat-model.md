@@ -45,7 +45,7 @@ must sit beside reporting and human moderation, never replace them.
 
 ## What it can get wrong the other way
 
-- **Real names.** On the benchmark, 5 real names and places out of about 233,600 are refused in
+- **Real names.** On the benchmark, 4 real names and places out of about 233,600 are refused in
   the standard preset and a few dozen are held for a person. Every collision found becomes a
   rule; report the ones we miss.
 - **Ordinary words of a language you declare.** `locale` wakes up the ambiguous words of that

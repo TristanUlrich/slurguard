@@ -1,22 +1,22 @@
-obscenity: 17114.4 ms
-glin-profanity: 4748.6 ms
-glin-profanity (24 languages): 8145.1 ms
-bad-words: 580544.1 ms
-leo-profanity: 548.4 ms
-@2toad/profanity: 323.2 ms
-@2toad/profanity (12 languages): 2857.9 ms
-LDNOOBW list (whole word): 8502.7 ms
-namespace-guard: 7518.2 ms
-allprofanity: 3863.1 ms
-allprofanity (10 languages): 3358.7 ms
-SIXFINGERS (legacy): 287400.4 ms
-SIXFINGERS (legacy, refusals only): 148875.2 ms
-leo-profanity (en, fr, ru): 814.9 ms
-slurguard (relaxed): 41850.2 ms
-slurguard (relaxed, refusals only): 15227.1 ms
-slurguard (standard): 14713.5 ms
-slurguard (standard, refusals only): 18097.6 ms
-slurguard (strict): 19634.1 ms
-slurguard (strict, refusals only): 15948.9 ms
-slurguard (kids): 16162.2 ms
-slurguard (kids, refusals only): 12348.6 ms
+obscenity: 40974.1 ms
+glin-profanity: 6926.7 ms
+glin-profanity (24 languages): 16080 ms
+bad-words: 1180598.3 ms
+leo-profanity: 6828.2 ms
+@2toad/profanity: 1123.9 ms
+@2toad/profanity (12 languages): 11005.1 ms
+LDNOOBW list (whole word): 27075.5 ms
+namespace-guard: 42983 ms
+allprofanity: 9236.5 ms
+allprofanity (10 languages): 9250.9 ms
+SIXFINGERS (legacy): 455962.7 ms
+SIXFINGERS (legacy, refusals only): 254302 ms
+leo-profanity (en, fr, ru): 3938.5 ms
+slurguard (relaxed): 117227.6 ms
+slurguard (relaxed, refusals only): 63981.5 ms
+slurguard (standard): 105850.3 ms
+slurguard (standard, refusals only): 30521.5 ms
+slurguard (strict): 35807.7 ms
+slurguard (strict, refusals only): 40363.2 ms
+slurguard (kids): 50313.8 ms
+slurguard (kids, refusals only): 42309.1 ms

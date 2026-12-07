@@ -14,7 +14,7 @@ about the middle one: what your product does with a name that is **held for a pe
 | clean | `allow` | the same as before |
 
 If you have no moderation queue yet, treat `review` as `allow` at first and log it: the logs tell
-you how many held names a queue would receive. On the benchmark, the standard preset holds 31 of
+you how many held names a queue would receive. On the benchmark, the standard preset holds 32 of
 233,614 real names.
 
 ## From bad-words

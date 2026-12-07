@@ -14,14 +14,14 @@ verdicts, no dependencies, and a vocabulary of 49,066 entries in 325 languages.
 ![data: CC BY-SA 4.0](https://img.shields.io/badge/data-CC%20BY--SA%204.0-blue)
 ![dependencies: 0](https://img.shields.io/badge/dependencies-0-brightgreen)
 
-On a public benchmark of 233,614 real names and places, slurguard refuses 5 and holds 31 for a
+On a public benchmark of 233,614 real names and places, slurguard refuses 4 and holds 32 for a
 person, while the most used filters on npm and PyPI refuse between 62 and 1,440 at their widest
 setting. Of 6,956 disguised slurs from HateCheck, it stops 33 %, and the next best filter 21 %.
 Each line below is one filter, with both numbers side by side:
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/figures/benchmark-dark.svg">
-  <img alt="Mirrored bar chart, one row per filter. On the left, real names and places refused or held out of 233,614; on the right, the share of 6,956 disguised HateCheck slurs stopped. slurguard: 5 refused and 31 held for a person, 33 %. namespace-guard: 371, 21 %. @2toad/profanity: 1,440, 18 %. allprofanity: 427, 14 %. glin-profanity: 930, 13 %. better_profanity: 206, 8 %. LDNOOBW list: 423, 5 %. obscenity: 595, 4 %. alt-profanity-check: 176, 1 %. bad-words: 113, 1 %. leo-profanity: 62, under 1 %." src="docs/figures/benchmark-light.svg" width="100%">
+  <img alt="Mirrored bar chart, one row per filter. On the left, real names and places refused or held out of 233,614; on the right, the share of 6,956 disguised HateCheck slurs stopped. slurguard: 4 refused and 32 held for a person, 33 %. namespace-guard: 371, 21 %. @2toad/profanity: 1,440, 18 %. allprofanity: 427, 14 %. glin-profanity: 930, 13 %. better_profanity: 206, 8 %. LDNOOBW list: 423, 5 %. obscenity: 595, 4 %. alt-profanity-check: 176, 1 %. bad-words: 113, 1 %. leo-profanity: 62, under 1 %." src="docs/figures/benchmark-light.svg" width="100%">
 </picture>
 
 Every column counts the same way for every filter: a text is stopped when it is refused or held
@@ -372,7 +372,7 @@ it, and its held slurs for it.
 
 | | real names and places stopped (of 233,614) | identity usernames stopped (of 720) | neutral phrases stopped (of 3,847) | unseen slurs stopped (of 215) | disguised slurs stopped (of 6,956) |
 |---|---|---|---|---|---|
-| **slurguard** (standard) | **36** (5 refused, 31 held) | **0** | 205 | **33.5 %** (14.9 % refused) | **33.4 %** |
+| **slurguard** (standard) | **36** (4 refused, 32 held) | **0** | 205 | **33.5 %** (14.9 % refused) | **33.4 %** |
 | slurguard (strict) | 68 | 0 | 217 | 34.9 % (19.5 % refused) | 34.7 % |
 | namespace-guard | 371 | 60 | 427 | 16.3 % | 21.3 % |
 | obscenity | 595 | 5 | 185 | 7.9 % | 3.7 % |
@@ -385,7 +385,7 @@ What each column measures:
 
 - **Real names and places** are whole public lists, not samples: 151,671 US surnames from the
   Census, 36,963 French first names from INSEE, first names and surnames from 106 countries, and
-  39,175 towns from GeoNames. The 31 names slurguard holds are names such as *Coon* and *Dyke*,
+  39,175 towns from GeoNames. The 32 names slurguard holds are names such as *Coon* and *Dyke*,
   which are also slurs.
 - **Identity usernames** are 720 names that state an identity with pride, in four languages
   (`proud_gay`, `juive_et_fiere`, `deaf4life`). We wrote this list ourselves, and it leaves out
@@ -423,8 +423,8 @@ The four presets trade these failures differently:
 
 | preset | names and places refused | held for a person | unseen slurs stopped | disguised slurs stopped | swear words refused |
 |---|---|---|---|---|---|
-| relaxed | 5 | 0 | 14.9 % | 15.6 % | 0.4 % |
-| **standard** | **5** | **31** | **33.5 %** | **33.4 %** | 0.8 % |
+| relaxed | 4 | 0 | 14.9 % | 15.5 % | 0.4 % |
+| **standard** | **4** | **32** | **33.5 %** | **33.4 %** | 0.8 % |
 | strict | 15 | 53 | 34.9 % | 34.7 % | 32.7 % |
 | kids | 33 | 38 | 34.9 % | 51.4 % | 32.7 % |
 

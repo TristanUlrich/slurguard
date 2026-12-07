@@ -60,7 +60,7 @@ review  Van Dyke  (en.slur.01)
 2 of 3 names would be refused or held
 ```
 
-On the 233,614 names of the benchmark, standard holds 31 and refuses 5: at that rate, a million
+On the 233,614 names of the benchmark, standard holds 32 and refuses 4: at that rate, a million
 names would give about 150 to look at. Your names are not the benchmark's, which is why `audit`
 exists.
 

@@ -31,6 +31,11 @@ search) were run against the published version. What they found and what was don
   a phrase entry can have phrase exceptions ("Uncle Tom's Cabin"); "spick" and "chinks" are held
   like their singular ("spick and span", "chinks in the armour"); an exception excuses a slur only
   when the slur itself is in plain letters ("sn1gger" is refused).
+- snigger, fagot and the bassoon (Fagott, fagotto, contrafagotto) follow the preset instead of
+  being refused everywhere: relaxed lets them through, standard holds them for a person, strict
+  and kids refuse them; fagot and the bassoon pass when a language where they are ordinary words
+  is declared (French, Polish, Dutch, German, Italian and others, never English). In disguise
+  (sn1gger) they stay the slur. Real names refused in standard: 5 to 4 (the surname Fagot is held).
 - Command line: `--locale` and `--max-length`; exit code 0 allow, 1 review, 2 refuse, 64 misuse.
 - `checkFields` raises `BAD_VALUE` for a field that is not a string (a list sent in a JSON body was
   skipped). Python takes the settings as one dict like JavaScript, and suggests the closest name
