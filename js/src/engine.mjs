@@ -10,6 +10,7 @@ const own = (o, k) => o != null && Object.prototype.hasOwnProperty.call(o, k);
 const MATCH_KINDS = new Set(['anywhere', 'word', 'phrase', 'script', 'code', 'symbol', 'echo']);
 const MAX_INPUT = 4096;         // code points; past this only the beginning is judged
 const MAX_CENSOR = 65536;       // characters censor() accepts in one call
+const CENSOR_WINDOW = 64;       // characters read on each side of a cut between two pieces in censor()
 const MIN_ANYWHERE = 5;         // below this, a run of letters hides in too many words
 const MAX_VARIANTS = 8;         // leetspeak readings tried per word
 const MIN_GLUED_PHRASE = 9;      // a slogan this long is sought inside words too
@@ -890,12 +891,15 @@ function find(text, compiled, policy, t, flagLetters = false) {
   // An exception excuses a hit only when it is written out, letter for letter, around it:
   // "Niger" excuses the folded hit, "niiiggger" is not excused by anything.
   // The letters of the exception around the slur must be real letters: a digit or a symbol read as
-  // a letter does not complete an exception ("slurs" excused, "slur5" not).
+  // a letter does not complete an exception ("slurs" excused, "slur5" not). Inside the slur too, an
+  // exception needs plain Latin letters: one letter added to a disguised slur is not a real word
+  // (snigger is excused, sn1gger and a Cyrillic і in it are not).
   const covers = (r, p, nx, first, last) => {
     if (r.at[p] <= first && r.at[p + nx - 1] >= last) {
       for (let k = p; k < p + nx; k++) {
         const it = items[r.at[k]];
-        if ((r.at[k] < first || r.at[k] > last) && !(it.az && it.SL)) return false;
+        if (!(it.az && it.SL)) return false;
+        if (r.at[k] >= first && r.at[k] <= last && it.script !== 'latin') return false;
       }
       return true;
     }
@@ -941,6 +945,19 @@ function find(text, compiled, policy, t, flagLetters = false) {
     return false;
   };
 
+  // an exception of a phrase entry is a longer phrase written out around it, whole words only
+  // ("Uncle Tom's Cabin", the novel)
+  const phraseExcused = (c, s, sm, p) => {
+    for (const x of c.excuses) {
+      if (x.length <= c.bare.length) continue;
+      let q = s.indexOf(x);
+      while (q !== -1 && q <= p) {
+        if (q + x.length >= p + c.bare.length && sm.has(q) && sm.has(q + x.length)) return true;
+        q = s.indexOf(x, q + 1);
+      }
+    }
+    return false;
+  };
   // glued view for names: every word stuck together, seams remembered
   let glued = '';
   const gluedAt = [], seams = new Set([0]);
@@ -1145,7 +1162,7 @@ function find(text, compiled, policy, t, flagLetters = false) {
     if (m === 'phrase' && c.bare && bareMay && glued.includes(c.bare)) {
       let p = glued.indexOf(c.bare);
       while (p !== -1 && !full(c)) {
-        if (seams.has(p) && seams.has(p + c.bare.length)) hit(c, gluedAt.slice(p, p + c.bare.length), null, 'phrase');
+        if (seams.has(p) && seams.has(p + c.bare.length) && !phraseExcused(c, glued, seams, p)) hit(c, gluedAt.slice(p, p + c.bare.length), null, 'phrase');
         p = glued.indexOf(c.bare, p + 1);
       }
     }
@@ -1153,7 +1170,7 @@ function find(text, compiled, policy, t, flagLetters = false) {
       for (const g of gluedAlts) {
         let p = g.s.indexOf(c.bare);
         while (p !== -1 && !full(c)) {
-          if (g.seams.has(p) && g.seams.has(p + c.bare.length)) hit(c, g.at.slice(p, p + c.bare.length), null, 'phrase');
+          if (g.seams.has(p) && g.seams.has(p + c.bare.length) && !phraseExcused(c, g.s, g.seams, p)) hit(c, g.at.slice(p, p + c.bare.length), null, 'phrase');
           p = g.s.indexOf(c.bare, p + 1);
         }
       }
@@ -1280,7 +1297,13 @@ function find(text, compiled, policy, t, flagLetters = false) {
     for (const c of [...found].sort((x, y) => x.order - y.order)) {
       if ((c.match !== 'anywhere' && c.match !== 'word') || policy.allowSet.has(c.bare) || c.bare.length < (v.min ?? 3)) continue;
       if (c.excuses.includes(v.s) || policy.allowBare.includes(v.s)) continue;
-      const cap = v.cap ?? (v.capShort && c.bare.length < MIN_ANYWHERE ? 'review' : undefined);
+      let cap = v.cap ?? (v.capShort && c.bare.length < MIN_ANYWHERE ? 'review' : undefined);
+      if (v.pair && policy.mode === 'text') {
+        // in a message, two ordinary words glued are not a slur cut in two ("in dogs",
+        // "white skin"): not tried; anything else is held for a person, never refused
+        if (v.s === c.bare && (c.entry.split_ordinary ?? []).includes(v.pair[0].s.length)) continue;
+        cap = 'review';
+      }
       const at = v.pair ? [...v.pair[0].at, ...v.pair[1].at] : v.rev ? [...v.r.at].reverse() : (v.cut || v.end) ? v.r.at.slice(v.cut ?? 0, v.end ?? v.r.at.length) : v.r.at;
       const how = v.pair ? [v.tag] : [...v.v.how, v.tag];
       hit(c, at, how, 'variant', cap);
@@ -1496,8 +1519,10 @@ function fnv64(s) {
 }
 
 // Fields whose value is a name (checked in name mode); every other field is text.
-const NAME_FIELDS = new Set(['username', 'user', 'login', 'handle', 'name', 'displayName', 'display_name', 'nickname',
-  'nick', 'gamertag', 'tag', 'screenName', 'screen_name', 'title']);
+// (compared without case, "_" or "-": first_name, firstName, First-Name are one field)
+const NAME_FIELDS = new Set(['username', 'user', 'login', 'handle', 'name', 'displayname', 'nickname', 'nick', 'gamertag',
+  'tag', 'screenname', 'title', 'firstname', 'lastname', 'givenname', 'familyname', 'fullname', 'surname', 'middlename']);
+const isNameField = (k) => NAME_FIELDS.has(String(k).toLowerCase().replace(/[_-]/g, ''));
 
 // Compiled entries and their indexes, so that a name is only tried against the entries it could
 // possibly contain.
@@ -1695,12 +1720,13 @@ function createGuardWith(BASE, options = {}) {
       const fields = {};
       let verdict = 'allow';
       const names = [];
-      for (const k of Object.keys(record)) {
-        const v = record[k];
+      // a Map is read like an object (Python reads any mapping); Object.keys would see none of it
+      const pairs = record instanceof Map ? [...record].map(([k, v]) => [String(k), v]) : Object.keys(record).map((k) => [k, record[k]]);
+      for (const [k, v] of pairs) {
         if (v === null || v === undefined) continue;
         // a field sent as a list or an object (["slur"] from a JSON body) is an error, never skipped
         if (typeof v !== 'string') throw new SlurguardError('BAD_VALUE', 'a field must be a string (or null)', k);
-        const mode = own(modes, k) ? modes[k] : NAME_FIELDS.has(k) ? 'name' : 'text';
+        const mode = own(modes, k) ? modes[k] : isNameField(k) ? 'name' : 'text';
         if (mode !== 'name' && mode !== 'text') throw new SlurguardError('BAD_VALUE', 'a field mode must be "name" or "text"', 'modes.' + k);
         const r = this.check(v, { mode });
         fields[k] = r;
@@ -1753,13 +1779,34 @@ function createGuardWith(BASE, options = {}) {
       // a bound on the whole text: one huge message cannot hold a server for seconds
       if (s.length > 2 * MAX_CENSOR || (s.length > MAX_CENSOR && [...s].length > MAX_CENSOR))
         throw new SlurguardError('TOO_LONG', `censor() takes at most ${MAX_CENSOR} characters; cut the text first`, 'text');
-      // a text longer than maxLength is censored piece by piece, cut at spaces: nothing escapes
+      const ro = { mode: opts.mode ?? 'text' };
+      let spans;
       if ([...s.slice(0, policy.maxLength * 2 + 1)].length > policy.maxLength) {
-        let out = '';
-        for (const piece of chunks(s, policy.maxLength)) out += this.censor(piece, opts);
-        return out;
-      }
-      const spans = run(s, { mode: opts.mode ?? 'text' }).matches.map((m) => [m.start, m.end]).sort((a, b) => a[0] - b[0]);
+        // a text longer than maxLength is censored piece by piece, cut at spaces; then each cut is
+        // judged again on a window around it, so a word cut in two by a piece boundary is masked too
+        const cps = [...s];
+        const off = [0];
+        for (const ch of cps) off.push(off[off.length - 1] + ch.length);
+        const half = Math.min(CENSOR_WINDOW, Math.floor(policy.maxLength / 2));
+        spans = [];
+        const cuts = [];
+        let p = 0;
+        for (const piece of chunks(s, policy.maxLength)) {
+          for (const m of run(piece, ro).matches) spans.push([off[p] + m.start, off[p] + m.end]);
+          p += [...piece].length;
+          if (p < cps.length) cuts.push(p);
+        }
+        if (half > 0) {
+          for (const cut of cuts) {
+            const a = Math.max(0, cut - half), b = Math.min(cps.length, cut + half);
+            for (const m of run(s.slice(off[a], off[b]), ro).matches) {
+              const from = off[a] + m.start, to = off[a] + m.end;
+              if (from < off[cut] && to > off[cut]) spans.push([from, to]);
+            }
+          }
+        }
+      } else spans = run(s, ro).matches.map((m) => [m.start, m.end]);
+      spans.sort((a, b) => a[0] - b[0] || a[1] - b[1]);
       let out = '', at = 0;
       for (const [a, b] of spans) {
         if (b <= at) continue;

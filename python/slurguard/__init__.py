@@ -16,12 +16,14 @@ import os
 import re
 import sys
 import unicodedata
+from collections.abc import Mapping
 
 __all__ = ['create_guard', 'check', 'is_allowed', 'PRESETS', 'Guard', 'SlurguardError', 'available_languages']
 
 RANK = {'allow': 0, 'review': 1, 'refuse': 2}
 MAX_INPUT = 4096          # code points; past this only the beginning is judged
 MAX_CENSOR = 65536        # characters censor() accepts in one call
+CENSOR_WINDOW = 64        # characters read on each side of a cut between two pieces in censor()
 MIN_ANYWHERE = 5          # below this, a run of letters hides in too many words
 MAX_VARIANTS = 8          # leetspeak readings tried per word
 MIN_GLUED_PHRASE = 9      # a slogan this long is sought inside words too
@@ -762,6 +764,21 @@ def _flag_runs(text, t):
     return runs
 
 
+def _phrase_excused(c, s, seams, p):
+    """An exception of a phrase entry is a longer phrase written out around it, whole words only
+    ("Uncle Tom's Cabin", the novel)."""
+    bare = c['bare']
+    for x in c['excuses']:
+        if len(x) <= len(bare):
+            continue
+        q = s.find(x)
+        while q != -1 and q <= p:
+            if q + len(x) >= p + len(bare) and q in seams and q + len(x) in seams:
+                return True
+            q = s.find(x, q + 1)
+    return False
+
+
 def _find(text, compiled, policy, t, flag_letters=False):
     # judge at most max_length code points (4,096 by default; lower it for usernames): the rest
     # is cut before any work, so no input can cost more than that
@@ -1139,12 +1156,16 @@ def _find(text, compiled, policy, t, flag_letters=False):
                         'start': start, 'end': end, 'how': list(dict.fromkeys(h)), 'pass': pass_, 'entry': c})
 
     # The letters of the exception around the slur must be real letters: a digit or a symbol read
-    # as a letter does not complete an exception ("slurs" excused, "slur5" not).
+    # as a letter does not complete an exception ("slurs" excused, "slur5" not). Inside the slur too,
+    # an exception needs plain Latin letters: one letter added to a disguised slur is not a real word
+    # (snigger is excused, sn1gger and a Cyrillic і in it are not).
     def covers(r, p, n_x, first, last):
         if r['at'][p] <= first and r['at'][p + n_x - 1] >= last:
             for k in range(p, p + n_x):
                 it = items[r['at'][k]]
-                if (r['at'][k] < first or r['at'][k] > last) and not (it['az'] and it['SL']):
+                if not (it['az'] and it['SL']):
+                    return False
+                if first <= r['at'][k] <= last and it['script'] != 'latin':
                     return False
             return True
         return False
@@ -1432,14 +1453,14 @@ def _find(text, compiled, policy, t, flag_letters=False):
         if m == 'phrase' and bare and bare_may and bare in glued:
             p = glued.find(bare)
             while p != -1 and not full(c):
-                if p in seams and p + len(bare) in seams:
+                if p in seams and p + len(bare) in seams and not _phrase_excused(c, glued, seams, p):
                     hit(c, glued_at[p:p + len(bare)], None, 'phrase')
                 p = glued.find(bare, p + 1)
         if m == 'phrase' and bare and bare_may:
             for g in glued_alts:
                 p = g['s'].find(bare)
                 while p != -1 and not full(c):
-                    if p in g['seams'] and p + len(bare) in g['seams']:
+                    if p in g['seams'] and p + len(bare) in g['seams'] and not _phrase_excused(c, g['s'], g['seams'], p):
                         hit(c, g['at'][p:p + len(bare)], None, 'phrase')
                     p = g['s'].find(bare, p + 1)
 
@@ -1598,6 +1619,12 @@ def _find(text, compiled, policy, t, flag_letters=False):
             if v['s'] in c['excuses'] or v['s'] in policy['allowBare']:
                 continue
             cap = v.get('cap') or ('review' if v.get('capShort') and len(c['bare']) < MIN_ANYWHERE else None)
+            if v.get('pair') and policy['mode'] == 'text':
+                # in a message, two ordinary words glued are not a slur cut in two ("in dogs",
+                # "white skin"): not tried; anything else is held for a person, never refused
+                if v['s'] == c['bare'] and len(v['pair'][0]['s']) in (c['entry'].get('split_ordinary') or ()):
+                    continue
+                cap = 'review'
             if v.get('pair'):
                 at = v['pair'][0]['at'] + v['pair'][1]['at']
                 how = [v['tag']]
@@ -1839,8 +1866,14 @@ _HATE_CODE = {'racism', 'antisemitism', 'religious', 'homophobia', 'transphobia'
 _DISGUISES = {'leetspeak', 'mixed-scripts', 'invisible-characters', 'styled-letters', 'letter-separators',
               'masked-letters', 'upside-down', 'spelled-letters', 'right-to-left', 'symbols-for-letters', 'reversed',
               'transliterated', 'keyboard-layout', 'vowels-removed', 'letters-run-together', 'split-word', 'one-letter-off'}
-_NAME_FIELDS = {'username', 'user', 'login', 'handle', 'name', 'displayName', 'display_name', 'nickname', 'nick',
-                'gamertag', 'tag', 'screenName', 'screen_name', 'title'}
+# (compared without case, "_" or "-": first_name, firstName, First-Name are one field)
+_NAME_FIELDS = {'username', 'user', 'login', 'handle', 'name', 'displayname', 'nickname', 'nick', 'gamertag', 'tag',
+                'screenname', 'title', 'firstname', 'lastname', 'givenname', 'familyname', 'fullname', 'surname',
+                'middlename'}
+
+
+def _is_name_field(k):
+    return re.sub(r'[_-]', '', str(k).lower()) in _NAME_FIELDS
 
 
 def _reason_code(verdict, matches, reasons):
@@ -2078,17 +2111,18 @@ class Guard:
         """A whole profile at once: each field in its own mode (names in name mode, the rest as
         text), and the name fields read together, which catches a slur split between two of them
         (held at most). `modes` overrides the mode of a field."""
-        if not isinstance(record, dict):
+        # any mapping is read (a JavaScript Map is read too); anything else is an error
+        if not isinstance(record, Mapping):
             raise SlurguardError('BAD_VALUE', 'checkFields takes an object of fields', 'record')
         modes = modes or {}
         fields, verdict, names = {}, 'allow', []
-        for k, v in record.items():
+        for k, v in list(record.items()):
             if v is None:
                 continue
             # a field sent as a list or an object (["slur"] from a JSON body) is an error, never skipped
             if not isinstance(v, str):
                 raise SlurguardError('BAD_VALUE', 'a field must be a string (or null)', k)
-            mode = modes[k] if k in modes else ('name' if k in _NAME_FIELDS else 'text')
+            mode = modes[k] if k in modes else ('name' if _is_name_field(k) else 'text')
             if mode not in ('name', 'text'):
                 raise SlurguardError('BAD_VALUE', 'a field mode must be "name" or "text"', 'modes.' + k)
             r = self.check(v, mode)
@@ -2137,10 +2171,26 @@ class Guard:
         # a bound on the whole text: one huge message cannot hold a server for seconds
         if len(s) > MAX_CENSOR:
             raise SlurguardError('TOO_LONG', 'censor() takes at most %d characters; cut the text first' % MAX_CENSOR, 'text')
-        if len(s) > self._policy['maxLength']:
-            # a text longer than maxLength is censored piece by piece, cut at spaces: nothing escapes
-            return ''.join(self.censor(piece, mask, mode) for piece in _chunks(s, self._policy['maxLength']))
-        spans = sorted((m['start'], m['end']) for m in self._run(s, mode)[1])
+        max_len = self._policy['maxLength']
+        if len(s) > max_len:
+            # a text longer than maxLength is censored piece by piece, cut at spaces; then each cut is
+            # judged again on a window around it, so a word cut in two by a piece boundary is masked too
+            half = min(CENSOR_WINDOW, max_len // 2)
+            spans, cuts, p = [], [], 0
+            for piece in _chunks(s, max_len):
+                spans += [(p + m['start'], p + m['end']) for m in self._run(piece, mode)[1]]
+                p += len(piece)
+                if p < len(s):
+                    cuts.append(p)
+            if half > 0:
+                for cut in cuts:
+                    a, b = max(0, cut - half), min(len(s), cut + half)
+                    for m in self._run(s[a:b], mode)[1]:
+                        if a + m['start'] < cut < a + m['end']:
+                            spans.append((a + m['start'], a + m['end']))
+            spans.sort()
+        else:
+            spans = sorted((m['start'], m['end']) for m in self._run(s, mode)[1])
         out, at = [], 0
         for a, b in spans:
             if b <= at:

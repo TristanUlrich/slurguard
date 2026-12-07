@@ -339,6 +339,60 @@ groups.append({'name': 'tools', 'why': 'reason codes, user messages, fingerprint
                                            {'text': 'Dickinson', 'decision': 'allow'}], 'want': [1, 1, 1]},
                ]})
 
+# Red team of 7 December 2026: two neighbouring words read glued in a message never refuse, and are
+# not tried at all when both are ordinary words of the entry's language.
+group('split-word-text-ordinary', 'two ordinary words that glue into an entry are not a slur cut in two',
+      {'preset': 'standard', 'mode': 'text'}, [
+    ('I am interested in dogs', 'allow'), ('my wet back hurts', 'allow'), ('crack a joke', 'allow'),
+    ('see you in Jun', 'allow'), ('red skinned potatoes', 'allow'), ('sunscreen for white skin', 'allow'),
+    ('it is hot not cold', 'allow'), ('a black fellow traveller', 'allow'),
+])
+group('split-word-text-held', 'in a message, a long entry cut by a space is held for a person, never refused',
+      {'preset': 'standard', 'mode': 'text'},
+      [('a pine apple', 'review'), ('pin eapple', 'review'), ('the dog ate a pine apple', 'review'), ('pineapple', 'refuse')],
+      ops=[['add', {'term': 'pineapple', 'category': 'racism', 'severity': 4}]])
+group('split-word-name', 'in a name, nothing changes: a long entry cut by a space is refused',
+      {'preset': 'standard'}, [('pine apple', 'refuse'), ('pin eapple', 'refuse')],
+      ops=[['add', {'term': 'pineapple', 'category': 'racism', 'severity': 4}]])
+group('phrase-exceptions', 'an exception of a phrase entry is a longer phrase, written out word for word',
+      {'preset': 'standard'},
+      [('pine apple cake', 'allow'), ('I baked a pine apple cake', 'allow'), ('pine apple pie', 'refuse'), ('pine apple', 'refuse')],
+      ops=[['add', {'term': 'pine apple', 'category': 'racism', 'severity': 4, 'match': 'phrase', 'exceptions': ['pine apple cake']}]])
+group('ordinary-words-red-team', 'ordinary words, idioms and titles found by the red team of 7 December 2026',
+      {'preset': 'standard', 'mode': 'text'}, [
+    ('Hunky Dory', 'allow'), ('a hunky guy', 'allow'), ('chigger bites', 'allow'), ('Hillbilly Elegy', 'allow'),
+    ("Uncle Tom's Cabin", 'allow'), ('Araucanian', 'allow'),
+    # the idiom is held like its singular, never refused
+    ('spick and span', 'review'), ('chinks in the armor', 'review'), ('a chink in the armour', 'review'),
+])
+group('exception-real-letters', 'an exception is a real word: written in plain letters inside the slur too',
+      {'preset': 'standard'},
+      [('xpineapple', 'allow'), ('XPINEAPPLES', 'allow'), ('xp1neapple', 'refuse'), ('xpіneapple', 'refuse'), ('pineapple', 'refuse')],
+      ops=[['add', {'term': 'pineapple', 'category': 'racism', 'severity': 4, 'exceptions': ['xpineapple']}]])
+groups.append({'name': 'fields-name-keys', 'why': 'first and last name are read together, keys compared without case, "_" or "-"',
+               'options': {'preset': 'standard'}, 'ops': [['add', {'term': 'pineapple', 'category': 'racism', 'severity': 4}]],
+               'cases': [], 'queries': [
+                   {'op': 'fields', 'arg': {'first_name': 'pine', 'last_name': 'apple'}, 'want': 'review', 'want_cross': True},
+                   {'op': 'fields', 'arg': {'firstName': 'pine', 'lastName': 'apple'}, 'want': 'review', 'want_cross': True},
+                   {'op': 'fields', 'arg': {'Given-Name': 'pine', 'FAMILY_NAME': 'apple'}, 'want': 'review', 'want_cross': True},
+                   {'op': 'fields', 'arg': {'Username': 'pine', 'DisplayName': 'apple'}, 'want': 'review', 'want_cross': True},
+                   {'op': 'fields', 'arg': {'full_name': 'pine', 'surname': 'apple', 'middle_name': ''}, 'want': 'review', 'want_cross': True},
+                   {'op': 'fields', 'arg': {'first_name': 'Ada', 'last_name': 'Lovelace'}, 'want': 'allow', 'want_cross': False},
+                   {'op': 'fields_map', 'arg': {'username': 'pineapple'}, 'want': 'refuse', 'want_cross': False},
+                   {'op': 'fields_map', 'arg': {'first_name': 'pine', 'last_name': 'apple'}, 'want': 'review', 'want_cross': True},
+               ]})
+groups.append({'name': 'censor-cut', 'why': 'a word cut in two by the boundary between two pieces of a long text is masked too',
+               'options': {'preset': 'standard', 'maxLength': 64}, 'ops': [['add', {'term': 'pineapple', 'category': 'racism', 'severity': 4}]],
+               'cases': [], 'queries': [
+                   {'op': 'censor', 'arg': 'z' * 60 + 'pineapple end', 'want': 'z' * 60 + '*' * 9 + ' end'},
+                   {'op': 'censor', 'arg': 'z' * 62 + 'pineapple', 'want': 'z' * 62 + '*' * 9},
+                   {'op': 'censor', 'arg': 'a ' * 31 + 'pineapple', 'want': 'a ' * 31 + '*' * 9},
+               ]})
+groups.append({'name': 'hate-severity', 'why': 'an entry aimed at a group has severity 3 or 4, as documented',
+               'options': {'preset': 'standard'}, 'ops': [], 'cases': [], 'queries': [
+                   {'op': 'hate_severity_min', 'arg': ['racism', 'antisemitism', 'religious', 'homophobia', 'transphobia',
+                                                       'ableism', 'misogyny', 'extremism', 'incitement'], 'want': 3}]})
+
 output = os.path.join(ROOT, 'tests', 'cases.json')
 
 # Security: hostile settings are refused at construction, never at check time, the same way in
