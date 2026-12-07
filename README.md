@@ -499,12 +499,15 @@ Complete examples: [Express](examples/express-signup.mjs) ·
 | first guard (compiling the vocabulary, once per process) | about 0.2 s | about 1.1 s, import included |
 | every later guard, and `allow()`, `add()`, `remove()` | a few milliseconds | tens of milliseconds |
 | an ordinary name | about 50 µs | about 170 µs |
-| worst case, adversarial 64-character username | about 70 ms | about 270 ms |
-| worst case, adversarial 4,096 characters | about 210 ms | about 1.8 s |
+| worst case, adversarial 64-character username | about 180 ms | about 25 ms |
+| worst case, adversarial 4,096 characters | about 530 ms | about 270 ms |
 
-Measured on a laptop under moderate load, 6 December 2026. The Python worst cases are too slow and
-will be brought down; meanwhile, set `maxLength` to your field's real limit and rate-limit checks
-per account, as for any expensive validation.
+Measured on a laptop under moderate load, 6 December 2026; worst cases measured again on
+7 December 2026 with `bench/worst_case.py` and `bench/worst_case.mjs`, on harder texts (hill-climbed
+toward the slowest input), after the Python matcher was indexed (64 characters: 320 ms before,
+19 ms after; 4,096: 1.2 s before, 270 ms after). The JavaScript engine is next. Meanwhile, set
+`maxLength` to your field's real limit and rate-limit checks per account, as for any expensive
+validation.
 
 - **No network, no eval, no dependencies, no telemetry.** The library reads its own JSON files and
   nothing else; nothing runs in the background; it keeps nothing about the texts it reads.
@@ -599,6 +602,8 @@ node tests/forms.mjs                # precomputed forms agree with the engine
 python3 tests/fuzz.py > /tmp/f.json # parity on 20,000 random texts
 node tests/parity.mjs /tmp/f.json /tmp/fj.json && python3 tests/parity.py /tmp/f.json /tmp/fj.json
 
+python3 bench/worst_case.py --texts /tmp/wc.json && node bench/worst_case.mjs /tmp/wc.json
+                                    # worst-case timings on adversarial input
 sh bench/run.sh                     # the whole benchmark, about 40 minutes
 node bench/blind.mjs --techniques   # the independent set, technique by technique
 ```

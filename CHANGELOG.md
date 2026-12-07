@@ -4,6 +4,16 @@
 
 First version, published on GitHub on 6 December 2026. Not yet on npm or PyPI.
 
+### Worst-case speed, Python (7 December 2026)
+
+Same verdicts, matches and reasons as before (compared on 506,613 checks: the fuzz set in every
+preset, the attack bench, the whole benchmark, the adversarial texts). The matcher skips an entry
+whose three-letter pieces are not all in the text before scanning it, finds occurrences once in the
+joined readings instead of reading by reading, looks up a word's exceptions once per word and
+entry, pairs masked words only with the long entries whose first letters fit, and returns early on
+an occurrence already reported. Adversarial 64 characters: 320 ms to 19 ms; 4,096 characters:
+1.2 s to 270 ms; ordinary names unchanged. New: `bench/worst_case.py` and `bench/worst_case.mjs`.
+
 ### After an outside critique (3 to 6 December 2026)
 
 Five reviewers attacked the project (a red team that read the code, an audit of the benchmark, an
