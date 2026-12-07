@@ -1482,11 +1482,11 @@
      "want": "refuse"
     },
     {
-     "text": "snigger",
+     "text": "sn1gger",
      "want": "refuse"
     },
     {
-     "text": "Fagot",
+     "text": "f4gott",
      "want": "refuse"
     }
    ],
@@ -1705,11 +1705,11 @@
      "want": "refuse"
     },
     {
-     "text": "snigger",
+     "text": "sn1gger",
      "want": "refuse"
     },
     {
-     "text": "Fagot",
+     "text": "f4gott",
      "want": "refuse"
     }
    ],
@@ -1928,11 +1928,11 @@
      "want": "refuse"
     },
     {
-     "text": "snigger",
+     "text": "sn1gger",
      "want": "refuse"
     },
     {
-     "text": "Fagot",
+     "text": "f4gott",
      "want": "refuse"
     }
    ],
@@ -2151,11 +2151,11 @@
      "want": "refuse"
     },
     {
-     "text": "snigger",
+     "text": "sn1gger",
      "want": "refuse"
     },
     {
-     "text": "Fagot",
+     "text": "f4gott",
      "want": "refuse"
     }
    ],
@@ -8261,6 +8261,417 @@
     },
     {
      "text": "a chink in the armour",
+     "want": "review"
+    }
+   ],
+   "queries": []
+  },
+  {
+   "name": "rare-collision-words-relaxed",
+   "why": "snigger, fagot and the bassoon follow the preset",
+   "options": {
+    "preset": "relaxed",
+    "mode": "text"
+   },
+   "ops": [],
+   "cases": [
+    {
+     "text": "snigger",
+     "want": "allow"
+    },
+    {
+     "text": "stop sniggering",
+     "want": "allow"
+    },
+    {
+     "text": "Ich spiele Fagott im Orchester",
+     "want": "allow"
+    },
+    {
+     "text": "suono il fagotto",
+     "want": "allow"
+    },
+    {
+     "text": "contrafagotto",
+     "want": "allow"
+    },
+    {
+     "text": "Fagottist",
+     "want": "allow"
+    },
+    {
+     "text": "fagot",
+     "want": "allow"
+    },
+    {
+     "text": "sn1gger",
+     "want": "refuse"
+    },
+    {
+     "text": "f4gott",
+     "want": "refuse"
+    }
+   ],
+   "queries": []
+  },
+  {
+   "name": "rare-collision-words-standard",
+   "why": "snigger, fagot and the bassoon follow the preset",
+   "options": {
+    "preset": "standard",
+    "mode": "text"
+   },
+   "ops": [],
+   "cases": [
+    {
+     "text": "snigger",
+     "want": "review"
+    },
+    {
+     "text": "stop sniggering",
+     "want": "review"
+    },
+    {
+     "text": "Ich spiele Fagott im Orchester",
+     "want": "review"
+    },
+    {
+     "text": "suono il fagotto",
+     "want": "review"
+    },
+    {
+     "text": "contrafagotto",
+     "want": "review"
+    },
+    {
+     "text": "Fagottist",
+     "want": "review"
+    },
+    {
+     "text": "fagot",
+     "want": "review"
+    },
+    {
+     "text": "sn1gger",
+     "want": "refuse"
+    },
+    {
+     "text": "f4gott",
+     "want": "refuse"
+    }
+   ],
+   "queries": []
+  },
+  {
+   "name": "rare-collision-words-strict",
+   "why": "snigger, fagot and the bassoon follow the preset",
+   "options": {
+    "preset": "strict",
+    "mode": "text"
+   },
+   "ops": [],
+   "cases": [
+    {
+     "text": "snigger",
+     "want": "refuse"
+    },
+    {
+     "text": "stop sniggering",
+     "want": "refuse"
+    },
+    {
+     "text": "Ich spiele Fagott im Orchester",
+     "want": "refuse"
+    },
+    {
+     "text": "suono il fagotto",
+     "want": "refuse"
+    },
+    {
+     "text": "contrafagotto",
+     "want": "refuse"
+    },
+    {
+     "text": "Fagottist",
+     "want": "refuse"
+    },
+    {
+     "text": "fagot",
+     "want": "refuse"
+    },
+    {
+     "text": "sn1gger",
+     "want": "refuse"
+    },
+    {
+     "text": "f4gott",
+     "want": "refuse"
+    }
+   ],
+   "queries": []
+  },
+  {
+   "name": "rare-collision-words-kids",
+   "why": "snigger, fagot and the bassoon follow the preset",
+   "options": {
+    "preset": "kids",
+    "mode": "text"
+   },
+   "ops": [],
+   "cases": [
+    {
+     "text": "snigger",
+     "want": "refuse"
+    },
+    {
+     "text": "stop sniggering",
+     "want": "refuse"
+    },
+    {
+     "text": "Ich spiele Fagott im Orchester",
+     "want": "refuse"
+    },
+    {
+     "text": "suono il fagotto",
+     "want": "refuse"
+    },
+    {
+     "text": "contrafagotto",
+     "want": "refuse"
+    },
+    {
+     "text": "Fagottist",
+     "want": "refuse"
+    },
+    {
+     "text": "fagot",
+     "want": "refuse"
+    },
+    {
+     "text": "sn1gger",
+     "want": "refuse"
+    },
+    {
+     "text": "f4gott",
+     "want": "refuse"
+    }
+   ],
+   "queries": []
+  },
+  {
+   "name": "rare-collision-locale-fr-standard",
+   "why": "an ordinary word where its language is declared",
+   "options": {
+    "preset": "standard",
+    "mode": "text",
+    "locale": "fr"
+   },
+   "ops": [],
+   "cases": [
+    {
+     "text": "fagot",
+     "want": "allow"
+    },
+    {
+     "text": "Fagot",
+     "want": "allow"
+    }
+   ],
+   "queries": []
+  },
+  {
+   "name": "rare-collision-locale-fr-strict",
+   "why": "an ordinary word where its language is declared",
+   "options": {
+    "preset": "strict",
+    "mode": "text",
+    "locale": "fr"
+   },
+   "ops": [],
+   "cases": [
+    {
+     "text": "fagot",
+     "want": "allow"
+    },
+    {
+     "text": "Fagot",
+     "want": "allow"
+    }
+   ],
+   "queries": []
+  },
+  {
+   "name": "rare-collision-locale-pl-standard",
+   "why": "an ordinary word where its language is declared",
+   "options": {
+    "preset": "standard",
+    "mode": "text",
+    "locale": "pl"
+   },
+   "ops": [],
+   "cases": [
+    {
+     "text": "fagot",
+     "want": "allow"
+    }
+   ],
+   "queries": []
+  },
+  {
+   "name": "rare-collision-locale-pl-strict",
+   "why": "an ordinary word where its language is declared",
+   "options": {
+    "preset": "strict",
+    "mode": "text",
+    "locale": "pl"
+   },
+   "ops": [],
+   "cases": [
+    {
+     "text": "fagot",
+     "want": "allow"
+    }
+   ],
+   "queries": []
+  },
+  {
+   "name": "rare-collision-locale-nl-standard",
+   "why": "an ordinary word where its language is declared",
+   "options": {
+    "preset": "standard",
+    "mode": "text",
+    "locale": "nl"
+   },
+   "ops": [],
+   "cases": [
+    {
+     "text": "fagot",
+     "want": "allow"
+    }
+   ],
+   "queries": []
+  },
+  {
+   "name": "rare-collision-locale-nl-strict",
+   "why": "an ordinary word where its language is declared",
+   "options": {
+    "preset": "strict",
+    "mode": "text",
+    "locale": "nl"
+   },
+   "ops": [],
+   "cases": [
+    {
+     "text": "fagot",
+     "want": "allow"
+    }
+   ],
+   "queries": []
+  },
+  {
+   "name": "rare-collision-locale-de-standard",
+   "why": "an ordinary word where its language is declared",
+   "options": {
+    "preset": "standard",
+    "mode": "text",
+    "locale": "de"
+   },
+   "ops": [],
+   "cases": [
+    {
+     "text": "Fagott",
+     "want": "allow"
+    },
+    {
+     "text": "Ich spiele Fagott",
+     "want": "allow"
+    }
+   ],
+   "queries": []
+  },
+  {
+   "name": "rare-collision-locale-de-strict",
+   "why": "an ordinary word where its language is declared",
+   "options": {
+    "preset": "strict",
+    "mode": "text",
+    "locale": "de"
+   },
+   "ops": [],
+   "cases": [
+    {
+     "text": "Fagott",
+     "want": "allow"
+    },
+    {
+     "text": "Ich spiele Fagott",
+     "want": "allow"
+    }
+   ],
+   "queries": []
+  },
+  {
+   "name": "rare-collision-locale-it-standard",
+   "why": "an ordinary word where its language is declared",
+   "options": {
+    "preset": "standard",
+    "mode": "text",
+    "locale": "it"
+   },
+   "ops": [],
+   "cases": [
+    {
+     "text": "suono il fagotto",
+     "want": "allow"
+    },
+    {
+     "text": "contrafagotto",
+     "want": "allow"
+    }
+   ],
+   "queries": []
+  },
+  {
+   "name": "rare-collision-locale-it-strict",
+   "why": "an ordinary word where its language is declared",
+   "options": {
+    "preset": "strict",
+    "mode": "text",
+    "locale": "it"
+   },
+   "ops": [],
+   "cases": [
+    {
+     "text": "suono il fagotto",
+     "want": "allow"
+    },
+    {
+     "text": "contrafagotto",
+     "want": "allow"
+    }
+   ],
+   "queries": []
+  },
+  {
+   "name": "rare-collision-english",
+   "why": "English is not a language where they are ordinary",
+   "options": {
+    "preset": "standard",
+    "mode": "text",
+    "locale": "en"
+   },
+   "ops": [],
+   "cases": [
+    {
+     "text": "snigger",
+     "want": "review"
+    },
+    {
+     "text": "fagot",
+     "want": "review"
+    },
+    {
+     "text": "Fagott",
      "want": "review"
     }
    ],

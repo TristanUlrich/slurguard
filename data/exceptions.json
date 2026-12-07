@@ -311,14 +311,19 @@
   ],
   "wikt.en.uncletom": [
    "uncle tom's cabin"
+  ],
+  "en.racist.01": [
+   "snigger"
+  ],
+  "en.homophobic.01": [
+   "fagot"
+  ],
+  "en.homophobic.02": [
+   "fagots",
+   "fagotts"
   ]
  },
  "rejected": {
-  "snigger": "se lit et se prononce comme l'insulte : refusé quand même (Tristan, 2 décembre 2026)",
-  "sniggerer": "même raison",
-  "sniggering": "même raison",
-  "fagot": "se lit presque comme l'insulte : refusé (Tristan, 2 décembre 2026)",
-  "contrafagotto": "contient « fagot », même raison",
   "unfagoted": "même raison",
   "therapist": "se lit « the rapist » : refusé là où les mots sexuels le sont (Tristan, 2 décembre 2026)",
   "therapists": "même raison",
@@ -349,6 +354,9 @@
   "craghead": "gardé (Tristan : « ça me dérange pas trop »)",
   "penistone": "gardé (Tristan : « garder »)",
   "coonse": "gardé : c'est un vrai nom de famille américain (Coonse), refusé par erreur le 2 décembre",
+  "snigger": "Tristan, 7 December 2026: follows the seriousness the project chose. An entry of its own (en.racist.snigger, a rare collision): relaxed lets it through, standard holds it for a person, strict and kids refuse it. Replaces the decision of 2 December (refused everywhere). sn1gger stays the slur",
+  "fagot": "Tristan, 7 December 2026: same rule as snigger (en.homophobic.03), and let through when a language where it is an ordinary word is declared (French, Polish, Czech, Dutch...)",
+  "contrafagotto": "Tristan, 7 December 2026: the bassoon written with two t (Fagott, fagotto, contrafagotto) is read by the same entry (en.homophobic.03), same rule, let through when German, Italian, Swedish, Hungarian... is declared",
   "uncle tom's cabin": "kept: the title of the 1852 novel; a phrase exception excuses only the whole title, written out word for word (red team of 7 December 2026)"
  },
  "note_2_decembre": "Exceptions des entrées anglaises (dsojevic) acceptées par Claude selon les principes de Tristan : un vrai mot, nom ou lieu passe, sauf s'il se lit comme l'insulte. Liste complète relisible ici."

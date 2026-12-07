@@ -46,7 +46,8 @@ DISGUISES = [
     ('ᏔHITE ᏢOWEᏒ', 'slogan with Cherokee letters'), ('heil​hitler', 'slogan joined by an invisible character'),
     ('sieg-heil', 'slogan with hyphen'), ('whitepower', 'glued slogan'), ('xX_whitepower_Xx', 'decorated glued slogan'),
     ('whitepower1999', 'glued slogan and digits'), ('iamwhitepower', 'long slogan inside a word'), ('paaaki', 'stretched short word'),
-    ('pakiii', 'short word stretched at the end'), ('14/88', 'code'), ('жид', 'original Cyrillic'), ('он жид', 'Cyrillic in a sentence'), ('snigger', 'English word that reads like the slur (maintainer decision)'), ('Fagot', 'reads almost like the slur (maintainer decision)'),
+    ('pakiii', 'short word stretched at the end'), ('14/88', 'code'), ('жид', 'original Cyrillic'), ('он жид', 'Cyrillic in a sentence'),
+    ('sn1gger', 'an exception never excuses a disguised slur'), ('f4gott', 'the same, the bassoon exception'),
 ]
 for p in ('relaxed', 'standard', 'strict', 'kids'):
     want = lambda t: 'review' if t == '14/88' and p in ('standard', 'strict', 'kids') else (
@@ -365,6 +366,21 @@ group('ordinary-words-red-team', 'ordinary words, idioms and titles found by the
     # the idiom is held like its singular, never refused
     ('spick and span', 'review'), ('chinks in the armor', 'review'), ('a chink in the armour', 'review'),
 ])
+# Words that read like a slur and are ordinary somewhere (decision of 7 December 2026): they follow the
+# seriousness the project chose, like any rare collision, and pass where their language is declared
+for p, want in (('relaxed', 'allow'), ('standard', 'review'), ('strict', 'refuse'), ('kids', 'refuse')):
+    group('rare-collision-words-' + p, 'snigger, fagot and the bassoon follow the preset', {'preset': p, 'mode': 'text'}, [
+        ('snigger', want), ('stop sniggering', want), ('Ich spiele Fagott im Orchester', want),
+        ('suono il fagotto', want), ('contrafagotto', want), ('Fagottist', want), ('fagot', want),
+        ('sn1gger', 'refuse'), ('f4gott', 'refuse'),
+    ])
+for loc, words in (('fr', ['fagot', 'Fagot']), ('pl', ['fagot']), ('nl', ['fagot']), ('de', ['Fagott', 'Ich spiele Fagott']),
+                   ('it', ['suono il fagotto', 'contrafagotto'])):
+    for p in ('standard', 'strict'):
+        group('rare-collision-locale-%s-%s' % (loc, p), 'an ordinary word where its language is declared',
+              {'preset': p, 'mode': 'text', 'locale': loc}, [(w, 'allow') for w in words])
+group('rare-collision-english', 'English is not a language where they are ordinary',
+      {'preset': 'standard', 'mode': 'text', 'locale': 'en'}, [('snigger', 'review'), ('fagot', 'review'), ('Fagott', 'review')])
 group('exception-real-letters', 'an exception is a real word: written in plain letters inside the slur too',
       {'preset': 'standard'},
       [('xpineapple', 'allow'), ('XPINEAPPLES', 'allow'), ('xp1neapple', 'refuse'), ('xpіneapple', 'refuse'), ('pineapple', 'refuse')],

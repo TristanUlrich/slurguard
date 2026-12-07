@@ -150,6 +150,31 @@ for ident, term, cat, sev, match, amb, coll, src in CODES:
         e['ordinary_in'] = ASIA
     entries.append(e)
 
+# Words that read like a slur but are ordinary somewhere: they follow the seriousness the project
+# chose (Tristan, 7 December 2026). A rare collision ('low'): relaxed lets it through, standard holds
+# it for a person, strict and kids refuse it; a declared language where it is an ordinary word lets
+# it through. The slur entries excuse them (data/exceptions.json), so the slur's own rule (refused
+# everywhere) does not apply; written in disguise (sn1gger, f4gott) they are still the slur.
+# Languages from the cached Wiktionary vocabulary (bench/data/raw/kaikki/pass2-vocabulary.tsv.gz):
+# English is never one of them, Wiktionary lists fagot and fagott there as spellings of the slur.
+RARE_COLLISIONS = [
+    ('en.racist.snigger', 'snigger', 'racism', [], 'snigger, sniggering: an English word for a sly laugh'),
+    # one entry for both spellings: "fagot" is read inside Fagott, fagotto, contrafagotto, and the
+    # doubled t reads as one, so a second entry would only ever repeat this one
+    ('en.homophobic.03', 'fagot', 'homophobia',
+     ['ca', 'cs', 'da', 'de', 'dsb', 'es', 'fo', 'fr', 'hu', 'id', 'is', 'it', 'lmo', 'nl', 'pl', 'ro', 'sh',
+      'sk', 'sl', 'sv', 'tr', 'uz'],
+     'a bundle of sticks in French, the bassoon in Polish, Czech, Dutch (fagot), German, Swedish (Fagott) '
+     'and Italian (fagotto)'),
+]
+for ident, term, cat, ordinary, coll in RARE_COLLISIONS:
+    e = {'id': ident, 'term': term, 'lang': 'en', 'category': cat, 'severity': 4, 'match': 'anywhere',
+         'ambiguous': 'low', 'collides_with': coll,
+         'source': 'slurguard (hand-written, decision of 7 December 2026)'}
+    if ordinary:
+        e['ordinary_in'] = ordinary
+    entries.append(e)
+
 # ---------------------------------------------------------------- the imported lists
 FRENCH = [('a aussi un sens ordinaire en ', 'also has an ordinary sense in '), (' ; ordinaire en ', '; ordinary in '),
           ('ordinaire en ', 'ordinary in '), (' ; vrai nom : ', '; real name: ')]
