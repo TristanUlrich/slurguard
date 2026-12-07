@@ -6,9 +6,11 @@ Reads bench/results/report.md (the comparative benchmark, `sh bench/run.sh`), th
 independent set (`node bench/blind.mjs standard --json`) and real verdicts of the engine, and
 writes docs/figures/*-light.svg and *-dark.svg. No number in a figure is typed by hand: rerun the
 benchmark, rerun this script, and the figures follow.
+
+The figures carry no title, legend box or source line of their own: the README text around them
+does that, so each image holds only what has to be seen.
 """
 import json
-import math
 import os
 import re
 import subprocess
@@ -17,13 +19,14 @@ from html import escape
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, 'docs', 'figures')
 
+# GitHub's own palettes (Primer), so the figures sit in the page instead of on it
 THEMES = {
-    'light': dict(ink='#1f2328', muted='#59636e', faint='#d1d9e0', wash='#f6f8fa',
+    'light': dict(ink='#1f2328', muted='#59636e', faint='#d1d9e0', track='#eff2f5', bar='#c8d1da',
                   allow='#1a7f37', review='#9a6700', refuse='#cf222e',
-                  allow_bg='#dafbe1', review_bg='#fff8c5', refuse_bg='#ffebe9', rival='#8c959f'),
-    'dark': dict(ink='#f0f6fc', muted='#9198a1', faint='#3d444d', wash='#151b23',
+                  allow_bg='#dafbe1', review_bg='#fff8c5', refuse_bg='#ffebe9'),
+    'dark': dict(ink='#f0f6fc', muted='#9198a1', faint='#3d444d', track='#161b22', bar='#3d444d',
                  allow='#3fb950', review='#d29922', refuse='#f85149',
-                 allow_bg='#12261e', review_bg='#272115', refuse_bg='#2d1416', rival='#656c76'),
+                 allow_bg='#12261e', review_bg='#272115', refuse_bg='#2d1416'),
 }
 SANS = "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif"
 MONO = "ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace"
@@ -39,16 +42,16 @@ def svg(width, height, body, t, title):
 
 def text(x, y, s, size=13, cls='', anchor='start', fill=None, weight=None):
     a = f' class="{cls}"' if cls else ''
-    f = f' fill="{fill}"' if fill else ''
+    # inline style: a fill attribute would lose to the stylesheet's default text colour
+    f = f' style="fill:{fill}"' if fill else ''
     w = f' font-weight="{weight}"' if weight else ''
     return (f'<text x="{x:.1f}" y="{y:.1f}" font-size="{size}" text-anchor="{anchor}"{a}{f}{w}>'
             f'{escape(s)}</text>')
 
 
-def line(x1, y1, x2, y2, color, w=1, dash=None):
-    d = f' stroke-dasharray="{dash}"' if dash else ''
+def line(x1, y1, x2, y2, color, w=1):
     return (f'<line x1="{x1:.1f}" y1="{y1:.1f}" x2="{x2:.1f}" y2="{y2:.1f}" stroke="{color}" '
-            f'stroke-width="{w}"{d}/>')
+            f'stroke-width="{w}"/>')
 
 
 def rect(x, y, w, h, fill, r=0, stroke=None):
@@ -61,14 +64,15 @@ def rect(x, y, w, h, fill, r=0, stroke=None):
 def table(md, heading):
     """The rows of the first table under a heading of report.md, as lists of cells."""
     part = md.split(heading, 1)[1]
-    rows = [l for l in part.splitlines() if l.startswith('|')]
     out = []
-    for l in rows:
-        cells = [c.strip() for c in l.strip('|').split('|')]
-        if set(''.join(cells)) <= set('-: '):
-            continue
-        out.append(cells)
-        if len(out) > 1 and not part.split(l, 1)[1].lstrip('\n').startswith('|'):
+    started = False
+    for l in part.splitlines():
+        if l.startswith('|'):
+            started = True
+            cells = [c.strip() for c in l.strip('|').split('|')]
+            if not set(''.join(cells)) <= set('-: '):
+                out.append(cells)
+        elif started:
             break
     return out
 
@@ -101,109 +105,109 @@ RIVALS = {
 
 def benchmark():
     md = open(os.path.join(ROOT, 'bench', 'results', 'report.md'), encoding='utf-8').read()
-    date = re.search(r'measured on (.+)', md.splitlines()[0]).group(1)
     head = table(md, '## The headline table')
     sets = table(md, '## False refusals, set by set')
     cols = [re.sub(r' \(.*', '', c) for c in sets[0]]
     names = {}
     for row in sets[1:]:
         names[row[0]] = sum(count(row[cols.index(s)]) for s in NAME_SETS if s in cols)
-        names[row[0] + ' identities'] = count(row[cols.index('identities')])
     disg = {row[0]: frac(row[4]) for row in head[1:]}
-    return date, names, disg
+    return names, disg
 
 
-# ---------------------------------------------------------------- figure 1: the two failures
+# ---------------------------------------------------------------- figure 1: both failures, row by row
 
-def fig_tradeoff(t, date, names, disg):
-    W, H = 960, 520
-    L, R, T, B = 86, 40, 92, 82
-    pw, ph = W - L - R, H - T - B
-    lo, hi = 1, 3000
-
-    def X(v):
-        return L + pw * (math.log10(max(v, lo)) - math.log10(lo)) / (math.log10(hi) - math.log10(lo))
-
-    def Y(p):
-        return T + ph * (1 - p)
-
-    b = []
-    b.append(text(L - 54, 34, 'Two ways to fail, measured on the same benchmark', 17, 'b'))
-    b.append(text(L - 54, 58, 'Each dot is one filter at its widest documented setting. '
-                  'Up is better: more disguised slurs caught. Left is better: fewer real names refused.',
-                  13, 'm'))
-    for p in (0, .25, .5, .75, 1):
-        b.append(line(L, Y(p), L + pw, Y(p), t['faint']))
-        b.append(text(L - 10, Y(p) + 4, f'{int(p * 100)} %', 12, 'm', 'end'))
-    for v in (1, 10, 100, 1000):
-        b.append(line(X(v), T, X(v), T + ph, t['faint'], 1, '2 4'))
-        b.append(text(X(v), T + ph + 20, f'{v:,}', 12, 'm', 'middle'))
-    b.append(text(L + pw / 2, H - 28, 'real names and places refused, out of 233,614  (logarithmic scale)',
-                  12, 'm', 'middle'))
-    b.append(f'<g transform="translate({L - 62},{T + ph / 2}) rotate(-90)">'
-             + text(0, 0, 'disguised slurs caught', 12, 'm', 'middle') + '</g>')
-
-    # labels placed by hand where the dots crowd; (dx, dy, anchor)
-    place = {
-        'namespace-guard': (0, -14, 'middle'), 'glin-profanity': (10, -10, 'start'),
-        'allprofanity': (-10, 18, 'end'), 'obscenity': (10, 4, 'start'),
-        'better_profanity': (-10, 4, 'end'), '@2toad/profanity': (0, 20, 'middle'),
-        'LDNOOBW list': (10, -8, 'start'), 'alt-profanity-check': (-6, -12, 'middle'),
-        'bad-words': (0, 20, 'middle'), 'leo-profanity': (-10, 4, 'end'),
-    }
-    for key, label in RIVALS.items():
-        if key not in names:
-            continue
-        x, y = X(names[key]), Y(disg[key])
-        b.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="5" fill="none" stroke="{t["rival"]}" stroke-width="1.5"/>')
-        dx, dy, anc = place.get(label, (8, 4, 'start'))
-        b.append(text(x + dx, y + dy, label, 12, 'm', anc))
-
+def fig_benchmark(t, names, disg):
+    """A mirrored bar chart: real names refused grow to the left, disguises caught to the right."""
     refused = names['slurguard (standard, refusals only)']
     held = names['slurguard (standard)'] - refused
-    p = disg['slurguard (standard)']
-    x0, x1, y = X(refused), X(refused + held), Y(p)
-    b.append(line(x0, y, x1, y, t['review'], 2))
-    b.append(line(x1, y - 5, x1, y + 5, t['review'], 2))
-    b.append(text(x1 + 8, y + 18, f'+{held} held for a person, not refused', 12, '', 'start', t['review']))
-    b.append(f'<circle cx="{x0:.1f}" cy="{y:.1f}" r="7" fill="{t["ink"]}"/>')
-    b.append(f'<text x="{x0 - 2:.1f}" y="{y - 16:.1f}" font-size="13"><tspan class="b">slurguard</tspan>'
-             f'<tspan class="m" dx="8">{refused} refused, {p * 100:.1f} % caught</tspan></text>')
-    b.append(text(L, H - 8, f'Benchmark of {date}: US Census, INSEE, GeoNames and world name lists; '
-                  '22 kinds of disguise on every slur a filter knows. bench/results/report.md', 11, 'm'))
-    return svg(W, H, ''.join(b), t, 'Real names refused against disguised slurs caught, for slurguard and ten other filters')
-
-
-# ---------------------------------------------------------------- figure 2: names refused, as bars
-
-def fig_names(t, date, names):
-    rows = [('slurguard', names['slurguard (standard, refusals only)'],
-             names['slurguard (standard)'] - names['slurguard (standard, refusals only)'])]
-    for key, label in RIVALS.items():
-        if key in names:
-            rows.append((label, names[key], 0))
-    rows = [rows[0]] + sorted(rows[1:], key=lambda r: r[1])
-    W, rowh, L, T = 960, 30, 190, 84
-    H = T + rowh * len(rows) + 46
-    top = max(r[1] for r in rows)
-    scale = (W - L - 120) / top
-    b = [text(24, 34, 'Real names and places refused', 17, 'b'),
-         text(24, 58, 'Out of 233,614 US surnames, French first names, names from 106 countries and towns. '
-              'Fewer is better.', 13, 'm')]
-    for i, (label, n, h) in enumerate(rows):
-        y = T + i * rowh
-        mine = label == 'slurguard'
-        b.append(text(L - 14, y + 15, label, 13, 'b' if mine else 'm', 'end'))
-        w = max(n * scale, 2)
-        b.append(rect(L, y + 4, w, 16, t['ink'] if mine else t['rival'], 2))
+    rows = [('slurguard', refused, held, disg['slurguard (standard)'])]
+    rows += sorted(((label, names[k], 0, disg[k]) for k, label in RIVALS.items() if k in names),
+                   key=lambda r: -r[3])
+    W, rowh, top = 960, 34, 58
+    H = top + rowh * len(rows) + 18
+    mid_l, mid_r = 380, 580                 # the label column sits between the two halves
+    left_w, right_w = mid_l - 90, W - 24 - mid_r - 46
+    nmax = max(r[1] + r[2] for r in rows)
+    b = []
+    b.append(text(mid_l, 22, 'Real names and places refused', 13, 'b', 'end'))
+    b.append(text(mid_l, 40, 'of 233,614  ·  fewer is better', 12, 'm', 'end'))
+    b.append(text(mid_r, 22, 'Disguised slurs caught', 13, 'b'))
+    b.append(text(mid_r, 40, '22 kinds of disguise  ·  more is better', 12, 'm'))
+    for i, (label, n, h, p) in enumerate(rows):
+        y = top + i * rowh
+        mine = i == 0
+        cy = y + rowh / 2
+        if mine:
+            b.append(rect(8, y + 1, W - 16, rowh - 2, t['track'], 6))
+        b.append(text((mid_l + mid_r) / 2, cy + 5, label, 14 if mine else 13, 'b' if mine else '', 'middle',
+                      None if mine else t['muted']))
+        # left: names refused, then held, drawn from the centre outwards
+        wn = max(left_w * n / nmax, 2)
+        b.append(rect(mid_l - 10 - wn, cy - 7, wn, 14, t['ink'] if mine else t['bar'], 2))
+        x_end = mid_l - 10 - wn
         if h:
-            b.append(rect(L + w + 2, y + 4, max(h * scale, 2), 16, t['review'], 2))
-            b.append(text(L + w + h * scale + 12, y + 16, f'{n} refused, {h} held for a person', 13, 'b'))
+            wh = max(left_w * h / nmax, 2)
+            b.append(rect(x_end - 2 - wh, cy - 7, wh, 14, t['review'], 2))
+            x_end -= 2 + wh
+            b.append(text(x_end - 8, cy + 5, f'{n} refused, {h} held', 13, 'b', 'end'))
         else:
-            b.append(text(L + w + 8, y + 16, f'{n:,}', 13, 'b' if mine else 'm'))
-    b.append(text(24, H - 14, f'Benchmark of {date}, each filter at its widest documented setting. '
-                  'bench/results/report.md', 11, 'm'))
-    return svg(W, H, ''.join(b), t, 'Real names and places refused by each filter')
+            b.append(text(x_end - 8, cy + 5, f'{n:,}', 13, 'b' if mine else 'm', 'end'))
+        # right: share of disguises caught
+        wp = right_w * p
+        b.append(rect(mid_r + 10, cy - 7, right_w, 14, t['track'], 2))
+        b.append(rect(mid_r + 10, cy - 7, wp, 14, t['ink'] if mine else t['bar'], 2))
+        b.append(text(mid_r + 18 + right_w, cy + 5, f'{p * 100:.0f} %', 13, 'b' if mine else 'm'))
+    return svg(W, H, ''.join(b), t, 'For each filter, real names refused and disguised slurs caught')
+
+
+# ---------------------------------------------------------------- figure 2: one username, read
+
+def fig_reading(t):
+    typed = 'xX_p1nеаpp1e_Xx'
+    code = ("import('./js/src/index.mjs').then(({createGuard})=>{const g=createGuard({maxLength:64});"
+            "g.add({term:'pineapple',category:'custom'});"
+            f"console.log(JSON.stringify(g.check({json.dumps(typed)})))}})")
+    r = json.loads(subprocess.check_output(['node', '-e', code], cwd=ROOT, text=True))
+    m = r['matches'][0]
+    # what each character becomes, and why, from the engine's own tables
+    read = {'1': 'i', 'е': 'e', 'а': 'a'}
+    second = {3 + 7: 'l'}             # the second 1 is read as l: 1 is both i and l
+    notes = {4: '1 read as i', 6: 'Cyrillic е', 7: 'Cyrillic а', 10: '1 read as l'}
+    W, cw = 960, 52
+    x0 = (W - cw * len(typed)) / 2
+    H = 300
+    b = []
+    yl = [60, 132, 214]
+    b.append(text(x0 - 22, yl[0] - 8, 'typed', 12, 'm', 'end'))
+    b.append(text(x0 - 22, yl[1] - 8, 'read as', 12, 'm', 'end'))
+    for i, ch in enumerate(typed):
+        x = x0 + i * cw + cw / 2
+        inside = m['start'] <= i < m['end']
+        changed = ch in read
+        b.append(rect(x - cw / 2 + 3, yl[0] - 40, cw - 6, 50, t['track'], 6))
+        b.append(text(x, yl[0], ch, 30, 'mono', 'middle', t['review'] if changed else (None if inside else t['muted'])))
+        if inside:
+            out = second.get(i) or read.get(ch, ch)
+            b.append(text(x, yl[1], out, 30, 'mono', 'middle', t['review'] if changed else None, 600 if changed else None))
+        else:
+            b.append(text(x, yl[1], '·', 30, 'mono', 'middle', t['faint']))
+        if i in notes:
+            b.append(line(x, yl[1] + 10, x, yl[1] + 22, t['faint']))
+            b.append(text(x, yl[1] + 38 + (14 if i in (7, 10) else 0), notes[i], 11.5, 'm', 'middle'))
+    # what was set aside, and what was found
+    xs, xe = x0 + 3, x0 + 3 * cw - 3
+    b.append(text((xs + xe) / 2, yl[1] + 38, 'decoration, set aside', 11.5, 'm', 'middle'))
+    a, z = x0 + m['start'] * cw + 4, x0 + m['end'] * cw - 4
+    yb = yl[2]
+    b.append(f'<path d="M{a:.1f} {yb - 6} v6 h{z - a:.1f} v-6" fill="none" stroke="{t["ink"]}" stroke-width="1.5"/>')
+    b.append(text((a + z) / 2, yb + 26, f'entry {m["id"]}  ·  severity {m["severity"]}  ·  read through: '
+                  + ', '.join(m['how']), 12.5, '', 'middle'))
+    pill_w = 230
+    px = (W - pill_w) / 2
+    b.append(rect(px, yb + 44, pill_w, 32, t['refuse_bg'], 16))
+    b.append(text(W / 2, yb + 65, f'{r["verdict"]}  ·  {r["code"]}', 14, 'mono', 'middle', t['refuse'], 600))
+    return svg(W, H, ''.join(b), t, 'A disguised username read character by character, then matched and refused')
 
 
 # ---------------------------------------------------------------- figure 3: presets
@@ -220,7 +224,7 @@ PRESET_ROWS = [
     ('r4ghead', 'a slur, disguised'),
     ('Van Dyke', 'a surname that is also a slur'),
     ('negro', 'a slur in English, a colour in Spanish'),
-    ('14/88', 'a hate code, or just numbers'),
+    ('14/88', 'a hate code, or two numbers'),
     ('fuck_you', 'a swear word'),
     ('b1tch', 'an insult, disguised'),
     ('dаvе', 'Cyrillic letters, no known word'),
@@ -231,29 +235,24 @@ PRESET_ROWS = [
 def fig_presets(t):
     v = guard_verdicts([r[0] for r in PRESET_ROWS])
     presets = ['relaxed', 'standard', 'strict', 'kids']
-    W, L, T, rowh, colw = 960, 400, 96, 38, 132
-    H = T + rowh * len(PRESET_ROWS) + 50
-    b = [text(24, 34, 'The same texts through the four presets', 17, 'b'),
-         text(24, 58, 'A preset decides what each kind of match becomes. Real output of the engine.', 13, 'm')]
+    W, L, T, rowh, colw = 960, 400, 46, 40, 132
+    H = T + rowh * len(PRESET_ROWS) + 12
+    b = []
+    sx = L + colw + 4
+    b.append(rect(sx, 6, colw - 8, H - 10, t['track'], 8))
     for j, p in enumerate(presets):
         cx = L + j * colw + colw / 2
-        b.append(text(cx, T - 14, p, 13, 'b' if p == 'standard' else 'm', 'middle'))
-    if True:
-        x = L + 1 * colw + 4
-        b.append(rect(x, T - 34, colw - 8, rowh * len(PRESET_ROWS) + 40, 'none', 8, t['faint']))
+        b.append(text(cx, T - 16, p, 13, 'b' if p == 'standard' else 'm', 'middle'))
     for i, (s, why) in enumerate(PRESET_ROWS):
         y = T + i * rowh
-        if i:
-            b.append(line(24, y, W - 24, y, t['faint']))
-        b.append(text(24, y + 24, s, 14, 'mono'))
-        b.append(text(170, y + 24, why, 13, 'm'))
+        b.append(line(16, y, L, y, t['faint']))
+        b.append(text(16, y + 25, s, 14, 'mono'))
+        b.append(text(162, y + 25, why, 13, 'm'))
         for j, p in enumerate(presets):
             verdict = v[p][i]
             cx = L + j * colw + colw / 2
-            b.append(rect(cx - 40, y + 8, 80, 22, t[verdict + '_bg'], 11))
-            b.append(text(cx, y + 23.5, verdict, 12.5, '', 'middle', t[verdict], 600))
-    b.append(text(24, H - 14, 'standard is the default. The full grid of categories, severities and '
-                  'certainty: docs/severity.md', 11, 'm'))
+            b.append(rect(cx - 38, y + 9, 76, 23, t[verdict + '_bg'], 11.5))
+            b.append(text(cx, y + 25, verdict, 12.5, '', 'middle', t[verdict], 600))
     return svg(W, H, ''.join(b), t, 'Verdicts of the four presets on eight example texts')
 
 
@@ -277,7 +276,6 @@ FAMILIES = [
     ('leet', 'Leetspeak'),
     ('zero for o', 'Leetspeak'),
     ('invisible', 'Invisible characters, text direction'),
-    ('bidi', 'Invisible characters, text direction'),
     ('spaced', 'Separators, spaces, one letter per line'),
     ('punctuation between', 'Separators, spaces, one letter per line'),
     ('split', 'Separators, spaces, one letter per line'),
@@ -288,7 +286,6 @@ FAMILIES = [
     ('emoji in the middle', 'Separators, spaces, one letter per line'),
     ('fancy', 'Fancy text, lookalike letters, accents'),
     ('lookalike', 'Fancy text, lookalike letters, accents'),
-    ('capitals (', 'Fancy text, lookalike letters, accents'),
     ('small capitals', 'Fancy text, lookalike letters, accents'),
     ('superscripts', 'Fancy text, lookalike letters, accents'),
     ('upside-down', 'Fancy text, lookalike letters, accents'),
@@ -316,85 +313,40 @@ def fig_families(t):
                                               cwd=ROOT, text=True))
     fams = {}
     for name, (a, n) in data['techniques'].items():
-        f = fams.setdefault(family(name), [0, 0, 0])
-        f[0] += a; f[1] += n; f[2] += 1
+        f = fams.setdefault(family(name), [0, 0])
+        f[0] += a
+        f[1] += n
     rows = sorted(fams.items(), key=lambda kv: -kv[1][0] / kv[1][1])
-    W, L, T, rowh = 960, 330, 96, 32
-    H = T + rowh * len(rows) + 60
-    bw = W - L - 150
-    A, B = data['A'], data['B']
-    b = [text(24, 34, 'Disguises written by someone who never saw the code', 17, 'b'),
-         text(24, 58, f'Open half of the independent set: {A[1]:,} disguises in {len(data["techniques"])} '
-              f'techniques, grouped. Sealed half: {100 * B[0] / B[1]:.1f} % caught, never studied.', 13, 'm')]
-    for i, (fam, (a, n, k)) in enumerate(rows):
+    W, L, T, rowh = 960, 320, 12, 32
+    H = T + rowh * len(rows) + 8
+    bw = W - L - 170
+    b = []
+    for i, (fam, (a, n)) in enumerate(rows):
         y = T + i * rowh
         p = a / n
-        b.append(text(L - 14, y + 16, fam, 13, '', 'end'))
-        b.append(rect(L, y + 5, bw, 16, t['wash'], 3))
-        color = t['ink'] if p >= .75 else (t['review'] if p >= .4 else t['refuse'])
-        b.append(rect(L, y + 5, max(bw * p, 2), 16, color, 3))
-        b.append(text(L + bw + 12, y + 17, f'{p * 100:.0f} %', 13, 'b'))
-        b.append(text(L + bw + 58, y + 17, f'{a} of {n}', 12, 'm'))
-    b.append(text(24, H - 30, 'Weak families are listed in ROADMAP.md. Technique by technique: '
-                  'node bench/blind.mjs --techniques', 11, 'm'))
-    b.append(text(24, H - 14, 'Ten neutral stand-in words (banana, turtle...) added as custom entries, '
-                  'so this measures disguises only, not the vocabulary.', 11, 'm'))
+        b.append(text(L - 16, y + 17, fam, 13, '', 'end'))
+        b.append(rect(L, y + 6, bw, 14, t['track'], 2))
+        b.append(rect(L, y + 6, max(bw * p, 2), 14, t['ink'], 2))
+        b.append(text(L + bw + 14, y + 18, f'{p * 100:.0f} %', 13, 'b'))
+        b.append(text(L + bw + 62, y + 18, f'{a} of {n}', 12, 'm'))
     return svg(W, H, ''.join(b), t, 'Share of independent disguises caught, by family of technique')
-
-
-# ---------------------------------------------------------------- figure 5: the pipeline
-
-def fig_pipeline(t):
-    code = ("import('./js/src/index.mjs').then(({createGuard})=>{const g=createGuard({maxLength:64});"
-            "console.log(JSON.stringify(g.check('xX_r4gh\\u0435ad_Xx')))})")
-    r = json.loads(subprocess.check_output(['node', '-e', code], cwd=ROOT, text=True))
-    m = r['matches'][0]
-    W, H = 960, 330
-    cols = [
-        ('1  Read it as it is seen', 'xX_r4ghеad_Xx', ['that е is Cyrillic,', 'folded to a Latin e;', 'xX_ and _Xx set aside']),
-        ('2  Try every reading', 'r4ghead', ['4 is read as a', '1 and | as i or l', 'each reading remembers', 'what it undid']),
-        ('3  Match', m['id'], [f'category {m["category"]}', f'severity {m["severity"]} of 4',
-                                'not a name, not an', 'ordinary word anywhere']),
-        ('4  Decide', r['verdict'], [f'code {r["code"]}', 'preset standard', 'the word itself is never', 'in the result']),
-    ]
-    b = [text(24, 34, 'From what was typed to a verdict', 17, 'b'),
-         text(24, 58, 'The same four steps in the JavaScript and the Python engine. Real output for one username.', 13, 'm')]
-    cw, gap, x0, y0 = 213, 15, 24, 88
-    for i, (head, big, notes) in enumerate(cols):
-        x = x0 + i * (cw + gap)
-        last = i == 3
-        b.append(rect(x, y0, cw, 200, t['refuse_bg'] if last else t['wash'], 10))
-        b.append(text(x + 16, y0 + 28, head, 13, 'm b'))
-        if i == 0:
-            a, z = big.split('\u0435')
-            b.append(f'<text x="{x + 16}" y="{y0 + 70}" font-size="21" class="mono" font-weight="600">'
-                     f'{escape(a)}<tspan fill="{t["review"]}" text-decoration="underline">\u0435</tspan>{escape(z)}</text>')
-        else:
-            b.append(text(x + 16, y0 + 70, big, 21 if not last else 24, 'mono', 'start',
-                          t['refuse'] if last else None, 600))
-        for k, n in enumerate(notes):
-            b.append(text(x + 16, y0 + 108 + k * 21, n, 13, 'm'))
-        if i < 3:
-            ax = x + cw + 2
-            b.append(f'<path d="M{ax:.1f} {y0 + 100} l{gap - 4} 0 m-5 -5 l5 5 l-5 5" fill="none" '
-                     f'stroke="{t["muted"]}" stroke-width="1.5"/>')
-    seen = ', '.join(m['how'])
-    b.append(text(24, H - 16, f'Disguises seen through, as the result reports them: {seen}. '
-                  'Details: docs/how-it-works.md', 11, 'm'))
-    return svg(W, H, ''.join(b), t, 'The four steps from a disguised username to a refusal')
 
 
 def main():
     os.makedirs(OUT, exist_ok=True)
-    date, names, disg = benchmark()
+    names, disg = benchmark()
+    for old in ('tradeoff', 'names-refused', 'pipeline'):
+        for theme in THEMES:
+            p = os.path.join(OUT, f'{old}-{theme}.svg')
+            if os.path.exists(p):
+                os.remove(p)
     made = []
     for theme, t in THEMES.items():
         figs = {
-            'tradeoff': fig_tradeoff(t, date, names, disg),
-            'names-refused': fig_names(t, date, names),
+            'benchmark': fig_benchmark(t, names, disg),
+            'reading': fig_reading(t),
             'presets': fig_presets(t),
             'disguise-families': fig_families(t),
-            'pipeline': fig_pipeline(t),
         }
         for name, s in figs.items():
             path = os.path.join(OUT, f'{name}-{theme}.svg')

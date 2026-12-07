@@ -503,7 +503,13 @@ function actionFor(c, policy, exact = false) {
   if ((e.severity ?? 4) < minSeverity) return 'allow';
   if (e.ordinary_in && e.ordinary_in.some((l) => policy.locale.includes(l))) return 'allow';
   // ambiguous outside its language, unless written exactly, accents included (pédé, pedał)
-  if (e.requires_locale && !exact && !policy.locale.includes(String(e.lang))) return 'allow';
+  if (e.requires_locale && !exact && !policy.locale.includes(String(e.lang))) {
+    // no language declared at all: a severe slur ordinary in at most one other language is held
+    // like an ambiguous word instead of dropped (tools/build_data.py, hold_without_locale)
+    if (!e.hold_without_locale || policy.locale.length) return 'allow';
+    const a = own(policy.ambiguous, 'high') ? policy.ambiguous.high : 'review';
+    return RANK[a] < RANK[rule] ? a : rule;
+  }
   // a word whose own language mostly uses it innocently (apple, banana): only on request
   if (e.polysemous && !policy.polysemous) return 'allow';
   if (e.ambiguous) {

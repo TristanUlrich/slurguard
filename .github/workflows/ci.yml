@@ -23,6 +23,8 @@ jobs:
         run: python3 tests/test_cases.py
       - name: Precomputed forms match JavaScript
         run: node tests/forms.mjs
+      - name: Verdicts printed in the README are real
+        run: node tests/readme.mjs
       - name: JavaScript and Python agree on 20,000 random texts
         run: |
           python3 tests/fuzz.py > /tmp/fuzz.json

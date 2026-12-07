@@ -90,6 +90,32 @@ for f in ORDER:
 w('')
 
 # ---------------------------------------------------------------- false refusals by set
+# ---------------------------------------------------------------- uncertainty
+# The unseen half of HateCheck is small: 95 % Wilson intervals say how far apart two filters must be
+# before the difference means anything.
+def wilson(k, n, z=1.96):
+    if not n:
+        return (0.0, 0.0)
+    p = k / n
+    d = 1 + z * z / n
+    c = (p + z * z / (2 * n)) / d
+    h = z * ((p * (1 - p) / n + z * z / (4 * n * n)) ** 0.5) / d
+    return (100 * max(0.0, c - h), 100 * min(1.0, c + h))
+
+
+w('## How sure these numbers are\n')
+w('95 %% Wilson intervals on the unseen half of HateCheck (%d slurs) and on real names refused. '
+  'Two filters whose intervals overlap may not really differ on that column.\n' % len(B))
+w('| filter | unseen slurs caught | 95 % interval | false refusals | 95 % interval |')
+w('|---|---|---|---|---|')
+for f in ORDER:
+    sm = summary[f]
+    lo, hi = wilson(sm['half_B'], len(B))
+    flo, fhi = wilson(sm['false_refusals'], sm['pass_total'])
+    w('| %s | %.1f %% | %.1f to %.1f %% | %.2f %% | %.2f to %.2f %% |' % (
+        f, 100.0 * sm['half_B'] / len(B), lo, hi, 100.0 * sm['false_refusals'] / sm['pass_total'], flo, fhi))
+w('')
+
 w('## False refusals, set by set\n')
 w('| filter | ' + ' | '.join('%s (%d)' % (j, len(by_set[j])) for j in PASS) + ' |')
 w('|---|' + '---|' * len(PASS))

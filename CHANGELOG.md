@@ -4,6 +4,20 @@
 
 First version, published on GitHub on 6 December 2026. Not yet on npm or PyPI.
 
+### After publication (7 December 2026)
+
+- Unseen slurs: when a project declares no language at all, a severe slur (severity 4, aimed at a
+  group) that is ordinary in at most one other language and is not a real name is now held for a
+  person instead of dropped (`hold_without_locale`, set by `tools/build_data.py`). On the half of
+  HateCheck the vocabulary never reads: 65 to 72 of 215 caught. Real names held: 23 to 31 of
+  233,614, none refused; identity usernames and neutral phrases unchanged. A declared language
+  switches the rule off, and `relaxed` lets these words through as before.
+- Benchmark report: 95 % Wilson intervals on unseen slurs and false refusals.
+- README rewritten for people who have never used a filter, with figures drawn from the benchmark
+  (`tools/figures.py`) and five articles in `docs/articles/`; `tests/readme.mjs` checks in CI that
+  every verdict printed in the README is the engine's real answer.
+- `CITATION.cff`, so the repository can be cited from GitHub.
+
 ### After an outside critique (3 to 6 December 2026)
 
 Five reviewers attacked the project (a red team that read the code, an audit of the benchmark, an

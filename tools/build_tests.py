@@ -171,7 +171,13 @@ group('exact-spelling-disguised', 'written exactly means the accents are there: 
 group('inflected-forms', 'the plural and cases of a slur, from its own Wiktionary table; a form of an ambiguous word stays ambiguous',
       {'preset': 'standard'},
       [('Schwuchtel', 'refuse'), ('Schwuchteln', 'refuse'), ('pedałów', 'review'), ('ｐｅｄａłów', 'review'),
-       ('pedalow', 'allow'), ('Pikes', 'allow'), ('Tunten', 'allow')])
+       ('pedalow', 'review'), ('Pikes', 'allow'), ('Tunten', 'allow')])
+group('hold-without-locale', 'no language declared: a severe slur ordinary in at most one other language is held, not dropped; '
+      'a declared language switches it off again, and relaxed lets it through',
+      {'preset': 'standard'}, [('pedalow', 'review'), ('pede', 'allow'), ('pedal', 'allow'), ('Niger', 'allow')])
+group('hold-without-locale-declared', 'with a language declared, the same word follows the language', {'preset': 'standard', 'locale': 'en'},
+      [('pedalow', 'allow')])
+group('hold-without-locale-relaxed', 'relaxed lets ambiguous words through', {'preset': 'relaxed'}, [('pedalow', 'allow')])
 group('polysemous', 'a mostly ordinary word in its language is never active by default', {'preset': 'strict', 'locale': 'en'},
        [('apple', 'allow'), ('banana', 'allow'), ('artistic', 'allow'), ('bagel', 'allow'), ('nigger', 'refuse')])
 group('polysemous-requested', 'on explicit request, they are held', {'preset': 'strict', 'locale': 'en', 'polysemous': True},

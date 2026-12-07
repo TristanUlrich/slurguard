@@ -1,9 +1,12 @@
 # slurguard
 
-**A slur filter for usernames and short public text that reads disguised letters the way a person
-does, and does not refuse real names.** On 233,614 real names and places it refuses 5, where the
-most used filters on npm and PyPI refuse 62 to 1,440. JavaScript and Python, identical verdicts,
-no dependencies, 325 languages.
+slurguard checks the names people choose and the short texts they post, and keeps slurs out of
+them: a username at sign-up, a gamer tag, a team or server name, a display name, a bio, a chat
+line. It reads letters the way a person sees them, so a slur written with lookalike letters,
+digits, invisible characters or a fancy-text font is still found, and it knows where those same
+letters are innocent, so the people of Scunthorpe, a woman called Laura and a user called
+`proud_gay` are not turned away. It is a library for JavaScript and Python with identical
+verdicts, no dependencies, and a vocabulary of 48,869 entries in 325 languages.
 
 [![ci](https://github.com/TristanUlrich/slurguard/actions/workflows/ci.yml/badge.svg)](https://github.com/TristanUlrich/slurguard/actions/workflows/ci.yml)
 ![status: early](https://img.shields.io/badge/status-early%20%280.1%29-orange)
@@ -11,24 +14,33 @@ no dependencies, 325 languages.
 ![data: CC BY-SA 4.0](https://img.shields.io/badge/data-CC%20BY--SA%204.0-blue)
 ![dependencies: 0](https://img.shields.io/badge/dependencies-0-brightgreen)
 
+On a public benchmark of 233,614 real names and places, slurguard refuses 5 of them, while the most
+used filters on npm and PyPI refuse between 62 and 1,440. On the same benchmark it sees through
+87 % of disguised slurs, more than any of them. Each line below is one filter, with both numbers
+side by side:
+
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/figures/tradeoff-dark.svg">
-  <img alt="Scatter plot of eleven filters: real names refused on a logarithmic axis against disguised slurs caught. slurguard is alone in the top left corner: 5 names refused, 87.2 % of disguises caught. The others refuse between 62 and 1,440 names; only namespace-guard comes close on disguises, with 371 names refused." src="docs/figures/tradeoff-light.svg" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/figures/benchmark-dark.svg">
+  <img alt="Mirrored bar chart, one row per filter. On the left, real names and places refused out of 233,614; on the right, the share of disguised slurs caught. slurguard: 5 refused and 23 held for a person, 87 % caught. namespace-guard: 371 refused, 87 %. glin-profanity: 930, 73 %. allprofanity: 427, 71 %. obscenity: 595, 42 %. better_profanity: 206, 39 %. @2toad/profanity: 1,440, 28 %. LDNOOBW list: 423, 10 %. alt-profanity-check: 176, 8 %. bad-words: 113, 7 %. leo-profanity: 62, 5 %." src="docs/figures/benchmark-light.svg" width="100%">
 </picture>
 
-> **Status: version 0.1, early.** Tested and measured, not yet on npm or PyPI. It does better than
-> every filter we compared on real names and on disguises, and it still misses most slurs it has
-> never seen (about 30 % caught). Every number on this page is measured and comes with the command
-> that measures it again. What is weak today: [ROADMAP.md](ROADMAP.md).
+Every filter runs at its widest documented setting, the benchmark counts a name held for a person
+as a failure too, and the whole thing runs again with one command; the [Benchmark](#benchmark)
+section explains how to read it.
+
+> **Status.** Version 0.1, tested and measured, not yet published on npm or PyPI. It already does
+> better than every filter we compared on real names and on disguises, and it still misses most of
+> the slurs it has never seen (about a third are caught). What is weak today, and what comes next,
+> is in [ROADMAP.md](ROADMAP.md).
 
 > **Content warning.** The data in this repository lists slurs and hate symbols in 325 languages so
-> that they can be detected. The examples on this page use disguised or mild forms, and stand-in
-> words where possible.
+> that they can be detected. The examples on this page use disguised or mild forms, and neutral
+> stand-in words where they can.
 
 ## Contents
 
-- [Why](#why)
-- [What a verdict looks like](#what-a-verdict-looks-like)
+- [What it does](#what-it-does)
+- [Why another filter](#why-another-filter)
 - [Try it](#try-it)
 - [Examples](#examples)
 - [How a text is read](#how-a-text-is-read)
@@ -45,50 +57,24 @@ no dependencies, 325 languages.
 - [Further reading](#further-reading)
 - [Repository, development, contributing](#repository)
 
-## Why
+## What it does
 
-In 1996 AOL refused accounts to the people of Scunthorpe, a town in England, because four letters
-in the middle of its name spell a word the filter blocked. Thirty years later the most downloaded
-filters still do it. On our benchmark they refuse *Dickinson*, *Cummings*, *Cox*, *Wang* and
-*Laura*, and some refuse `proud_gay`.
+You give slurguard a piece of text, usually when someone types it into a form, and it answers with
+one of three verdicts. `allow` means nothing was found. `refuse` means it found an unambiguous
+slur, hate slogan or hate code, written plainly or disguised. `review` is for the cases a string
+alone cannot settle, such as a surname that is also a slur (*Van Dyke*), a word that is a slur in
+one language and ordinary in another (*negro* is the colour black in Spanish), or a code that is
+also a number (*14/88*): the text should wait for a person to look at it, in a moderation queue or
+behind an account that stays hidden until checked.
 
-A word filter can fail in two opposite directions, and most fail in both:
+```js
+guard.check('Scunthorpe').verdict      // 'allow'
+guard.check('r4ghеad_99').verdict      // 'refuse'   leetspeak, a Cyrillic е, digits
+guard.check('Van Dyke').verdict        // 'review'   a surname that is also a slur
+```
 
-**It refuses innocent people.** A surname, a town, a word that is ordinary in another language, a
-person naming their own identity. Each refusal tells someone their name is a slur. The people hit
-hardest are the groups the filter is meant to protect, because the words a group uses for itself
-are the words a naive list contains (Dixon et al., 2018, found the same in toxicity models). On
-720 identity usernames, better_profanity refuses 84 and namespace-guard 60.
-
-**It lets disguised hate through.** `r4ghead`, the same word with one Cyrillic letter, in a
-fancy-text font, with an invisible character between two letters, upside down, spaced out.
-Unicode offers thousands of ways to write a word so that a byte comparison misses it, and the
-people who want a slur in their name know most of them.
-
-The two failures pull against each other. Matching inside words catches `xXslurXx` and refuses
-Scunthorpe. Matching whole words spares Scunthorpe and misses every slur glued into a username,
-which is how usernames are written. Adding languages to a list catches more slurs and refuses more
-names: glin-profanity goes from 39 names refused to 930 when its 24 languages are switched on.
-
-slurguard was built in this order: never refuse a person for their name, then catch the slur
-however it is written. Each entry in its vocabulary knows where its letters are innocent (the
-languages where it is an ordinary word, the real names it collides with), and when a case cannot
-be decided from the string, it does not guess: it holds it for a person.
-
-More: [The Scunthorpe problem, measured](docs/articles/scunthorpe.md).
-
-## What a verdict looks like
-
-Every check returns one of three verdicts:
-
-| verdict | meaning | what you do with it |
-|---|---|---|
-| `allow` | nothing found | accept the name |
-| `review` | something found that may be innocent: a surname that is also a slur, a word ordinary in another language, a code that is also a number | hold it for a person (a moderation queue, an account hidden until checked) |
-| `refuse` | an unambiguous slur, hate slogan or code, written plainly or disguised | refuse it, with a neutral message |
-
-The full result says why, without ever containing the word, so it can be logged, stored and shown
-in a moderation tool without repeating the slur:
+Behind each verdict is a result that explains it without ever repeating the word, so it can be
+logged, stored and shown in a moderation tool:
 
 ```json
 {
@@ -102,24 +88,66 @@ in a moderation tool without repeating the slur:
 }
 ```
 
-That is the result for `xX_r4ghеad_Xx` (the `е` is Cyrillic). `code` sums it up in one word for
-logs and metrics: `HATE`, `HATE_DISGUISED`, `OFFENSIVE`, `CUSTOM`, `RESERVED`, `IMPERSONATION`,
-`PERSONAL_DATA`, `DISGUISE_ATTEMPT`, `TOO_LONG` or `CONTROL_CHARACTERS`. `id` is opaque.
-`start` and `end` point into the original text. `how` lists the disguises seen through.
-`evasive` is true when a disguise was attempted, even if no known word was found.
+This one is for `xX_r4ghеad_Xx`, whose `е` is Cyrillic. The `code` sums up the reason in one word
+for your logs and metrics (`HATE`, `HATE_DISGUISED`, `OFFENSIVE`, `CUSTOM`, `RESERVED`,
+`IMPERSONATION`, `PERSONAL_DATA`, `DISGUISE_ATTEMPT`, `TOO_LONG` or `CONTROL_CHARACTERS`). Each
+match carries an opaque `id` instead of the word, its category and severity, where it sits in the
+original text, and in `how` the disguises that were seen through. `evasive` says that someone
+tried to disguise something, even when no known word was found behind it.
 
-Which matches become `review` and which become `refuse` is decided by a **preset**, explained
-[below](#severity-certainty-and-presets). The default, `standard`, refuses clear hate and holds
-every doubtful case.
+Which matches end up as `review` and which as `refuse` depends on a **preset**, a ready-made
+policy chosen for your kind of community: `standard`, the default, refuses clear hate and holds
+every doubtful case, and the [presets section](#severity-certainty-and-presets) shows the other
+three. Around the verdict, slurguard also gives you what a moderation system needs: a neutral
+message to show the person, in six languages, a fingerprint that recognises the same word under
+every disguise so you can see someone probing, a check of a whole profile at once, and a way to
+learn from your moderators' decisions.
+
+It runs inside your application. Nothing is sent anywhere, nothing is stored, and a name takes
+about 50 microseconds to check in JavaScript.
+
+## Why another filter
+
+In 1996 AOL refused accounts to the people of Scunthorpe, a town in England, because four letters
+in the middle of its name spell a word its filter blocked. Thirty years later the most downloaded
+filters still make that mistake: on our benchmark they refuse *Dickinson*, *Cummings*, *Cox*,
+*Wang* and *Laura*, and some of them refuse `proud_gay`.
+
+A word filter can fail in two opposite directions, and most fail in both. The first is refusing
+innocent people: a surname, a town, a word that is ordinary in another language, or a person naming
+their own identity. Each of those refusals tells someone that their name is a slur, and the people
+hit hardest tend to be the groups a filter is meant to protect, because the words a group uses for
+itself are exactly the words a naive list contains. Research on toxicity models found the same
+pattern (Dixon et al., 2018), and on our 720 identity usernames better_profanity refuses 84 and
+namespace-guard 60.
+
+The second failure is letting disguised hate through. `r4ghead`, the same word with one Cyrillic
+letter, in a fancy-text font, with an invisible character between two letters, upside down or
+spaced out: Unicode offers thousands of ways to write a word so that a byte-by-byte comparison
+misses it, and people who want a slur in their name know most of them.
+
+The two failures pull against each other, which is why so few filters handle both. Matching inside
+words catches `xXslurXx` but also refuses Scunthorpe; matching whole words spares Scunthorpe but
+misses every slur glued into a username, which is how usernames are written. Adding languages to a
+list catches more slurs and refuses more names at the same time: glin-profanity refuses 39 names
+with its default list and 930 once its 24 languages are switched on.
+
+slurguard was built in that order of priority. It must never refuse a person for their name, and
+within that constraint it must catch the slur however it is written. Every entry in its vocabulary
+records where its letters are innocent, meaning the languages where it is an ordinary word and the
+real names it collides with, and when a case cannot be decided from the string, the verdict says
+so with `review` instead of guessing. The full story, with the numbers behind it, is in
+[The Scunthorpe problem, measured](docs/articles/scunthorpe.md).
 
 ## Try it
 
-Not on npm or PyPI yet. From a clone:
+slurguard is not on npm or PyPI yet, so for now it runs from a clone of this repository, after one
+step that builds the data for both engines:
 
 ```bash
 git clone https://github.com/TristanUlrich/slurguard.git
 cd slurguard
-python3 tools/build_data.py      # builds the data for both engines from data/sources
+python3 tools/build_data.py      # writes js/data and python/slurguard/data from data/sources
 ```
 
 **JavaScript** (Node 20.10 or later; browsers and workers too, see [Languages](#languages)):
@@ -153,16 +181,19 @@ refuse  r4ghead  (HATE_DISGUISED)
 review  Van Dyke  (HATE)
 ```
 
-`python -m slurguard` takes the same commands. Build a guard once and reuse it: the first one
-compiles the vocabulary (about 0.2 s in Node, 1.1 s in Python with the import), every later one is
-ready in milliseconds.
+`python -m slurguard` takes the same commands. A guard is meant to be built once and reused: the
+first one compiles the vocabulary, which takes about 0.2 s in Node and 1.1 s in Python counting the
+import, and every later guard with the same languages shares that work and is ready in a few
+milliseconds.
 
 ## Examples
 
-Real output of the default settings (`createGuard({ maxLength: 64 })`) unless another setting is
-named.
+Every verdict below is real output of the default settings (`createGuard({ maxLength: 64 })`),
+unless another setting is named in the table.
 
-**Names and identities that pass.** Most of these are refused by at least one popular filter:
+### Names and identities that pass
+
+Most of these are refused by at least one of the popular filters measured in the benchmark:
 
 | text | verdict | note |
 |---|---|---|
@@ -174,7 +205,9 @@ named.
 | `I am a proud trans woman` (text mode) | allow | a person describing themselves |
 | `the gin was good` (text mode) | allow | ordinary words that a dictionary also lists as slurs |
 
-**One slur, disguised a dozen ways.** All refused:
+### One slur, disguised a dozen ways
+
+Every one of these is refused, and the result names the disguise it saw through:
 
 | text | code | disguise seen through |
 |---|---|---|
@@ -189,7 +222,7 @@ named.
 | `ⓡⓐⓖⓗⓔⓐⓓ` | `HATE` | circled letters |
 | `raaaaghead` | `HATE` | stretched letters |
 
-**Slogans, codes, incitement**:
+### Slogans, codes and incitement
 
 | text | verdict | note |
 |---|---|---|
@@ -199,8 +232,10 @@ named.
 | `14/88`, `1488` | review | a neo-Nazi code, and also numbers |
 | `kys` | review | the same incitement abbreviated, and a surname |
 
-**Held, not refused.** A word that is also a name or an ordinary word somewhere is never refused by
-`standard`:
+### Held for a person rather than refused
+
+A word that is also a real name, or an ordinary word in some language, is never refused by the
+`standard` preset; it is held so that a person can decide:
 
 | text | verdict | note |
 |---|---|---|
@@ -209,7 +244,10 @@ named.
 | `negro` with `locale: 'es'` | allow | in a Spanish-speaking project it is the colour |
 | `⁧daehgar` (a right-to-left mark, then the word stored backwards) | review | displayed as the slur; held, because reversed text has innocent readings |
 
-**Sentences.** With `mode: 'text'`, a text is read word by word instead of as one glued name:
+### Sentences
+
+In `mode: 'text'` a text is read word by word, instead of as one name whose words may be glued
+together:
 
 | text | verdict |
 |---|---|
@@ -217,7 +255,7 @@ named.
 | `I live in Scunthorpe` | allow |
 | `you are a r4ghead` | refuse (`HATE_DISGUISED`) |
 
-**Off by default**:
+### Options that are off by default
 
 | setting | text | verdict | code |
 |---|---|---|---|
@@ -229,85 +267,91 @@ named.
 
 ## How a text is read
 
+Both engines read a text in the same four steps. The figure follows one username through them; it
+uses the neutral stand-in word *pineapple*, added as a custom entry, so that the example can show
+every letter without spelling a slur, but the reading is exactly the one applied to real entries.
+
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/figures/pipeline-dark.svg">
-  <img alt="Four steps for the username xX_r4gheаd_Xx: read it as it is seen (the Cyrillic letter is folded to Latin), try every reading (4 is read as a), match the entry en.racist.13 (racism, severity 4), decide: refuse, code HATE_DISGUISED." src="docs/figures/pipeline-light.svg" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/figures/reading-dark.svg">
+  <img alt="The username xX_p1neapp1e_Xx, typed with a Cyrillic e and a Cyrillic a, shown character by character. Below it, how each character is read: the decoration xX_ and _Xx is set aside, the first 1 is read as i, the Cyrillic letters as Latin e and a, the second 1 as l. A bracket under the letters names the entry found, custom.0, severity 4, read through mixed scripts, leetspeak and masked letters. The verdict: refuse, CUSTOM_DISGUISED." src="docs/figures/reading-light.svg" width="100%">
 </picture>
 
-The same four steps run in both engines.
+The first step is to read the text as a person sees it. Unicode has about 155,000 characters and
+many of them are drawn like a Latin letter, so lookalikes from other alphabets are folded back to
+Latin using the confusables table of Unicode UTS #39, the same table browsers use against lookalike
+domain names, extended with what it leaves out: upside-down letters, small capitals, letter emoji,
+the alphabets of fancy-text generators and 201 Latin letters with hooks and strokes. Invisible
+characters, zalgo marks and separators are set aside, and remembered, and a right-to-left override
+is applied the way it is displayed. A word written entirely in another alphabet is matched in its
+own alphabet, so that a Russian name is never read as a disguised English word.
 
-**1. Read it as it is seen.** Unicode has about 155,000 characters and many are drawn like a Latin
-letter. Lookalikes from other alphabets are folded to Latin with the confusables table of Unicode
-UTS #39 (the standard browsers use against lookalike domain names), plus what it does not list:
-upside-down letters, small capitals, letter emoji, the fonts of fancy-text generators, 201 Latin
-letters with hooks and strokes. Invisible characters, zalgo and separators are set aside and
-remembered. A right-to-left override is applied the way it is displayed. A word written entirely
-in another alphabet is matched in its own alphabet, so a Russian name is not read as a disguised
-English word.
+The second step tries every plausible reading of each word, because symbols are ambiguous: `1` can
+be *i* or *l*, `|\|` stands for *n*, `0` for *o*, a `*` hides a letter, runs of single letters are
+joined, stretched letters squeezed and digits trimmed at the edges. Each word gets a bounded set of
+readings, budgeted per word and on visible characters so that padding a name with junk cannot
+exhaust the budget and switch the reading off, and each reading remembers which disguise it undid,
+which is how the result can report it in `how`.
 
-**2. Try every plausible reading.** `1` is *i* and *l*, `|\|` is *n*, `0` is *o*, a `*` hides a
-letter, runs of single letters are joined, stretched letters squeezed, digits trimmed at the
-edges. Each word gets a bounded set of readings, budgeted per word on visible characters so that
-padding a name with junk does not switch the reading off. Each reading remembers what it undid,
-which is how the result can report `how`.
+The third step matches the readings against the vocabulary without refusing the innocent. Short
+entries match whole words only, and only long, severe slurs are also sought inside other words,
+each with a written list of the real words that contain it. Every entry carries the languages where
+it is an ordinary word and the real names it collides with, and the readings that are risky for
+names (words written backwards, without their vowels, or split in two) are only allowed to hold a
+text, never to refuse it.
 
-**3. Match without refusing the innocent.** Short entries match whole words only. Long, severe
-slurs are also sought inside words, with written exceptions for the real words that contain them.
-Every entry carries the languages where it is ordinary and the real names it collides with.
-Readings that are risky for names (words written backwards, without vowels, split in two) can only
-hold a text, never refuse it.
+The last step turns each match into `allow`, `review` or `refuse`, from the entry's category,
+severity and certainty, the preset, and the project's language, as the next section explains.
 
-**4. Decide.** The preset turns each match into `allow`, `review` or `refuse` from the entry's
-category, severity and certainty, and the project's language.
-
-Unicode itself (letters, marks, scripts, normalisation) is frozen in the data, so both engines give
-the same verdict whatever Unicode version the runtime has. Step by step:
-[docs/how-it-works.md](docs/how-it-works.md). Why each layer is built that way, and what still
-gets through: [Anatomy of a disguise](docs/articles/disguises.md).
+Unicode itself (letters, marks, scripts, normalisation) is frozen in the data, so the two engines
+give the same verdict whatever Unicode version their runtime has. The engine is described step by
+step in [docs/how-it-works.md](docs/how-it-works.md), and the reasons behind each layer, with what
+still gets through, in [Anatomy of a disguise](docs/articles/disguises.md).
 
 ## Severity, certainty and presets
 
-A single "badness" score cannot describe *negro*, a slur in English and a colour in Spanish. So
-every entry sits on two axes.
+A single "badness" score cannot describe *negro*, which is a slur in English and the colour black
+in Spanish, so every entry in the vocabulary is placed on two separate axes. The first is
+**severity**, what the word does when it is used as an insult:
 
-**Severity**, what the word does when used as an insult:
-
-| | meaning | categories |
+| severity | meaning | categories |
 |---|---|---|
 | 4 | a slur aimed at a group | racism, antisemitism, homophobia, transphobia, ableism, misogyny, religious hatred, nazi slogans, incitement |
 | 3 | derogatory toward a group | the same |
 | 2 | vulgar or obscene | profanity, sexual |
 | 1 | merely pejorative (*idiot*) | insult; never filtered by a preset, available on request |
 
-**Certainty**, whether it is really an insult here:
+The second is **certainty**, whether the word is really an insult in the text at hand:
 
-| | meaning | example |
+| certainty | meaning | example |
 |---|---|---|
-| clear | no other known use | most slurs |
-| ambiguous | collides with a real name or an ordinary word, rarely or often | *Dyke*, *Coon* |
-| contextual | ordinary in another language: active only when the project declares the slur's language | *negro* |
-| polysemous | its own language mostly uses it innocently: never active by default | *banana*, *apple* |
+| clear | the word has no other known use | most slurs |
+| ambiguous | it collides with a real name or an ordinary word, rarely or often | *Dyke*, *Coon* |
+| contextual | it is ordinary in another language, so it only counts when the project declares the slur's language; with no language declared at all, a severe slur that is ordinary in just one other language is held | *negro* |
+| polysemous | its own language mostly uses it innocently, so it is never active by default | *banana*, *apple* |
 
-A **preset** decides what each combination becomes:
+A preset decides what each combination of the two becomes, and the four presets are written for
+four kinds of community:
 
-| preset | for | clear hate | hate that collides with a name or word | swear and sexual words | disguise with no known word |
+| preset | written for | clear hate | hate that collides with a name or word | swear and sexual words | disguise with no known word |
 |---|---|---|---|---|---|
 | `relaxed` | adult communities | refuse | allow | allow | allow |
 | `standard` (default) | social apps, games | refuse | **review** | allow | allow |
 | `strict` | brands, public services | refuse | refuse (rare) or review (frequent) | review | allow |
 | `kids` | under 13 | refuse | refuse or review | refuse | review |
 
+Here are eight real texts through the four presets, as the engine answers today:
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/figures/presets-dark.svg">
   <img alt="Eight texts through the four presets. r4ghead is refused by all four. Van Dyke: allow, review, refuse, refuse. negro: allow, review, refuse, refuse. 14/88: allow, review, review, review. fuck_you: allow, allow, review, refuse. b1tch: allow, allow, review, review. dave in Cyrillic letters: allow, allow, allow, review. bob@gmail.com: allow, allow, review, refuse." src="docs/figures/presets-light.svg" width="100%">
 </picture>
 
-**The project's language** (`locale`) is the strongest single setting. It lets the words ordinary
-in that language pass, and wakes up the contextual words that are slurs only there. Declare every
-language you serve: `locale: ['fr', 'es', 'pt']`.
-
-Everything can be overridden per category, per severity threshold or per word: see
-[Recipes](#recipes) and [docs/severity.md](docs/severity.md). Why three verdicts and not two:
+The setting that changes the most, after the preset, is the project's language (`locale`). Once it
+is declared, words that are ordinary in that language pass, and the contextual words that are slurs
+only in that language wake up; a community that serves several languages should declare all of
+them, as in `locale: ['fr', 'es', 'pt']`. Everything else can be overridden per category, per
+severity threshold or per word, as the [Recipes](#recipes) show; the full grid is in
+[docs/severity.md](docs/severity.md), and the reasons for a third verdict in
 [Three verdicts](docs/articles/three-verdicts.md).
 
 ---
@@ -393,44 +437,44 @@ what it does not do yet: [How the benchmark is built](docs/articles/benchmark.md
 
 ## Recipes
 
-**Sign-up and usernames** (the default case):
+For sign-up forms and usernames, which is the case the defaults are written for:
 
 ```js
 createGuard({ preset: 'standard', locale: 'en', reserved: true, maxLength: 64 });
 ```
 
-**Chat messages and bios**, read word by word:
+For chat messages and bios, read word by word and masked rather than refused:
 
 ```js
 const chat = createGuard({ preset: 'standard', mode: 'text', maxLength: 2000 });
 chat.censor('you are a r4ghead')    // 'you are a *******'
 ```
 
-**A game for children**, swear words and disguise attempts included:
+For a game whose players are children, where swear words are refused and a disguise attempt is held even when no known word is behind it:
 
 ```js
 createGuard({ preset: 'kids', maxLength: 32 });
 ```
 
-**A brand or a public service**: your names protected from lookalikes, personal data held.
+For a brand or a public service, which needs its own names protected from lookalike impersonation and personal data kept out of public names:
 
 ```js
 createGuard({ preset: 'strict', reserved: 'extended', protect: ['YourBrand', 'YourBrand Support'] });
 ```
 
-**A multilingual community**: declare every language you serve.
+For a community that speaks several languages, declare every one of them:
 
 ```js
 createGuard({ locale: ['fr', 'es', 'pt'] });
 ```
 
-**An adult community**: only unambiguous hate.
+For an adult community that only wants unambiguous hate kept out:
 
 ```js
 createGuard({ preset: 'relaxed' });
 ```
 
-**Your own rules**, on top of any preset:
+And your own rules, on top of any preset:
 
 ```js
 createGuard({
@@ -443,8 +487,9 @@ createGuard({
 });
 ```
 
-Every option: [docs/configuration.md](docs/configuration.md). A wrong one is refused when the guard
-is built, with the closest valid name:
+Every option is described in [docs/configuration.md](docs/configuration.md). A setting that does
+not exist, or a value of the wrong kind, is refused when the guard is built, with the closest valid
+name, so a typo in a configuration file cannot silently switch a protection off:
 
 ```text
 SlurguardError: slurguard: unknown preset "standrd", did you mean "standard"?   (code UNKNOWN_PRESET, path preset)
@@ -452,8 +497,8 @@ SlurguardError: slurguard: unknown preset "standrd", did you mean "standard"?   
 
 ## Tools for moderators
 
-A verdict is the start of the work. What good moderation systems build around a filter is
-included:
+A verdict is where a moderator's work starts, and the tools that good moderation systems build
+around a filter come with slurguard:
 
 ```js
 const result = guard.check('wh1te_p0wer');
@@ -530,8 +575,9 @@ antisemitism, religion, homophobia, transphobia, ableism, misogyny, extremism, i
 list was built, and what it is still bad at (transliterated slurs, caste slurs, severity anchored
 on English): [A slur list for 325 languages](docs/articles/vocabulary.md).
 
-**Load only what you need.** All the data is about 13 MB; the core (hand-written entries, codes,
-symbols) is about 510 kB, and each language is a separate pack:
+You can load only what you need. All the data together is about 13 MB, but the core (hand-written
+entries, codes and symbols) is about 510 kB and every language is a separate pack, which matters in
+browsers, workers and edge functions:
 
 ```js
 // Node, everything
@@ -608,50 +654,60 @@ and what it cannot do: [docs/threat-model.md](docs/threat-model.md).
 
 ## Limits
 
-Measured, and listed so that you can decide with your eyes open.
+These limits are measured, and listed here so that you can decide with your eyes open.
 
-- **It reads strings, not intentions.** A sentence condemning a slur by quoting it is treated like
-  one using it. Hate without a listed word (a new code, a euphemism, an emoji standing for a word,
-  a slur implied by context) passes.
-- **Most slurs it has never seen still pass**: 30.2 % caught on the unseen half of HateCheck in
-  standard, 41.9 % with the language declared. Better than every filter we compared, and still low.
-- **The vocabulary has not been reviewed by native speakers.** Most of it comes from Wiktionary.
-  When only a definition suggests a word's group, the word is held, not refused. Slurs typed in
-  Latin letters for Hindi, Arabic, Russian or Chinese, and caste slurs, are mostly missing.
-- **Some disguises pass**: short words written backwards or without vowels, pig latin, `ri` for
-  `n` and `l` for `i`, phonetic respellings, a quarter of advanced leetspeak, transliteration.
-  Technique by technique: `node bench/blind.mjs --techniques`.
-- **Typos are not forgiven by default**: one letter from a slur is one letter from a real word or
-  surname. `typos: true` forgives one letter on long hate slurs, held; it held about 750 more real
-  surnames on the benchmark.
-- **Determined people will find a spelling no list knows.** Use slurguard with reporting and human
-  review, never instead of them.
+- **It reads strings, not intentions.** A sentence that condemns a slur by quoting it is treated
+  like a sentence that uses it, and hate written without a listed word (a new code, a euphemism, an
+  emoji standing for a word, a slur implied by context) passes.
+- **Most slurs it has never seen still get through.** On the half of HateCheck the vocabulary never
+  reads, it catches 33.5 % in the standard preset and 41.9 % when the project's language is
+  declared, which is more than any filter we compared and still low.
+- **No native speaker has reviewed the vocabulary yet.** Most of it comes from Wiktionary; when only
+  a definition suggests which group a word targets, the word is held rather than refused, and slurs
+  typed in Latin letters for Hindi, Arabic, Russian or Chinese, as well as caste slurs, are mostly
+  missing.
+- **Some disguises still pass**, mainly the ones that change the word itself: short words written
+  backwards or without their vowels, pig latin, `ri` drawn for `n` and `l` for `i`, phonetic
+  respellings, about a quarter of advanced leetspeak, and transliteration into another script.
+  `node bench/blind.mjs --techniques` lists them one technique at a time.
+- **Typos are not forgiven by default**, because a word one letter away from a slur is also one
+  letter away from a real word or surname. `typos: true` forgives one letter on long hate slurs and
+  only ever holds, at the cost of about 750 more real surnames held on the benchmark.
+- **Determined people will always find a spelling no list knows**, which is why slurguard belongs
+  next to reporting and human review, never in their place.
 
 ## Questions
 
-**Why not a machine-learning model?** Models read meaning, which a list cannot. They also need a
-server or a large download, can change their answers after an update, are hard to explain to the
-person refused, and are known to flag identity terms (*gay*, *Black*, *Muslim*) as toxic. For
-usernames and short public text, a transparent list that explains every verdict and never refuses
-a name is the better first line. Use both if you can: slurguard first, a model on what it holds.
+**Why not a machine-learning model?** A model reads meaning, which no word list can, but it also
+needs a server or a large download, can change its answers after an update, is hard to explain to
+the person it refuses, and models are known to flag identity terms such as *gay*, *Black* or
+*Muslim* as toxic. For usernames and short public text, a transparent list that explains every
+verdict and does not refuse names makes the better first line. If you can afford both, put
+slurguard first and a model on what it holds.
 
-**Why does it allow a word I find offensive?** Probably because the word is also a real name or an
-ordinary word in some language and your project's language is not declared, or because it is
-merely pejorative (severity 1), which no preset filters. `slurguard find <word>` shows what an
-entry is and why. If it is a real miss, open an issue.
+**Why does it allow a word I find offensive?** Most often because the word is also a real name or
+an ordinary word in some language and your project has not declared its language, or because the
+word is merely pejorative (severity 1), which no preset filters. `slurguard find <word>` shows what
+the entry is and why it behaves as it does, and if it turns out to be a real miss, please open an
+issue.
 
-**Why was an innocent name refused?** That is the bug we care about most. Open an issue with the
-template: each report becomes a test, and the fix usually becomes a rule for every similar name.
+**Why was an innocent name refused?** That is the bug we care about most. Please open an issue with
+the template: each report becomes a test, and the fix usually becomes a rule that protects every
+similar name.
 
-**Does it send anything anywhere?** No. No network, no telemetry, nothing stored.
+**Does it send anything anywhere?** No. There is no network call and no telemetry, and nothing
+about the texts it reads is stored.
 
-**Can I use it in a commercial product?** Yes. The code is MIT. The data is CC BY-SA 4.0 (part of
-it comes from Wiktionary): commercial use with attribution is allowed, and changes to the data
-itself are shared under the same licence. See [NOTICE.md](NOTICE.md).
+**Can I use it in a commercial product?** Yes. The code is under the MIT licence and the data under
+CC BY-SA 4.0, because part of it comes from Wiktionary: commercial use with attribution is allowed,
+and changes you make to the data itself must be shared under the same licence. Details are in
+[NOTICE.md](NOTICE.md).
 
-**Is the Python engine a port of the JavaScript one?** They are written separately and kept
-identical by tests: 1,696 shared cases, a parity check on about 46,000 texts after every change,
-and the whole benchmark run through both (0 disagreements on 234,988 texts).
+**Is the Python engine a port of the JavaScript one?** The two are written separately and kept
+identical by tests: 1,702 shared cases, a parity check on about 46,000 texts after every change,
+and the whole benchmark run through both, where they disagree on none of the 234,988 texts.
+
+**How do I cite it?** GitHub's "Cite this repository" button reads [CITATION.cff](CITATION.cff).
 
 ## Further reading
 
@@ -678,7 +734,7 @@ Reference: [how it works](docs/how-it-works.md) · [API](docs/api.md) ·
 | `data/sources/` | what both engines are built from: the Wiktionary vocabulary, hand-written lists, the frozen Unicode table, the fancy-text fonts |
 | `data/` | human decisions: exceptions, real-name collisions, words decided ordinary |
 | `tools/` | builders: the data, the Wiktionary vocabulary, the tests, the false-positive finder, the figures |
-| `tests/` | 1,696 shared cases, parity between the engines, precomputed forms |
+| `tests/` | 1,702 shared cases, parity between the engines, precomputed forms |
 | `bench/` | the benchmark, the attack bench, the independent set, their results |
 | `docs/` | reference pages, articles, figures |
 | `examples/` | Express, FastAPI, Django, Discord, browser |
@@ -688,7 +744,7 @@ Reference: [how it works](docs/how-it-works.md) · [API](docs/api.md) ·
 ```bash
 python3 tools/build_data.py         # data for both engines
 python3 tools/build_tests.py        # the shared test table
-node tests/run.mjs                  # 1,696 cases, JavaScript
+node tests/run.mjs                  # 1,702 cases, JavaScript
 python3 tests/test_cases.py         # the same, Python
 node tests/forms.mjs                # precomputed forms agree with the engine
 

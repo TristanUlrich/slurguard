@@ -667,7 +667,12 @@ def _action_for(c, policy, exact=False):
         return 'allow'
     # ambiguous outside its language, unless written exactly, accents included (pédé, pedał)
     if e.get('requires_locale') and not exact and str(e.get('lang')) not in policy['locale']:
-        return 'allow'
+        # no language declared at all: a severe slur ordinary in at most one other language is held
+        # like an ambiguous word instead of dropped (tools/build_data.py, hold_without_locale)
+        if not e.get('hold_without_locale') or policy['locale']:
+            return 'allow'
+        a = policy['ambiguous'].get('high', 'review')
+        return a if RANK[a] < RANK[rule] else rule
     # a word whose own language mostly uses it innocently (apple, banana): only on request
     if e.get('polysemous') and not policy.get('polysemous'):
         return 'allow'

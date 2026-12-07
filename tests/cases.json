@@ -6716,7 +6716,7 @@
     },
     {
      "text": "pedalow",
-     "want": "allow"
+     "want": "review"
     },
     {
      "text": "Pikes",
@@ -6724,6 +6724,64 @@
     },
     {
      "text": "Tunten",
+     "want": "allow"
+    }
+   ],
+   "queries": []
+  },
+  {
+   "name": "hold-without-locale",
+   "why": "no language declared: a severe slur ordinary in at most one other language is held, not dropped; a declared language switches it off again, and relaxed lets it through",
+   "options": {
+    "preset": "standard"
+   },
+   "ops": [],
+   "cases": [
+    {
+     "text": "pedalow",
+     "want": "review"
+    },
+    {
+     "text": "pede",
+     "want": "allow"
+    },
+    {
+     "text": "pedal",
+     "want": "allow"
+    },
+    {
+     "text": "Niger",
+     "want": "allow"
+    }
+   ],
+   "queries": []
+  },
+  {
+   "name": "hold-without-locale-declared",
+   "why": "with a language declared, the same word follows the language",
+   "options": {
+    "preset": "standard",
+    "locale": "en"
+   },
+   "ops": [],
+   "cases": [
+    {
+     "text": "pedalow",
+     "want": "allow"
+    }
+   ],
+   "queries": []
+  },
+  {
+   "name": "hold-without-locale-relaxed",
+   "why": "relaxed lets ambiguous words through",
+   "options": {
+    "preset": "relaxed"
+   },
+   "ops": [],
+   "cases": [
+    {
+     "text": "pedalow",
      "want": "allow"
     }
    ],

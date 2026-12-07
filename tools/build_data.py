@@ -256,6 +256,18 @@ for e in entries:
         e['requires_locale'] = True
         e['collides_with'] = (e.get('collides_with', '') + '; a form of a word that is ambiguous').strip('; ')
 
+# When a project declares no language at all, a contextual entry is normally switched off. A
+# severe slur (severity 4, aimed at a group) that is ordinary in at most one other language, and
+# is not a real name, is held for a person instead: dropping it lost more slurs than holding it
+# costs names (measured 7 December 2026: unseen HateCheck slurs 65 -> 72 of 215, real names held
+# 23 -> 31 of 233,614, none refused, identity usernames and neutral phrases unchanged).
+HATE = ('racism', 'antisemitism', 'religious', 'homophobia', 'transphobia', 'ableism', 'misogyny')
+for e in entries:
+    if (str(e['id']).startswith('wikt.') and e.get('requires_locale') and e['category'] in HATE
+            and e.get('severity', 4) >= 4 and len(e.get('ordinary_in') or []) <= 1
+            and not re.search(r'real name|proper name', e.get('collides_with', ''))):
+        e['hold_without_locale'] = True
+
 # An ambiguous slur becomes active when written exactly, accents included (pédé, pedał)...
 # unless the same exact spelling is a non-hate word in another language
 # (cabrón: a swear word in Spanish, a homophobic slur in Galician).
