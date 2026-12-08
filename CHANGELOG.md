@@ -1,8 +1,8 @@
 # Changelog
 
-## 0.1.0 (unreleased)
+## 0.1.0 (8 December 2026)
 
-First version, published on GitHub on 6 December 2026. Not yet on npm or PyPI.
+First version, published on GitHub on 6 December 2026, on npm on 8 December 2026.
 
 ### Symbols, numbers and the release chain (7 December 2026, night)
 
@@ -16,6 +16,8 @@ First version, published on GitHub on 6 December 2026. Not yet on npm or PyPI.
   80.5 % and 84.1 %, from 79.9 % and 83.3 %); real names refused or held, and innocent controls, unchanged. The Cyrillic
   п read n everywhere was tried and dropped: a word made only of Cyrillic lookalikes was then
   refused instead of held.
+- README for the published packages: install with `npm install slurguard` or `pip install
+  slurguard`; the family figure redrawn (leetspeak 59 % to 71 %, two techniques combined 78 % to 81 %).
 - `.github/workflows/release.yml` and `RELEASING.md`: both packages are published from a GitHub
   release through trusted publishing, with no stored token, npm provenance, the tested files
   published as they are, and a maintainer's approval before anything goes out.

@@ -29,7 +29,7 @@ for a person. Every filter runs at its widest documented setting, and the whole 
 again with one command; the [Benchmark](#benchmark) section explains how to read it, and what it
 does not prove.
 
-> **Status.** Version 0.1, not yet on npm or PyPI. It stops about a third of the slurs it has never
+> **Status.** Version 0.1, the first published version. It stops about a third of the slurs it has never
 > seen, and refuses about one in seven outright. Known gaps and what comes next:
 > [ROADMAP.md](ROADMAP.md).
 
@@ -142,19 +142,17 @@ so with `review` instead of guessing. The full story, with the numbers behind it
 
 ## Try it
 
-slurguard is not on npm or PyPI yet, so for now it runs from a clone of this repository, after one
-step that builds the data for both engines:
-
 ```bash
-git clone https://github.com/TristanUlrich/slurguard.git
-cd slurguard
-python3 tools/build_data.py      # writes js/data and python/slurguard/data from data/sources
+npm install slurguard      # JavaScript: Node 20.10 or later, browsers and workers too
+pip install slurguard      # Python 3.9 or later
 ```
 
-**JavaScript** (Node 20.10 or later; browsers and workers too, see [Languages](#languages)):
+Both packages carry the whole vocabulary and need nothing else: no network, no key, no dependency.
+
+**JavaScript** (ES module; `require('slurguard')` works too on Node 20.19 and 22.12 or later):
 
 ```js
-import { createGuard } from './js/src/index.mjs';   // 'slurguard' once published
+import { createGuard } from 'slurguard';
 
 const guard = createGuard({ maxLength: 64 });       // preset 'standard'
 
@@ -163,7 +161,7 @@ guard.check('r4ghеad_99').verdict      // 'refuse'   leetspeak, a Cyrillic е, 
 guard.check('Van Dyke').verdict        // 'review'   a surname that is also a slur
 ```
 
-**Python** (3.9 or later; from the root of the clone, run it with `PYTHONPATH=python python3`):
+**Python**:
 
 ```python
 from slurguard import create_guard
@@ -176,13 +174,13 @@ guard.check('r4ghead')['code']         # 'HATE_DISGUISED'
 **Command line**:
 
 ```console
-$ node js/src/cli.mjs check Scunthorpe r4ghead "Van Dyke"
+$ npx slurguard check Scunthorpe r4ghead "Van Dyke"
 allow   Scunthorpe
 refuse  r4ghead  (HATE_DISGUISED)
 review  Van Dyke  (POSSIBLE_HATE)
 ```
 
-`PYTHONPATH=python python3 -m slurguard` takes the same commands, and both accept `--locale` and
+The Python package installs the same `slurguard` command (or `python3 -m slurguard`), and both accept `--locale` and
 `--max-length`. The exit code of `check` and `audit` is 0 when everything is allowed, 1 when
 something is held for review and 2 when something is refused. A guard is meant to be built once and reused: the
 first one compiles the vocabulary, which takes about 0.2 s in Node and 1.1 s in Python counting the
@@ -469,7 +467,7 @@ transliteration, letters drawn with several symbols), and those families come fi
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/figures/disguise-families-dark.svg">
-  <img alt="Open half of the independent set by family, standard preset: separators, invisible characters, stretched and masked words, fancy text and lookalikes 100 %; two techniques combined 78 %; leetspeak 59 %; phonetic spellings and typos 31 %; kerning 25 %; an emoji for the idea 13 %; reversed words, vowels removed and pig latin 12 %; transliteration 5 %." src="docs/figures/disguise-families-light.svg" width="100%">
+  <img alt="Open half of the independent set by family, standard preset: separators, invisible characters, stretched and masked words, fancy text and lookalikes 100 %; two techniques combined 81 %; leetspeak 71 %; phonetic spellings and typos 31 %; kerning 25 %; an emoji for the idea 13 %; reversed words, vowels removed and pig latin 12 %; transliteration 5 %." src="docs/figures/disguise-families-light.svg" width="100%">
 </picture>
 
 Before the independent set existed, our own attack bench said that slurguard saw through 87 to
@@ -842,10 +840,13 @@ Reference: [how it works](docs/how-it-works.md) · [API](docs/api.md) · [moving
 
 ## Development
 
+From a clone of this repository; the data is built from `data/sources`, not stored built:
+
 ```bash
+git clone https://github.com/TristanUlrich/slurguard.git && cd slurguard
 python3 tools/build_data.py         # data for both engines
 python3 tools/build_tests.py        # the shared test table
-node tests/run.mjs                  # 1,702 cases, JavaScript
+node tests/run.mjs                  # 1,918 cases, JavaScript
 python3 tests/test_cases.py         # the same, Python
 node tests/forms.mjs                # precomputed forms agree with the engine
 node tests/readme.mjs               # every verdict printed in this README is real
@@ -860,7 +861,7 @@ node bench/blind.mjs --techniques   # the independent set, technique by techniqu
 python3 tools/figures.py            # the figures on this page, from the benchmark report
 ```
 
-Every change runs the tests and the parity check in CI on Node 20 and 22, Python 3.10 and 3.13.
+Every change runs the tests and the parity check in CI on Node 20 and 22, Python 3.10 and 3.13 (3.9 is checked locally).
 The rules that will not change (never refuse a real name to catch a slur; JavaScript and Python
 identical; no dependency; numbers measured, never estimated) are in
 [CONTRIBUTING.md](CONTRIBUTING.md).
