@@ -654,18 +654,40 @@ and German, Spanish and Dutch lose the most when the language is not declared,
 because many of their slurs are ordinary words in a neighbouring language. Both are on the
 [roadmap](ROADMAP.md).
 
-You can load only what you need. All the data together is about 13 MB, but the core (hand-written
-entries, codes and symbols) is about 510 kB and every language is a separate pack, which matters in
-browsers, workers and edge functions:
+You can load only what you need. All the data together is about 13 MB (1.5 MB compressed), but
+the core (the hand-checked entries of every language, codes and symbols) is about 530 kB, and each
+language is a separate pack, which matters in browsers, workers and edge functions. The core alone
+is not enough for English: of 3,426 plainly written English slurs and insults of severity 3 and 4,
+it stops 454, the core with the English pack 1,914, and the full package 1,917.
+
+| what you load | data | compressed (gzip) |
+|---|---|---|
+| `slurguard/lite`, the core only | 530 kB | 120 kB |
+| the core and the English pack | 3.6 MB | 450 kB |
+| the core and the French pack | 840 kB | 155 kB |
+| `slurguard`, every language | 13 MB | 1.5 MB |
+
+The engine's code adds about 105 kB (34 kB compressed) to each line, before minifying.
+
 
 ```js
 // Node, everything
 import { createGuard } from 'slurguard';
 
-// Browsers, workers, small bundles: the core plus the packs you want
+// Browsers, workers, small bundles: the core plus the packs of your users' languages
 import { createGuard } from 'slurguard/lite';
-import fr from 'slurguard/packs/fr.json' with { type: 'json' };   // about 300 kB
-const guard = createGuard({ packs: [fr] });
+import en from 'slurguard/packs/en.json' with { type: 'json' };
+const guard = createGuard({ packs: [en], locale: 'en' });
+```
+
+With no bundler at all, a page can load it from a CDN; [examples/browser-lite.html](examples/browser-lite.html)
+does this in fifteen lines:
+
+```js
+const CDN = 'https://cdn.jsdelivr.net/npm/slurguard@0.1.0';
+const { createGuard } = await import(CDN + '/src/lite.mjs');
+const en = await (await fetch(CDN + '/data/packs/en.json')).json();
+const guard = createGuard({ packs: [en], locale: 'en' });
 ```
 
 ```python
@@ -683,7 +705,8 @@ const guard = createGuard({ preset: 'standard', locale: 'en', reserved: true, ma
 app.post('/signup', (req, res) => {
   const result = guard.check(req.body.username ?? '');
   if (result.verdict === 'refuse') {
-    return res.status(422).json({ error: guard.message(result, 'en'), code: result.code });
+    console.info('signup refused', result.code);   // the code goes to your logs, not to the person
+    return res.status(422).json({ error: guard.message(result, 'en') });
   }
   // save the account; if result.verdict === 'review', put it in your moderation queue
   res.status(201).json({ username: req.body.username, needsReview: result.verdict === 'review' });
@@ -699,7 +722,8 @@ guard = create_guard('standard', locale='en', reserved=True, max_length=64)
 def signup(body: Signup):
     result = guard.check(body.username)
     if result['verdict'] == 'refuse':
-        raise HTTPException(422, {'error': guard.message(result, 'en'), 'code': result['code']})
+        log.info('signup refused %s', result['code'])   # the code goes to your logs, not to the person
+        raise HTTPException(422, guard.message(result, 'en'))
     return {'username': body.username, 'needs_review': result['verdict'] == 'review'}
 ```
 

@@ -1,18 +1,21 @@
 <!doctype html>
 <meta charset="utf-8">
 <title>slurguard in the browser</title>
-<!-- The core is about 510 kB; add only the language packs you need.
-     Not on npm yet: from a clone, build the data (python3 tools/build_data.py), serve the
-     repository root (python3 -m http.server) and open /examples/browser-lite.html. -->
+<!-- No bundler, no install: the light entry from a CDN, plus the English pack.
+     The core alone (about 510 kB) holds the hand-checked words of every language; the English
+     pack (about 3 MB, served compressed) adds the long tail of English. Load the packs of the
+     languages your users write in, or bundle slurguard/lite with your app instead. -->
 <input id="name" placeholder="Type a username" autofocus>
 <p id="out"></p>
 <script type="module">
-  import { createGuard } from '../js/src/lite.mjs';
-  const fr = await (await fetch('../js/data/packs/fr.json')).json();
-  const guard = createGuard({ packs: [fr], locale: 'fr' });
+  const CDN = 'https://cdn.jsdelivr.net/npm/slurguard@0.1.0';
+  const { createGuard } = await import(CDN + '/src/lite.mjs');
+  const en = await (await fetch(CDN + '/data/packs/en.json')).json();
+  const guard = createGuard({ packs: [en], locale: 'en', maxLength: 64 });
   const out = document.getElementById('out');
   document.getElementById('name').addEventListener('input', (e) => {
     const r = guard.check(e.target.value);
-    out.textContent = r.verdict + (r.matches.length ? ' (' + r.matches.map((m) => m.how.join(', ') || m.pass).join('; ') + ')' : '');
+    out.textContent = r.verdict + (r.code ? ' · ' + r.code : '') + (guard.message(r) ? ' · ' + guard.message(r) : '');
   });
+  window.__ready = true;
 </script>

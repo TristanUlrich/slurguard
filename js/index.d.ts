@@ -1,3 +1,4 @@
+/// <reference lib="es2015.iterable" />
 export type Verdict = 'allow' | 'review' | 'refuse';
 export type Action = Verdict;
 export type PresetName = 'relaxed' | 'standard' | 'strict' | 'kids';
@@ -64,7 +65,7 @@ export interface Options {
   /** Only load these languages' entries (nazi slogans always stay). */
   languages?: string[];
   /** Language packs to add, e.g. import fr from 'slurguard/packs/fr.json'. */
-  packs?: Array<{ lang: string; entries: Entry[] }>;
+  packs?: Array<{ lang: string; entries: readonly object[] }>;
   /** Judge at most this many code points (default and maximum 4096). Set 64 for usernames. */
   maxLength?: number;
   /** Words whose own language mostly uses them innocently (apple, banana): off unless true. */
@@ -107,7 +108,7 @@ export interface Guard {
   /** The version of the built-in data, twelve hexadecimal digits: log it next to verdicts. */
   readonly dataVersion: string;
   /** A whole profile: each field in its mode, and the name fields read together (held at most). */
-  checkFields(record: Record<string, unknown>, opts?: { modes?: Record<string, 'name' | 'text'> }): {
+  checkFields(record: Record<string, string | null | undefined> | Map<string, string | null | undefined>, opts?: { modes?: Record<string, 'name' | 'text'> }): {
     verdict: Verdict; fields: Record<string, Result>; cross: Result | null;
   };
   /** Suggestions from moderators' decisions; never applied by itself. */
@@ -132,4 +133,6 @@ export function createGuard(options?: Options): Guard;
 export function check(text: string, opts?: { mode?: 'name' | 'text' }): Result;
 export function isAllowed(text: string, opts?: { mode?: 'name' | 'text' }): boolean;
 export const PRESETS: PresetName[];
+/** @internal The forms computed for an entry, for the test of the precomputed data. */
+export function formsOf(entry: Entry): [string, string, string, string[]];
 export default createGuard;

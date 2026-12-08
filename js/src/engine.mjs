@@ -577,12 +577,13 @@ const MASK_ANY_INDEX = new WeakMap();
 function maskAnyIndex(list) {
   let mi = MASK_ANY_INDEX.get(list);
   if (mi) return mi;
-  mi = { first: new Map(), two: new Map(), at: new Map() };
+  mi = { first: new Map(), two: new Map(), skip: new Map(), at: new Map() };
   const put = (m, k, c) => { let l = m.get(k); if (!l) m.set(k, (l = [])); l.push(c); };
   for (const c of list) {
     const b = c.bare;
     put(mi.first, b[0], c);
     put(mi.two, b.slice(0, 2), c);
+    put(mi.skip, b[0] + '?' + b[2], c);
     for (let j = 0; j < Math.min(7, b.length); j++) put(mi.at, j + ':' + b[j], c);
   }
   MASK_ANY_INDEX.set(list, mi);
@@ -1080,15 +1081,22 @@ function find(text, compiled, policy, t, flagLetters = false) {
   for (const r of masked) {
     const s = r.s;
     const add = (c) => { cand.add(c); let l = maskedFor.get(c); if (!l) maskedFor.set(c, (l = [])); l.push(r); };
-    for (const c of compiled.index.maskWord.get(s.length + ':' + s[0]) ?? []) add(c);
+    // an entry of the masked word's length can only match it letter for letter where no mask
+    // stands: the others are dropped here (a name like proud_gay proposed hundreds of them)
+    for (const c of compiled.index.maskWord.get(s.length + ':' + s[0]) ?? []) {
+      let ok = true;
+      for (let k = 1; k < s.length; k++) if (s[k] !== '*' && s[k] !== c.bare[k]) { ok = false; break; }
+      if (ok) add(c);
+    }
     const picked = new Set();
     // a window holds a mask, so it starts at the last mask or before, and holds five letters at
     // least; it starts with the entry's first letter, then its second letter or a mask
     const keys = new Set();
     for (let p = s[0] === '*' ? 1 : 0, end = Math.min(s.lastIndexOf('*'), s.length - MIN_ANYWHERE); p <= end; p++) {
-      if (s[p] !== '*') keys.add(s[p + 1] === '*' ? s[p] : s.slice(p, p + 2));
+      // a letter then a mask: the entry's third letter is known too, unless masked as well
+      if (s[p] !== '*') keys.add(s[p + 1] !== '*' ? s.slice(p, p + 2) : s[p + 2] !== '*' ? s[p] + '?' + s[p + 2] : s[p]);
     }
-    for (const key of keys) for (const c of (key.length === 1 ? mi.first : mi.two).get(key) ?? []) picked.add(c);
+    for (const key of keys) for (const c of (key.length === 1 ? mi.first : key.length === 3 ? mi.skip : mi.two).get(key) ?? []) picked.add(c);
     if (s[0] === '*') {
       // at most six masks: the first letter lies among the first seven places
       let j = 0;
@@ -1699,6 +1707,13 @@ function createGuardWith(BASE, options = {}) {
     if (!e || typeof e !== 'object' || typeof e.term !== 'string' || !e.term.trim() || e.term.length > 200)
       throw new SlurguardError('BAD_ENTRY', 'an added entry needs a "term" (a string of 1 to 200 characters)', 'add');
     if (e.category !== undefined && typeof e.category !== 'string') throw new SlurguardError('BAD_ENTRY', '"category" must be a string', 'add');
+    // a category of your own is allowed (brand, then categories: { brand: 'review' }), but one a
+    // letter or two away from a built-in one is a typo that would be kept silently
+    if (isStr(e.category) && e.category !== 'custom') {
+      const builtIn = Object.keys(t.data.presets.standard.categories);
+      if (!builtIn.includes(e.category) && closest(e.category, builtIn))
+        throw new SlurguardError('BAD_ENTRY', `unknown category "${e.category}"${didYouMean(e.category, builtIn)} (a category of your own needs a name of its own)`, 'add');
+    }
     if (e.severity !== undefined && ![1, 2, 3, 4].includes(e.severity)) throw new SlurguardError('BAD_ENTRY', '"severity" must be 1, 2, 3 or 4', 'add');
     if (e.match !== undefined && !MATCH_KINDS.has(e.match)) throw new SlurguardError('BAD_ENTRY', 'unknown "match"', 'add');
     if (e.exceptions !== undefined && !(Array.isArray(e.exceptions) && e.exceptions.every((x) => typeof x === 'string')))
@@ -1728,6 +1743,8 @@ function createGuardWith(BASE, options = {}) {
   };
 
   const run = (text, opts = {}) => {
+    // a missing or non-string value is an error, never a silent allow (a JSON body without the field)
+    if (typeof text !== 'string') throw new SlurguardError('BAD_VALUE', `the text must be a string, not ${text === null ? 'null' : typeof text}`, 'text');
     const p = opts.mode ? { ...policy, mode: opts.mode } : policy;
     const { matches, reasons } = find(text, compiled, p, t);
     let verdict = 'allow';
@@ -1842,7 +1859,8 @@ function createGuardWith(BASE, options = {}) {
     /** The text with every refused or held span replaced, character for character. */
     censor(text, opts = {}) {
       const mask = opts.mask ?? '*';
-      const s = String(text ?? '');
+      if (typeof text !== 'string') throw new SlurguardError('BAD_VALUE', `the text must be a string, not ${text === null ? 'null' : typeof text}`, 'text');
+      const s = text;
       // a bound on the whole text: one huge message cannot hold a server for seconds
       if (s.length > 2 * MAX_CENSOR || (s.length > MAX_CENSOR && [...s].length > MAX_CENSOR))
         throw new SlurguardError('TOO_LONG', `censor() takes at most ${MAX_CENSOR} characters; cut the text first`, 'text');

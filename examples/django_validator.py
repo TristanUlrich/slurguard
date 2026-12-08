@@ -6,9 +6,6 @@
     # in the view or the model's save(): an account whose name is held is created, then hidden
     # until a moderator has looked at it (refusing it would refuse a real surname like Van Dyke)
     user.needs_review = needs_review(user.username)
-
-Not on PyPI yet: from a clone, build the data once (python3 tools/build_data.py) and run with
-PYTHONPATH=python.
 """
 from django.core.exceptions import ValidationError
 from slurguard import create_guard

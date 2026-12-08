@@ -78,7 +78,8 @@ code points in Python (like Python slicing): each is right for its own language.
 
 ### `censor(text, { mask, mode })`
 
-Replaces every match with the mask character (`*` by default), keeping the length.
+Replaces every match with the mask (`*` by default), one mask per character, so a one-character
+mask keeps the length.
 
 ```js
 guard.censor('you are a r4ghead', { mode: 'text' })   // 'you are a *******'
@@ -200,8 +201,8 @@ createGuard({ preset: 'standrd' })
 | `BAD_OPTIONS` | the options are not an object |
 | `UNKNOWN_OPTION` | an option that does not exist |
 | `UNKNOWN_PRESET`, `UNKNOWN_CATEGORY` | a name that does not exist |
-| `BAD_VALUE` | a value of the wrong kind |
-| `BAD_ENTRY` | an entry passed to `add` that is not valid |
+| `BAD_VALUE` | a value of the wrong kind, including a text that is not a string: `check(null)` and `check(42)` throw rather than allow |
+| `BAD_ENTRY` | an entry passed to `add` that is not valid, or whose category is one or two letters away from a built-in one (`racsim`); a category of your own (`brand`) is kept |
 | `TOO_LONG` | a text past the limit of `censor` |
 | `NO_SAFE_CODE` | `safeCode` could not find a clean code with that alphabet and length |
 

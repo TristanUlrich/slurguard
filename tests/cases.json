@@ -9609,6 +9609,23 @@
    "error": true
   },
   {
+   "name": "security-refused-settings",
+   "why": "an invalid setting is an error at construction",
+   "options": {
+    "preset": "standard",
+    "add": [
+     {
+      "term": "abc",
+      "category": "homophobya"
+     }
+    ]
+   },
+   "ops": [],
+   "cases": [],
+   "queries": [],
+   "error": true
+  },
+  {
    "name": "security-bad-entries",
    "why": "an invalid added entry is an error, not a silent no-op",
    "options": {
@@ -9644,8 +9661,69 @@
       "term": "abc",
       "match": "regex"
      }
+    ],
+    [
+     "add",
+     {
+      "term": "abc",
+      "category": "racsim"
+     }
     ]
    ]
+  },
+  {
+   "name": "security-not-a-string",
+   "why": "a missing or non-string text is an error, never a silent allow",
+   "options": {
+    "preset": "standard"
+   },
+   "ops": [],
+   "cases": [],
+   "queries": [],
+   "error_ops": [
+    [
+     "check",
+     null
+    ],
+    [
+     "check",
+     12
+    ],
+    [
+     "check",
+     [
+      "raghead"
+     ]
+    ],
+    [
+     "censor",
+     null
+    ]
+   ]
+  },
+  {
+   "name": "category-of-your-own",
+   "why": "a category of your own is kept; only a near miss of a built-in one is refused",
+   "options": {
+    "preset": "standard",
+    "add": [
+     {
+      "term": "yourrivalbrand",
+      "category": "brand"
+     }
+    ],
+    "categories": {
+     "brand": "review"
+    }
+   },
+   "ops": [],
+   "cases": [
+    {
+     "text": "yourrivalbrand",
+     "want": "review"
+    }
+   ],
+   "queries": []
   },
   {
    "name": "security-max-length",

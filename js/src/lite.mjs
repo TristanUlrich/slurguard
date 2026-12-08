@@ -1,4 +1,4 @@
-// slurguard/lite: the hand-curated core only (about 510 kB), for browsers and small bundles.
+// slurguard/lite: the hand-curated core only (about 530 kB, 120 kB compressed), for browsers and small bundles.
 // Add the languages you need:
 //   import { createGuard } from 'slurguard/lite';
 //   import fr from 'slurguard/packs/fr.json' with { type: 'json' };

@@ -1,14 +1,12 @@
 """Refuse a hateful username at sign-up, hold an ambiguous one for a moderator.
 pip install fastapi uvicorn slurguard
-Not on PyPI yet: from a clone, build the data once (python3 tools/build_data.py) and run with
-PYTHONPATH=python.
 """
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field
 from slurguard import create_guard
 
-# maxLength: your field's real limit; no input can then cost more. Rate-limit sign-ups as usual.
-guard = create_guard('standard', locale='fr', reserved=True, protect=['YourBrand'], maxLength=64)
+# max_length: your field's real limit; no input can then cost more. Rate-limit sign-ups as usual.
+guard = create_guard('standard', locale='fr', reserved=True, protect=['YourBrand'], max_length=64)
 app = FastAPI()
 
 

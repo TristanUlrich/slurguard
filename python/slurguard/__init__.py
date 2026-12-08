@@ -1325,17 +1325,23 @@ def _find(text, compiled, policy, t, flag_letters=False):
         # very start of the word only (see below), so only those entries can match
         mi = compiled.get('maskAnyIndex')
         if mi is None:
-            mi = ({}, {}, {})
+            mi = ({}, {}, {}, {})
             for c in mask_any:
                 b = c['bare']
                 mi[0].setdefault(b[0], []).append(c)
                 mi[2].setdefault(b[:2], []).append(c)
+                mi[3].setdefault(b[0] + '?' + b[2], []).append(c)
                 for j in range(min(7, len(b))):
                     mi[1].setdefault((j, b[j]), []).append(c)
             compiled['maskAnyIndex'] = mi
     for r in masked:
         s = r['s']
+        # an entry of the masked word's length can only match it letter for letter where no mask
+        # stands: the others are dropped here (a name like proud_gay proposed hundreds of them)
         for c in mask_word.get('%d:%s' % (len(s), s[0]), ()):
+            b = c['bare']
+            if any(s[k] != '*' and s[k] != b[k] for k in range(1, len(s))):
+                continue
             cand[id(c)] = c
             masked_for.setdefault(id(c), []).append(r)
         picked = {}
@@ -1344,9 +1350,10 @@ def _find(text, compiled, policy, t, flag_letters=False):
         keys = set()
         for p in range(1 if s[0] == '*' else 0, min(s.rfind('*'), len(s) - MIN_ANYWHERE) + 1):
             if s[p] != '*':
-                keys.add(s[p] if s[p + 1] == '*' else s[p:p + 2])
+                # a letter then a mask: the entry's third letter is known too, unless masked as well
+                keys.add(s[p:p + 2] if s[p + 1] != '*' else s[p] + '?' + s[p + 2] if s[p + 2] != '*' else s[p])
         for key in keys:
-            for c in (mi[0] if len(key) == 1 else mi[2]).get(key, ()):
+            for c in (mi[0] if len(key) == 1 else mi[3] if len(key) == 3 else mi[2]).get(key, ()):
                 picked[id(c)] = c
         if s[0] == '*':
             # at most six masks: the first letter lies among the first seven places
@@ -2088,6 +2095,13 @@ class Guard:
             raise SlurguardError('BAD_ENTRY', 'an added entry needs a "term" (a string of 1 to 200 characters)', 'add')
         if 'category' in e and not isinstance(e['category'], str):
             raise SlurguardError('BAD_ENTRY', '"category" must be a string', 'add')
+        # a category of your own is allowed (brand, then categories={'brand': 'review'}), but one a
+        # letter or two away from a built-in one is a typo that would be kept silently
+        if isinstance(e.get('category'), str) and e['category'] != 'custom':
+            built_in = list(self._t.data['presets']['standard']['categories'])
+            if e['category'] not in built_in and _closest(e['category'], built_in):
+                raise SlurguardError('BAD_ENTRY', 'unknown category "%s"%s (a category of your own needs a name of its own)'
+                                     % (e['category'], _did_you_mean(e['category'], built_in)), 'add')
         if 'severity' in e and (e['severity'] not in (1, 2, 3, 4) or isinstance(e['severity'], bool)):
             raise SlurguardError('BAD_ENTRY', '"severity" must be 1, 2, 3 or 4', 'add')
         if 'match' in e and e['match'] not in _MATCH_KINDS:
@@ -2129,6 +2143,9 @@ class Guard:
         self._compiled = _layered(base, extra, removed)
 
     def _run(self, text, mode=None):
+        # a missing or non-string value is an error, never a silent allow (a JSON body without the field)
+        if not isinstance(text, str):
+            raise SlurguardError('BAD_VALUE', 'the text must be a string, not %s' % ('None' if text is None else type(text).__name__), 'text')
         policy = self._policy if not mode else dict(self._policy, mode=mode)
         matches, reasons = _find(text, self._compiled, policy, self._t)
         verdict = 'allow'
@@ -2242,7 +2259,9 @@ class Guard:
 
     def censor(self, text, mask='*', mode='text'):
         """The text with every refused or held span replaced, character for character."""
-        s = '' if text is None else str(text)
+        if not isinstance(text, str):
+            raise SlurguardError('BAD_VALUE', 'the text must be a string, not %s' % ('None' if text is None else type(text).__name__), 'text')
+        s = text
         # a bound on the whole text: one huge message cannot hold a server for seconds
         if len(s) > MAX_CENSOR:
             raise SlurguardError('TOO_LONG', 'censor() takes at most %d characters; cut the text first' % MAX_CENSOR, 'text')

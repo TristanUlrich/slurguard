@@ -1,5 +1,27 @@
 # Changelog
 
+## Unreleased
+
+Found by installing the published 0.1.0 as a newcomer would and building seven integrations with it.
+
+- **A text that is not a string is an error.** `check(null)`, `check(42)` and `censor(undefined)`
+  returned `allow`: a JSON body without the field went through silently. They now throw
+  `BAD_VALUE` (a `SlurguardError`), in both languages.
+- **A misspelled category is an error.** `add({ term, category: 'racsim' })` was kept as a new
+  category. A category one or two letters away from a built-in one now throws `BAD_ENTRY` with a
+  suggestion; a category of your own (`brand`) is still kept.
+- **Faster on names with a separator.** A name like `proud_gay` or `big_red_dog` reads the `_` as
+  a possible masked letter, and was compared with hundreds of entries that could not match: about
+  three times faster now, with the same results on 505,530 texts (the benchmark, the independent
+  set and the edge cases, in `standard` and `strict`).
+- **TypeScript.** The lite example typechecks under `strict` (a pack imported from JSON is
+  accepted), `learn` no longer needs a newer `lib` setting, and `checkFields` rejects a number
+  at compile time, as it does at run time.
+- **Docs.** The README says that the core alone is not enough for English and gives the real
+  sizes of each setup; the browser example loads the published package from a CDN with no
+  bundler; the examples no longer say "not on npm yet"; the sign-up routes keep the reason code
+  in the logs; `bench/speed.mjs` and `bench/speed.py` measure everyday speed as a distribution.
+
 ## 0.1.0 (8 December 2026)
 
 First version, published on GitHub on 6 December 2026, on npm and PyPI on 8 December 2026.

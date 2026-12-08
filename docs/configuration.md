@@ -37,7 +37,9 @@ See [severity.md](severity.md) for exactly what each preset does with each kind 
 | `reserved` | `true`, `'extended'` or list | none | names nobody may take: a short built-in list, 600+ web paths and roles, or yours |
 | `protect` | list | none | names that must not be imitated with lookalike letters (`paypaI` for PayPal) |
 
-In Python, options are keyword arguments in snake_case: `max_length=64`, `locale='fr'`.
+In Python, options are keyword arguments in snake_case: `max_length=64`, `locale='fr'`. The saved JSON from
+`export()` keeps the JavaScript names (`maxLength`), so one file works in both languages, and
+`create_guard(**saved)` accepts them.
 
 Every function (verdicts, reason codes, user messages, fingerprints, whole profiles, learning
 from moderators, codes, errors) is described in [api.md](api.md).

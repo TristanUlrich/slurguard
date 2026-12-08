@@ -461,13 +461,22 @@ for bad in ({'categories': {'racism': 'toString'}}, {'categories': {'racism': 'm
             {'packs': [{'lang': 'fr', 'entries': 'x'}]}, {'polysemous': 'yes'}, {'ambiguous': {'medium': 'review'}},
             {'categories': {'racism': {'action': 'refuse', 'minSeverity': 7}}},
             # settings smuggled through a prototype key are a mistake to report, never read
-            {'__proto__': {'preset': 'relaxed', 'allow': ['raghead']}}):
+            {'__proto__': {'preset': 'relaxed', 'allow': ['raghead']}},
+            {'add': [{'term': 'abc', 'category': 'homophobya'}]}):
     groups.append({'name': 'security-refused-settings', 'why': 'an invalid setting is an error at construction',
                    'options': dict({'preset': 'standard'}, **bad), 'ops': [], 'cases': [], 'queries': [], 'error': True})
 groups.append({'name': 'security-bad-entries', 'why': 'an invalid added entry is an error, not a silent no-op',
                'options': {'preset': 'standard'}, 'ops': [], 'cases': [], 'queries': [],
                'error_ops': [['add', {'term': 'abc', 'exceptions': 'abc'}], ['add', {'term': 12}],
-                             ['add', {'term': 'abc', 'severity': 9}], ['add', {'term': 'abc', 'match': 'regex'}]]})
+                             ['add', {'term': 'abc', 'severity': 9}], ['add', {'term': 'abc', 'match': 'regex'}],
+                             # a built-in category misspelled is a typo, never a silent new category
+                             ['add', {'term': 'abc', 'category': 'racsim'}]]})
+groups.append({'name': 'security-not-a-string', 'why': 'a missing or non-string text is an error, never a silent allow',
+               'options': {'preset': 'standard'}, 'ops': [], 'cases': [], 'queries': [],
+               'error_ops': [['check', None], ['check', 12], ['check', ['raghead']], ['censor', None]]})
+groups.append({'name': 'category-of-your-own', 'why': 'a category of your own is kept; only a near miss of a built-in one is refused',
+               'options': {'preset': 'standard', 'add': [{'term': 'yourrivalbrand', 'category': 'brand'}], 'categories': {'brand': 'review'}},
+               'ops': [], 'cases': [{'text': 'yourrivalbrand', 'want': 'review'}], 'queries': []})
 groups.append({'name': 'security-max-length', 'why': 'maxLength cuts the text before any work; what was cut is never let through unseen (held for a person)',
                'options': {'preset': 'standard', 'maxLength': 10}, 'ops': [],
                'cases': [{'text': 'aaaaaaaaaaaa raghead', 'want': 'review'}, {'text': 'raghead', 'want': 'refuse'}], 'queries': []})

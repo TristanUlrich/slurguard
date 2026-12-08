@@ -1,7 +1,5 @@
 // Refuse a hateful username at sign-up, hold an ambiguous one for a moderator.
 // npm install express slurguard
-// Not on npm yet: from a clone, build the data once (python3 tools/build_data.py) and import
-// from '../js/src/index.mjs' instead of 'slurguard'.
 import express from 'express';
 import { createGuard } from 'slurguard';
 
