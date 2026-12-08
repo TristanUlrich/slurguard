@@ -23,8 +23,10 @@ then publishes the very files it tested.
    ```
 
    Then on npmjs.com, *slurguard*, *Settings*, *Trusted publishing*: GitHub Actions, owner
-   `TristanUlrich`, repository `slurguard`, workflow `release.yml`, environment `npm`. In the same
-   page, set *Publishing access* to require two-factor authentication and disallow tokens.
+   `TristanUlrich`, repository `slurguard`, workflow `release.yml`, environment `npm`, and leave
+   *Allow npm publish* unchecked: the workflow only stages a version (`npm stage publish`), and it
+   goes public when a maintainer approves it with two-factor authentication. In the same page, set
+   *Publishing access* to require two-factor authentication and disallow tokens.
 3. **GitHub.** In the repository settings, *Environments*, create `pypi` and `npm`, each with
    the maintainer as required reviewer: a release then waits for one click before it goes out.
 
@@ -34,7 +36,9 @@ then publishes the very files it tested.
    `python/slurguard/__main__.py`; move the *Unreleased* part of `CHANGELOG.md` under the version.
 2. Commit, push, and wait for the `ci` workflow to pass.
 3. Create a GitHub release with the tag `v` + version (`v0.2.0`). The `release` workflow runs,
-   waits for approval of the two environments, and publishes.
+   waits for approval of the two environments, publishes on PyPI and stages on npm.
+4. On npmjs.com, *slurguard*, *Staged Packages*, approve the staged version (or run
+   `npm stage approve <id>`); it is checked against the GitHub release before approval.
 
 A data-only change is a release like any other: `slurguard --version` prints the data version
 next to the package version, so a verdict can always be traced back to the list that gave it.
