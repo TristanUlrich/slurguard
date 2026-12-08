@@ -25,3 +25,4 @@ python/NOTICE.md
 python/THIRD_PARTY_LICENSES.md
 python/build/
 bench/data/attacks.json
+bench/data/toxicity.json
