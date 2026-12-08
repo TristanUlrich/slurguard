@@ -2,7 +2,7 @@
 
 ## 0.1.0 (8 December 2026)
 
-First version, published on GitHub on 6 December 2026, on npm on 8 December 2026.
+First version, published on GitHub on 6 December 2026, on npm and PyPI on 8 December 2026.
 
 ### Symbols, numbers and the release chain (7 December 2026, night)
 
