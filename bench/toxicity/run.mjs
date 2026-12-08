@@ -1,7 +1,7 @@
 // Measure the toxicity benchmark (bench/data/toxicity.json, built by build.py).
 // Prints, per family, the share of cases that are flagged (review or refuse) and refused.
 // Half B is sealed: its totals are printed, never its cases.
-//   node bench/toxicity/run.mjs [--preset standard] [--half A|B|all] [--by-lang] [--show FAMILY]
+//   node bench/toxicity/run.mjs [--preset standard] [--half A|B|all] [--lang en] [--source CivilComments] [--by-lang] [--show FAMILY]
 import { readFileSync } from 'node:fs';
 import { createGuard } from '../../js/src/index.mjs';
 
@@ -11,6 +11,8 @@ const preset = opt('--preset', 'standard');
 const halfWanted = opt('--half', 'all');
 const byLang = args.includes('--by-lang');
 const show = opt('--show', null);
+const langWanted = opt('--lang', null);
+const sourceWanted = opt('--source', null);
 
 const { cases } = JSON.parse(readFileSync(new URL('../data/toxicity.json', import.meta.url)));
 const guards = new Map();
@@ -23,6 +25,8 @@ const rows = new Map();
 const pct = (a, b) => (b ? (100 * a / b).toFixed(1).padStart(5) + ' %' : '    -  ');
 for (const c of cases) {
   if (halfWanted !== 'all' && c.half !== halfWanted) continue;
+  if (langWanted && c.lang !== langWanted) continue;
+  if (sourceWanted && c.source !== sourceWanted) continue;
   const r = guardFor(c.lang).check(c.text);
   const key = [c.expected, c.family, c.half, byLang ? c.lang : '*'].join('\t');
   const row = rows.get(key) || { n: 0, flagged: 0, refused: 0 };

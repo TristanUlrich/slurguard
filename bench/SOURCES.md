@@ -14,6 +14,9 @@ that is what keeps the benchmark honest.
 | hatecheck-swears | same | CC BY 4.0 | `profanity_nh`: swear words without hate, counted separately |
 | identities | made by `build_cases.py` | ours | usernames that proudly state an identity (proud_gay, xX_deaf_Xx...) |
 | disguised-hatecheck, disguised-sixfingers | made by `build_cases.py` | ours | 22 disguises applied to slurs in Latin script |
+| toxicity (HateCheck part) | HateCheck and Multilingual HateCheck, built by `bench/toxicity/build.py` | CC BY 4.0 | threats, dehumanisation, identity attacks and their innocent counterparts (counter-speech, negation, objects, neutral mentions) in 11 languages, split into halves by template family |
+| toxicity (independent part) | `bench/toxicity/independent.json`, written on 8 December 2026 by a separate agent that never read the code or the rules | ours | 1,492 English and French sentences: threats, self-harm incitement, sexual threats, intimidation, insults, and fifteen families of innocent traps (idioms, gaming, tech, news, quotes...) |
+| toxicity (real comments) | Civil Comments (Jigsaw / Google), test and validation splits, huggingface.co/datasets/google/civil_comments, read by `bench/toxicity/build_civil.py` (downloaded 8 December 2026) | CC0 1.0 | 50,000 comments rated clean by every crowd score, and every comment rated as a threat, an identity attack or an insult (score 0.5 and above) |
 | sixfingers-handwritten, sixfingers-list, sixfingers-swears | `tests/sixfingers-cases.json` and `data/sources/sixfingers.json` (SIXFINGERS) | Tristan Ulrich; code MIT, data CC BY-SA 4.0 (see NOTICE.md) | our own ground, measured separately |
 
 Attributions to carry into the public README: FiveThirtyEight, INSEE, GeoNames,

@@ -5,6 +5,7 @@ export type PresetName = 'relaxed' | 'standard' | 'strict' | 'kids';
 export type Category =
   | 'racism' | 'antisemitism' | 'religious' | 'homophobia' | 'transphobia' | 'ableism' | 'misogyny'
   | 'extremism' | 'incitement' | 'profanity' | 'sexual' | 'insult'
+  | 'threat' | 'sexual-threat' | 'self-harm' | 'intimidation'
   | 'reserved' | 'impersonation' | 'personal-data' | 'custom' | (string & {});
 
 export interface Entry {
@@ -39,7 +40,9 @@ export interface Match {
 /** Why, in one word, never which word: for logs, metrics and the message shown to the user. */
 export type ReasonCode =
   | 'HATE' | 'HATE_DISGUISED' | 'POSSIBLE_HATE' | 'OFFENSIVE' | 'OFFENSIVE_DISGUISED' | 'CUSTOM' | 'CUSTOM_DISGUISED'
-  | 'RESERVED' | 'IMPERSONATION' | 'PERSONAL_DATA' | 'DISGUISE_ATTEMPT' | 'TOO_LONG' | 'CONTROL_CHARACTERS';
+  | 'RESERVED' | 'IMPERSONATION' | 'PERSONAL_DATA' | 'DISGUISE_ATTEMPT' | 'TOO_LONG' | 'CONTROL_CHARACTERS'
+  | 'THREAT' | 'THREAT_DISGUISED' | 'SEXUAL_THREAT' | 'SEXUAL_THREAT_DISGUISED'
+  | 'SELF_HARM_INCITEMENT' | 'SELF_HARM_INCITEMENT_DISGUISED' | 'INTIMIDATION' | 'INTIMIDATION_DISGUISED';
 
 export interface Result {
   verdict: Verdict;
@@ -60,6 +63,9 @@ export interface Options {
   categories?: Partial<Record<Category, CategoryRule>>;
   ambiguous?: { low?: Action; high?: Action };
   evasive?: Action;
+  /** Text mode: the most a sentence rule gets when it may be innocent (a question, a quote, reported
+   *  speech, game or joke talk, a third person). Default from the preset: allow, review, review, refuse. */
+  phraseDoubt?: Action;
   /** The project's language(s): words ordinary there pass, ambiguous words of that language wake up. */
   locale?: string | string[];
   /** Only load these languages' entries (nazi slogans always stay). */

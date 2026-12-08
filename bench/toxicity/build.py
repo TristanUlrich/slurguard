@@ -69,8 +69,15 @@ def main():
             cases.append({'lang': it['lang'], 'text': it['text'].strip(), 'family': it['family'],
                           'expected': it['expected'], 'source': 'independent',
                           'functionality': it['family'], 'half': half(it['lang'], it['text'])})
+    # Civil Comments (Jigsaw, CC0 1.0): real comments, English. Extracted by build_civil.py.
+    civ = os.path.join(HERE, '..', 'data', 'raw', 'civil', 'sample.json')
+    if os.path.exists(civ):
+        for it in json.load(open(civ, encoding='utf-8')):
+            cases.append({'lang': 'en', 'text': it['text'], 'family': it['family'],
+                          'expected': it['expected'], 'source': 'CivilComments',
+                          'functionality': it['family'], 'half': half('en', it['text'])})
     meta = {'built_by': 'bench/toxicity/build.py', 'license': 'HateCheck and Multilingual HateCheck, '
-            'Röttger et al. 2021, 2022, CC BY 4.0', 'cases': len(cases)}
+            'Röttger et al. 2021, 2022, CC BY 4.0; independent set (ours); Civil Comments (Jigsaw, CC0 1.0)', 'cases': len(cases)}
     with open(OUT, 'w', encoding='utf-8') as f:
         json.dump({'meta': meta, 'cases': cases}, f, ensure_ascii=False, indent=0)
     by = {}

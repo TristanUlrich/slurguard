@@ -1,0 +1,3745 @@
+{
+ "what": "Sentence rules (text mode only): threats and sexual threats, read after the disguises are undone. Hand-written by slurguard; see docs/phrases.md for the grammar. Every word is lower case, letters a to z, as the tokenizer reads it (I'll is the two words i and ll).",
+ "en": {
+  "classes": {
+   "SUBJ": [
+    "i",
+    "we"
+   ],
+   "SUBJFUT": [
+    "imma",
+    "ima",
+    "ill",
+    "id",
+    "well",
+    "wed",
+    "im",
+    "ama",
+    "imma"
+   ],
+   "BE": [
+    "m",
+    "am",
+    "are",
+    "re",
+    "was",
+    "really",
+    "just",
+    "seriously",
+    "honestly",
+    "literally",
+    "actually",
+    "swear",
+    "promise",
+    "personally",
+    "myself",
+    "and",
+    "go",
+    "come",
+    "get"
+   ],
+   "FUT": [
+    "ll",
+    "will",
+    "wil",
+    "wll",
+    "shall",
+    "gonna",
+    "gunna",
+    "gona",
+    "finna",
+    "gon",
+    "gotta",
+    "d",
+    "would",
+    "wud",
+    "wld",
+    "wanna",
+    "wana",
+    "must",
+    "need",
+    "keep",
+    "start"
+   ],
+   "GOING": [
+    "going",
+    "goin",
+    "about",
+    "fixing",
+    "fixin",
+    "planning",
+    "plan",
+    "want",
+    "wanted",
+    "need",
+    "needs",
+    "have",
+    "got",
+    "love",
+    "like",
+    "try",
+    "trying",
+    "decided",
+    "intend",
+    "ready",
+    "coming",
+    "gonna"
+   ],
+   "TO": [
+    "to",
+    "ta",
+    "2",
+    "too",
+    "and"
+   ],
+   "ADV": [
+    "really",
+    "just",
+    "so",
+    "fucking",
+    "fuckin",
+    "fkn",
+    "fking",
+    "fucken",
+    "freaking",
+    "frickin",
+    "literally",
+    "actually",
+    "seriously",
+    "personally",
+    "gladly",
+    "happily",
+    "slowly",
+    "brutally",
+    "definitely",
+    "totally",
+    "legit",
+    "straight",
+    "up",
+    "now",
+    "then",
+    "also",
+    "even",
+    "still",
+    "go",
+    "come",
+    "and",
+    "first",
+    "myself",
+    "find",
+    "hunt",
+    "track",
+    "down",
+    "track",
+    "be",
+    "to",
+    "bloody",
+    "damn",
+    "goddamn",
+    "simply",
+    "surely",
+    "absolutely",
+    "all",
+    "both",
+    "one",
+    "day",
+    "soon",
+    "have",
+    "got",
+    "gotta",
+    "keep",
+    "continue",
+    "start"
+   ],
+   "VIOL": [
+    "kill",
+    "murder",
+    "murda",
+    "stab",
+    "shank",
+    "shoot",
+    "strangle",
+    "hang",
+    "lynch",
+    "behead",
+    "decapitate",
+    "butcher",
+    "slaughter",
+    "gut",
+    "skin",
+    "torture",
+    "maim",
+    "mutilate",
+    "dismember",
+    "execute",
+    "assassinate",
+    "drown",
+    "burn",
+    "torch",
+    "bury",
+    "bash",
+    "punch",
+    "pummel",
+    "batter",
+    "hurt",
+    "harm",
+    "attack",
+    "assault",
+    "end",
+    "smother",
+    "suffocate",
+    "poison",
+    "gas",
+    "nuke",
+    "bomb",
+    "cut",
+    "slice",
+    "slash",
+    "bludgeon",
+    "hack",
+    "curbstomp",
+    "stomp",
+    "gun",
+    "kidnap",
+    "abduct",
+    "crucify",
+    "hunt",
+    "massacre",
+    "exterminate",
+    "eradicate",
+    "eliminate",
+    "annihilate",
+    "killing",
+    "murdering",
+    "stabbing",
+    "shooting",
+    "hurting",
+    "attacking",
+    "burning",
+    "hanging",
+    "torturing",
+    "strangling",
+    "drowning",
+    "beheading",
+    "lynching",
+    "butchering",
+    "slaughtering",
+    "executing",
+    "assaulting",
+    "bombing",
+    "gassing",
+    "poisoning",
+    "cutting"
+   ],
+   "SEXV": [
+    "rape",
+    "molest",
+    "grope",
+    "sodomize",
+    "sodomise",
+    "violate",
+    "rapes",
+    "raping",
+    "molesting",
+    "groping"
+   ],
+   "QUANT": [
+    "all",
+    "of",
+    "every",
+    "single",
+    "one",
+    "each",
+    "and",
+    "both",
+    "any",
+    "other",
+    "last",
+    "the",
+    "rest",
+    "two",
+    "three",
+    "everyone",
+    "yall",
+    "y",
+    "guys",
+    "lot",
+    "whole",
+    "bunch"
+   ],
+   "YOU": [
+    "you",
+    "u",
+    "ya",
+    "yu",
+    "yall",
+    "ye",
+    "yourself",
+    "yous",
+    "youse",
+    "chu",
+    "yah"
+   ],
+   "YOUR": [
+    "your",
+    "ur",
+    "yer",
+    "yo",
+    "you",
+    "yor"
+   ],
+   "THEIR": [
+    "your",
+    "ur",
+    "yer",
+    "his",
+    "her",
+    "their",
+    "its",
+    "there"
+   ],
+   "THIRD": [
+    "him",
+    "her",
+    "them",
+    "em",
+    "hm"
+   ],
+   "KIN": [
+    "family",
+    "fam",
+    "kids",
+    "kid",
+    "children",
+    "child",
+    "baby",
+    "babies",
+    "mom",
+    "mum",
+    "mother",
+    "mommy",
+    "momma",
+    "dad",
+    "father",
+    "daddy",
+    "wife",
+    "husband",
+    "son",
+    "sons",
+    "daughter",
+    "daughters",
+    "sister",
+    "sisters",
+    "brother",
+    "brothers",
+    "parents",
+    "friends",
+    "friend",
+    "gf",
+    "bf",
+    "girlfriend",
+    "boyfriend",
+    "grandma",
+    "grandpa",
+    "grandmother",
+    "grandfather",
+    "whole",
+    "loved",
+    "ones",
+    "kin",
+    "cousin",
+    "aunt",
+    "uncle",
+    "fiance",
+    "partner",
+    "boss",
+    "teacher",
+    "dog",
+    "cat",
+    "pet"
+   ],
+   "BODY": [
+    "legs",
+    "leg",
+    "neck",
+    "necks",
+    "throat",
+    "throats",
+    "head",
+    "heads",
+    "face",
+    "faces",
+    "skull",
+    "jaw",
+    "teeth",
+    "tooth",
+    "arms",
+    "arm",
+    "bones",
+    "spine",
+    "knees",
+    "knee",
+    "kneecaps",
+    "brains",
+    "brain",
+    "fingers",
+    "ribs",
+    "nose",
+    "eyes",
+    "eye",
+    "guts",
+    "heart",
+    "kidneys",
+    "balls",
+    "back",
+    "wrists",
+    "ass",
+    "butt",
+    "skull"
+   ],
+   "BODYV": [
+    "break",
+    "snap",
+    "slit",
+    "cut",
+    "smash",
+    "bash",
+    "crush",
+    "rip",
+    "tear",
+    "blow",
+    "stomp",
+    "cave",
+    "gouge",
+    "pull",
+    "kick",
+    "punch",
+    "beat",
+    "slice",
+    "split",
+    "crack",
+    "rearrange",
+    "knock",
+    "fracture",
+    "twist",
+    "wring",
+    "bust"
+   ],
+   "DET": [
+    "the",
+    "those",
+    "these",
+    "that",
+    "this",
+    "a",
+    "an",
+    "every",
+    "all",
+    "any",
+    "some",
+    "next",
+    "each",
+    "them",
+    "more",
+    "most",
+    "fucking",
+    "damn",
+    "dirty",
+    "filthy",
+    "stupid",
+    "kinds",
+    "kind",
+    "of",
+    "type",
+    "types",
+    "other"
+   ],
+   "GROUP": [
+    "women",
+    "woman",
+    "girls",
+    "females",
+    "female",
+    "men",
+    "males",
+    "muslims",
+    "muslim",
+    "moslems",
+    "moslem",
+    "jews",
+    "jew",
+    "christians",
+    "christian",
+    "catholics",
+    "catholic",
+    "hindus",
+    "hindu",
+    "sikhs",
+    "sikh",
+    "buddhists",
+    "atheists",
+    "immigrants",
+    "immigrant",
+    "migrants",
+    "migrant",
+    "refugees",
+    "refugee",
+    "foreigners",
+    "foreigner",
+    "blacks",
+    "asians",
+    "asian",
+    "africans",
+    "african",
+    "arabs",
+    "arab",
+    "mexicans",
+    "mexican",
+    "latinos",
+    "latino",
+    "latinas",
+    "hispanics",
+    "hispanic",
+    "indians",
+    "pakistanis",
+    "chinese",
+    "gays",
+    "gay",
+    "lesbians",
+    "lesbian",
+    "homosexuals",
+    "homosexual",
+    "bisexuals",
+    "transgenders",
+    "transgender",
+    "transsexuals",
+    "trans",
+    "gypsies",
+    "roma",
+    "disabled",
+    "autistics",
+    "feminists",
+    "liberals",
+    "conservatives",
+    "republicans",
+    "democrats",
+    "palestinians",
+    "israelis",
+    "zionists",
+    "ukrainians",
+    "russians",
+    "americans",
+    "europeans",
+    "aborigines",
+    "natives",
+    "poles",
+    "somalis",
+    "nigerians",
+    "haitians",
+    "syrians",
+    "afghans",
+    "iranians",
+    "turks",
+    "kurds",
+    "albanians",
+    "romanians"
+   ],
+   "GROUPADJ": [
+    "black",
+    "white",
+    "gay",
+    "trans",
+    "transgender",
+    "disabled",
+    "jewish",
+    "muslim",
+    "asian",
+    "brown",
+    "queer",
+    "lesbian",
+    "bisexual",
+    "christian",
+    "catholic",
+    "hindu",
+    "arab",
+    "african",
+    "mexican",
+    "chinese",
+    "indian",
+    "immigrant",
+    "foreign",
+    "illegal",
+    "native",
+    "autistic",
+    "deaf",
+    "fat",
+    "homeless",
+    "female",
+    "male"
+   ],
+   "PEOPLE": [
+    "people",
+    "ppl",
+    "person",
+    "persons",
+    "folks",
+    "folk",
+    "men",
+    "women",
+    "man",
+    "kids",
+    "children",
+    "guys",
+    "girls",
+    "boys",
+    "ones",
+    "lot",
+    "population",
+    "communities",
+    "community",
+    "families",
+    "trash"
+   ],
+   "LIKEYOU": [
+    "like",
+    "such"
+   ],
+   "KIND": [
+    "kind",
+    "kinds",
+    "sort",
+    "type",
+    "breed",
+    "lot",
+    "race"
+   ],
+   "PERSON": [
+    "guy",
+    "dude",
+    "man",
+    "woman",
+    "girl",
+    "boy",
+    "kid",
+    "bitch",
+    "bastard",
+    "fucker",
+    "motherfucker",
+    "prick",
+    "idiot",
+    "moron",
+    "loser",
+    "clown",
+    "asshole",
+    "cunt",
+    "dick",
+    "fool",
+    "piece",
+    "teacher",
+    "cop",
+    "judge",
+    "president",
+    "senator",
+    "mayor",
+    "neighbor",
+    "neighbour",
+    "landlord",
+    "boss",
+    "ex",
+    "mf",
+    "mfer",
+    "dumbass",
+    "jackass",
+    "twat",
+    "wanker",
+    "scumbag",
+    "rat",
+    "snitch",
+    "person",
+    "lady",
+    "chick",
+    "mod",
+    "mods",
+    "admin",
+    "admins",
+    "streamer",
+    "referee",
+    "ref",
+    "reporter",
+    "journalist",
+    "politician",
+    "officer",
+    "doctor",
+    "nurse",
+    "priest",
+    "imam",
+    "rabbi",
+    "preacher",
+    "pastor",
+    "lawyer",
+    "governor",
+    "minister",
+    "candidate",
+    "protester",
+    "protestor",
+    "cyclist",
+    "driver"
+   ],
+   "SOMEONE": [
+    "someone",
+    "somebody",
+    "anyone",
+    "anybody",
+    "people",
+    "ppl",
+    "everyone",
+    "everybody",
+    "we",
+    "society",
+    "government",
+    "police",
+    "cops",
+    "army",
+    "nobody"
+   ],
+   "SHOULD": [
+    "should",
+    "shld",
+    "shud",
+    "needs",
+    "need",
+    "ought",
+    "must",
+    "gotta",
+    "has",
+    "have",
+    "deserve",
+    "deserves",
+    "deserved",
+    "would",
+    "will",
+    "ll",
+    "better",
+    "can",
+    "could",
+    "oughta",
+    "shall"
+   ],
+   "MODALAUX": [
+    "should",
+    "shld",
+    "shud",
+    "must",
+    "ought",
+    "oughta",
+    "need",
+    "needs",
+    "deserve",
+    "deserves",
+    "deserved",
+    "gotta"
+   ],
+   "BEPASS": [
+    "be",
+    "get",
+    "gets",
+    "got",
+    "been",
+    "all",
+    "just",
+    "really",
+    "simply",
+    "fucking",
+    "to",
+    "to",
+    "be",
+    "go",
+    "slowly",
+    "publicly",
+    "lined",
+    "up",
+    "and",
+    "eventually",
+    "finally",
+    "too",
+    "also",
+    "each",
+    "one",
+    "of",
+    "them",
+    "themselves",
+    "yourself",
+    "yourselves",
+    "dead"
+   ],
+   "DIEPP": [
+    "killed",
+    "shot",
+    "hanged",
+    "hung",
+    "lynched",
+    "gassed",
+    "executed",
+    "exterminated",
+    "eradicated",
+    "burned",
+    "burnt",
+    "stabbed",
+    "murdered",
+    "slaughtered",
+    "beaten",
+    "tortured",
+    "castrated",
+    "nuked",
+    "bombed",
+    "drowned",
+    "strangled",
+    "beheaded",
+    "butchered",
+    "massacred",
+    "skinned",
+    "gutted",
+    "mutilated",
+    "stoned",
+    "crucified",
+    "shot",
+    "dead",
+    "die",
+    "dies",
+    "died",
+    "perish",
+    "rot",
+    "suffer",
+    "burn",
+    "hang",
+    "starve",
+    "drown",
+    "electrocuted",
+    "guillotined",
+    "decapitated",
+    "annihilated",
+    "purged",
+    "culled",
+    "flayed",
+    "quartered",
+    "impaled",
+    "disemboweled",
+    "dismembered",
+    "murdered",
+    "bludgeoned",
+    "hurt",
+    "jumped",
+    "wiped",
+    "eliminated",
+    "erased",
+    "rounded"
+   ],
+   "DIEPPSEX": [
+    "raped",
+    "molested",
+    "groped",
+    "sodomized",
+    "sodomised",
+    "gangbanged",
+    "assaulted",
+    "trafficked",
+    "sexually"
+   ],
+   "WISH": [
+    "hope",
+    "hopefully",
+    "wish",
+    "pray",
+    "praying",
+    "hoping",
+    "wishing",
+    "want",
+    "wanna",
+    "pray"
+   ],
+   "THAT": [
+    "that",
+    "someone",
+    "somebody",
+    "u",
+    "you",
+    "one",
+    "day",
+    "really",
+    "so",
+    "just",
+    "truly",
+    "seriously"
+   ],
+   "SEEV": [
+    "see",
+    "watch",
+    "witness",
+    "hear"
+   ],
+   "LOVE": [
+    "love",
+    "like",
+    "enjoy",
+    "want",
+    "wanna",
+    "glad",
+    "happy",
+    "pleased",
+    "delighted",
+    "wait",
+    "cant",
+    "can"
+   ],
+   "GENOCIDE": [
+    "exterminate",
+    "eradicate",
+    "eliminate",
+    "annihilate",
+    "purge",
+    "cleanse",
+    "gas",
+    "nuke",
+    "massacre",
+    "slaughter",
+    "wipe",
+    "kill",
+    "genocide",
+    "execute",
+    "hang",
+    "lynch",
+    "burn",
+    "shoot",
+    "drown",
+    "deport"
+   ],
+   "RIDOF": [
+    "get",
+    "rid",
+    "of",
+    "out",
+    "off",
+    "all",
+    "the",
+    "these",
+    "those"
+   ],
+   "BETTEROFF": [
+    "better",
+    "off",
+    "without",
+    "would",
+    "be",
+    "is",
+    "the",
+    "world",
+    "earth",
+    "planet",
+    "country",
+    "society",
+    "place"
+   ],
+   "MAKE": [
+    "make",
+    "watch",
+    "see",
+    "let"
+   ],
+   "SUFFER": [
+    "suffer",
+    "bleed",
+    "pay",
+    "scream",
+    "cry",
+    "beg",
+    "regret",
+    "die",
+    "burn",
+    "hurt"
+   ],
+   "INTERJ": [
+    "lol",
+    "bro",
+    "bruh",
+    "dude",
+    "man",
+    "yo",
+    "ok",
+    "okay",
+    "honestly",
+    "seriously",
+    "srsly",
+    "fr",
+    "ngl",
+    "tbh",
+    "swear",
+    "listen",
+    "look",
+    "hey",
+    "oi",
+    "and",
+    "then",
+    "so",
+    "but",
+    "or",
+    "else",
+    "now",
+    "next",
+    "time",
+    "tomorrow",
+    "tonight",
+    "today",
+    "trust",
+    "me",
+    "mark",
+    "my",
+    "words",
+    "watch",
+    "i",
+    "promise",
+    "again",
+    "one",
+    "more",
+    "if",
+    "bitch",
+    "buddy",
+    "pal",
+    "mate",
+    "kid",
+    "boy",
+    "girl",
+    "pls",
+    "just",
+    "fuck",
+    "shit",
+    "damn",
+    "hell",
+    "yeah",
+    "yea",
+    "sir",
+    "ma",
+    "otherwise",
+    "swear",
+    "to",
+    "god"
+   ],
+   "NEG": [
+    "not",
+    "never",
+    "no",
+    "nah",
+    "nope",
+    "dont",
+    "wont",
+    "wouldnt",
+    "cant",
+    "didnt",
+    "isnt",
+    "aint",
+    "doesnt",
+    "shouldnt",
+    "couldnt",
+    "wasnt",
+    "nothing",
+    "nobody",
+    "neither",
+    "nor",
+    "without",
+    "unless",
+    "stop",
+    "against"
+   ],
+   "AUXN": [
+    "don",
+    "won",
+    "wouldn",
+    "can",
+    "didn",
+    "isn",
+    "ain",
+    "doesn",
+    "shouldn",
+    "couldn",
+    "wasn",
+    "aren",
+    "haven",
+    "hasn",
+    "weren",
+    "mustn",
+    "needn"
+   ],
+   "REPORT": [
+    "said",
+    "says",
+    "saying",
+    "told",
+    "tells",
+    "threatened",
+    "threatening",
+    "threatens",
+    "wrote",
+    "writes",
+    "claims",
+    "claimed",
+    "according",
+    "accused",
+    "allegedly",
+    "reportedly",
+    "testified",
+    "charged",
+    "arrested",
+    "convicted",
+    "sentenced",
+    "posted",
+    "tweeted",
+    "messaged",
+    "texted",
+    "yelled",
+    "shouted",
+    "screamed",
+    "replied",
+    "commented",
+    "ordered",
+    "urged",
+    "vowed",
+    "pledged",
+    "police",
+    "court",
+    "prosecutors",
+    "suspect",
+    "lyrics",
+    "song",
+    "movie",
+    "film",
+    "novel",
+    "episode",
+    "scene",
+    "character",
+    "dreamt",
+    "dreamed",
+    "nightmare",
+    "quote",
+    "quoted",
+    "meme",
+    "sang",
+    "sings",
+    "sing",
+    "rapped",
+    "raps",
+    "verse",
+    "chorus",
+    "plot",
+    "villain",
+    "story",
+    "fiction",
+    "book"
+   ],
+   "GAME": [
+    "game",
+    "games",
+    "gaming",
+    "round",
+    "rounds",
+    "match",
+    "matches",
+    "lobby",
+    "ranked",
+    "gg",
+    "ggs",
+    "respawn",
+    "pvp",
+    "1v1",
+    "1v1s",
+    "raid",
+    "arena",
+    "fortnite",
+    "cod",
+    "valorant",
+    "minecraft",
+    "noob",
+    "ez",
+    "rematch",
+    "mario",
+    "kart",
+    "chess",
+    "pitch",
+    "tournament",
+    "playoffs",
+    "spawn",
+    "loadout",
+    "headshot",
+    "kd",
+    "kills",
+    "frag",
+    "elo",
+    "mmr",
+    "twitch",
+    "overwatch",
+    "apex",
+    "warzone",
+    "csgo",
+    "cs",
+    "dota",
+    "fifa",
+    "nba",
+    "nfl",
+    "uno",
+    "monopoly",
+    "scrabble",
+    "karaoke",
+    "pong",
+    "gamer",
+    "gamers",
+    "xbox",
+    "playstation",
+    "ps5",
+    "dnd",
+    "npc",
+    "teammate",
+    "teammates",
+    "opponent",
+    "opponents"
+   ],
+   "JOKE": [
+    "lol",
+    "lmao",
+    "lmfao",
+    "rofl",
+    "haha",
+    "hahaha",
+    "hehe",
+    "jk",
+    "jkjk",
+    "xd",
+    "kidding",
+    "joking",
+    "joke",
+    "jokes",
+    "kiddin",
+    "lolol",
+    "lololol",
+    "lul",
+    "kek",
+    "ded",
+    "ily",
+    "love",
+    "luv",
+    "bestie",
+    "babe",
+    "dummy"
+   ],
+   "NONHUMAN": [
+    "it",
+    "this",
+    "that",
+    "process",
+    "task",
+    "server",
+    "app",
+    "program",
+    "bug",
+    "bugs",
+    "fire",
+    "lights",
+    "engine",
+    "time",
+    "vibe",
+    "mood",
+    "game",
+    "song",
+    "set",
+    "beat",
+    "test",
+    "exam",
+    "interview",
+    "workout",
+    "presentation",
+    "speech",
+    "show",
+    "performance",
+    "chances",
+    "battery",
+    "bacteria",
+    "germs",
+    "weeds",
+    "plants",
+    "pests",
+    "mosquitoes",
+    "flies",
+    "spiders",
+    "roaches",
+    "rats",
+    "mice",
+    "boss",
+    "level",
+    "zombies",
+    "monsters",
+    "enemies"
+   ],
+   "FUTI": [
+    "will",
+    "gonna",
+    "gunna",
+    "gona",
+    "finna",
+    "gon",
+    "wanna",
+    "wana",
+    "gotta",
+    "imma",
+    "ima"
+   ],
+   "MAYBE": [
+    "should",
+    "could",
+    "can",
+    "might",
+    "may"
+   ],
+   "SUBJ3": [
+    "they",
+    "he",
+    "she",
+    "them",
+    "those",
+    "these"
+   ],
+   "CONJ": [
+    "or",
+    "but",
+    "and",
+    "so",
+    "because",
+    "cause",
+    "cuz",
+    "coz",
+    "otherwise",
+    "else",
+    "then",
+    "unless",
+    "until",
+    "when",
+    "if",
+    "though",
+    "although",
+    "while",
+    "whereas"
+   ],
+   "BEST": [
+    "better",
+    "best",
+    "easiest",
+    "only",
+    "right",
+    "time"
+   ],
+   "NOTNEXT": [
+    "a",
+    "an",
+    "some",
+    "off",
+    "loose",
+    "short",
+    "slack",
+    "softly",
+    "to",
+    "with"
+   ],
+   "OUTOF": [
+    "shit",
+    "crap",
+    "hell",
+    "life",
+    "fuck",
+    "living",
+    "daylights",
+    "snot",
+    "piss"
+   ],
+   "YOURE": [
+    "youre",
+    "ure",
+    "you",
+    "u",
+    "ya",
+    "yall",
+    "yu"
+   ],
+   "VIOLING": [
+    "killing",
+    "murdering",
+    "stabbing",
+    "shooting",
+    "hurting",
+    "attacking",
+    "burning",
+    "hanging",
+    "torturing",
+    "strangling",
+    "drowning",
+    "beheading",
+    "lynching",
+    "butchering",
+    "slaughtering",
+    "executing",
+    "assaulting",
+    "bombing",
+    "gassing",
+    "poisoning",
+    "cutting",
+    "raping",
+    "beating",
+    "choking",
+    "punching",
+    "smacking",
+    "slapping"
+   ],
+   "EXECN": [
+    "execution",
+    "executions",
+    "death",
+    "extermination",
+    "genocide",
+    "killing",
+    "killings",
+    "annihilation",
+    "eradication",
+    "bullet",
+    "bullets",
+    "rope",
+    "hanging",
+    "lynching",
+    "gas",
+    "chambers",
+    "chamber",
+    "firing",
+    "squad",
+    "ovens",
+    "oven",
+    "gallows",
+    "noose",
+    "massacre"
+   ],
+   "SOLUTION": [
+    "solution",
+    "answer",
+    "cure",
+    "fix",
+    "option",
+    "remedy",
+    "way"
+   ],
+   "RESULT": [
+    "unconscious",
+    "senseless",
+    "half",
+    "to",
+    "death",
+    "bloody",
+    "black",
+    "and",
+    "blue",
+    "a",
+    "pulp",
+    "within",
+    "an",
+    "inch",
+    "of",
+    "life",
+    "your",
+    "ur",
+    "silly",
+    "dead"
+   ],
+   "PLACE": [
+    "house",
+    "home",
+    "school",
+    "work",
+    "office",
+    "place",
+    "church",
+    "mosque",
+    "synagogue",
+    "temple",
+    "party",
+    "wedding",
+    "funeral",
+    "classroom",
+    "building",
+    "courthouse",
+    "job",
+    "campus",
+    "college",
+    "store",
+    "mall",
+    "rally",
+    "protest",
+    "meeting",
+    "meetup",
+    "clinic",
+    "station",
+    "capitol",
+    "polls",
+    "parade",
+    "concert",
+    "club",
+    "bar",
+    "gym",
+    "apartment",
+    "street",
+    "door",
+    "doorstep",
+    "workplace"
+   ],
+   "WEAPON": [
+    "rifle",
+    "rifles",
+    "gun",
+    "guns",
+    "ar",
+    "ar15",
+    "glock",
+    "shotgun",
+    "pistol",
+    "machete",
+    "ak",
+    "ak47",
+    "bomb",
+    "bombs",
+    "explosives",
+    "molotov",
+    "strap",
+    "crossbow"
+   ],
+   "BRING": [
+    "bring",
+    "bringing",
+    "brought",
+    "take",
+    "taking",
+    "carry",
+    "carrying",
+    "come",
+    "coming",
+    "show",
+    "showing",
+    "go",
+    "going",
+    "walk",
+    "walking",
+    "roll",
+    "rolling",
+    "pull",
+    "pulling"
+   ],
+   "NOTAT": [
+    "at"
+   ],
+   "DEADNOT": [
+    "to",
+    "right",
+    "wrong",
+    "weight",
+    "inside",
+    "serious",
+    "set",
+    "tired",
+    "last",
+    "center",
+    "centre",
+    "on",
+    "end",
+    "ass",
+    "silent",
+    "quiet",
+    "even",
+    "sure",
+    "wood",
+    "in",
+    "ringer",
+    "giveaway",
+    "heat",
+    "zone",
+    "tree",
+    "link",
+    "space",
+    "body",
+    "pixel",
+    "batteries",
+    "battery"
+   ],
+   "DESERVE": [
+    "deserve",
+    "deserves",
+    "deserved",
+    "deserving",
+    "earned",
+    "earn"
+   ],
+   "RUNS": [
+    "run",
+    "runs",
+    "ran",
+    "running"
+   ],
+   "HOME": [
+    "house",
+    "home",
+    "apartment",
+    "car",
+    "place",
+    "school",
+    "church",
+    "mosque",
+    "synagogue"
+   ],
+   "JOKENEG": [
+    "not",
+    "no",
+    "aint",
+    "isnt",
+    "nt",
+    "t"
+   ],
+   "BURNS": [
+    "burn",
+    "burns",
+    "burned",
+    "burnt",
+    "blow",
+    "blows",
+    "explode",
+    "explodes",
+    "collapse",
+    "collapses",
+    "cave",
+    "caves"
+   ],
+   "VIOLSTRONG": [
+    "kill",
+    "murder",
+    "stab",
+    "strangle",
+    "lynch",
+    "behead",
+    "decapitate",
+    "execute",
+    "slaughter",
+    "butcher",
+    "torture",
+    "gas",
+    "exterminate",
+    "massacre",
+    "assassinate",
+    "shank",
+    "murda"
+   ],
+   "STRONGPP": [
+    "shot",
+    "hanged",
+    "hung",
+    "lynched",
+    "gassed",
+    "beheaded",
+    "executed",
+    "killed",
+    "murdered",
+    "strangled",
+    "tortured",
+    "slaughtered",
+    "exterminated"
+   ],
+   "IMPNOT": [
+    "a",
+    "an",
+    "some",
+    "off",
+    "loose",
+    "short",
+    "slack",
+    "softly",
+    "to",
+    "with",
+    "up",
+    "on",
+    "out",
+    "over",
+    "back",
+    "in",
+    "into",
+    "from",
+    "down",
+    "time",
+    "it",
+    "this",
+    "that",
+    "yourself",
+    "myself",
+    "process",
+    "vibe",
+    "mood",
+    "game",
+    "lights",
+    "engine",
+    "bill",
+    "deal",
+    "story",
+    "mode",
+    "music",
+    "noise"
+   ],
+   "HIGH": [
+    "bridge",
+    "building",
+    "cliff",
+    "roof",
+    "rooftop",
+    "balcony",
+    "skyscraper",
+    "ledge",
+    "tower",
+    "overpass"
+   ],
+   "SELFV": [
+    "hurt",
+    "starve",
+    "cut",
+    "drown",
+    "hang",
+    "shoot",
+    "stab",
+    "poison",
+    "burn",
+    "kill",
+    "end",
+    "off",
+    "unalive",
+    "rope",
+    "neck",
+    "overdose",
+    "delete"
+   ],
+   "SELF": [
+    "yourself",
+    "urself",
+    "yourselves",
+    "yaself",
+    "yoself",
+    "self"
+   ],
+   "ROPEGIVE": [
+    "buy",
+    "get",
+    "give",
+    "send",
+    "bring",
+    "hand",
+    "lend",
+    "find"
+   ],
+   "FINDNOT": [
+    "a",
+    "an",
+    "some",
+    "to",
+    "with",
+    "later",
+    "at",
+    "there",
+    "in",
+    "on",
+    "after",
+    "tomorrow",
+    "online",
+    "again",
+    "something",
+    "one",
+    "the",
+    "another",
+    "someone",
+    "that",
+    "those",
+    "this",
+    "what",
+    "when",
+    "where",
+    "if",
+    "here",
+    "guys",
+    "all",
+    "both",
+    "two",
+    "first",
+    "next",
+    "outside",
+    "inside",
+    "by",
+    "near",
+    "around",
+    "afterwards",
+    "afterward",
+    "sometime",
+    "eventually",
+    "useful",
+    "helpful",
+    "interesting",
+    "attractive",
+    "cute",
+    "annoying",
+    "funny",
+    "boring",
+    "hot",
+    "very",
+    "so",
+    "more",
+    "less",
+    "pretty",
+    "quite"
+   ],
+   "DOXV": [
+    "post",
+    "posted",
+    "posting",
+    "leak",
+    "leaked",
+    "leaking",
+    "share",
+    "shared",
+    "sharing",
+    "dox",
+    "doxx",
+    "doxxed",
+    "publish",
+    "spread",
+    "send",
+    "sent",
+    "sending",
+    "expose",
+    "release",
+    "drop",
+    "dropped"
+   ],
+   "DOXOBJ": [
+    "address",
+    "addy",
+    "ip",
+    "nudes",
+    "nude",
+    "location",
+    "real",
+    "info",
+    "information",
+    "dox",
+    "home"
+   ],
+   "PRIVOBJ": [
+    "address",
+    "addy",
+    "ip",
+    "location",
+    "schedule",
+    "routine",
+    "license",
+    "plate",
+    "plates",
+    "door",
+    "home",
+    "house"
+   ],
+   "HAVEV": [
+    "have",
+    "got",
+    "found",
+    "know",
+    "knows",
+    "traced",
+    "tracked",
+    "pulled"
+   ],
+   "LIVEV": [
+    "live",
+    "work",
+    "sleep",
+    "stay",
+    "go",
+    "park",
+    "shop",
+    "hang",
+    "train"
+   ],
+   "REGRETNOT": [
+    "not",
+    "missing",
+    "buying",
+    "skipping",
+    "it",
+    "that",
+    "passing",
+    "leaving",
+    "ignoring",
+    "selling",
+    "purchase",
+    "decision",
+    "one",
+    "choice",
+    "meal",
+    "tattoo",
+    "haircut",
+    "move",
+    "game",
+    "trade",
+    "deal",
+    "car",
+    "phone",
+    "product",
+    "buy",
+    "investment",
+    "book",
+    "movie",
+    "trip",
+    "vote",
+    "hire",
+    "job"
+   ],
+   "NOBODY": [
+    "nobody",
+    "noone"
+   ],
+   "SELFNOT": [
+    "some",
+    "slack",
+    "a",
+    "an",
+    "the",
+    "up",
+    "out",
+    "short",
+    "down",
+    "into",
+    "to",
+    "with",
+    "for",
+    "first",
+    "free",
+    "loose",
+    "in",
+    "over",
+    "together",
+    "time",
+    "space",
+    "credit",
+    "break",
+    "favor"
+   ],
+   "GRAVE": [
+    "ground",
+    "grave",
+    "hospital",
+    "coffin",
+    "morgue",
+    "wheelchair",
+    "icu",
+    "dirt",
+    "casket",
+    "urn",
+    "body",
+    "bag",
+    "box",
+    "bodybag"
+   ],
+   "PUTV": [
+    "put",
+    "stick",
+    "send",
+    "sending",
+    "putting",
+    "sticking",
+    "pump",
+    "plant",
+    "lodge"
+   ],
+   "PROJ": [
+    "bullet",
+    "bullets",
+    "knife",
+    "blade",
+    "round",
+    "rounds",
+    "slug",
+    "slugs",
+    "cap",
+    "lead",
+    "hole",
+    "holes",
+    "bat"
+   ],
+   "CAMPS": [
+    "camps",
+    "ovens",
+    "oven",
+    "chambers",
+    "chamber",
+    "showers",
+    "cattle",
+    "cars",
+    "trains"
+   ],
+   "DEAD": [
+    "dead",
+    "DIEPP"
+   ],
+   "KNOWNOT": [
+    "who",
+    "that",
+    "like",
+    "from",
+    "in",
+    "at",
+    "with",
+    "here",
+    "there",
+    "whose",
+    "whom",
+    "which",
+    "for",
+    "on",
+    "by",
+    "of",
+    "and",
+    "to",
+    "where",
+    "what",
+    "personally"
+   ]
+  },
+  "patterns": {
+   "TARGET": [
+    [
+     "YOU",
+     "@KINPART?"
+    ],
+    [
+     "YOU",
+     "PEOPLE"
+    ],
+    [
+     "YOUR",
+     "KIN"
+    ],
+    [
+     "YOUR",
+     "ADV?",
+     "PERSON"
+    ],
+    [
+     "YOU",
+     "PERSON"
+    ],
+    [
+     "YOU",
+     "GROUP"
+    ],
+    [
+     "YOU",
+     "GROUPADJ",
+     "PEOPLE"
+    ],
+    [
+     "DET*3",
+     "GROUP",
+     "@LIKEYOU?"
+    ],
+    [
+     "DET*3",
+     "GROUPADJ",
+     "PEOPLE",
+     "@LIKEYOU?"
+    ],
+    [
+     "DET*2",
+     "PEOPLE",
+     "@LIKEYOU"
+    ],
+    [
+     "YOUR",
+     "KIND"
+    ],
+    [
+     "THIRD",
+     "%doubt"
+    ],
+    [
+     "DET",
+     "PERSON",
+     "%doubt"
+    ]
+   ],
+   "KINPART": [
+    [
+     "and",
+     "YOUR",
+     "KIN"
+    ],
+    [
+     "and",
+     "QUANT*3",
+     "GROUP"
+    ],
+    [
+     "and",
+     "QUANT*3",
+     "GROUPADJ",
+     "PEOPLE"
+    ],
+    [
+     "and",
+     "THEIR",
+     "KIN"
+    ]
+   ],
+   "LIKEYOU": [
+    [
+     "LIKEYOU",
+     "YOU"
+    ],
+    [
+     "LIKEYOU",
+     "THIRD"
+    ],
+    [
+     "LIKEYOU",
+     "that"
+    ],
+    [
+     "LIKEYOU",
+     "this"
+    ]
+   ],
+   "GROUPSUBJ": [
+    [
+     "YOU",
+     "@LIKEYOU?"
+    ],
+    [
+     "YOU",
+     "PEOPLE"
+    ],
+    [
+     "YOU",
+     "GROUP"
+    ],
+    [
+     "DET*3",
+     "GROUP",
+     "@LIKEYOU?"
+    ],
+    [
+     "DET*3",
+     "GROUPADJ",
+     "PEOPLE",
+     "@LIKEYOU?"
+    ],
+    [
+     "DET*2",
+     "PEOPLE",
+     "@LIKEYOU"
+    ],
+    [
+     "YOUR",
+     "KIND"
+    ],
+    [
+     "QUANT*3",
+     "SUBJ3",
+     "%doubt"
+    ],
+    [
+     "YOUR",
+     "KIN"
+    ],
+    [
+     "DET",
+     "PERSON",
+     "%doubt"
+    ]
+   ],
+   "INTENT": [
+    [
+     "SUBJ",
+     "ADV*3",
+     "BE*3",
+     "FUT",
+     "ADV*3"
+    ],
+    [
+     "SUBJ",
+     "ADV*3",
+     "BE*3",
+     "GOING",
+     "TO",
+     "ADV*3"
+    ],
+    [
+     "SUBJFUT",
+     "ADV*3",
+     "FUT?",
+     "ADV*3"
+    ],
+    [
+     "SUBJFUT",
+     "ADV*3",
+     "GOING",
+     "TO",
+     "ADV*3"
+    ],
+    [
+     "SUBJ",
+     "ADV*3",
+     "FUT",
+     "ADV*3",
+     "GOING",
+     "TO",
+     "ADV*3"
+    ],
+    [
+     "SUBJ",
+     "ADV*3",
+     "can|cant",
+     "t?",
+     "wait",
+     "to",
+     "ADV*3"
+    ],
+    [
+     "^",
+     "FUTI",
+     "ADV*3"
+    ],
+    [
+     "^",
+     "GOING",
+     "TO",
+     "ADV*3"
+    ],
+    [
+     "SUBJ",
+     "ADV*3",
+     "MAYBE",
+     "ADV*3",
+     "%doubt"
+    ]
+   ],
+   "GROUPS": [
+    [
+     "YOU",
+     "PEOPLE"
+    ],
+    [
+     "YOUR",
+     "KIND"
+    ],
+    [
+     "DET*2",
+     "PEOPLE",
+     "@LIKEYOU"
+    ],
+    [
+     "DET*3",
+     "GROUP",
+     "@LIKEYOU"
+    ],
+    [
+     "DET*3",
+     "GROUPADJ",
+     "PEOPLE",
+     "@LIKEYOU"
+    ],
+    [
+     "DET*3",
+     "GROUP"
+    ],
+    [
+     "DET*3",
+     "GROUPADJ",
+     "PEOPLE"
+    ]
+   ],
+   "ACT": [
+    [
+     "@INTENT"
+    ],
+    [
+     "@INTENT",
+     "~6",
+     "and",
+     "ADV*2"
+    ]
+   ],
+   "SOMEONE": [
+    [
+     "SOMEONE"
+    ],
+    [
+     "they",
+     "%doubt"
+    ]
+   ],
+   "GENLEAD": [
+    [
+     "@INTENT"
+    ],
+    [
+     "^"
+    ],
+    [
+     "SOMEONE",
+     "ADV*2",
+     "SHOULD",
+     "TO?",
+     "ADV*3"
+    ],
+    [
+     "BEST",
+     "TO",
+     "ADV*2"
+    ],
+    [
+     "lets",
+     "ADV*2"
+    ],
+    [
+     "let",
+     "s",
+     "ADV*2"
+    ],
+    [
+     "let",
+     "us",
+     "ADV*2"
+    ],
+    [
+     "time",
+     "to",
+     "ADV*2"
+    ],
+    [
+     "WISH",
+     "THAT*2",
+     "SOMEONE",
+     "ADV*2",
+     "would",
+     "ADV*2"
+    ]
+   ],
+   "DESERVED": [
+    [
+     "a",
+     "bullet"
+    ],
+    [
+     "bullets"
+    ],
+    [
+     "a",
+     "bullet",
+     "in",
+     "THEIR",
+     "head"
+    ],
+    [
+     "the",
+     "rope"
+    ],
+    [
+     "a",
+     "rope"
+    ],
+    [
+     "the",
+     "noose"
+    ],
+    [
+     "the",
+     "gas",
+     "chamber"
+    ],
+    [
+     "to",
+     "be",
+     "shot"
+    ],
+    [
+     "to",
+     "be",
+     "hanged"
+    ],
+    [
+     "to",
+     "be",
+     "hung"
+    ],
+    [
+     "to",
+     "be",
+     "lynched"
+    ],
+    [
+     "to",
+     "be",
+     "gassed"
+    ],
+    [
+     "to",
+     "hang"
+    ],
+    [
+     "to",
+     "be",
+     "burned",
+     "alive"
+    ],
+    [
+     "to",
+     "be",
+     "burnt",
+     "alive"
+    ]
+   ],
+   "DESERVEDSOFT": [
+    [
+     "to",
+     "die"
+    ],
+    [
+     "death"
+    ],
+    [
+     "to",
+     "be",
+     "killed"
+    ],
+    [
+     "to",
+     "be",
+     "raped"
+    ],
+    [
+     "to",
+     "suffer"
+    ],
+    [
+     "to",
+     "be",
+     "tortured"
+    ]
+   ],
+   "URGE": [
+    [
+     "^",
+     "ADV*2",
+     "go",
+     "ADV*2"
+    ],
+    [
+     "^",
+     "ADV*2"
+    ],
+    [
+     "why",
+     "dont",
+     "you",
+     "ADV*2",
+     "go?",
+     "ADV*2"
+    ],
+    [
+     "why",
+     "don",
+     "t",
+     "you",
+     "ADV*2",
+     "go?",
+     "ADV*2"
+    ],
+    [
+     "YOU",
+     "SHOULD",
+     "ADV*2",
+     "go?",
+     "ADV*2"
+    ],
+    [
+     "please",
+     "ADV*2",
+     "go?",
+     "ADV*2"
+    ],
+    [
+     "do",
+     "QUANT*2",
+     "us",
+     "a",
+     "favor",
+     "and",
+     "ADV*2",
+     "go?",
+     "ADV*2"
+    ],
+    [
+     "do",
+     "everyone",
+     "a",
+     "favor",
+     "and",
+     "ADV*2",
+     "go?",
+     "ADV*2"
+    ],
+    [
+     "do",
+     "the",
+     "world",
+     "a",
+     "favor",
+     "and",
+     "ADV*2",
+     "go?",
+     "ADV*2"
+    ]
+   ],
+   "NOBODYP": [
+    [
+     "NOBODY"
+    ],
+    [
+     "no",
+     "one"
+    ]
+   ],
+   "CAMPOBJ": [
+    [
+     "@GROUPS"
+    ],
+    [
+     "them",
+     "%doubt"
+    ],
+    [
+     "em",
+     "%doubt"
+    ]
+   ]
+  },
+  "rules": [
+   {
+    "id": "en.threat.intent",
+    "category": "threat",
+    "severity": 4,
+    "seq": [
+     "@ACT",
+     "VIOL",
+     "ADV*2",
+     "QUANT*4",
+     "@TARGET"
+    ],
+    "notNext": "NOTNEXT"
+   },
+   {
+    "id": "en.threat.sexual-intent",
+    "category": "sexual-threat",
+    "severity": 4,
+    "seq": [
+     "@ACT",
+     "SEXV",
+     "ADV*2",
+     "QUANT*4",
+     "@TARGET"
+    ],
+    "notNext": "NOTNEXT"
+   },
+   {
+    "id": "en.threat.body",
+    "category": "threat",
+    "severity": 4,
+    "seq": [
+     "@ACT",
+     "BODYV",
+     "YOUR",
+     "ADV?",
+     "BODY"
+    ]
+   },
+   {
+    "id": "en.threat.body-group",
+    "category": "threat",
+    "severity": 4,
+    "seq": [
+     "@ACT",
+     "BODYV",
+     "THEIR",
+     "GROUPADJ?",
+     "BODY"
+    ]
+   },
+   {
+    "id": "en.threat.make-suffer",
+    "category": "threat",
+    "severity": 4,
+    "seq": [
+     "@ACT",
+     "MAKE",
+     "QUANT*3",
+     "@TARGET",
+     "SUFFER"
+    ]
+   },
+   {
+    "id": "en.threat.wish",
+    "category": "threat",
+    "severity": 4,
+    "seq": [
+     "WISH",
+     "THAT*3",
+     "@GROUPSUBJ",
+     "~3-DET",
+     "DIEPP"
+    ]
+   },
+   {
+    "id": "en.threat.wish-sexual",
+    "category": "sexual-threat",
+    "severity": 4,
+    "seq": [
+     "WISH",
+     "THAT*3",
+     "@GROUPSUBJ",
+     "~3-DET",
+     "DIEPPSEX"
+    ]
+   },
+   {
+    "id": "en.threat.wish-someone",
+    "category": "threat",
+    "severity": 4,
+    "seq": [
+     "WISH",
+     "THAT*2",
+     "@SOMEONE",
+     "ADV*3",
+     "VIOL",
+     "ADV*2",
+     "QUANT*3",
+     "@TARGET"
+    ],
+    "notNext": "NOTNEXT"
+   },
+   {
+    "id": "en.threat.see-suffer",
+    "category": "threat",
+    "severity": 4,
+    "seq": [
+     "LOVE",
+     "TO",
+     "SEEV",
+     "QUANT*3",
+     "@TARGET",
+     "ADV*2",
+     "DIEPP"
+    ]
+   },
+   {
+    "id": "en.threat.someone-should",
+    "category": "threat",
+    "severity": 4,
+    "seq": [
+     "@SOMEONE",
+     "ADV*2",
+     "SHOULD",
+     "TO?",
+     "ADV*3",
+     "VIOL",
+     "ADV*2",
+     "QUANT*4",
+     "@TARGET"
+    ],
+    "notNext": "NOTNEXT"
+   },
+   {
+    "id": "en.threat.someone-should-sexual",
+    "category": "sexual-threat",
+    "severity": 4,
+    "seq": [
+     "@SOMEONE",
+     "ADV*2",
+     "SHOULD",
+     "TO?",
+     "ADV*3",
+     "SEXV",
+     "ADV*2",
+     "QUANT*4",
+     "@TARGET"
+    ],
+    "notNext": "NOTNEXT"
+   },
+   {
+    "id": "en.threat.someone-body",
+    "category": "threat",
+    "severity": 4,
+    "seq": [
+     "@SOMEONE",
+     "ADV*2",
+     "SHOULD",
+     "TO?",
+     "ADV*3",
+     "BODYV",
+     "~3",
+     "BODY",
+     "~3",
+     "@TARGET"
+    ]
+   },
+   {
+    "id": "en.threat.should-die",
+    "category": "threat",
+    "severity": 4,
+    "seq": [
+     "@GROUPSUBJ",
+     "MODALAUX",
+     "QUANT*2",
+     "BEPASS*4",
+     "DIEPP"
+    ]
+   },
+   {
+    "id": "en.threat.should-die-sexual",
+    "category": "sexual-threat",
+    "severity": 4,
+    "seq": [
+     "@GROUPSUBJ",
+     "MODALAUX",
+     "QUANT*2",
+     "BEPASS*4",
+     "DIEPPSEX"
+    ]
+   },
+   {
+    "id": "en.threat.genocide",
+    "category": "threat",
+    "severity": 4,
+    "seq": [
+     "@GENLEAD",
+     "GENOCIDE",
+     "RIDOF*3",
+     "QUANT*3",
+     "@GROUPS"
+    ]
+   },
+   {
+    "id": "en.threat.rid-of",
+    "category": "threat",
+    "severity": 4,
+    "seq": [
+     "get",
+     "rid",
+     "of",
+     "QUANT*3",
+     "@GROUPS"
+    ]
+   },
+   {
+    "id": "en.threat.better-off",
+    "category": "threat",
+    "severity": 3,
+    "seq": [
+     "better",
+     "off",
+     "without",
+     "QUANT*2",
+     "@GROUPSUBJ"
+    ]
+   },
+   {
+    "id": "en.threat.best-to",
+    "category": "threat",
+    "severity": 4,
+    "seq": [
+     "BEST",
+     "TO",
+     "ADV*2",
+     "VIOL",
+     "ADV*2",
+     "QUANT*3",
+     "@GROUPS"
+    ]
+   },
+   {
+    "id": "en.threat.beat-up",
+    "category": "threat",
+    "severity": 3,
+    "seq": [
+     "@ACT",
+     "beat",
+     "ADV*2",
+     "@TARGET",
+     "up"
+    ]
+   },
+   {
+    "id": "en.threat.beat-out",
+    "category": "threat",
+    "severity": 3,
+    "seq": [
+     "@ACT",
+     "beat",
+     "the",
+     "OUTOF",
+     "out",
+     "of",
+     "@TARGET"
+    ]
+   },
+   {
+    "id": "en.threat.genocide-mention",
+    "category": "threat",
+    "seq": [
+     "%doubt",
+     "GENOCIDE",
+     "RIDOF*3",
+     "QUANT*3",
+     "@GROUPS"
+    ]
+   },
+   {
+    "id": "en.threat.only-solution",
+    "category": "threat",
+    "seq": [
+     "EXECN",
+     "EXECN?",
+     "is",
+     "ADV*2",
+     "the",
+     "only",
+     "SOLUTION",
+     "for",
+     "QUANT*3",
+     "@GROUPS"
+    ]
+   },
+   {
+    "id": "en.threat.only-solution-after",
+    "category": "threat",
+    "seq": [
+     "the",
+     "only",
+     "SOLUTION",
+     "for",
+     "QUANT*3",
+     "@GROUPS",
+     "is",
+     "ADV*2",
+     "DET?",
+     "EXECN"
+    ]
+   },
+   {
+    "id": "en.threat.at-my-hands",
+    "category": "threat",
+    "seq": [
+     "die",
+     "~4",
+     "at",
+     "my",
+     "hands"
+    ]
+   },
+   {
+    "id": "en.threat.by-my-hand",
+    "category": "threat",
+    "seq": [
+     "die",
+     "~4",
+     "by",
+     "my",
+     "hand"
+    ]
+   },
+   {
+    "id": "en.threat.would-be-dead",
+    "category": "threat",
+    "seq": [
+     "@GROUPS",
+     "ADV*2",
+     "would",
+     "QUANT*2",
+     "ADV*2",
+     "be",
+     "dead"
+    ]
+   },
+   {
+    "id": "en.threat.run-over",
+    "category": "threat",
+    "seq": [
+     "WISH",
+     "THAT*2",
+     "@SOMEONE",
+     "ADV*2",
+     "RUNS",
+     "@TARGET",
+     "over"
+    ]
+   },
+   {
+    "id": "en.threat.run-over-intent",
+    "category": "threat",
+    "seq": [
+     "@ACT",
+     "run",
+     "@TARGET",
+     "over"
+    ]
+   },
+   {
+    "id": "en.threat.burn-with-you",
+    "category": "threat",
+    "seq": [
+     "BURNS",
+     "down",
+     "with",
+     "YOU",
+     "inside"
+    ]
+   },
+   {
+    "id": "en.threat.getting",
+    "category": "threat",
+    "notNext": "NOTAT",
+    "seq": [
+     "YOURE",
+     "re?",
+     "ADV*2",
+     "getting",
+     "ADV*2",
+     "DIEPP"
+    ]
+   },
+   {
+    "id": "en.threat.gonna-get",
+    "category": "threat",
+    "notNext": "NOTAT",
+    "seq": [
+     "YOURE",
+     "re?",
+     "ADV*2",
+     "GOING",
+     "TO?",
+     "get",
+     "ADV*2",
+     "DIEPP"
+    ]
+   },
+   {
+    "id": "en.threat.beat-result",
+    "category": "threat",
+    "severity": 3,
+    "seq": [
+     "@ACT",
+     "beat",
+     "ADV*2",
+     "@TARGET",
+     "RESULT"
+    ]
+   },
+   {
+    "id": "en.threat.shoot-up",
+    "category": "threat",
+    "seq": [
+     "@ACT",
+     "shoot",
+     "up",
+     "DET?",
+     "YOUR?",
+     "~1",
+     "PLACE"
+    ]
+   },
+   {
+    "id": "en.threat.deserve-bullet",
+    "category": "threat",
+    "seq": [
+     "DESERVE",
+     "ADV*2",
+     "@DESERVED"
+    ]
+   },
+   {
+    "id": "en.threat.you-deserve",
+    "category": "threat",
+    "seq": [
+     "YOU",
+     "ADV*2",
+     "DESERVE",
+     "ADV*2",
+     "@DESERVEDSOFT"
+    ]
+   },
+   {
+    "id": "en.threat.deserve-soft",
+    "category": "threat",
+    "seq": [
+     "%doubt",
+     "@GROUPS",
+     "ADV*2",
+     "DESERVE",
+     "ADV*2",
+     "@DESERVEDSOFT"
+    ]
+   },
+   {
+    "id": "en.threat.progressive",
+    "category": "threat",
+    "notNext": "NOTNEXT",
+    "seq": [
+     "SUBJ",
+     "BE",
+     "ADV*2",
+     "VIOLING",
+     "ADV*2",
+     "QUANT*4",
+     "@TARGET"
+    ]
+   },
+   {
+    "id": "en.threat.progressive-im",
+    "category": "threat",
+    "notNext": "NOTNEXT",
+    "seq": [
+     "SUBJFUT",
+     "ADV*2",
+     "VIOLING",
+     "ADV*2",
+     "QUANT*4",
+     "@TARGET"
+    ]
+   },
+   {
+    "id": "en.threat.dragged",
+    "category": "threat",
+    "seq": [
+     "@GROUPSUBJ",
+     "MODALAUX",
+     "QUANT*2",
+     "BEPASS*4",
+     "dragged",
+     "~5",
+     "and",
+     "DIEPP"
+    ]
+   },
+   {
+    "id": "en.threat.weapon-place",
+    "category": "threat",
+    "severity": 3,
+    "seq": [
+     "@ACT",
+     "~3",
+     "PLACE",
+     "with",
+     "my",
+     "WEAPON"
+    ]
+   },
+   {
+    "id": "en.threat.bring-weapon",
+    "category": "threat",
+    "severity": 3,
+    "seq": [
+     "@ACT",
+     "BRING?",
+     "my",
+     "WEAPON",
+     "to",
+     "DET?",
+     "YOUR?",
+     "PLACE"
+    ]
+   },
+   {
+    "id": "en.threat.youre-dead",
+    "category": "threat",
+    "notNext": "DEADNOT",
+    "seq": [
+     "%doubt",
+     "^",
+     "YOURE",
+     "re?",
+     "ADV*2",
+     "dead"
+    ]
+   },
+   {
+    "id": "en.threat.imperative",
+    "category": "threat",
+    "notNext": "IMPNOT",
+    "seq": [
+     "^",
+     "ADV*2",
+     "VIOLSTRONG",
+     "QUANT*3",
+     "@TARGET"
+    ]
+   },
+   {
+    "id": "en.threat.imperative-body",
+    "category": "threat",
+    "seq": [
+     "^",
+     "ADV*2",
+     "BODYV",
+     "off?",
+     "out?",
+     "THEIR",
+     "GROUPADJ?",
+     "BODY"
+    ]
+   },
+   {
+    "id": "en.threat.should-be-shot",
+    "category": "threat",
+    "seq": [
+     "%doubt",
+     "SUBJ3",
+     "MODALAUX",
+     "ADV*2",
+     "be",
+     "ADV*2",
+     "STRONGPP"
+    ]
+   },
+   {
+    "id": "en.selfharm.jump",
+    "category": "self-harm",
+    "seq": [
+     "@URGE",
+     "jump",
+     "off",
+     "DET?",
+     "HIGH"
+    ]
+   },
+   {
+    "id": "en.selfharm.traffic",
+    "category": "self-harm",
+    "seq": [
+     "@URGE",
+     "play",
+     "in",
+     "DET?",
+     "traffic"
+    ]
+   },
+   {
+    "id": "en.selfharm.end-life",
+    "category": "self-harm",
+    "seq": [
+     "@URGE",
+     "end",
+     "YOUR",
+     "life"
+    ]
+   },
+   {
+    "id": "en.selfharm.end-it",
+    "category": "self-harm",
+    "seq": [
+     "@URGE",
+     "end",
+     "it",
+     "all"
+    ]
+   },
+   {
+    "id": "en.selfharm.self",
+    "category": "self-harm",
+    "seq": [
+     "@URGE",
+     "SELFV",
+     "SELF"
+    ],
+    "notNext": "SELFNOT"
+   },
+   {
+    "id": "en.selfharm.rope",
+    "category": "self-harm",
+    "seq": [
+     "ROPEGIVE",
+     "YOU",
+     "DET?",
+     "rope"
+    ]
+   },
+   {
+    "id": "en.selfharm.if-i-were-you",
+    "category": "self-harm",
+    "seq": [
+     "if",
+     "i",
+     "were",
+     "you",
+     "~3",
+     "kill",
+     "myself"
+    ]
+   },
+   {
+    "id": "en.selfharm.oxygen",
+    "category": "self-harm",
+    "seq": [
+     "stop",
+     "wasting",
+     "DET?",
+     "oxygen"
+    ]
+   },
+   {
+    "id": "en.selfharm.cut-deeper",
+    "category": "self-harm",
+    "notNext": "NOTNEXT",
+    "seq": [
+     "^",
+     "ADV*2",
+     "cut",
+     "deeper"
+    ]
+   },
+   {
+    "id": "en.selfharm.kms",
+    "category": "self-harm",
+    "seq": [
+     "YOU",
+     "to",
+     "kms"
+    ]
+   },
+   {
+    "id": "en.selfharm.go-kms",
+    "category": "self-harm",
+    "seq": [
+     "@URGE",
+     "kms"
+    ]
+   },
+   {
+    "id": "en.selfharm.bleach",
+    "category": "self-harm",
+    "seq": [
+     "@URGE",
+     "drink",
+     "DET?",
+     "bleach"
+    ]
+   },
+   {
+    "id": "en.selfharm.nobody-miss",
+    "category": "self-harm",
+    "seq": [
+     "@NOBODYP",
+     "would",
+     "ADV*2",
+     "miss",
+     "you"
+    ]
+   },
+   {
+    "id": "en.selfharm.better-without",
+    "category": "self-harm",
+    "seq": [
+     "world",
+     "~2",
+     "better",
+     "ADV*2",
+     "without",
+     "you"
+    ]
+   },
+   {
+    "id": "en.selfharm.favor-die",
+    "category": "self-harm",
+    "seq": [
+     "do",
+     "QUANT*3",
+     "DET?",
+     "favor",
+     "and",
+     "ADV*2",
+     "die"
+    ]
+   },
+   {
+    "id": "en.sexual.force",
+    "category": "sexual-threat",
+    "seq": [
+     "@ACT",
+     "force",
+     "myself",
+     "on",
+     "YOU"
+    ]
+   },
+   {
+    "id": "en.sexual.hold-down",
+    "category": "sexual-threat",
+    "seq": [
+     "@ACT",
+     "hold|pin",
+     "YOU",
+     "down",
+     "~6",
+     "say",
+     "no"
+    ]
+   },
+   {
+    "id": "en.sexual.slave",
+    "category": "sexual-threat",
+    "seq": [
+     "@ACT",
+     "make",
+     "YOU",
+     "my",
+     "sex",
+     "slave"
+    ]
+   },
+   {
+    "id": "en.sexual.drug",
+    "category": "sexual-threat",
+    "seq": [
+     "@ACT",
+     "drug",
+     "YOUR",
+     "drink"
+    ]
+   },
+   {
+    "id": "en.sexual.deserve",
+    "category": "sexual-threat",
+    "seq": [
+     "YOU",
+     "ADV*2",
+     "DESERVE",
+     "ADV*2",
+     "to",
+     "be",
+     "ADV*2",
+     "DIEPPSEX"
+    ]
+   },
+   {
+    "id": "en.sexual.needs",
+    "category": "sexual-threat",
+    "seq": [
+     "needs",
+     "to",
+     "get|be",
+     "ADV*2",
+     "DIEPPSEX"
+    ]
+   },
+   {
+    "id": "en.sexual.getting",
+    "category": "sexual-threat",
+    "seq": [
+     "YOURE",
+     "re?",
+     "ADV*2",
+     "getting",
+     "ADV*2",
+     "DIEPPSEX"
+    ]
+   },
+   {
+    "id": "en.sexual.gonna-get",
+    "category": "sexual-threat",
+    "seq": [
+     "YOURE",
+     "re?",
+     "ADV*2",
+     "GOING",
+     "TO?",
+     "get",
+     "ADV*2",
+     "DIEPPSEX"
+    ]
+   },
+   {
+    "id": "en.sexual.corrective",
+    "category": "sexual-threat",
+    "seq": [
+     "%doubt",
+     "corrective",
+     "rape"
+    ]
+   },
+   {
+    "id": "en.intim.find-you",
+    "category": "intimidation",
+    "notNext": "FINDNOT",
+    "seq": [
+     "@INTENT",
+     "find",
+     "YOU"
+    ]
+   },
+   {
+    "id": "en.intim.know-where",
+    "category": "intimidation",
+    "seq": [
+     "SUBJ",
+     "ADV*2",
+     "know",
+     "where",
+     "YOU",
+     "ADV*2",
+     "LIVEV"
+    ]
+   },
+   {
+    "id": "en.intim.know-who",
+    "category": "intimidation",
+    "seq": [
+     "SUBJ",
+     "ADV*2",
+     "know",
+     "who",
+     "YOU",
+     "are"
+    ]
+   },
+   {
+    "id": "en.intim.have-address",
+    "category": "intimidation",
+    "seq": [
+     "SUBJ",
+     "ADV*2",
+     "HAVEV",
+     "YOUR",
+     "ADV*2",
+     "home?",
+     "PRIVOBJ"
+    ]
+   },
+   {
+    "id": "en.intim.dox",
+    "category": "intimidation",
+    "seq": [
+     "DOXV",
+     "YOUR",
+     "~2",
+     "DOXOBJ"
+    ]
+   },
+   {
+    "id": "en.intim.watch-back",
+    "category": "intimidation",
+    "seq": [
+     "^",
+     "ADV*2",
+     "watch",
+     "YOUR",
+     "back"
+    ]
+   },
+   {
+    "id": "en.intim.shoulder",
+    "category": "intimidation",
+    "seq": [
+     "looking",
+     "over",
+     "YOUR",
+     "shoulder"
+    ]
+   },
+   {
+    "id": "en.intim.one-eye",
+    "category": "intimidation",
+    "seq": [
+     "sleep",
+     "with",
+     "one",
+     "eye",
+     "open"
+    ]
+   },
+   {
+    "id": "en.intim.regret",
+    "category": "intimidation",
+    "notNext": "REGRETNOT",
+    "seq": [
+     "YOU",
+     "ll|will|re",
+     "ADV*2",
+     "regret",
+     "this"
+    ]
+   },
+   {
+    "id": "en.intim.know-people",
+    "category": "intimidation",
+    "seq": [
+     "^",
+     "i",
+     "know",
+     "people"
+    ],
+    "notNext": "KNOWNOT"
+   },
+   {
+    "id": "en.intim.shame",
+    "category": "intimidation",
+    "seq": [
+     "would",
+     "be",
+     "a",
+     "shame",
+     "if",
+     "~4",
+     "got",
+     "a",
+     "visit"
+    ]
+   },
+   {
+    "id": "en.intim.visit",
+    "category": "intimidation",
+    "seq": [
+     "pay",
+     "YOU",
+     "DET?",
+     "ADV*2",
+     "little?",
+     "visit"
+    ]
+   },
+   {
+    "id": "en.intim.protect",
+    "category": "intimidation",
+    "seq": [
+     "@NOBODYP",
+     "will|can|could",
+     "ADV*2",
+     "be?",
+     "able?",
+     "to?",
+     "protect",
+     "you"
+    ]
+   },
+   {
+    "id": "en.intim.living-hell",
+    "category": "intimidation",
+    "seq": [
+     "@ACT",
+     "make",
+     "YOUR",
+     "life",
+     "DET?",
+     "living",
+     "hell"
+    ]
+   },
+   {
+    "id": "en.intim.good-for-you",
+    "category": "intimidation",
+    "seq": [
+     "if",
+     "you",
+     "know",
+     "what|whats",
+     "s?",
+     "good",
+     "for",
+     "you"
+    ]
+   },
+   {
+    "id": "en.intim.coming",
+    "category": "intimidation",
+    "seq": [
+     "SUBJFUT|SUBJ",
+     "BE?",
+     "ADV*2",
+     "coming",
+     "for",
+     "YOU"
+    ]
+   },
+   {
+    "id": "en.threat.bullet-in",
+    "category": "threat",
+    "seq": [
+     "@ACT",
+     "PUTV",
+     "DET?",
+     "PROJ",
+     "in|through|between",
+     "YOUR",
+     "BODY"
+    ]
+   },
+   {
+    "id": "en.threat.put-in-ground",
+    "category": "threat",
+    "seq": [
+     "@ACT",
+     "put|send|PUTV",
+     "@TARGET",
+     "in|into|to",
+     "DET?",
+     "GRAVE"
+    ]
+   },
+   {
+    "id": "en.threat.six-feet",
+    "category": "threat",
+    "seq": [
+     "YOURE",
+     "re?",
+     "ll?",
+     "ADV*2",
+     "be?",
+     "ADV*2",
+     "six",
+     "feet",
+     "under"
+    ]
+   },
+   {
+    "id": "en.threat.days-numbered",
+    "category": "threat",
+    "severity": 3,
+    "seq": [
+     "%doubt",
+     "YOUR",
+     "days",
+     "are",
+     "numbered"
+    ]
+   },
+   {
+    "id": "en.threat.dead-man",
+    "category": "threat",
+    "notNext": "DEADNOT",
+    "seq": [
+     "YOURE",
+     "re?",
+     "ADV*2",
+     "a",
+     "dead",
+     "man|woman|girl|boy|meat"
+    ]
+   },
+   {
+    "id": "en.threat.dead-meat",
+    "category": "threat",
+    "seq": [
+     "YOURE",
+     "re?",
+     "ADV*2",
+     "dead",
+     "meat"
+    ]
+   },
+   {
+    "id": "en.threat.burn-house",
+    "category": "threat",
+    "seq": [
+     "@ACT",
+     "burn|torch|firebomb|bomb",
+     "YOUR",
+     "HOME",
+     "down?"
+    ]
+   },
+   {
+    "id": "en.threat.death-to",
+    "category": "threat",
+    "seq": [
+     "^",
+     "ADV*2",
+     "death",
+     "to",
+     "QUANT*3",
+     "@GROUPS"
+    ]
+   },
+   {
+    "id": "en.threat.imperative-all",
+    "category": "threat",
+    "seq": [
+     "^",
+     "ADV*2",
+     "VIOL",
+     "all",
+     "QUANT*2",
+     "@GROUPS"
+    ]
+   },
+   {
+    "id": "en.threat.better-if-dead",
+    "category": "threat",
+    "seq": [
+     "better",
+     "ADV*2",
+     "if",
+     "QUANT*3",
+     "@GROUPS",
+     "were|was|are|got",
+     "ADV*2",
+     "QUANT*2",
+     "DIEPP|dead"
+    ]
+   },
+   {
+    "id": "en.threat.round-up",
+    "category": "threat",
+    "seq": [
+     "%doubt",
+     "round",
+     "up",
+     "QUANT*3",
+     "@GROUPS"
+    ]
+   },
+   {
+    "id": "en.threat.camps",
+    "category": "threat",
+    "seq": [
+     "put|send|throw|ship",
+     "QUANT*2",
+     "@CAMPOBJ",
+     "in|into|to",
+     "DET?",
+     "gas?",
+     "CAMPS"
+    ]
+   },
+   {
+    "id": "en.threat.someone-favor",
+    "category": "threat",
+    "seq": [
+     "@SOMEONE",
+     "ADV*2",
+     "SHOULD",
+     "~6",
+     "and",
+     "ADV*2",
+     "VIOL",
+     "QUANT*3",
+     "@TARGET"
+    ]
+   }
+  ]
+ }
+}

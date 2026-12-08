@@ -24,6 +24,7 @@ See [severity.md](severity.md) for exactly what each preset does with each kind 
 | `categories` | object | from the preset | per category: `allow`, `review`, `refuse`, or `{ action, minSeverity }` |
 | `ambiguous` | `{ low, high }` | from the preset | what to do with words that collide with real names or ordinary words |
 | `evasive` | action | from the preset | what to do when a disguise is attempted but no known word is found |
+| `phraseDoubt` | action | `allow` in `relaxed`, `review` in `standard` and `strict`, `refuse` in `kids` | text mode: the most a threat gets when it may be innocent (a question, quotation marks, reported speech, game or joke talk, a third person). See [sentences.md](sentences.md) |
 | `locale` | string or list | none | your project's language(s): words ordinary there pass, ambiguous words of that language wake up |
 | `languages` | list | all | load only these languages' entries (nazi slogans always stay) |
 | `packs` | list | none | (`slurguard/lite`) language packs to add: `import fr from 'slurguard/packs/fr.json'` |

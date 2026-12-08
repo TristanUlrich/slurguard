@@ -537,32 +537,44 @@ RESERVED = ['admin', 'administrator', 'moderator', 'mod', 'modteam', 'support', 
 RESERVED_EXTENDED = json.load(open(os.path.join(SRC, 'reserved-usernames.json'), encoding='utf-8'))
 
 
-def preset(optional, amb_low, amb_high, evasive, note, personal='allow', wide=False):
+# sentence rules (text mode only, see data/sources/phrases.json and js/src/phrases.mjs)
+PHRASES = json.load(open(os.path.join(SRC, 'phrases.json'), encoding='utf-8'))
+PHRASE_CATEGORIES = ['threat', 'sexual-threat', 'self-harm', 'intimidation']
+
+
+def preset(optional, amb_low, amb_high, evasive, note, personal='allow', wide=False, phrase_doubt='review',
+           intimidation='review'):
     cats = {c: 'refuse' for c in HATE}
+    # a threat is refused in every preset; one in doubt (a question, a quote, game talk) gets phrase_doubt
+    cats.update({c: 'refuse' for c in PHRASE_CATEGORIES})
+    # intimidation names no violence ("i know where you live"): held for a person, refused for brands and children
+    cats['intimidation'] = intimidation
     # severity 1 (merely pejorative, like "nerd") is never filtered by a preset
     cats.update({c: (optional if optional == 'allow' else {'action': optional, 'minSeverity': 2}) for c in OPTIONAL})
     cats.update({'reserved': 'refuse', 'impersonation': 'refuse', 'personal-data': personal})
     return {'note': note, 'categories': cats, 'ambiguous': {'low': amb_low, 'high': amb_high}, 'evasive': evasive,
-            'wide': wide}
+            'wide': wide, 'phrase_doubt': phrase_doubt}
 
 
 PRESETS = {
-    'relaxed': preset('allow', 'allow', 'allow', 'allow', 'adult community: only unambiguous hate is refused'),
+    'relaxed': preset('allow', 'allow', 'allow', 'allow', 'adult community: only unambiguous hate is refused',
+                      phrase_doubt='allow'),
     'standard': preset('allow', 'review', 'review', 'allow',
                        'default: a word that collides with a real name or an ordinary word is held for a person, never refused'),
     'strict': preset('review', 'refuse', 'review', 'allow',
                      'brands, public services: rare collisions are refused, profanity is held, disguises are read wide',
-                     'review', True),
+                     'review', True, intimidation='refuse'),
     'kids': preset('refuse', 'refuse', 'review', 'review',
                    'under 13: everything that can hurt is refused; frequent collisions and disguises are held, and read wide',
-                 'refuse', True),
+                 'refuse', True, phrase_doubt='refuse', intimidation='refuse'),
 }
 
 tables = {
     'format': 2,
     'what': 'slurguard data. Built by tools/build_data.py from data/sources/; never edited by hand.',
     'licence': 'Code MIT. This data: CC BY-SA 4.0 (it includes material derived from Wiktionary); see NOTICE.md.',
-    'categories': {'hate': HATE, 'optional': list(OPTIONAL), 'names': NAMES},
+    'categories': {'hate': HATE, 'optional': list(OPTIONAL), 'names': NAMES, 'phrases': PHRASE_CATEGORIES},
+    'phrases': {k: v for k, v in PHRASES.items() if k != 'what'},
     'reserved': RESERVED,
     'reserved_extended': sorted(set(RESERVED) | set(RESERVED_EXTENDED)),
     'reserved_extended_source': 'https://github.com/shouldbee/reserved-usernames (MIT License, (c) 2014)',

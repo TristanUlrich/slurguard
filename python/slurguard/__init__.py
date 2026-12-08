@@ -18,6 +18,8 @@ import sys
 import unicodedata
 from collections.abc import Mapping
 
+from ._phrases import MAX_PHRASE_WORDS, compile_phrases, layout as _phrase_layout, phrase_matches
+
 __all__ = ['create_guard', 'check', 'is_allowed', 'PRESETS', 'Guard', 'SlurguardError', 'available_languages']
 
 RANK = {'allow': 0, 'review': 1, 'refuse': 2}
@@ -180,6 +182,8 @@ class _Tables:
         self.silent = set(data.get('silent') or [])
         self.flags = set(data.get('flags') or [])
         self.breaks = set(data.get('edge_breaks') or '')
+        # sentence rules (threats...), read in text mode only: see _phrases.py
+        self.phrases = compile_phrases(data.get('phrases'))
         self.memo = {}
 
 
@@ -572,8 +576,9 @@ class SlurguardError(ValueError):
 
 
 _OPTION_KEYS = ['preset', 'mode', 'categories', 'ambiguous', 'evasive', 'locale', 'languages', 'packs',
-                'polysemous', 'typos', 'wide', 'maxLength', 'allow', 'remove', 'add', 'reserved', 'protect', 'data']
-_SNAKE = {'max_length': 'maxLength'}
+                'polysemous', 'typos', 'wide', 'maxLength', 'allow', 'remove', 'add', 'reserved', 'protect', 'data',
+                'phraseDoubt']
+_SNAKE = {'max_length': 'maxLength', 'phrase_doubt': 'phraseDoubt'}
 
 
 def _closest(word, names):
@@ -668,6 +673,10 @@ def _merge_policy(raw, data):
             raise SlurguardError('BAD_VALUE', 'an ambiguous rule must be "allow", "review" or "refuse"', 'ambiguous.' + k)
         ambiguous[k] = v
     evasive = options.get('evasive') if options.get('evasive') is not None else preset['evasive']
+    # what a sentence rule in doubt (a question, a quote, game talk) gets at most
+    phrase_doubt = options.get('phraseDoubt') if options.get('phraseDoubt') is not None else preset.get('phrase_doubt', 'review')
+    if not isinstance(phrase_doubt, str) or phrase_doubt not in RANK:
+        raise SlurguardError('BAD_VALUE', 'phraseDoubt must be "allow", "review" or "refuse"', 'phraseDoubt')
     if not isinstance(evasive, str) or evasive not in RANK:
         raise SlurguardError('BAD_VALUE', 'evasive must be "allow", "review" or "refuse"', 'evasive')
     for k in ('polysemous', 'typos', 'wide'):
@@ -700,6 +709,8 @@ def _merge_policy(raw, data):
         'typos': options.get('typos') is True,
         # wide reading (strict and kids): a letter off on purpose, shorter words backwards; held at most
         'wide': options.get('wide') is True if options.get('wide') is not None else preset.get('wide') is True,
+        # what a sentence rule in doubt (a question, a quote, game talk) gets at most
+        'phraseDoubt': phrase_doubt,
         'maxLength': max_length,
         # only these languages' entries (entries with no language always stay): ['en', 'fr']
         'languages': [x.lower() for x in _strings(options['languages'], 'languages')] if options.get('languages') is not None else None,
@@ -1859,7 +1870,56 @@ def _find(text, compiled, policy, t, flag_letters=False):
                 matches.append(dict(m, start=m['start'] + a, end=m['end'] + a))
             for r in sub_reasons:
                 reason(r)
+    if policy['mode'] == 'text' and t.phrases and not flag_letters:
+        _phrase_pass(text, items, tokens, policy, t, matches)
     return matches, reasons
+
+
+def _phrase_pass(text, items, tokens, policy, t, matches):
+    """The sentence rules (_phrases.py) over the words of the text, each word read like the matcher
+    reads it (leetspeak undone, lookalikes folded). Their matches join the others."""
+    words = []
+    prev_end = 0
+    for tok in tokens:
+        if len(words) >= MAX_PHRASE_WORDS:
+            break
+        start, end = items[tok['from']]['i'], items[tok['to'] - 1]['j']
+        allr = list(dict.fromkeys(r['s'] for r in _readings(items, tok['from'], tok['to'], t, 4) if r['s']))
+        rs = [x for x in allr if '*' not in x]
+        masked = [x for x in allr if '*' in x]
+        leet = any(items[k]['leet'] or (items[k]['SL'] and items[k]['script'] != 'latin') for k in range(tok['from'], tok['to']))
+        words.append({'rs': rs, 'masked': masked, 'start': start, 'end': end, 'sep': text[prev_end:start],
+                      'leet': leet or bool(masked)})
+        prev_end = end
+    _phrase_layout(words, text[prev_end:])
+    cats = policy['categories']
+    for p in phrase_matches(t.phrases, words, text):
+        rule_ = p['rule']
+        r = cats[rule_['category']] if rule_['category'] in cats else 'allow'
+        if isinstance(r, dict):
+            r = r.get('action', 'refuse') if rule_['severity'] >= r.get('minSeverity', r.get('min_severity', 1)) else 'allow'
+        if r == 'allow':
+            continue
+        action = r
+        if p['doubt'] and RANK[action] > RANK[policy['phraseDoubt']]:
+            action = policy['phraseDoubt']
+        if action == 'allow':
+            continue
+        start, end = words[p['from']]['start'], words[p['to'] - 1]['end']
+        # rules of the same family on overlapping words: one report, the widest at the strictest action.
+        # A match inside another at least as strict is dropped; a match a new one covers, not stricter, is replaced.
+        cat = rule_['category']
+        if any(m['pass'] == 'sentence' and m['category'] == cat and m['start'] <= start and m['end'] >= end
+               and RANK[m['action']] >= RANK[action] for m in matches):
+            continue
+        matches[:] = [m for m in matches if not (m['pass'] == 'sentence' and m['category'] == cat and m['start'] >= start
+                                                 and m['end'] <= end and RANK[m['action']] <= RANK[action])]
+        leet = any(words[k]['leet'] for k in range(p['from'], p['to']))
+        matches.append({'id': rule_['id'], 'category': rule_['category'], 'severity': rule_['severity'], 'action': action,
+                        'start': words[p['from']]['start'], 'end': words[p['to'] - 1]['end'],
+                        'how': ['leetspeak'] if leet else [], 'pass': 'sentence',
+                        'entry': {'term': rule_['id'], 'entry': {'category': rule_['category']}},
+                        'doubt': p['doubt'] and action != r})
 
 
 # three brackets of any kind (fullwidth, ornamental, superscript), spaces allowed between them
@@ -1928,6 +1988,10 @@ def _code_is_safe(code, words, t):
 
 _HATE_CODE = {'racism', 'antisemitism', 'religious', 'homophobia', 'transphobia', 'ableism', 'misogyny',
               'extremism', 'incitement', 'hate'}
+# sentence rules: one code per family (_phrases.py)
+_PHRASE_CODE = {'threat': 'THREAT', 'sexual-threat': 'SEXUAL_THREAT', 'self-harm': 'SELF_HARM_INCITEMENT',
+                'intimidation': 'INTIMIDATION', 'dehumanization': 'DEHUMANIZATION', 'identity-attack': 'IDENTITY_ATTACK',
+                'insult': 'INSULT'}
 _DISGUISES = {'leetspeak', 'mixed-scripts', 'invisible-characters', 'styled-letters', 'letter-separators',
               'masked-letters', 'upside-down', 'spelled-letters', 'right-to-left', 'symbols-for-letters', 'reversed',
               'transliterated', 'keyboard-layout', 'vowels-removed', 'letters-run-together', 'split-word', 'one-letter-off'}
@@ -1962,6 +2026,8 @@ def _reason_code(verdict, matches, reasons):
             return 'IMPERSONATION'
         if cat == 'personal-data':
             return 'PERSONAL_DATA'
+        if cat in _PHRASE_CODE:
+            return _PHRASE_CODE[cat] + ('' if verdict == 'review' and m.get('doubt') else disguised)
         # a hate word held only because it may be innocent (Van Dyke, a typo read wide): its own code,
         # so that a dashboard counting HATE does not count surnames
         if cat in _HATE_CODE:
@@ -2272,7 +2338,7 @@ class Guard:
             half = min(CENSOR_WINDOW, max_len // 2)
             spans, cuts, p = [], [], 0
             for piece in _chunks(s, max_len):
-                spans += [(p + m['start'], p + m['end']) for m in self._run(piece, mode)[1]]
+                spans += [(p + m['start'], p + m['end']) for m in self._run(piece, mode)[1] if m['pass'] != 'sentence']
                 p += len(piece)
                 if p < len(s):
                     cuts.append(p)
@@ -2280,11 +2346,11 @@ class Guard:
                 for cut in cuts:
                     a, b = max(0, cut - half), min(len(s), cut + half)
                     for m in self._run(s[a:b], mode)[1]:
-                        if a + m['start'] < cut < a + m['end']:
+                        if m['pass'] != 'sentence' and a + m['start'] < cut < a + m['end']:
                             spans.append((a + m['start'], a + m['end']))
             spans.sort()
         else:
-            spans = sorted((m['start'], m['end']) for m in self._run(s, mode)[1])
+            spans = sorted((m['start'], m['end']) for m in self._run(s, mode)[1] if m['pass'] != 'sentence')
         out, at = [], 0
         for a, b in spans:
             if b <= at:

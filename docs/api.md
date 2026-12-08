@@ -65,6 +65,10 @@ code points in Python (like Python slicing): each is right for its own language.
 | `POSSIBLE_HATE` | held for a person because the word may be innocent: a name that is also a slur (*Van Dyke*), a slur of an undeclared language, a typo read by the wide reading. Count it apart from `HATE` |
 | `OFFENSIVE` / `OFFENSIVE_DISGUISED` | profanity, sexual words or insults (only when the preset filters them) |
 | `CUSTOM` / `CUSTOM_DISGUISED` | one of your own entries |
+| `THREAT` / `THREAT_DISGUISED` | text mode: a sentence that threatens violence ("I'm going to kill you", "all of them should be shot"). See [sentences.md](sentences.md) |
+| `SEXUAL_THREAT` / `SEXUAL_THREAT_DISGUISED` | text mode: a threat of sexual violence |
+| `SELF_HARM_INCITEMENT` / `SELF_HARM_INCITEMENT_DISGUISED` | text mode: pushing someone to kill or hurt themselves ("go jump off a bridge") |
+| `INTIMIDATION` / `INTIMIDATION_DISGUISED` | text mode: a menace that names no violence: "I know where you live", doxxing, "watch your back" |
 | `RESERVED` | a name you reserved (`admin`, `support`...) |
 | `IMPERSONATION` | a protected name imitated with lookalike letters (`paypaI`) |
 | `PERSONAL_DATA` | an email address, a phone number, a link |

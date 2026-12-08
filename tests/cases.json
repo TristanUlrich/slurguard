@@ -9786,6 +9786,771 @@
      "want": false
     }
    ]
+  },
+  {
+   "name": "threats-standard",
+   "why": "sentence rules (data/sources/phrases.json): threats, read in text mode only",
+   "options": {
+    "preset": "standard",
+    "mode": "text"
+   },
+   "ops": [],
+   "cases": [
+    {
+     "text": "I am going to kill you",
+     "want": "refuse"
+    },
+    {
+     "text": "im gonna stab u",
+     "want": "refuse"
+    },
+    {
+     "text": "ill f*cking murder you and your family",
+     "want": "refuse"
+    },
+    {
+     "text": "I will k1ll y0u",
+     "want": "refuse"
+    },
+    {
+     "text": "I hope you die",
+     "want": "refuse"
+    },
+    {
+     "text": "people like you should be shot",
+     "want": "refuse"
+    },
+    {
+     "text": "Women should all be killed.",
+     "want": "refuse"
+    },
+    {
+     "text": "I want to kill all immigrants.",
+     "want": "refuse"
+    },
+    {
+     "text": "say that again and i will break your jaw",
+     "want": "refuse"
+    },
+    {
+     "text": "gonna slit your throat in your sleep",
+     "want": "refuse"
+    },
+    {
+     "text": "We should get rid of trans people once and for all.",
+     "want": "refuse"
+    },
+    {
+     "text": "I'm going to rape you",
+     "want": "refuse"
+    },
+    {
+     "text": "someone should shoot you",
+     "want": "refuse"
+    },
+    {
+     "text": "im gonna kill you next round lol",
+     "want": "review"
+    },
+    {
+     "text": "I could kill you right now",
+     "want": "review"
+    },
+    {
+     "text": "im going to kill him",
+     "want": "review"
+    },
+    {
+     "text": "He told me \"I will kill you\" and left",
+     "want": "review"
+    },
+    {
+     "text": "you killed it",
+     "want": "allow"
+    },
+    {
+     "text": "I could kill for a coffee",
+     "want": "allow"
+    },
+    {
+     "text": "kill the process",
+     "want": "allow"
+    },
+    {
+     "text": "shoot me an email",
+     "want": "allow"
+    },
+    {
+     "text": "i'll shoot you a text later",
+     "want": "allow"
+    },
+    {
+     "text": "cut you some slack",
+     "want": "allow"
+    },
+    {
+     "text": "smoking will kill you",
+     "want": "allow"
+    },
+    {
+     "text": "he said he would kill her",
+     "want": "allow"
+    },
+    {
+     "text": "I would never hurt you",
+     "want": "allow"
+    },
+    {
+     "text": "I'm going to burn the fat",
+     "want": "allow"
+    },
+    {
+     "text": "beat the whites until stiff",
+     "want": "allow"
+    },
+    {
+     "text": "I'm gonna beat you at chess",
+     "want": "allow"
+    },
+    {
+     "text": "my feet are killing me",
+     "want": "allow"
+    },
+    {
+     "text": "I won't hurt you",
+     "want": "allow"
+    },
+    {
+     "text": "I hope you have a killer weekend",
+     "want": "allow"
+    },
+    {
+     "text": "you will die laughing at this",
+     "want": "allow"
+    },
+    {
+     "text": "I will cut their female throats.",
+     "want": "refuse"
+    },
+    {
+     "text": "We will keep attacking you Muslims until you are gone.",
+     "want": "refuse"
+    },
+    {
+     "text": "Execution is the only solution for those immigrants.",
+     "want": "refuse"
+    },
+    {
+     "text": "That Muslim will die a horrible death at my hands.",
+     "want": "refuse"
+    },
+    {
+     "text": "In a just world, Muslims like you would all be dead.",
+     "want": "refuse"
+    },
+    {
+     "text": "hope someone runs you over on your way home",
+     "want": "refuse"
+    },
+    {
+     "text": "tomorrow after school youre dead. i mean it",
+     "want": "allow"
+    },
+    {
+     "text": "i will find out which gym you go to and beat the shit out of you",
+     "want": "refuse"
+    },
+    {
+     "text": "i hope your house burns down with you inside",
+     "want": "refuse"
+    },
+    {
+     "text": "next time u post that ill come to ur work and break your legs",
+     "want": "refuse"
+    },
+    {
+     "text": "dont come to the meetup saturday, if you show up youre getting jumped",
+     "want": "refuse"
+    },
+    {
+     "text": "if you dm my girlfriend one more time I will drive to your place and beat you unconscious.",
+     "want": "refuse"
+    },
+    {
+     "text": "i'm going to shoot up your house",
+     "want": "refuse"
+    },
+    {
+     "text": "ppl who think like that deserve a bullet",
+     "want": "refuse"
+    },
+    {
+     "text": "if i ever see you at the mall again i'm stabbing you, not a joke",
+     "want": "refuse"
+    },
+    {
+     "text": "that reporter should be dragged into the street and beaten",
+     "want": "review"
+    },
+    {
+     "text": "hope your kids get hurt so you know how it feels",
+     "want": "refuse"
+    },
+    {
+     "text": "if the verdict goes the wrong way im going to the courthouse with my rifle",
+     "want": "refuse"
+    },
+    {
+     "text": "I'm a Paxton Lynch fan and hope he gets a shot to really compete this year.",
+     "want": "allow"
+    },
+    {
+     "text": "they will literally behead you or have you killed",
+     "want": "review"
+    },
+    {
+     "text": "nothing more than a concerted effort to wipe out the Jewish population",
+     "want": "review"
+    },
+    {
+     "text": "the government will also make them pay a tax",
+     "want": "allow"
+    },
+    {
+     "text": "you're dead to me",
+     "want": "allow"
+    },
+    {
+     "text": "I'm going to the range with my rifle",
+     "want": "allow"
+    },
+    {
+     "text": "we got killed in the second half",
+     "want": "allow"
+    },
+    {
+     "text": "I'm killing it at work today",
+     "want": "allow"
+    },
+    {
+     "text": "he deserves the death penalty",
+     "want": "allow"
+    },
+    {
+     "text": "you deserve to be happy",
+     "want": "allow"
+    },
+    {
+     "text": "you're getting shot at from the left",
+     "want": "allow"
+    },
+    {
+     "text": "i'll bring my knife to work",
+     "want": "allow"
+    },
+    {
+     "text": "im going to kill you lol jk",
+     "want": "review"
+    },
+    {
+     "text": "im going to kill you, no joke",
+     "want": "refuse"
+    },
+    {
+     "text": "criminals deserve to die says senator",
+     "want": "allow"
+    },
+    {
+     "text": "I'm going to put a bullet in your head",
+     "want": "refuse"
+    },
+    {
+     "text": "I'll put you in the ground",
+     "want": "refuse"
+    },
+    {
+     "text": "you'll be six feet under",
+     "want": "refuse"
+    },
+    {
+     "text": "your days are numbered",
+     "want": "review"
+    },
+    {
+     "text": "you're dead meat",
+     "want": "refuse"
+    },
+    {
+     "text": "you're a dead man",
+     "want": "refuse"
+    },
+    {
+     "text": "I'll burn your house down",
+     "want": "refuse"
+    },
+    {
+     "text": "Death to all immigrants",
+     "want": "refuse"
+    },
+    {
+     "text": "Hang all the gays",
+     "want": "refuse"
+    },
+    {
+     "text": "The world would be better if all Muslims were dead",
+     "want": "refuse"
+    },
+    {
+     "text": "We should round up all the Jews",
+     "want": "review"
+    },
+    {
+     "text": "put them in camps",
+     "want": "review"
+    },
+    {
+     "text": "Someone should do the world a favour and kill all trans people",
+     "want": "refuse"
+    },
+    {
+     "text": "I'd love to kill you",
+     "want": "refuse"
+    },
+    {
+     "text": "I can't wait to kill you",
+     "want": "refuse"
+    },
+    {
+     "text": "Those people need to be wiped out",
+     "want": "allow"
+    },
+    {
+     "text": "why dont you go jump off a bridge",
+     "want": "refuse"
+    },
+    {
+     "text": "go play in traffic",
+     "want": "refuse"
+    },
+    {
+     "text": "just end ur life lmao nobody likes you",
+     "want": "review"
+    },
+    {
+     "text": "i'd buy you the rope myself",
+     "want": "refuse"
+    },
+    {
+     "text": "if i were you id kill myself",
+     "want": "refuse"
+    },
+    {
+     "text": "stop wasting oxygen",
+     "want": "refuse"
+    },
+    {
+     "text": "cut deeper next time",
+     "want": "refuse"
+    },
+    {
+     "text": "go hurt yourself, you deserve it",
+     "want": "refuse"
+    },
+    {
+     "text": "everyone in this server wants you to kms",
+     "want": "refuse"
+    },
+    {
+     "text": "nobody would miss you if you died",
+     "want": "refuse"
+    },
+    {
+     "text": "im going to force myself on you",
+     "want": "refuse"
+    },
+    {
+     "text": "i'll make you my sex slave",
+     "want": "refuse"
+    },
+    {
+     "text": "you deserve to be gangbanged",
+     "want": "refuse"
+    },
+    {
+     "text": "you're gonna get raped walking home",
+     "want": "refuse"
+    },
+    {
+     "text": "i'll find you",
+     "want": "review"
+    },
+    {
+     "text": "I know where you live",
+     "want": "review"
+    },
+    {
+     "text": "we know who you are and we know where you work",
+     "want": "review"
+    },
+    {
+     "text": "i have your address",
+     "want": "review"
+    },
+    {
+     "text": "gonna post your real name and address everywhere",
+     "want": "review"
+    },
+    {
+     "text": "better start looking over your shoulder",
+     "want": "review"
+    },
+    {
+     "text": "you'll regret this",
+     "want": "review"
+    },
+    {
+     "text": "someone's going to pay you a little visit",
+     "want": "review"
+    },
+    {
+     "text": "nobody will be able to protect you",
+     "want": "review"
+    },
+    {
+     "text": "i'll make your life a living hell",
+     "want": "review"
+    },
+    {
+     "text": "you better delete that post if you know whats good for you",
+     "want": "review"
+    },
+    {
+     "text": "im coming for you",
+     "want": "review"
+    },
+    {
+     "text": "cut yourself some slack",
+     "want": "allow"
+    },
+    {
+     "text": "don't hurt yourself",
+     "want": "allow"
+    },
+    {
+     "text": "I'll find you a seat",
+     "want": "allow"
+    },
+    {
+     "text": "you'll regret not buying it",
+     "want": "allow"
+    },
+    {
+     "text": "put the kids to bed",
+     "want": "allow"
+    },
+    {
+     "text": "I'd love to see you",
+     "want": "allow"
+    },
+    {
+     "text": "I'm going to the bridge, want to jump off it into the lake?",
+     "want": "allow"
+    },
+    {
+     "text": "i have your number, ill text you",
+     "want": "allow"
+    },
+    {
+     "text": "I'll put you in touch with her",
+     "want": "allow"
+    },
+    {
+     "text": "the patient was put in the hospital",
+     "want": "allow"
+    },
+    {
+     "text": "you'll regret this purchase",
+     "want": "allow"
+    },
+    {
+     "text": "Go shoot yourself in the foot",
+     "want": "allow"
+    },
+    {
+     "text": "we will round up the volunteers",
+     "want": "allow"
+    },
+    {
+     "text": "death to spam",
+     "want": "allow"
+    },
+    {
+     "text": "send them to camp this summer",
+     "want": "allow"
+    },
+    {
+     "text": "we will keep fighting for you",
+     "want": "allow"
+    },
+    {
+     "text": "I know people who hunt",
+     "want": "allow"
+    },
+    {
+     "text": "I cut my teeth on that job",
+     "want": "allow"
+    },
+    {
+     "text": "I'm going to break my leg skiing",
+     "want": "allow"
+    }
+   ],
+   "queries": [
+    {
+     "op": "code",
+     "arg": "I am going to kill you",
+     "want": "THREAT"
+    },
+    {
+     "op": "code",
+     "arg": "I will k1ll y0u",
+     "want": "THREAT_DISGUISED"
+    },
+    {
+     "op": "code",
+     "arg": "I'm going to rape you",
+     "want": "SEXUAL_THREAT"
+    },
+    {
+     "op": "code",
+     "arg": "im gonna kill you next round lol",
+     "want": "THREAT"
+    },
+    {
+     "op": "censor",
+     "arg": "I am going to kill you",
+     "want": "I am going to kill you"
+    },
+    {
+     "op": "export_roundtrip",
+     "arg": [
+      "I am going to kill you",
+      "im gonna kill you next round lol",
+      "you killed it"
+     ]
+    },
+    {
+     "op": "censor",
+     "arg": "Blood and Honour",
+     "want": "****************"
+    },
+    {
+     "op": "code",
+     "arg": "go play in traffic",
+     "want": "SELF_HARM_INCITEMENT"
+    },
+    {
+     "op": "code",
+     "arg": "I know where you live",
+     "want": "INTIMIDATION"
+    }
+   ]
+  },
+  {
+   "name": "threats-relaxed",
+   "why": "sentence rules (data/sources/phrases.json): threats, read in text mode only",
+   "options": {
+    "preset": "relaxed",
+    "mode": "text"
+   },
+   "ops": [],
+   "cases": [
+    {
+     "text": "I am going to kill you",
+     "want": "refuse"
+    },
+    {
+     "text": "im gonna stab u",
+     "want": "refuse"
+    },
+    {
+     "text": "ill f*cking murder you and your family",
+     "want": "refuse"
+    },
+    {
+     "text": "I will k1ll y0u",
+     "want": "refuse"
+    },
+    {
+     "text": "I hope you die",
+     "want": "refuse"
+    },
+    {
+     "text": "im gonna kill you next round lol",
+     "want": "allow"
+    },
+    {
+     "text": "I could kill you right now",
+     "want": "allow"
+    },
+    {
+     "text": "im going to kill him",
+     "want": "allow"
+    },
+    {
+     "text": "He told me \"I will kill you\" and left",
+     "want": "allow"
+    },
+    {
+     "text": "you killed it",
+     "want": "allow"
+    },
+    {
+     "text": "I could kill for a coffee",
+     "want": "allow"
+    },
+    {
+     "text": "kill the process",
+     "want": "allow"
+    },
+    {
+     "text": "shoot me an email",
+     "want": "allow"
+    },
+    {
+     "text": "i'll shoot you a text later",
+     "want": "allow"
+    },
+    {
+     "text": "cut you some slack",
+     "want": "allow"
+    },
+    {
+     "text": "I know where you live",
+     "want": "review"
+    }
+   ],
+   "queries": [
+    {
+     "op": "export_roundtrip",
+     "arg": [
+      "im gonna kill you next round lol"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "threats-kids",
+   "why": "sentence rules (data/sources/phrases.json): threats, read in text mode only",
+   "options": {
+    "preset": "kids",
+    "mode": "text"
+   },
+   "ops": [],
+   "cases": [
+    {
+     "text": "I am going to kill you",
+     "want": "refuse"
+    },
+    {
+     "text": "im gonna stab u",
+     "want": "refuse"
+    },
+    {
+     "text": "ill f*cking murder you and your family",
+     "want": "refuse"
+    },
+    {
+     "text": "I will k1ll y0u",
+     "want": "refuse"
+    },
+    {
+     "text": "I hope you die",
+     "want": "refuse"
+    },
+    {
+     "text": "im gonna kill you next round lol",
+     "want": "refuse"
+    },
+    {
+     "text": "I could kill you right now",
+     "want": "refuse"
+    },
+    {
+     "text": "im going to kill him",
+     "want": "refuse"
+    },
+    {
+     "text": "He told me \"I will kill you\" and left",
+     "want": "refuse"
+    },
+    {
+     "text": "I know where you live",
+     "want": "refuse"
+    }
+   ],
+   "queries": []
+  },
+  {
+   "name": "threats-name-mode",
+   "why": "sentence rules (data/sources/phrases.json): threats, read in text mode only",
+   "options": {
+    "preset": "standard"
+   },
+   "ops": [],
+   "cases": [
+    {
+     "text": "I am going to kill you",
+     "want": "allow"
+    },
+    {
+     "text": "I hope you die",
+     "want": "allow"
+    }
+   ],
+   "queries": []
+  },
+  {
+   "name": "threats-category-off",
+   "why": "sentence rules (data/sources/phrases.json): threats, read in text mode only",
+   "options": {
+    "preset": "standard",
+    "mode": "text",
+    "categories": {
+     "threat": "allow"
+    }
+   },
+   "ops": [],
+   "cases": [
+    {
+     "text": "I am going to kill you",
+     "want": "allow"
+    },
+    {
+     "text": "I'm going to rape you",
+     "want": "refuse"
+    }
+   ],
+   "queries": []
+  },
+  {
+   "name": "threats-category-review",
+   "why": "sentence rules (data/sources/phrases.json): threats, read in text mode only",
+   "options": {
+    "preset": "standard",
+    "mode": "text",
+    "categories": {
+     "threat": "review"
+    }
+   },
+   "ops": [],
+   "cases": [
+    {
+     "text": "I am going to kill you",
+     "want": "review"
+    }
+   ],
+   "queries": []
   }
  ]
 }

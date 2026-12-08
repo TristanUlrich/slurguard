@@ -2,6 +2,19 @@
 
 ## Unreleased
 
+- **Threats, self-harm incitement, sexual threats and intimidation, in text mode.** Sentences
+  with no bad word in them ("I'm going to kill you", "ill come to ur work and break your legs",
+  "go jump off a bridge", "I know where you live") are now read by written rules, after the
+  disguises are undone (`I will k1ll y0u` is `THREAT_DISGUISED`). New reason codes `THREAT`,
+  `SEXUAL_THREAT`, `SELF_HARM_INCITEMENT`, `INTIMIDATION` (and their `_DISGUISED` forms), new
+  categories `threat`, `sexual-threat`, `self-harm`, `intimidation`, and a new option
+  `phraseDoubt`: what a sentence gets at most when it may be innocent (a question, a quote,
+  reported speech, game or joke talk). English only for now. Name mode is unchanged. Measured on
+  the sealed half of the benchmark: 63.8 % of threats flagged, no more false alarms on 49,786 real
+  clean comments than before. Rules, grammar and numbers: [docs/sentences.md](docs/sentences.md).
+- **Toxicity benchmark.** Real comments from Civil Comments (CC0) added: 50,000 rated clean by
+  every rater, and every comment rated as a threat, an identity attack or an insult.
+
 Found by installing the published 0.1.0 as a newcomer would and building seven integrations with it.
 
 - **A text that is not a string is an error.** `check(null)`, `check(42)` and `censor(undefined)`

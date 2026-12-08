@@ -6,6 +6,8 @@
 
 
 const RANK = Object.freeze(Object.assign(Object.create(null), { allow: 0, review: 1, refuse: 2 }));
+import { compilePhrases, layout, phraseMatches, MAX_PHRASE_WORDS } from './phrases.mjs';
+
 const own = (o, k) => o != null && Object.prototype.hasOwnProperty.call(o, k);
 const MATCH_KINDS = new Set(['anywhere', 'word', 'phrase', 'script', 'code', 'symbol', 'echo']);
 const MAX_INPUT = 4096;         // code points; past this only the beginning is judged
@@ -85,6 +87,8 @@ function compileData(data) {
     invisibleExtra: new Set(data.invisible_extra),
     flags: new Set(data.flags ?? []),
     breaks: new Set([...(data.edge_breaks ?? '')]),
+    // sentence rules (threats...), read in text mode only: see phrases.mjs
+    phrases: compilePhrases(data.phrases),
     memo: new Map(),
   };
 }
@@ -409,7 +413,7 @@ export class SlurguardError extends Error {
 }
 
 const OPTION_KEYS = ['preset', 'mode', 'categories', 'ambiguous', 'evasive', 'locale', 'languages', 'packs',
-  'polysemous', 'typos', 'wide', 'maxLength', 'allow', 'remove', 'add', 'reserved', 'protect', 'data'];
+  'polysemous', 'typos', 'wide', 'maxLength', 'allow', 'remove', 'add', 'reserved', 'protect', 'data', 'phraseDoubt'];
 
 // The closest known name, for "did you mean": two edits at most, case ignored.
 function closest(word, names) {
@@ -482,6 +486,9 @@ function mergePolicy(raw, data) {
     ambiguous[k] = v;
   }
   const evasive = options.evasive ?? preset.evasive;
+  // what a sentence rule in doubt (a question, a quote, game talk) gets at most
+  const phraseDoubt = options.phraseDoubt ?? preset.phrase_doubt ?? 'review';
+  if (!isStr(phraseDoubt) || !own(RANK, phraseDoubt)) throw new SlurguardError('BAD_VALUE', 'phraseDoubt must be "allow", "review" or "refuse"', 'phraseDoubt');
   if (!isStr(evasive) || !own(RANK, evasive)) throw new SlurguardError('BAD_VALUE', 'evasive must be "allow", "review" or "refuse"', 'evasive');
   for (const k of ['polysemous', 'typos', 'wide']) if (options[k] != null && typeof options[k] !== 'boolean') throw new SlurguardError('BAD_VALUE', `${k} must be true or false`, k);
   const maxLength = options.maxLength ?? MAX_INPUT;
@@ -508,6 +515,8 @@ function mergePolicy(raw, data) {
     typos: options.typos === true,
     // wide reading (strict and kids): a letter off on purpose, shorter words backwards; held at most
     wide: options.wide != null ? options.wide === true : preset.wide === true,
+    // what a sentence rule in doubt (a question, a quote, game talk) gets at most
+    phraseDoubt,
     maxLength,
     // only these languages' entries (entries with no language always stay): ['en', 'fr']
     languages: options.languages != null ? strings(options.languages, 'languages').map((x) => x.toLowerCase()) : null,
@@ -1538,7 +1547,48 @@ function find(text, compiled, policy, t, flagLetters = false) {
       for (const r of sub.reasons) reasons.add(r);
     }
   }
+  if (policy.mode === 'text' && t.phrases.length && !flagLetters) phrasePass(text, items, tokens, policy, t, matches);
   return { matches, reasons: [...reasons] };
+}
+
+// The sentence rules (phrases.mjs) over the words of the text, each word read like the matcher
+// reads it (leetspeak undone, lookalikes folded). Their matches join the others.
+function phrasePass(text, items, tokens, policy, t, matches) {
+  const words = [];
+  let prevEnd = 0;
+  for (const tok of tokens) {
+    if (words.length >= MAX_PHRASE_WORDS) break;
+    const start = items[tok.from].i, end = items[tok.to - 1].j;
+    const all = [...new Set(readings(items, tok.from, tok.to, t, 4).map((r) => r.s).filter(Boolean))];
+    const rs = all.filter((x) => !x.includes('*')), masked = all.filter((x) => x.includes('*'));
+    let leet = false;
+    for (let k = tok.from; k < tok.to; k++) if (items[k].leet || (items[k].SL && items[k].script !== 'latin')) leet = true;
+    words.push({ rs, masked, start, end, sep: text.slice(prevEnd, start), leet: leet || masked.length > 0 });
+    prevEnd = end;
+  }
+  layout(words, text.slice(prevEnd));
+  for (const p of phraseMatches(t.phrases, words, text)) {
+    let rule = own(policy.categories, p.rule.category) ? policy.categories[p.rule.category] : 'allow';
+    if (typeof rule === 'object') rule = (p.rule.severity >= (rule.minSeverity ?? rule.min_severity ?? 1)) ? (rule.action ?? 'refuse') : 'allow';
+    if (rule === 'allow') continue;
+    let action = rule;
+    if (p.doubt && RANK[action] > RANK[policy.phraseDoubt]) action = policy.phraseDoubt;
+    if (action === 'allow') continue;
+    const start = words[p.from].start, end = words[p.to - 1].end;
+    // rules of the same family on overlapping words: one report, the widest at the strictest action.
+    // A match inside another at least as strict is dropped; a match a new one covers, not stricter, is replaced.
+    const cat = p.rule.category;
+    if (matches.some((m) => m.pass === 'sentence' && m.category === cat && m.start <= start && m.end >= end && RANK[m.action] >= RANK[action])) continue;
+    for (let k = matches.length - 1; k >= 0; k--) {
+      const m = matches[k];
+      if (m.pass === 'sentence' && m.category === cat && m.start >= start && m.end <= end && RANK[m.action] <= RANK[action]) matches.splice(k, 1);
+    }
+    let leet = false;
+    for (let k = p.from; k < p.to; k++) if (words[k].leet) leet = true;
+    matches.push({ id: p.rule.id, category: p.rule.category, severity: p.rule.severity, action,
+      start: words[p.from].start, end: words[p.to - 1].end, how: leet ? ['leetspeak'] : [], pass: 'sentence',
+      entry: { term: p.rule.id, entry: { category: p.rule.category } }, doubt: p.doubt && action !== rule });
+  }
 }
 
 const OPEN = '(\uFF08\u2768\u276A\u2985\u2E28\uFE59\u207D\u208D', CLOSE = ')\uFF09\u2769\u276B\u2986\u2E29\uFE5A\u207E\u208E';
@@ -1558,6 +1608,9 @@ const PERSONAL = [
 
 const HATE_CODE = new Set(['racism', 'antisemitism', 'religious', 'homophobia', 'transphobia', 'ableism', 'misogyny',
   'extremism', 'incitement', 'hate']);
+// sentence rules: one code per family (phrases.mjs)
+const PHRASE_CODE = { threat: 'THREAT', 'sexual-threat': 'SEXUAL_THREAT', 'self-harm': 'SELF_HARM_INCITEMENT',
+  intimidation: 'INTIMIDATION', dehumanization: 'DEHUMANIZATION', 'identity-attack': 'IDENTITY_ATTACK', insult: 'INSULT' };
 const DISGUISES = new Set(['leetspeak', 'mixed-scripts', 'invisible-characters', 'styled-letters', 'letter-separators',
   'masked-letters', 'upside-down', 'spelled-letters', 'right-to-left', 'symbols-for-letters', 'reversed', 'transliterated',
   'keyboard-layout', 'vowels-removed', 'letters-run-together', 'split-word', 'one-letter-off']);
@@ -1571,6 +1624,7 @@ function reasonCode(verdict, matches, reasons) {
     if (m.category === 'reserved') return 'RESERVED';
     if (m.category === 'impersonation') return 'IMPERSONATION';
     if (m.category === 'personal-data') return 'PERSONAL_DATA';
+    if (PHRASE_CODE[m.category]) return PHRASE_CODE[m.category] + (verdict === 'review' && m.doubt ? '' : disguised);
     // a hate word held only because it may be innocent (Van Dyke, a typo read wide): its own code, so
     // that a dashboard counting HATE does not count surnames
     if (HATE_CODE.has(m.category)) return verdict === 'review' && m.doubt ? 'POSSIBLE_HATE' : 'HATE' + disguised;
@@ -1877,7 +1931,7 @@ function createGuardWith(BASE, options = {}) {
         const cuts = [];
         let p = 0;
         for (const piece of chunks(s, policy.maxLength)) {
-          for (const m of run(piece, ro).matches) spans.push([off[p] + m.start, off[p] + m.end]);
+          for (const m of run(piece, ro).matches) if (m.pass !== 'sentence') spans.push([off[p] + m.start, off[p] + m.end]);
           p += [...piece].length;
           if (p < cps.length) cuts.push(p);
         }
@@ -1885,12 +1939,13 @@ function createGuardWith(BASE, options = {}) {
           for (const cut of cuts) {
             const a = Math.max(0, cut - half), b = Math.min(cps.length, cut + half);
             for (const m of run(s.slice(off[a], off[b]), ro).matches) {
+              if (m.pass === 'sentence') continue;
               const from = off[a] + m.start, to = off[a] + m.end;
               if (from < off[cut] && to > off[cut]) spans.push([from, to]);
             }
           }
         }
-      } else spans = run(s, ro).matches.map((m) => [m.start, m.end]);
+      } else spans = run(s, ro).matches.filter((m) => m.pass !== 'sentence').map((m) => [m.start, m.end]);
       spans.sort((a, b) => a[0] - b[0] || a[1] - b[1]);
       let out = '', at = 0;
       for (const [a, b] of spans) {
