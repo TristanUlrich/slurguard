@@ -1,0 +1,2918 @@
+{
+ "source": "Wiktionary, via Kaikki.org (wiktextract); glosses are Wiktionary text, CC BY-SA 4.0",
+ "lang": "hi",
+ "words": {
+  "अंधभक्त": {
+   "romanization": [
+    "andhbhakt"
+   ],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "a blind devotee, a fanatic",
+     "labels": [
+      "derogatory"
+     ]
+    }
+   ]
+  },
+  "अंधभक्ति": {
+   "romanization": [
+    "andhbhakti"
+   ],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "blind devotion, fanaticism",
+     "labels": [
+      "derogatory"
+     ]
+    }
+   ]
+  },
+  "अंधभक्ती": {
+   "romanization": [
+    "andhbhaktī"
+   ],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "blind devotion, fanaticism",
+     "labels": [
+      "derogatory"
+     ]
+    }
+   ]
+  },
+  "अन्ना लोग": {
+   "romanization": [
+    "annā log"
+   ],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "South Indians",
+     "labels": [
+      "derogatory",
+      "ethnic",
+      "offensive",
+      "slur"
+     ]
+    }
+   ]
+  },
+  "अफ़लातून": {
+   "romanization": [
+    "aflātūn"
+   ],
+   "senses": [
+    {
+     "pos": "name",
+     "gloss": "Plato",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "a very clever or wise person",
+     "labels": [
+      "figuratively"
+     ]
+    },
+    {
+     "pos": "noun",
+     "gloss": "someone who is pretentious about his intelligence; smart-arse, know-it-all",
+     "labels": [
+      "figuratively"
+     ]
+    },
+    {
+     "pos": "noun",
+     "gloss": "an arrogant or boastful person",
+     "labels": [
+      "derogatory",
+      "figuratively"
+     ]
+    },
+    {
+     "pos": "noun",
+     "gloss": "a sweet dish made of semolina, originating in Mumbai",
+     "labels": []
+    }
+   ]
+  },
+  "आंदोलनजीवी": {
+   "romanization": [
+    "āndolanjīvī"
+   ],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "“one living off movements”: a person regarded as constantly engaging in movements or activism for a living; career agitator; serial protester; professional demonstrator",
+     "labels": [
+      "derogatory"
+     ]
+    },
+    {
+     "pos": "adj",
+     "gloss": "of, pertaining to, or characteristic of such people",
+     "labels": []
+    }
+   ]
+  },
+  "उजागर": {
+   "romanization": [
+    "ujāgar"
+   ],
+   "senses": [
+    {
+     "pos": "adj",
+     "gloss": "splendid, magnificent, shining",
+     "labels": []
+    },
+    {
+     "pos": "adj",
+     "gloss": "manifested, indicated, shown",
+     "labels": []
+    },
+    {
+     "pos": "adj",
+     "gloss": "notorious, infamous",
+     "labels": [
+      "derogatory"
+     ]
+    }
+   ]
+  },
+  "उल्लू": {
+   "romanization": [
+    "ullū"
+   ],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "owl",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "idiot, dolt, dimwit, lunkhead, imbecile",
+     "labels": [
+      "offensive",
+      "slang"
+     ]
+    }
+   ]
+  },
+  "उल्लू का पट्ठा": {
+   "romanization": [
+    "ullū kā paṭṭhā"
+   ],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "an idiot, moron, dunderhead",
+     "labels": [
+      "derogatory",
+      "vulgar"
+     ]
+    }
+   ]
+  },
+  "उल्लू के पट्ठे": {
+   "romanization": [
+    "ullū ke paṭṭhe"
+   ],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "idiot, fool",
+     "labels": [
+      "slang",
+      "vulgar"
+     ]
+    }
+   ]
+  },
+  "कंगलू": {
+   "romanization": [
+    "kaṅglū"
+   ],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "a Bangladeshi person",
+     "labels": [
+      "Internet",
+      "derogatory",
+      "ethnic",
+      "offensive",
+      "slur"
+     ]
+    }
+   ]
+  },
+  "कठमुल्ला": {
+   "romanization": [
+    "kaṭhmullā"
+   ],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "an ignorant person; one falsely claiming to be knowledgeable; a bigot",
+     "labels": [
+      "derogatory"
+     ]
+    }
+   ]
+  },
+  "कमबख़्त": {
+   "romanization": [
+    "kambaxt"
+   ],
+   "senses": [
+    {
+     "pos": "adj",
+     "gloss": "unfortunate, unlucky, miserable",
+     "labels": []
+    },
+    {
+     "pos": "adj",
+     "gloss": "cursed, damned, wretched",
+     "labels": [
+      "derogatory",
+      "informal"
+     ]
+    },
+    {
+     "pos": "noun",
+     "gloss": "an unfortunate person",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "a wretched person or object",
+     "labels": [
+      "derogatory",
+      "informal"
+     ]
+    }
+   ]
+  },
+  "कमीना": {
+   "romanization": [
+    "kamīnā"
+   ],
+   "senses": [
+    {
+     "pos": "adj",
+     "gloss": "bastardly, lowly, base",
+     "labels": [
+      "derogatory",
+      "vulgar"
+     ]
+    },
+    {
+     "pos": "noun",
+     "gloss": "bastard, wretch, lowlife",
+     "labels": [
+      "derogatory",
+      "vulgar"
+     ]
+    }
+   ]
+  },
+  "कलूटा": {
+   "romanization": [
+    "kalūṭā"
+   ],
+   "senses": [
+    {
+     "pos": "adj",
+     "gloss": "dark-complexioned",
+     "labels": [
+      "derogatory"
+     ]
+    }
+   ]
+  },
+  "काफ़िर": {
+   "romanization": [
+    "kāfir"
+   ],
+   "senses": [
+    {
+     "pos": "adj",
+     "gloss": "not believing, impious",
+     "labels": []
+    },
+    {
+     "pos": "adj",
+     "gloss": "wretched, villainous, ruthless",
+     "labels": [
+      "derogatory",
+      "figuratively"
+     ]
+    },
+    {
+     "pos": "noun",
+     "gloss": "kafir (infidel, heathen)",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "wretch, villain",
+     "labels": [
+      "derogatory",
+      "figuratively"
+     ]
+    }
+   ]
+  },
+  "काला": {
+   "romanization": [
+    "kālā"
+   ],
+   "senses": [
+    {
+     "pos": "adj",
+     "gloss": "black (color/colour)",
+     "labels": []
+    },
+    {
+     "pos": "adj",
+     "gloss": "dirty, grimy",
+     "labels": []
+    },
+    {
+     "pos": "adj",
+     "gloss": "black (having dark skin)",
+     "labels": [
+      "offensive"
+     ]
+    },
+    {
+     "pos": "adj",
+     "gloss": "great, terrible, fearful",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "color (color/colour)",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "Indian cobra",
+     "labels": [
+      "colloquial"
+     ]
+    },
+    {
+     "pos": "noun",
+     "gloss": "a sepoy",
+     "labels": [
+      "archaic",
+      "colloquial"
+     ]
+    }
+   ]
+  },
+  "कालू": {
+   "romanization": [
+    "kālū"
+   ],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "a dark-skinned person",
+     "labels": [
+      "derogatory",
+      "offensive",
+      "slang"
+     ]
+    }
+   ]
+  },
+  "कुतिया": {
+   "romanization": [
+    "kutiyā"
+   ],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "bitch, female dog",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "bitch (term of abuse for a female)",
+     "labels": [
+      "derogatory",
+      "slang",
+      "vulgar"
+     ]
+    }
+   ]
+  },
+  "कुत्ता": {
+   "romanization": [
+    "kuttā"
+   ],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "dog",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "a conman, cheat, dog",
+     "labels": [
+      "figuratively",
+      "vulgar"
+     ]
+    },
+    {
+     "pos": "noun",
+     "gloss": "a lackey, servant",
+     "labels": [
+      "figuratively",
+      "vulgar"
+     ]
+    }
+   ]
+  },
+  "कुत्ते की मौत मरना": {
+   "romanization": [
+    "kutte kī maut marnā"
+   ],
+   "senses": [
+    {
+     "pos": "verb",
+     "gloss": "to die a shameful or miserable death, unmourned and/or without any positive legacy",
+     "labels": [
+      "offensive"
+     ]
+    }
+   ]
+  },
+  "कुप्पा": {
+   "romanization": [
+    "kuppā"
+   ],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "a large leather container for oil or ghee",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "a portly person",
+     "labels": [
+      "derogatory",
+      "slang"
+     ]
+    }
+   ]
+  },
+  "खटमल": {
+   "romanization": [
+    "khaṭmal"
+   ],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "bedbug",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "a Twelver Shia Muslim",
+     "labels": [
+      "derogatory",
+      "slang",
+      "slur"
+     ]
+    }
+   ]
+  },
+  "खटारा": {
+   "romanization": [
+    "khaṭārā"
+   ],
+   "senses": [
+    {
+     "pos": "adj",
+     "gloss": "working flakily; barely functioning; decrepit; wrecky; rickety; ramshackle; useless",
+     "labels": [
+      "derogatory",
+      "informal"
+     ]
+    },
+    {
+     "pos": "noun",
+     "gloss": "loading cart",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "an old, worn-out, unreliable vehicle, machine, or gadget; a creaky or clattery vehicle or machine; beater; junker; jalopy; crate; wreck; hunk of junk; rustbucket",
+     "labels": [
+      "derogatory",
+      "informal"
+     ]
+    }
+   ]
+  },
+  "ख़ुशामदी टट्टू": {
+   "romanization": [
+    "xuśāmdī ṭaṭṭū"
+   ],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "a sycophant",
+     "labels": [
+      "derogatory"
+     ]
+    }
+   ]
+  },
+  "गपोड़पंथ": {
+   "romanization": [
+    "gapoṛpanth"
+   ],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "a denomination or sect of a perceived false religion, especially one that proselytizes",
+     "labels": [
+      "derogatory"
+     ]
+    }
+   ]
+  },
+  "गपोड़पंथी": {
+   "romanization": [
+    "gapoṛpanthī"
+   ],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "A cultist or person who believes in a perceived false religion, especially one that proselytizes",
+     "labels": [
+      "derogatory"
+     ]
+    }
+   ]
+  },
+  "गांड": {
+   "romanization": [
+    "gāṇḍ"
+   ],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "asshole, butthole (the anus)",
+     "labels": [
+      "slang",
+      "vulgar"
+     ]
+    },
+    {
+     "pos": "noun",
+     "gloss": "ass, butt",
+     "labels": [
+      "slang",
+      "vulgar"
+     ]
+    }
+   ]
+  },
+  "गांडुओ": {
+   "romanization": [
+    "gāṇḍuo"
+   ],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "vocative plural of गांडू (gāṇḍū)",
+     "labels": []
+    }
+   ]
+  },
+  "गांडू": {
+   "romanization": [
+    "gāṇḍū"
+   ],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "dumbass, idiot",
+     "labels": [
+      "derogatory",
+      "slang",
+      "vulgar"
+     ]
+    },
+    {
+     "pos": "noun",
+     "gloss": "buttfucker, sodomizer (a man who plays the active role in anal sex with other men)",
+     "labels": [
+      "derogatory",
+      "slang",
+      "vulgar"
+     ]
+    }
+   ]
+  },
+  "गुज्जू": {
+   "romanization": [
+    "gujjū"
+   ],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "a Gujarati",
+     "labels": [
+      "colloquial",
+      "offensive",
+      "rare"
+     ]
+    }
+   ]
+  },
+  "गुटका": {
+   "romanization": [
+    "guṭkā"
+   ],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "gutka (small ball made of betel nut and tobacco, chewed recreationally)",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "sweetmeat swallowed as a bolus without chewing",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "pill or bolus supposed to have magical effects when placed in the mouth",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "wedge, small sphere or block of wood (used e.g. as a doorstop or for fine-tuning a tabla)",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "small book, pocket-version of a book",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "dwarf (person of short stature)",
+     "labels": [
+      "humorous",
+      "offensive"
+     ]
+    },
+    {
+     "pos": "verb",
+     "gloss": "masculine singular perfective participle",
+     "labels": []
+    },
+    {
+     "pos": "verb",
+     "gloss": "masculine singular perfect indicative",
+     "labels": []
+    },
+    {
+     "pos": "verb",
+     "gloss": "stem",
+     "labels": []
+    },
+    {
+     "pos": "verb",
+     "gloss": "second-person singular present imperative",
+     "labels": []
+    }
+   ]
+  },
+  "गुदा छेद": {
+   "romanization": [
+    "gudā ched"
+   ],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "asshole",
+     "labels": [
+      "vulgar"
+     ]
+    }
+   ]
+  },
+  "गोटी": {
+   "romanization": [
+    "goṭī"
+   ],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "piece, gamepiece (particularly in carom)",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "game played using small round stones",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "cocoon (of a silkworm)",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "profit, benefit, gain",
+     "labels": [
+      "figuratively"
+     ]
+    },
+    {
+     "pos": "noun",
+     "gloss": "responsibility, role",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "testicle",
+     "labels": [
+      "slang",
+      "vulgar"
+     ]
+    }
+   ]
+  },
+  "घंटा": {
+   "romanization": [
+    "ghaṇṭā"
+   ],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "hour",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "clock",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "bell, gong",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "period (division of school day)",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "penis",
+     "labels": [
+      "slang",
+      "vulgar"
+     ]
+    },
+    {
+     "pos": "noun",
+     "gloss": "nothing, bugger all",
+     "labels": [
+      "slang",
+      "vulgar"
+     ]
+    }
+   ]
+  },
+  "घनचक्कर": {
+   "romanization": [
+    "ghancakkar"
+   ],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "spinning top, top",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "a volatile or inconstant person",
+     "labels": [
+      "derogatory",
+      "figuratively"
+     ]
+    }
+   ]
+  },
+  "घोंचू": {
+   "romanization": [
+    "ghõcū"
+   ],
+   "senses": [
+    {
+     "pos": "adj",
+     "gloss": "stupid, foolish, blockheaded",
+     "labels": [
+      "colloquial",
+      "derogatory"
+     ]
+    },
+    {
+     "pos": "noun",
+     "gloss": "fool, idiot, dunce, blockhead",
+     "labels": [
+      "colloquial",
+      "derogatory"
+     ]
+    }
+   ]
+  },
+  "चड्डियाँ": {
+   "romanization": [
+    "caḍḍiyā̃"
+   ],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "direct plural of चड्डी (caḍḍī)",
+     "labels": []
+    }
+   ]
+  },
+  "चड्डी": {
+   "romanization": [
+    "caḍḍī"
+   ],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "underwear",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "A supporter of the Rashtriya Swayamsevak Sangh, a Hindu nationalist paramilitary volunteer organisation; by extension, a member of any Hindu nationalist party.",
+     "labels": [
+      "derogatory",
+      "slang"
+     ]
+    }
+   ]
+  },
+  "चमन चूतिया": {
+   "romanization": [
+    "caman cūtiyā"
+   ],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "fool, idiot, dolt, moron",
+     "labels": [
+      "derogatory",
+      "slang",
+      "vulgar"
+     ]
+    }
+   ]
+  },
+  "चमार": {
+   "romanization": [
+    "camār"
+   ],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "tanner; cobbler",
+     "labels": [
+      "derogatory"
+     ]
+    },
+    {
+     "pos": "noun",
+     "gloss": "chamar (person of low standing)",
+     "labels": [
+      "derogatory"
+     ]
+    }
+   ]
+  },
+  "चश्मिश": {
+   "romanization": [
+    "caśmiś"
+   ],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "four-eyes",
+     "labels": [
+      "derogatory"
+     ]
+    }
+   ]
+  },
+  "चाय पानी": {
+   "romanization": [
+    "cāy pānī"
+   ],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "bribe",
+     "labels": [
+      "derogatory"
+     ]
+    }
+   ]
+  },
+  "चुड़ैल": {
+   "romanization": [
+    "cuṛail"
+   ],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "witch, demoness",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "succubus, banshee",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "hag, harpy, ugly old woman",
+     "labels": [
+      "derogatory"
+     ]
+    }
+   ]
+  },
+  "चुदना": {
+   "romanization": [
+    "cudnā"
+   ],
+   "senses": [
+    {
+     "pos": "verb",
+     "gloss": "to get fucked (by someone)",
+     "labels": [
+      "vulgar"
+     ]
+    }
+   ]
+  },
+  "चुदवाना": {
+   "romanization": [
+    "cudvānā"
+   ],
+   "senses": [
+    {
+     "pos": "verb",
+     "gloss": "to get someone fucked",
+     "labels": [
+      "vulgar"
+     ]
+    },
+    {
+     "pos": "verb",
+     "gloss": "to cause to get someone fucked",
+     "labels": [
+      "vulgar"
+     ]
+    }
+   ]
+  },
+  "चुदाई": {
+   "romanization": [
+    "cudāī"
+   ],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "sexual intercourse",
+     "labels": [
+      "vulgar"
+     ]
+    },
+    {
+     "pos": "noun",
+     "gloss": "money earned by prostitution",
+     "labels": [
+      "vulgar"
+     ]
+    }
+   ]
+  },
+  "चूत": {
+   "romanization": [
+    "cūt"
+   ],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "cunt, pussy, vagina, vulva",
+     "labels": [
+      "slang",
+      "vulgar"
+     ]
+    }
+   ]
+  },
+  "चूतिया": {
+   "romanization": [
+    "cūtiyā"
+   ],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "idiot, fool, twat, dumbfuck, fuckwit",
+     "labels": [
+      "derogatory",
+      "slang",
+      "vulgar"
+     ]
+    },
+    {
+     "pos": "noun",
+     "gloss": "a man who earns from his wife's prostitution",
+     "labels": [
+      "archaic",
+      "derogatory",
+      "slang",
+      "vulgar"
+     ]
+    }
+   ]
+  },
+  "चूतिया कटना": {
+   "romanization": [
+    "cūtiyā kaṭnā"
+   ],
+   "senses": [
+    {
+     "pos": "verb",
+     "gloss": "[with का (kā, + genitive)] to be made a fool of; to be tricked, deceived or befooled",
+     "labels": [
+      "slang",
+      "vulgar"
+     ]
+    }
+   ]
+  },
+  "चूतिया काटना": {
+   "romanization": [
+    "cūtiyā kāṭnā"
+   ],
+   "senses": [
+    {
+     "pos": "verb",
+     "gloss": "Literally, “to slice someone's cunt”",
+     "labels": [
+      "slang",
+      "vulgar"
+     ]
+    },
+    {
+     "pos": "verb",
+     "gloss": "[with का (kā, + genitive)] to make a fool of; to trick, deceive or befool",
+     "labels": [
+      "slang",
+      "vulgar"
+     ]
+    }
+   ]
+  },
+  "चूतियागिरी": {
+   "romanization": [
+    "cūtiyāgirī"
+   ],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "assholery, idiocy",
+     "labels": [
+      "slang",
+      "vulgar"
+     ]
+    }
+   ]
+  },
+  "चूतियापा": {
+   "romanization": [
+    "cūtiyāpā"
+   ],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "idiocy, stupidity, foolishness, dumbfuckery",
+     "labels": [
+      "derogatory",
+      "slang",
+      "vulgar"
+     ]
+    }
+   ]
+  },
+  "चोद": {
+   "romanization": [
+    "cod"
+   ],
+   "senses": [
+    {
+     "pos": "suffix",
+     "gloss": "-fucker, -shagger (a person who is implied to have sexual intercourse with something or someone)",
+     "labels": [
+      "vulgar"
+     ]
+    },
+    {
+     "pos": "verb",
+     "gloss": "stem",
+     "labels": []
+    },
+    {
+     "pos": "verb",
+     "gloss": "second-person singular present imperative",
+     "labels": []
+    }
+   ]
+  },
+  "चोदना": {
+   "romanization": [
+    "codnā"
+   ],
+   "senses": [
+    {
+     "pos": "verb",
+     "gloss": "to fuck (to have sexual intercourse (with); to copulate (with)) (someone)",
+     "labels": [
+      "vulgar"
+     ]
+    }
+   ]
+  },
+  "चोदमपट्टी": {
+   "romanization": [
+    "codampaṭṭī"
+   ],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "fucking, fornication, jiggy jiggy",
+     "labels": [
+      "vulgar"
+     ]
+    },
+    {
+     "pos": "noun",
+     "gloss": "an instance of foolishness, or buffoonery &c.",
+     "labels": []
+    }
+   ]
+  },
+  "चोर": {
+   "romanization": [
+    "cor"
+   ],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "thief, robber, burglar",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "a dishonest merchant; a stinge",
+     "labels": [
+      "derogatory",
+      "figuratively"
+     ]
+    }
+   ]
+  },
+  "छक्का": {
+   "romanization": [
+    "chakkā"
+   ],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "sixer",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "a six",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "a eunuch",
+     "labels": [
+      "derogatory",
+      "slang",
+      "vulgar"
+     ]
+    },
+    {
+     "pos": "noun",
+     "gloss": "a transgender person",
+     "labels": [
+      "derogatory",
+      "slang",
+      "vulgar"
+     ]
+    }
+   ]
+  },
+  "छपरी": {
+   "romanization": [
+    "chaprī"
+   ],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "Chhapri, the name of a caste in India",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "a chapri; a South Asian person, usually of lower-class background, who tries to copy modern fashion trends",
+     "labels": [
+      "Internet",
+      "derogatory"
+     ]
+    }
+   ]
+  },
+  "छोकरी": {
+   "romanization": [
+    "chokrī"
+   ],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "young girl",
+     "labels": [
+      "derogatory"
+     ]
+    }
+   ]
+  },
+  "जयचंद": {
+   "romanization": [
+    "jaycand"
+   ],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "A traitor.",
+     "labels": [
+      "derogatory"
+     ]
+    }
+   ]
+  },
+  "टट्टी": {
+   "romanization": [
+    "ṭaṭṭī"
+   ],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "feces, shit",
+     "labels": [
+      "vulgar"
+     ]
+    },
+    {
+     "pos": "noun",
+     "gloss": "lavatory",
+     "labels": []
+    }
+   ]
+  },
+  "टट्टी करना": {
+   "romanization": [
+    "ṭaṭṭī karnā"
+   ],
+   "senses": [
+    {
+     "pos": "verb",
+     "gloss": "to shit",
+     "labels": [
+      "vulgar"
+     ]
+    }
+   ]
+  },
+  "ठरकी": {
+   "romanization": [
+    "ṭharkī"
+   ],
+   "senses": [
+    {
+     "pos": "adj",
+     "gloss": "lustful, horny",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "pervert, creep",
+     "labels": [
+      "derogatory",
+      "informal"
+     ]
+    }
+   ]
+  },
+  "ठुल्ला": {
+   "romanization": [
+    "ṭhullā"
+   ],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "policeman, cop",
+     "labels": [
+      "derogatory",
+      "slang"
+     ]
+    }
+   ]
+  },
+  "डेढ़ फुटिया": {
+   "romanization": [
+    "ḍeṛh phuṭiyā"
+   ],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "A very short person; a dwarf or midget.",
+     "labels": [
+      "derogatory",
+      "humorous",
+      "slang"
+     ]
+    },
+    {
+     "pos": "noun",
+     "gloss": "A diminutive, goblin-like supernatural entity or cryptid popularized on social media",
+     "labels": [
+      "Internet"
+     ]
+    },
+    {
+     "pos": "noun",
+     "gloss": "A shamanic or tantric ritual aimed at summoning this creature for the gaining of supernatural powers",
+     "labels": [
+      "Internet"
+     ]
+    }
+   ]
+  },
+  "तवायफ़": {
+   "romanization": [
+    "tavāyaf"
+   ],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "tawaif, courtesan",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "harlot, whore, prostitute",
+     "labels": [
+      "derogatory"
+     ]
+    }
+   ]
+  },
+  "दक़ियानूसी": {
+   "romanization": [
+    "daqiyānūsī"
+   ],
+   "senses": [
+    {
+     "pos": "adj",
+     "gloss": "old-fashioned, conservative",
+     "labels": [
+      "derogatory"
+     ]
+    }
+   ]
+  },
+  "दादा": {
+   "romanization": [
+    "dādā"
+   ],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "paternal grandfather",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "respectful address for an older man",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "bully",
+     "labels": [
+      "colloquial",
+      "derogatory"
+     ]
+    }
+   ]
+  },
+  "देहाती": {
+   "romanization": [
+    "dehātī"
+   ],
+   "senses": [
+    {
+     "pos": "adj",
+     "gloss": "rural",
+     "labels": []
+    },
+    {
+     "pos": "adj",
+     "gloss": "unsophisticated, mannerless",
+     "labels": [
+      "derogatory"
+     ]
+    },
+    {
+     "pos": "noun",
+     "gloss": "a person of rural origin or background; villager",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "an unsophisticated person; a mannerless person; yokel",
+     "labels": [
+      "derogatory"
+     ]
+    }
+   ]
+  },
+  "नकटा": {
+   "romanization": [
+    "nakṭā"
+   ],
+   "senses": [
+    {
+     "pos": "adj",
+     "gloss": "having the nose cut off, noseless",
+     "labels": []
+    },
+    {
+     "pos": "adj",
+     "gloss": "disgraced, dishonored",
+     "labels": [
+      "figuratively"
+     ]
+    },
+    {
+     "pos": "adj",
+     "gloss": "shameless, immodest, barefaced",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "one whose nose has been cut off",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "a rogue, a villain",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "a shameless person",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "the knob-billed duck (Sarkidiornis melanotos)",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "one having a small flat nose; snub-nosed",
+     "labels": [
+      "derogatory"
+     ]
+    },
+    {
+     "pos": "noun",
+     "gloss": "a class of obscene songs (sung by women at marriages)",
+     "labels": []
+    }
+   ]
+  },
+  "नशाख़ोर": {
+   "romanization": [
+    "naśāxor"
+   ],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "a drunkard, one who takes drugs",
+     "labels": [
+      "derogatory"
+     ]
+    }
+   ]
+  },
+  "नशेड़ी": {
+   "romanization": [
+    "naśeṛī"
+   ],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "druggie, addict, junkie",
+     "labels": [
+      "derogatory"
+     ]
+    }
+   ]
+  },
+  "नालायक़": {
+   "romanization": [
+    "nālāyaq"
+   ],
+   "senses": [
+    {
+     "pos": "adj",
+     "gloss": "incompetent, stupid",
+     "labels": []
+    },
+    {
+     "pos": "adj",
+     "gloss": "undignified, unworthy",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "one who is incompetent or undignified",
+     "labels": [
+      "derogatory"
+     ]
+    }
+   ]
+  },
+  "निकम्मा": {
+   "romanization": [
+    "nikammā"
+   ],
+   "senses": [
+    {
+     "pos": "adj",
+     "gloss": "unemployed, without work",
+     "labels": []
+    },
+    {
+     "pos": "adj",
+     "gloss": "useless, idle",
+     "labels": [
+      "derogatory"
+     ]
+    }
+   ]
+  },
+  "नौकरशाही": {
+   "romanization": [
+    "naukarśāhī"
+   ],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "excessive bureaucracy; rule by the bureaucracy",
+     "labels": [
+      "derogatory"
+     ]
+    }
+   ]
+  },
+  "पाजी": {
+   "romanization": [
+    "pājī"
+   ],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "term of address to men of the same age, common among Punjabis",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "a Punjabi man",
+     "labels": []
+    },
+    {
+     "pos": "adj",
+     "gloss": "mean, lowly, base",
+     "labels": [
+      "dated",
+      "derogatory"
+     ]
+    },
+    {
+     "pos": "adj",
+     "gloss": "low-caste",
+     "labels": [
+      "dated",
+      "derogatory"
+     ]
+    },
+    {
+     "pos": "adj",
+     "gloss": "naughty, mischievous",
+     "labels": [
+      "derogatory"
+     ]
+    },
+    {
+     "pos": "noun",
+     "gloss": "knave, scoundrel, blackguard",
+     "labels": [
+      "dated",
+      "derogatory"
+     ]
+    },
+    {
+     "pos": "noun",
+     "gloss": "a low-caste slave or servant",
+     "labels": [
+      "dated",
+      "derogatory"
+     ]
+    },
+    {
+     "pos": "noun",
+     "gloss": "a mischievous person; rascal",
+     "labels": [
+      "derogatory"
+     ]
+    },
+    {
+     "pos": "noun",
+     "gloss": "footsoldier, infantry",
+     "labels": []
+    }
+   ]
+  },
+  "पिछवाड़ा": {
+   "romanization": [
+    "pichvāṛā"
+   ],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "backside, back (of a building, person, etc.)",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "arse, bum",
+     "labels": [
+      "slang",
+      "vulgar"
+     ]
+    }
+   ]
+  },
+  "पिल्ला": {
+   "romanization": [
+    "pillā"
+   ],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "puppy (young dog)",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "lapdog, pander",
+     "labels": [
+      "derogatory",
+      "vulgar"
+     ]
+    }
+   ]
+  },
+  "पेशा": {
+   "romanization": [
+    "peśā"
+   ],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "profession, occupation, trade, business",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "art, skill, craft",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "prostitution, prostitute’s occupation",
+     "labels": [
+      "derogatory"
+     ]
+    }
+   ]
+  },
+  "प्रेत": {
+   "romanization": [
+    "pret"
+   ],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "the spirit of a dead person",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "ghost; evil being",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "villain",
+     "labels": [
+      "derogatory",
+      "figuratively"
+     ]
+    }
+   ]
+  },
+  "फ़ुकरा": {
+   "romanization": [
+    "fukrā"
+   ],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "a lazy or useless person, slacker, idler (usually a teenager)",
+     "labels": [
+      "derogatory",
+      "slang"
+     ]
+    }
+   ]
+  },
+  "फुद्दी": {
+   "romanization": [
+    "phuddī"
+   ],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "cunt, pussy, vagina",
+     "labels": [
+      "slang",
+      "vulgar"
+     ]
+    }
+   ]
+  },
+  "फेंकना": {
+   "romanization": [
+    "phẽknā"
+   ],
+   "senses": [
+    {
+     "pos": "verb",
+     "gloss": "to throw",
+     "labels": []
+    },
+    {
+     "pos": "verb",
+     "gloss": "to trash, to throw out",
+     "labels": []
+    },
+    {
+     "pos": "verb",
+     "gloss": "to bluff, to brag",
+     "labels": [
+      "derogatory",
+      "figuratively"
+     ]
+    },
+    {
+     "pos": "verb",
+     "gloss": "to lie",
+     "labels": [
+      "figuratively"
+     ]
+    },
+    {
+     "pos": "verb",
+     "gloss": "to make false promise",
+     "labels": [
+      "figuratively"
+     ]
+    }
+   ]
+  },
+  "बकचोद": {
+   "romanization": [
+    "bakcod"
+   ],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "dumb fuck, gossiper, one who engages in nonsense",
+     "labels": [
+      "slang",
+      "vulgar"
+     ]
+    }
+   ]
+  },
+  "बकचोदी": {
+   "romanization": [
+    "bakcodī"
+   ],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "dumbfuckery, bullshit, nonsense, rubbish",
+     "labels": [
+      "slang",
+      "vulgar"
+     ]
+    }
+   ]
+  },
+  "बहनचोद": {
+   "romanization": [
+    "bahancod"
+   ],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "sisterfucker (a term of abuse)",
+     "labels": [
+      "derogatory",
+      "slang",
+      "vulgar"
+     ]
+    },
+    {
+     "pos": "noun",
+     "gloss": "sisterfucker (a term of address among close friends)",
+     "labels": [
+      "humorous",
+      "slang",
+      "vulgar"
+     ]
+    },
+    {
+     "pos": "intj",
+     "gloss": "fuck! (an expression of dismay or discontent)",
+     "labels": [
+      "slang",
+      "vulgar"
+     ]
+    }
+   ]
+  },
+  "बुड्ढा": {
+   "romanization": [
+    "buḍḍhā"
+   ],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "old man, geezer",
+     "labels": [
+      "derogatory"
+     ]
+    },
+    {
+     "pos": "adj",
+     "gloss": "old (in age)",
+     "labels": [
+      "derogatory"
+     ]
+    }
+   ]
+  },
+  "बेवक़ूफ़": {
+   "romanization": [
+    "bevaqūf"
+   ],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "an idiot, fool, dunce",
+     "labels": [
+      "derogatory"
+     ]
+    },
+    {
+     "pos": "noun",
+     "gloss": "nincompoop",
+     "labels": [
+      "derogatory"
+     ]
+    }
+   ]
+  },
+  "बेवड़ा": {
+   "romanization": [
+    "bevṛā"
+   ],
+   "senses": [
+    {
+     "pos": "adj",
+     "gloss": "drunk",
+     "labels": [
+      "colloquial",
+      "derogatory"
+     ]
+    },
+    {
+     "pos": "noun",
+     "gloss": "drunkard, boozer",
+     "labels": [
+      "colloquial",
+      "derogatory"
+     ]
+    }
+   ]
+  },
+  "बौड़म": {
+   "romanization": [
+    "bauṛam"
+   ],
+   "senses": [
+    {
+     "pos": "adj",
+     "gloss": "silly, stupid, crazy",
+     "labels": [
+      "endearing"
+     ]
+    },
+    {
+     "pos": "adj",
+     "gloss": "stupid, silly, nincompoop",
+     "labels": [
+      "colloquial",
+      "derogatory"
+     ]
+    }
+   ]
+  },
+  "भड़ुआ": {
+   "romanization": [
+    "bhaṛuā"
+   ],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "pimp, procurer",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "pimp (term of abuse)",
+     "labels": [
+      "derogatory",
+      "slang",
+      "vulgar"
+     ]
+    }
+   ]
+  },
+  "भोंदू": {
+   "romanization": [
+    "bhondū"
+   ],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "simple (a person)",
+     "labels": [
+      "derogatory"
+     ]
+    },
+    {
+     "pos": "noun",
+     "gloss": "stupid, silly",
+     "labels": []
+    }
+   ]
+  },
+  "भोसड़पप्पू": {
+   "romanization": [
+    "bhosaṛpappū"
+   ],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "chump, jackass, nincompoop",
+     "labels": [
+      "derogatory",
+      "humorous",
+      "vulgar"
+     ]
+    }
+   ]
+  },
+  "भोसड़ी": {
+   "romanization": [
+    "bhosṛī"
+   ],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "vagina, cunt",
+     "labels": [
+      "slang",
+      "vulgar"
+     ]
+    }
+   ]
+  },
+  "भोसड़ीका": {
+   "romanization": [
+    "bhosṛīkā"
+   ],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "an objectionable, despicable person",
+     "labels": [
+      "derogatory",
+      "slang",
+      "vulgar"
+     ]
+    }
+   ]
+  },
+  "भोसड़ीके": {
+   "romanization": [
+    "bhosṛīke"
+   ],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "bastard, son of a whore",
+     "labels": [
+      "slang",
+      "vulgar"
+     ]
+    }
+   ]
+  },
+  "भोसड़ीवाला": {
+   "romanization": [
+    "bhosṛīvālā"
+   ],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "an objectionable, despicable person",
+     "labels": [
+      "derogatory",
+      "slang",
+      "vulgar"
+     ]
+    }
+   ]
+  },
+  "मच्छर": {
+   "romanization": [
+    "macchar"
+   ],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "mosquito",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "a Sunni Muslim",
+     "labels": [
+      "derogatory",
+      "slang",
+      "slur"
+     ]
+    }
+   ]
+  },
+  "मद्रासी": {
+   "romanization": [
+    "madrāsī"
+   ],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "an inhabitant or native of Madras",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "a South Indian",
+     "labels": [
+      "dated",
+      "offensive"
+     ]
+    }
+   ]
+  },
+  "मल्लू": {
+   "romanization": [
+    "mallū"
+   ],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "a Malayali",
+     "labels": [
+      "colloquial",
+      "offensive",
+      "rare"
+     ]
+    }
+   ]
+  },
+  "महाराज": {
+   "romanization": [
+    "mahārāj"
+   ],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "a maharaja, powerful king",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "said to an annoying person",
+     "labels": [
+      "derogatory",
+      "figuratively"
+     ]
+    }
+   ]
+  },
+  "माँ चोदना": {
+   "romanization": [
+    "mā̃ codnā"
+   ],
+   "senses": [
+    {
+     "pos": "verb",
+     "gloss": "to ruin, destroy, defeat, dominate (with genitive of the subject)",
+     "labels": [
+      "offensive",
+      "slang",
+      "vulgar"
+     ]
+    },
+    {
+     "pos": "verb",
+     "gloss": "to mess up, botch (with genitive of the subject)",
+     "labels": [
+      "offensive",
+      "slang",
+      "vulgar"
+     ]
+    }
+   ]
+  },
+  "मादरचोद": {
+   "romanization": [
+    "mādarcod"
+   ],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "motherfucker (generic term of abuse)",
+     "labels": [
+      "derogatory",
+      "offensive",
+      "vulgar"
+     ]
+    }
+   ]
+  },
+  "माल": {
+   "romanization": [
+    "māl"
+   ],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "goods, stuff, things",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "money",
+     "labels": [
+      "slang"
+     ]
+    },
+    {
+     "pos": "noun",
+     "gloss": "an attractive woman; item girl",
+     "labels": [
+      "derogatory",
+      "offensive",
+      "slang"
+     ]
+    },
+    {
+     "pos": "noun",
+     "gloss": "drugs",
+     "labels": [
+      "slang"
+     ]
+    },
+    {
+     "pos": "noun",
+     "gloss": "wrestler, fighter",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "wreath, garland",
+     "labels": []
+    }
+   ]
+  },
+  "मीठा": {
+   "romanization": [
+    "mīṭhā"
+   ],
+   "senses": [
+    {
+     "pos": "adj",
+     "gloss": "sweet",
+     "labels": []
+    },
+    {
+     "pos": "adj",
+     "gloss": "pleasant, agreeable",
+     "labels": []
+    },
+    {
+     "pos": "adj",
+     "gloss": "gentle, light",
+     "labels": []
+    },
+    {
+     "pos": "adj",
+     "gloss": "tender, sympathetic",
+     "labels": []
+    },
+    {
+     "pos": "adj",
+     "gloss": "effeminate, gay",
+     "labels": [
+      "offensive",
+      "slang"
+     ]
+    }
+   ]
+  },
+  "मुठ मारना": {
+   "romanization": [
+    "muṭh mārnā"
+   ],
+   "senses": [
+    {
+     "pos": "verb",
+     "gloss": "to masturbate; to wank, toss off",
+     "labels": [
+      "slang",
+      "vulgar"
+     ]
+    }
+   ]
+  },
+  "म्लेच्छ": {
+   "romanization": [
+    "mlecch"
+   ],
+   "senses": [
+    {
+     "pos": "adj",
+     "gloss": "mleccha, foreigner, barbarian",
+     "labels": [
+      "derogatory"
+     ]
+    },
+    {
+     "pos": "noun",
+     "gloss": "mleccha, foreigner, barbarian",
+     "labels": [
+      "derogatory"
+     ]
+    }
+   ]
+  },
+  "रंडियाँ": {
+   "romanization": [
+    "raṇḍiyā̃"
+   ],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "direct plural of रंडी (raṇḍī)",
+     "labels": []
+    }
+   ]
+  },
+  "रंडी": {
+   "romanization": [
+    "raṇḍī"
+   ],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "prostitute",
+     "labels": [
+      "vulgar"
+     ]
+    },
+    {
+     "pos": "noun",
+     "gloss": "whore, slut, bitch",
+     "labels": [
+      "derogatory",
+      "vulgar"
+     ]
+    }
+   ]
+  },
+  "रंडी रोना": {
+   "romanization": [
+    "raṇḍī ronā"
+   ],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "the act of whining or constantly complaining; bitching and moaning",
+     "labels": [
+      "slang",
+      "vulgar"
+     ]
+    }
+   ]
+  },
+  "रपटना": {
+   "romanization": [
+    "rapaṭnā"
+   ],
+   "senses": [
+    {
+     "pos": "verb",
+     "gloss": "to slip, slide, skid",
+     "labels": []
+    },
+    {
+     "pos": "verb",
+     "gloss": "to move rapidly, rush",
+     "labels": []
+    },
+    {
+     "pos": "verb",
+     "gloss": "to have sex, copulate",
+     "labels": [
+      "vulgar"
+     ]
+    },
+    {
+     "pos": "adj",
+     "gloss": "slippery",
+     "labels": []
+    }
+   ]
+  },
+  "रेवड़ी की राजनीति": {
+   "romanization": [
+    "revṛī kī rājnīti"
+   ],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "“politics of freebies”: political strategy in which political parties or leaders offer free or heavily subsidized goods, services, or benefits to the people or a group of people in exchange for electoral support",
+     "labels": [
+      "derogatory"
+     ]
+    }
+   ]
+  },
+  "रेवड़ी पॉलिटिक्स": {
+   "romanization": [
+    "revṛī pŏliṭiks"
+   ],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "“freebie politics”: synonym of रेवड़ी की राजनीति (revṛī kī rājnīti)",
+     "labels": [
+      "derogatory"
+     ]
+    }
+   ]
+  },
+  "रेवड़ी राजनीति": {
+   "romanization": [
+    "revṛī rājnīti"
+   ],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "“freebie politics”: synonym of रेवड़ी की राजनीति (revṛī kī rājnīti)",
+     "labels": [
+      "derogatory"
+     ]
+    }
+   ]
+  },
+  "रेवड़ीवाल": {
+   "romanization": [
+    "revṛīvāl"
+   ],
+   "senses": [
+    {
+     "pos": "name",
+     "gloss": "Arvind Kejriwal, the 7th chief minister of Delhi, regarded as pursuing politics of freebies",
+     "labels": [
+      "derogatory",
+      "informal"
+     ]
+    }
+   ]
+  },
+  "लँगड़ा": {
+   "romanization": [
+    "laṅgṛā"
+   ],
+   "senses": [
+    {
+     "pos": "adj",
+     "gloss": "lame, disabled, crippled",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "a cripple, disabled person",
+     "labels": [
+      "offensive"
+     ]
+    }
+   ]
+  },
+  "लंड": {
+   "romanization": [
+    "laṇḍ"
+   ],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "penis, cock, dick",
+     "labels": [
+      "slang",
+      "vulgar"
+     ]
+    },
+    {
+     "pos": "intj",
+     "gloss": "used with stress to jeeringly contradict a statement",
+     "labels": [
+      "slang",
+      "vulgar"
+     ]
+    },
+    {
+     "pos": "noun",
+     "gloss": "excrement, faeces, ordure",
+     "labels": [
+      "rare"
+     ]
+    }
+   ]
+  },
+  "लवड़ू": {
+   "romanization": [
+    "lavṛū"
+   ],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "dickhead, dumbass, idiot",
+     "labels": [
+      "slang",
+      "vulgar"
+     ]
+    }
+   ]
+  },
+  "लुल्ली": {
+   "romanization": [
+    "lullī"
+   ],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "penis, dick, weenie",
+     "labels": [
+      "vulgar"
+     ]
+    }
+   ]
+  },
+  "लेना": {
+   "romanization": [
+    "lenā"
+   ],
+   "senses": [
+    {
+     "pos": "verb",
+     "gloss": "to take",
+     "labels": []
+    },
+    {
+     "pos": "verb",
+     "gloss": "to buy, get",
+     "labels": []
+    },
+    {
+     "pos": "verb",
+     "gloss": "to take on",
+     "labels": []
+    },
+    {
+     "pos": "verb",
+     "gloss": "indicates completion",
+     "labels": []
+    },
+    {
+     "pos": "verb",
+     "gloss": "indicates self-benefaction",
+     "labels": []
+    },
+    {
+     "pos": "verb",
+     "gloss": "indicates internal expression",
+     "labels": []
+    },
+    {
+     "pos": "verb",
+     "gloss": "to obtain pleasure from someone (in a denigrating way), to poke fun at, to pick on someone",
+     "labels": [
+      "colloquial"
+     ]
+    },
+    {
+     "pos": "verb",
+     "gloss": "to fellate, blow, give head",
+     "labels": [
+      "slang",
+      "vulgar"
+     ]
+    }
+   ]
+  },
+  "लौंडा": {
+   "romanization": [
+    "lauṇḍā"
+   ],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "a slave, servant",
+     "labels": [
+      "derogatory"
+     ]
+    },
+    {
+     "pos": "noun",
+     "gloss": "a prostitute, gigolo (especially homosexual)",
+     "labels": [
+      "derogatory"
+     ]
+    },
+    {
+     "pos": "noun",
+     "gloss": "a vulgar or unrefined boy or young man",
+     "labels": [
+      "colloquial",
+      "derogatory"
+     ]
+    },
+    {
+     "pos": "noun",
+     "gloss": "any boy, lad",
+     "labels": [
+      "slang"
+     ]
+    }
+   ]
+  },
+  "शाही": {
+   "romanization": [
+    "śāhī"
+   ],
+   "senses": [
+    {
+     "pos": "adj",
+     "gloss": "royal, regal, kingly",
+     "labels": []
+    },
+    {
+     "pos": "adj",
+     "gloss": "befitting or worthy of a king",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "regime, rule, reign",
+     "labels": [
+      "derogatory"
+     ]
+    },
+    {
+     "pos": "noun",
+     "gloss": "a cultivar of litchis, famously grown in Muzaffarpur",
+     "labels": []
+    }
+   ]
+  },
+  "सरग़ना": {
+   "romanization": [
+    "sarġanā"
+   ],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "leader, chief",
+     "labels": [
+      "derogatory"
+     ]
+    },
+    {
+     "pos": "noun",
+     "gloss": "kingpin, ringleader",
+     "labels": []
+    }
+   ]
+  },
+  "साठे पर पाठा": {
+   "romanization": [
+    "sāṭhe par pāṭhā"
+   ],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "an old man who behaves as a young man",
+     "labels": [
+      "derogatory"
+     ]
+    }
+   ]
+  },
+  "साला": {
+   "romanization": [
+    "sālā"
+   ],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "saala/sala: brother-in-law, wife's brother",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "saala/sala: a term of abuse; bastard, bugger, scoundrel",
+     "labels": [
+      "derogatory",
+      "slang",
+      "vulgar"
+     ]
+    },
+    {
+     "pos": "noun",
+     "gloss": "saala/sala: a person, guy, bloke, bugger",
+     "labels": [
+      "slang",
+      "vulgar"
+     ]
+    },
+    {
+     "pos": "adj",
+     "gloss": "bloody, damned (term of abuse)",
+     "labels": [
+      "derogatory",
+      "slang",
+      "vulgar"
+     ]
+    },
+    {
+     "pos": "adj",
+     "gloss": "bloody, damned (intensifier)",
+     "labels": [
+      "slang",
+      "vulgar"
+     ]
+    }
+   ]
+  },
+  "हगना": {
+   "romanization": [
+    "hagnā"
+   ],
+   "senses": [
+    {
+     "pos": "verb",
+     "gloss": "to defecate, relieve oneself",
+     "labels": []
+    },
+    {
+     "pos": "verb",
+     "gloss": "to shit",
+     "labels": [
+      "vulgar"
+     ]
+    }
+   ]
+  },
+  "हब्शी": {
+   "romanization": [
+    "habśī"
+   ],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "dark-skinned African, Negro, black man",
+     "labels": [
+      "derogatory",
+      "ethnic",
+      "slur"
+     ]
+    },
+    {
+     "pos": "noun",
+     "gloss": "Siddi, Afro-Indian",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "Abyssinian, Ethiopian",
+     "labels": [
+      "dated"
+     ]
+    }
+   ]
+  },
+  "हरामख़ोर": {
+   "romanization": [
+    "harāmxor"
+   ],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "a person who earns their livelihood through dishonest means",
+     "labels": [
+      "derogatory"
+     ]
+    },
+    {
+     "pos": "noun",
+     "gloss": "a person who benefits from something without working towards it; a freeloader",
+     "labels": [
+      "colloquial",
+      "derogatory",
+      "vulgar"
+     ]
+    },
+    {
+     "pos": "noun",
+     "gloss": "bastard, bugger, scoundrel; a generic term of abuse",
+     "labels": [
+      "colloquial",
+      "derogatory",
+      "vulgar"
+     ]
+    }
+   ]
+  },
+  "हरामज़ादा": {
+   "romanization": [
+    "harāmzādā"
+   ],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "an illegitimate child",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "bastard, son of a bitch",
+     "labels": [
+      "derogatory",
+      "vulgar"
+     ]
+    }
+   ]
+  },
+  "हरामी": {
+   "romanization": [
+    "harāmī"
+   ],
+   "senses": [
+    {
+     "pos": "adj",
+     "gloss": "haram, forbidden",
+     "labels": []
+    },
+    {
+     "pos": "adj",
+     "gloss": "misbehaved, mischievous",
+     "labels": []
+    },
+    {
+     "pos": "adj",
+     "gloss": "bloody, goddamn; illegitimate",
+     "labels": [
+      "derogatory",
+      "vulgar"
+     ]
+    },
+    {
+     "pos": "noun",
+     "gloss": "sinner, harami; someone who does haram",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "bastard; scoundrel",
+     "labels": [
+      "derogatory",
+      "vulgar"
+     ]
+    },
+    {
+     "pos": "noun",
+     "gloss": "traitor",
+     "labels": []
+    }
+   ]
+  },
+  "हरिजन": {
+   "romanization": [
+    "harijan"
+   ],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "synonym of दलित (dalit): Harijans",
+     "labels": [
+      "derogatory",
+      "rare"
+     ]
+    }
+   ]
+  }
+ }
+}

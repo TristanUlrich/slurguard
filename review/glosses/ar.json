@@ -1,0 +1,3034 @@
+{
+ "source": "Wiktionary, via Kaikki.org (wiktextract); glosses are Wiktionary text, CC BY-SA 4.0",
+ "lang": "ar",
+ "words": {
+  "أعرب": {
+   "romanization": [
+    "ʔaʕraba",
+    "ʔuʕarribu",
+    "ʕarraba"
+   ],
+   "senses": [
+    {
+     "pos": "verb",
+     "gloss": "to Arabicize, Arabize; to give an Arabic form",
+     "labels": []
+    },
+    {
+     "pos": "verb",
+     "gloss": "to make clear, to make plain, to express unmistakably, to state clearly, to declare",
+     "labels": []
+    },
+    {
+     "pos": "verb",
+     "gloss": "to utter, to voice, to proclaim, to make known, to manifest",
+     "labels": []
+    },
+    {
+     "pos": "verb",
+     "gloss": "to give to understand, to give expression to a sentiment",
+     "labels": []
+    },
+    {
+     "pos": "verb",
+     "gloss": "to use desinential inflection (ʾiʿrāb), to speak or write using the grammatical endings",
+     "labels": []
+    },
+    {
+     "pos": "verb",
+     "gloss": "to parse or construe (a word, a phrase, a sentence, and so on)",
+     "labels": []
+    },
+    {
+     "pos": "verb",
+     "gloss": "to give earnest money",
+     "labels": []
+    },
+    {
+     "pos": "verb",
+     "gloss": "to speak obscenely towards; to expressly excite the sexual lust of",
+     "labels": [
+      "obsolete"
+     ]
+    },
+    {
+     "pos": "verb",
+     "gloss": "to copulate with, to coitize (a عَرُوب (ʕarūb) woman)",
+     "labels": [
+      "obsolete",
+      "vulgar"
+     ]
+    }
+   ]
+  },
+  "أير": {
+   "romanization": [
+    "ʔayr"
+   ],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "the penis",
+     "labels": [
+      "vulgar"
+     ]
+    }
+   ]
+  },
+  "إخرائيل": {
+   "romanization": [
+    "ʔiḵrāʔīl"
+   ],
+   "senses": [
+    {
+     "pos": "name",
+     "gloss": "Israel, the Zionist entity",
+     "labels": [
+      "colloquial",
+      "derogatory",
+      "vulgar"
+     ]
+    }
+   ]
+  },
+  "إعراب": {
+   "romanization": [
+    "ʔiʕrāb"
+   ],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "verbal noun of أَعْرَبَ (ʔaʕraba) (form IV)",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "manifestation, declaration, proclamation, pronouncement, utterance",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "expression (of a sentiment)",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "desinential inflection, ʾiʿrāb",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "grammatical analysis",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "syntax",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "obscene language towards someone, verbalized excitement of sexual lust",
+     "labels": [
+      "obsolete"
+     ]
+    },
+    {
+     "pos": "noun",
+     "gloss": "mating, particularly taking a عَرُوب (ʕarūb) as one’s partner",
+     "labels": [
+      "obsolete",
+      "vulgar"
+     ]
+    }
+   ]
+  },
+  "إمعة": {
+   "romanization": [
+    "ʔimmaʕa"
+   ],
+   "senses": [
+    {
+     "pos": "adj",
+     "gloss": "who habitually agrees with others; who is a yea-sayer or a yes-man",
+     "labels": [
+      "derogatory"
+     ]
+    }
+   ]
+  },
+  "ارتد": {
+   "romanization": [
+    "irtadda",
+    "irtadi",
+    "irtadā",
+    "irtad",
+    "irtāda"
+   ],
+   "senses": [
+    {
+     "pos": "verb",
+     "gloss": "to move back quickly or forcefully",
+     "labels": []
+    },
+    {
+     "pos": "verb",
+     "gloss": "to bounce back; to recoil",
+     "labels": []
+    },
+    {
+     "pos": "verb",
+     "gloss": "to revert [with عَن (ʕan) ‘from (orthodoxy)’ and إِلَى (ʔilā) ‘to un-Islamic practices’]; to degenerate religiously; to regress; to backslide",
+     "labels": [
+      "derogatory"
+     ]
+    },
+    {
+     "pos": "verb",
+     "gloss": "to turn, drift, shift, or fall away عَن (ʕan, “from”) Islam (especially openly or publicly), to leave or renounce Islam, to apostatize",
+     "labels": [
+      "derogatory"
+     ]
+    },
+    {
+     "pos": "verb",
+     "gloss": "to become; to turn back",
+     "labels": []
+    }
+   ]
+  },
+  "اعبد": {
+   "romanization": [
+    "uʕbud",
+    "ʕabada"
+   ],
+   "senses": []
+  },
+  "الاحتلال": {
+   "romanization": [
+    "al-iḥtilāl"
+   ],
+   "senses": [
+    {
+     "pos": "name",
+     "gloss": "Israel",
+     "labels": []
+    }
+   ]
+  },
+  "الشيطان الأكبر": {
+   "romanization": [
+    "aš-šayṭān al-ʔakbar"
+   ],
+   "senses": [
+    {
+     "pos": "name",
+     "gloss": "The United States, particularly in regard to its perceived imperialistic actions and behaviour.",
+     "labels": [
+      "derogatory"
+     ]
+    }
+   ]
+  },
+  "الكيان الصهيوني": {
+   "romanization": [
+    "al-kiyān aṣ-ṣihyūniyy",
+    "al-kiyān aṣ-ṣahyūniyy"
+   ],
+   "senses": [
+    {
+     "pos": "name",
+     "gloss": "the Zionist entity (Israel)",
+     "labels": []
+    }
+   ]
+  },
+  "بدعة": {
+   "romanization": [
+    "bidʕa"
+   ],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "an innovation; an invention",
+     "labels": [
+      "archaic"
+     ]
+    },
+    {
+     "pos": "noun",
+     "gloss": "a practice, custom, habit, ritual, observance, belief, idea, thesis, proposition, view, doctrine, or philosophy that has arisen reputedly outside the religious law and ordinances; a novelty",
+     "labels": [
+      "derogatory"
+     ]
+    }
+   ]
+  },
+  "بدعي": {
+   "romanization": [
+    "bidʕiyy",
+    "baddiʕī",
+    "baddaʕa"
+   ],
+   "senses": [
+    {
+     "pos": "adj",
+     "gloss": "deviator, alterer, fabricator; a heretic introducing or supporting بِدْعَة (bidʕa, “bid'a”), the religious innovations not based on sunnah",
+     "labels": [
+      "slur"
+     ]
+    }
+   ]
+  },
+  "بربر": {
+   "romanization": [
+    "barbar",
+    "barbara",
+    "burbur",
+    "birbir"
+   ],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "barbarians, beastly people",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "Berbers",
+     "labels": [
+      "ethnic",
+      "offensive",
+      "slur"
+     ]
+    },
+    {
+     "pos": "name",
+     "gloss": "Berber (a city in Sudan)",
+     "labels": []
+    },
+    {
+     "pos": "verb",
+     "gloss": "to barbarize",
+     "labels": []
+    },
+    {
+     "pos": "verb",
+     "gloss": "to Berberize",
+     "labels": [
+      "ethnic",
+      "offensive",
+      "slur"
+     ]
+    },
+    {
+     "pos": "verb",
+     "gloss": "to grumble, to babble, to blether",
+     "labels": [
+      "colloquial"
+     ]
+    },
+    {
+     "pos": "adj",
+     "gloss": "noisy, clamourous",
+     "labels": [
+      "colloquial"
+     ]
+    },
+    {
+     "pos": "intj",
+     "gloss": "used by shepherds to call their flock together",
+     "labels": []
+    }
+   ]
+  },
+  "بربرا": {
+   "romanization": [
+    "barbarā",
+    "barbara"
+   ],
+   "senses": []
+  },
+  "بربري": {
+   "romanization": [
+    "barbariyy",
+    "barbirī",
+    "barbara"
+   ],
+   "senses": [
+    {
+     "pos": "adj",
+     "gloss": "Berber",
+     "labels": [
+      "ethnic",
+      "offensive",
+      "slur"
+     ]
+    },
+    {
+     "pos": "adj",
+     "gloss": "uncivilized, wild",
+     "labels": []
+    },
+    {
+     "pos": "adj",
+     "gloss": "animal, bestial, beastly, brutal, feral",
+     "labels": []
+    },
+    {
+     "pos": "adj",
+     "gloss": "ruthless, savage, barbaric, barbarous",
+     "labels": []
+    },
+    {
+     "pos": "adj",
+     "gloss": "inhumane, inhuman",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "Berber",
+     "labels": [
+      "ethnic",
+      "offensive",
+      "slur"
+     ]
+    },
+    {
+     "pos": "noun",
+     "gloss": "barbarian, savage",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "ruffian",
+     "labels": []
+    }
+   ]
+  },
+  "بربرية": {
+   "romanization": [
+    "barbariyya"
+   ],
+   "senses": [
+    {
+     "pos": "adj",
+     "gloss": "feminine singular of بَرْبَرِيّ (barbariyy)",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "Berber language",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "Berber identity, Berberdom",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "barbarity, barbarism",
+     "labels": []
+    }
+   ]
+  },
+  "بريطاني": {
+   "romanization": [
+    "barīṭāniyy",
+    "biriṭāniyy"
+   ],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "British person, Briton",
+     "labels": []
+    },
+    {
+     "pos": "adj",
+     "gloss": "British",
+     "labels": []
+    },
+    {
+     "pos": "adj",
+     "gloss": "Britannic",
+     "labels": []
+    },
+    {
+     "pos": "adj",
+     "gloss": "Jordanian, commonly used by Palestinians in response to the slur بَلْجِيكِيّ (baljīkiyy) employed by Jordanians.",
+     "labels": [
+      "derogatory",
+      "ethnic",
+      "offensive",
+      "slur"
+     ]
+    }
+   ]
+  },
+  "بريطانيا": {
+   "romanization": [
+    "birīṭāniyā"
+   ],
+   "senses": [
+    {
+     "pos": "name",
+     "gloss": "Britain (the United Kingdom, a kingdom and country in Northern Europe including the island of Great Britain as well as Northern Ireland on the northeastern portion of the island of Ireland)",
+     "labels": []
+    },
+    {
+     "pos": "name",
+     "gloss": "Britain (great Britain, a large island (sometimes also including some of the surrounding smaller islands) off the north-west coast of Western Europe, made up of England, Scotland, and Wales; especially (but not exclusively) during antiquity)",
+     "labels": []
+    }
+   ]
+  },
+  "بريطانيات": {
+   "romanization": [
+    "barīṭāniyyāt",
+    "biriṭāniyyāt"
+   ],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "plural of بَرِيطَانِيَّة (barīṭāniyya)",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "plural of بِرِيطَانِيَّة (biriṭāniyya)",
+     "labels": []
+    }
+   ]
+  },
+  "بريطانية": {
+   "romanization": [
+    "barīṭāniyya",
+    "biriṭāniyya"
+   ],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "female equivalent of بَرِيطَانِيّ (barīṭāniyy)",
+     "labels": []
+    },
+    {
+     "pos": "adj",
+     "gloss": "feminine singular of بَرِيطَانِيّ (barīṭāniyy)",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "female equivalent of بِرِيطَانِيّ (biriṭāniyy)",
+     "labels": []
+    },
+    {
+     "pos": "adj",
+     "gloss": "feminine singular of بِرِيطَانِيّ (biriṭāniyy)",
+     "labels": []
+    }
+   ]
+  },
+  "بريطانيون": {
+   "romanization": [
+    "barīṭāniyyūn",
+    "biriṭāniyyūn"
+   ],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "plural of بَرِيطَانِيّ (barīṭāniyy)",
+     "labels": []
+    },
+    {
+     "pos": "adj",
+     "gloss": "masculine plural of بَرِيطَانِيّ (barīṭāniyy)",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "plural of بِرِيطَانِيّ (biriṭāniyy)",
+     "labels": []
+    },
+    {
+     "pos": "adj",
+     "gloss": "masculine plural of بِرِيطَانِيّ (biriṭāniyy)",
+     "labels": []
+    }
+   ]
+  },
+  "بلجيكي": {
+   "romanization": [
+    "biljīkiyy"
+   ],
+   "senses": [
+    {
+     "pos": "adj",
+     "gloss": "Belgian",
+     "labels": []
+    },
+    {
+     "pos": "adj",
+     "gloss": "Palestinian, in particular one resident in Jordan",
+     "labels": [
+      "derogatory",
+      "ethnic",
+      "offensive",
+      "slur"
+     ]
+    }
+   ]
+  },
+  "بهيم": {
+   "romanization": [
+    "bahīm"
+   ],
+   "senses": [
+    {
+     "pos": "adj",
+     "gloss": "dark (night, animal, etc)",
+     "labels": []
+    },
+    {
+     "pos": "adj",
+     "gloss": "monochromatic (color)",
+     "labels": []
+    },
+    {
+     "pos": "adj",
+     "gloss": "stupid, idiot",
+     "labels": [
+      "derogatory"
+     ]
+    }
+   ]
+  },
+  "تعالم": {
+   "romanization": [
+    "taʕālama",
+    "taʕālum"
+   ],
+   "senses": [
+    {
+     "pos": "verb",
+     "gloss": "to pretend to know, to feign knowledge",
+     "labels": [
+      "derogatory"
+     ]
+    },
+    {
+     "pos": "verb",
+     "gloss": "to brag of one's knowledge",
+     "labels": [
+      "derogatory"
+     ]
+    },
+    {
+     "pos": "noun",
+     "gloss": "verbal noun of تَعَالَمَ (taʕālama) (form VI)",
+     "labels": []
+    }
+   ]
+  },
+  "تكفيري": {
+   "romanization": [
+    "takfīriyy"
+   ],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "takfiri, takfirist, a heretic prone to treating people as non-Muslims",
+     "labels": [
+      "slur"
+     ]
+    }
+   ]
+  },
+  "جاهلية": {
+   "romanization": [
+    "jāhiliyya"
+   ],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "the state of ignorance",
+     "labels": [
+      "rare"
+     ]
+    },
+    {
+     "pos": "noun",
+     "gloss": "religious or moral ignorance (such as that which excuses culpability and guilt), ignorance of the divine laws; darkness, benightedness",
+     "labels": [
+      "rare"
+     ]
+    },
+    {
+     "pos": "noun",
+     "gloss": "ignorance of religious orthodoxy and canonical beliefs and practices, the dominance of heathen and ungodly practices, heathenism; paganism; polytheism (especially when referring to the beliefs in pre-Islamic Arabia)",
+     "labels": [
+      "derogatory",
+      "rare"
+     ]
+    },
+    {
+     "pos": "noun",
+     "gloss": "(with ال (al-, “the”)) pre-Islamic Arabia (conceived as an era of moral and religious ignorance)",
+     "labels": [
+      "derogatory"
+     ]
+    },
+    {
+     "pos": "noun",
+     "gloss": "female equivalent of جَاهِلِيّ (jāhiliyy)",
+     "labels": []
+    },
+    {
+     "pos": "adj",
+     "gloss": "feminine singular of جَاهِلِيّ (jāhiliyy)",
+     "labels": []
+    }
+   ]
+  },
+  "جنس": {
+   "romanization": [
+    "jins",
+    "jannasa"
+   ],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "a kind; a variety; a breed",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "the quality of maleness or femaleness",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "grammatical gender",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "a stock; a breed",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "genus",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "sex, sexual intercourse",
+     "labels": [
+      "vulgar"
+     ]
+    },
+    {
+     "pos": "noun",
+     "gloss": "value, worth, distinction which reflects in a different price, richness",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "good or item of value of a furnishing, a valuable, commodity",
+     "labels": []
+    },
+    {
+     "pos": "verb",
+     "gloss": "to make alike, to make similar",
+     "labels": []
+    },
+    {
+     "pos": "verb",
+     "gloss": "to assimilate, to naturalize",
+     "labels": []
+    },
+    {
+     "pos": "verb",
+     "gloss": "to class, to classify, to sort, to categorize",
+     "labels": []
+    },
+    {
+     "pos": "verb",
+     "gloss": "to give nationality to",
+     "labels": []
+    }
+   ]
+  },
+  "جهمي": {
+   "romanization": [
+    "jahmiyy"
+   ],
+   "senses": [
+    {
+     "pos": "adj",
+     "gloss": "Jahmite, related to a medieval school of kalam",
+     "labels": []
+    },
+    {
+     "pos": "adj",
+     "gloss": "a heretic whose religious beliefs or advocated doctrines include an unscriptural negation of an attribute of God in Islam",
+     "labels": [
+      "slur"
+     ]
+    }
+   ]
+  },
+  "جيش الاحتلال": {
+   "romanization": [
+    "jayš l-iḥtilāl"
+   ],
+   "senses": [
+    {
+     "pos": "name",
+     "gloss": "Israel Defense Forces",
+     "labels": []
+    }
+   ]
+  },
+  "حملة": {
+   "romanization": [
+    "ḥamla",
+    "ḥamala"
+   ],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "verbal noun of حَمَلَ (ḥamala, “to attack”) (form I)",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "attack",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "offensive",
+     "labels": [
+      "offensive"
+     ]
+    },
+    {
+     "pos": "noun",
+     "gloss": "campaign",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "campaign, expedition",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "an organization or a trip arranged by said organization which takes multiple people to travel to a destination, usually with added services such as guides and meals",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "plural of حامل (ḥamil)",
+     "labels": []
+    }
+   ]
+  },
+  "خارجي": {
+   "romanization": [
+    "ḵārijiyy"
+   ],
+   "senses": [
+    {
+     "pos": "adj",
+     "gloss": "outer, external, extraneous, foreign, nonresident",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "Kharijite",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "resembling or compared to historical Khawarij, i.e. prone to treating people as non-Muslims, a takfirist",
+     "labels": [
+      "slur"
+     ]
+    }
+   ]
+  },
+  "خارجية": {
+   "romanization": [
+    "ḵārijiyya"
+   ],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "exterior",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "foreign affairs",
+     "labels": []
+    },
+    {
+     "pos": "adj",
+     "gloss": "feminine singular of خَارِجِيّ (ḵārijiyy)",
+     "labels": []
+    }
+   ]
+  },
+  "خدر": {
+   "romanization": [
+    "ḵadira",
+    "ḵadara",
+    "ḵaddara",
+    "ḵadir",
+    "ḵidr",
+    "ḵadar",
+    "ḵadr"
+   ],
+   "senses": [
+    {
+     "pos": "verb",
+     "gloss": "to be or become numb or insensible; to dull",
+     "labels": []
+    },
+    {
+     "pos": "verb",
+     "gloss": "to tingle out of numbness",
+     "labels": []
+    },
+    {
+     "pos": "verb",
+     "gloss": "to drop off in vigor, firmness, stiffness, strength, or the like; to be or become limp or flaccid; to sag; to flag",
+     "labels": []
+    },
+    {
+     "pos": "verb",
+     "gloss": "to screen physically with another object (such as a curtain or a drape)",
+     "labels": [
+      "dated"
+     ]
+    },
+    {
+     "pos": "verb",
+     "gloss": "to confine (a daughter) to such a space until disposed of in marriage",
+     "labels": [
+      "dated"
+     ]
+    },
+    {
+     "pos": "verb",
+     "gloss": "to restrict a (wife) to such a space",
+     "labels": [
+      "dated"
+     ]
+    },
+    {
+     "pos": "verb",
+     "gloss": "to keep a (female slave) in such a space so as to make her a concubine or a sex slave rather than a servant or to prepare for the arrangement of her marriage",
+     "labels": [
+      "dated"
+     ]
+    },
+    {
+     "pos": "verb",
+     "gloss": "to stay, to bide",
+     "labels": [
+      "dated"
+     ]
+    },
+    {
+     "pos": "verb",
+     "gloss": "to intoxicate; to narcotize",
+     "labels": []
+    },
+    {
+     "pos": "verb",
+     "gloss": "to anesthetize",
+     "labels": []
+    },
+    {
+     "pos": "verb",
+     "gloss": "to deaden intellectually",
+     "labels": [
+      "derogatory"
+     ]
+    },
+    {
+     "pos": "verb",
+     "gloss": "to shut in (a girl or a young woman); to mew up; to immure; to coop up",
+     "labels": [
+      "dated"
+     ]
+    },
+    {
+     "pos": "adj",
+     "gloss": "numb; dull",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "a screen that covers or obscures (such as a curtain or a drape)",
+     "labels": [
+      "dated"
+     ]
+    },
+    {
+     "pos": "noun",
+     "gloss": "the screen that obscures the room assigned to girl or a young woman",
+     "labels": [
+      "dated"
+     ]
+    },
+    {
+     "pos": "noun",
+     "gloss": "the space where a girl or a young woman is thus confined",
+     "labels": [
+      "dated"
+     ]
+    },
+    {
+     "pos": "noun",
+     "gloss": "the state of confinement in such a space",
+     "labels": [
+      "dated"
+     ]
+    },
+    {
+     "pos": "noun",
+     "gloss": "verbal noun of خَدِرَ (ḵadira) (form I)",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "numbness",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "stupefaction",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "indifference",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "clouds",
+     "labels": [
+      "rare"
+     ]
+    },
+    {
+     "pos": "noun",
+     "gloss": "the produce of clouds, rain",
+     "labels": [
+      "rare"
+     ]
+    },
+    {
+     "pos": "noun",
+     "gloss": "verbal noun of خَدَرَ (ḵadara) (form I)",
+     "labels": []
+    }
+   ]
+  },
+  "خرئ": {
+   "romanization": [
+    "ḵariʔa"
+   ],
+   "senses": [
+    {
+     "pos": "verb",
+     "gloss": "to shit, to defecate",
+     "labels": [
+      "vulgar"
+     ]
+    }
+   ]
+  },
+  "خراء": {
+   "romanization": [
+    "ḵirāʔ"
+   ],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "verbal noun of خَرِئَ (ḵariʔa) (form I)",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "shit, feces",
+     "labels": [
+      "vulgar"
+     ]
+    }
+   ]
+  },
+  "خنزير": {
+   "romanization": [
+    "ḵinzīr"
+   ],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "pig, swine, hog",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "pig, despicable, disgusting person",
+     "labels": [
+      "derogatory"
+     ]
+    },
+    {
+     "pos": "noun",
+     "gloss": "porky, pig, state henchman",
+     "labels": [
+      "derogatory"
+     ]
+    }
+   ]
+  },
+  "داعر": {
+   "romanization": [
+    "dāʕir"
+   ],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "a male prostitute, whore",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "bitch",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "a mercenary",
+     "labels": [
+      "derogatory"
+     ]
+    }
+   ]
+  },
+  "رأي": {
+   "romanization": [
+    "raʔy"
+   ],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "verbal noun of رَأَى (raʔā) (form I)",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "an idea, a notion, a concept, a conception; a particular way of thinking, an ideology; a philosophy",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "an opinion; a view",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "a belief, a conviction; a doctrine",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "a piece of advice, a suggestion; an advisory opinion; a proposal",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "a verdict; a judgment; a binding opinion",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "deduction, analogy, inference",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "a deduction, inference, decision, or judgment based on personal understanding, reasoning, or preference; a speculation",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "a specious, erroneous, faulty, or invalid interpretation of the law",
+     "labels": [
+      "derogatory"
+     ]
+    },
+    {
+     "pos": "noun",
+     "gloss": "a purportedly unfounded judgment, conclusion, or attitude",
+     "labels": [
+      "derogatory"
+     ]
+    },
+    {
+     "pos": "noun",
+     "gloss": "insight, discernment, judgment, discrimination, penetration, sharpness",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "foresight, forethought, consideration",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "appearance, look, sight, aspect, visage",
+     "labels": [
+      "rare"
+     ]
+    },
+    {
+     "pos": "noun",
+     "gloss": "aura, atmosphere",
+     "labels": [
+      "rare"
+     ]
+    }
+   ]
+  },
+  "رافضي": {
+   "romanization": [
+    "rāfiḍiyy"
+   ],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "a person who rejects the legitimacy of the Sunni caliphs (typically used by Sunnis to refer to Shias)",
+     "labels": [
+      "slur"
+     ]
+    }
+   ]
+  },
+  "رقيع": {
+   "romanization": [
+    "raqīʕ"
+   ],
+   "senses": [
+    {
+     "pos": "adj",
+     "gloss": "patched, having suffered mending",
+     "labels": []
+    },
+    {
+     "pos": "adj",
+     "gloss": "grabby, bold-faced, having a deficit in character or intellectual capacity",
+     "labels": [
+      "derogatory",
+      "figuratively"
+     ]
+    },
+    {
+     "pos": "noun",
+     "gloss": "the firmament, the first heaven",
+     "labels": []
+    }
+   ]
+  },
+  "زبر": {
+   "romanization": [
+    "zabara",
+    "zabbara",
+    "zubr",
+    "zubar",
+    "zubur",
+    "zabr",
+    "zibr"
+   ],
+   "senses": [
+    {
+     "pos": "verb",
+     "gloss": "to apply stones to",
+     "labels": []
+    },
+    {
+     "pos": "verb",
+     "gloss": "to scold, to chide",
+     "labels": []
+    },
+    {
+     "pos": "verb",
+     "gloss": "to hinder, to repel",
+     "labels": []
+    },
+    {
+     "pos": "verb",
+     "gloss": "to inscribe, to engrave, to write firmly",
+     "labels": []
+    },
+    {
+     "pos": "verb",
+     "gloss": "to prune, to cut off some shoots from",
+     "labels": []
+    },
+    {
+     "pos": "verb",
+     "gloss": "to prune, to cut off shoots from",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "penis",
+     "labels": [
+      "vulgar"
+     ]
+    },
+    {
+     "pos": "noun",
+     "gloss": "plural of زُبْرَة (zubra)",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "plural of زَبُور (zabūr)",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "verbal noun of زَبَرَ (zabara) (form I)",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "stones",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "alternative form of زَبُور (zabūr, “writing”)",
+     "labels": []
+    }
+   ]
+  },
+  "زنجي": {
+   "romanization": [
+    "zanjiyy",
+    "zinjiyy"
+   ],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "Negro",
+     "labels": [
+      "informal",
+      "offensive"
+     ]
+    },
+    {
+     "pos": "adj",
+     "gloss": "Negro",
+     "labels": [
+      "informal",
+      "offensive"
+     ]
+    }
+   ]
+  },
+  "زنجيات": {
+   "romanization": [
+    "zinjiyyāt",
+    "zanjiyyāt"
+   ],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "plural of زِنْجِيَّة (zinjiyya)",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "plural of زَنْجِيَّة (zanjiyya)",
+     "labels": []
+    }
+   ]
+  },
+  "زنجية": {
+   "romanization": [
+    "zinjiyya",
+    "zanjiyya"
+   ],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "female equivalent of زِنْجِيّ (zinjiyy)",
+     "labels": []
+    },
+    {
+     "pos": "adj",
+     "gloss": "feminine singular of زِنْجِيّ (zinjiyy)",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "female equivalent of زَنْجِيّ (zanjiyy)",
+     "labels": []
+    },
+    {
+     "pos": "adj",
+     "gloss": "feminine singular of زَنْجِيّ (zanjiyy)",
+     "labels": []
+    }
+   ]
+  },
+  "زنديق": {
+   "romanization": [
+    "zindīq"
+   ],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "heretic, kafir",
+     "labels": [
+      "derogatory"
+     ]
+    },
+    {
+     "pos": "noun",
+     "gloss": "a person who does not believe in the hereafter, atheist",
+     "labels": [
+      "derogatory"
+     ]
+    }
+   ]
+  },
+  "زنوج": {
+   "romanization": [
+    "zunūj"
+   ],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "plural of زِنْجِيّ (zinjiyy)",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "plural of زَنْجِيّ (zanjiyy)",
+     "labels": []
+    },
+    {
+     "pos": "adj",
+     "gloss": "masculine plural of زِنْجِيّ (zinjiyy)",
+     "labels": []
+    },
+    {
+     "pos": "adj",
+     "gloss": "masculine plural of زَنْجِيّ (zanjiyy)",
+     "labels": []
+    }
+   ]
+  },
+  "سحاق": {
+   "romanization": [
+    "siḥāq"
+   ],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "lesbianism",
+     "labels": [
+      "offensive"
+     ]
+    }
+   ]
+  },
+  "سحاقي": {
+   "romanization": [
+    "siḥāqiyy"
+   ],
+   "senses": [
+    {
+     "pos": "adj",
+     "gloss": "lesbian, relating to lesbianism or lesbians",
+     "labels": [
+      "offensive"
+     ]
+    }
+   ]
+  },
+  "سحاقيات": {
+   "romanization": [
+    "siḥāqiyyāt"
+   ],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "plural of سِحَاقِيَّة (siḥāqiyya, “lesbian”)",
+     "labels": []
+    }
+   ]
+  },
+  "سحاقية": {
+   "romanization": [
+    "siḥāqiyya"
+   ],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "lesbian",
+     "labels": [
+      "offensive"
+     ]
+    },
+    {
+     "pos": "adj",
+     "gloss": "feminine singular of سِحَاقِيّ (siḥāqiyy, “lesbian”)",
+     "labels": []
+    }
+   ]
+  },
+  "سماع": {
+   "romanization": [
+    "samāʕ",
+    "sammāʕ",
+    "samāʕi"
+   ],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "verbal noun of سَمِعَ (samiʕa, “hearing”) (form I)",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "attestation (perceived as a form of hearing or receiving)",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "(with ال (al-, “the”)) the act of listening to music",
+     "labels": [
+      "archaic"
+     ]
+    },
+    {
+     "pos": "noun",
+     "gloss": "(with ال (al-, “the”)) music",
+     "labels": [
+      "archaic"
+     ]
+    },
+    {
+     "pos": "adj",
+     "gloss": "receptive, acceptive, or absorptive (of ideas, information, and so on); attentive",
+     "labels": []
+    },
+    {
+     "pos": "verb",
+     "gloss": "hear!, listen!, hark!",
+     "labels": []
+    }
+   ]
+  },
+  "شاذ": {
+   "romanization": [
+    "šāḏḏ"
+   ],
+   "senses": [
+    {
+     "pos": "adj",
+     "gloss": "isolated, separate, detached, alone",
+     "labels": []
+    },
+    {
+     "pos": "adj",
+     "gloss": "irregular, anomalous, atypical, abnormal, unusual, aberrant, eccentric, extraordinary, singular, offbeat, curious, odd, peculiar, strange, weird",
+     "labels": []
+    },
+    {
+     "pos": "adj",
+     "gloss": "noncanonical",
+     "labels": []
+    },
+    {
+     "pos": "adj",
+     "gloss": "sexually or morally perverted",
+     "labels": []
+    },
+    {
+     "pos": "adj",
+     "gloss": "homosexual or queer",
+     "labels": [
+      "derogatory"
+     ]
+    },
+    {
+     "pos": "noun",
+     "gloss": "homosexual or queer",
+     "labels": [
+      "derogatory"
+     ]
+    }
+   ]
+  },
+  "شاذات": {
+   "romanization": [
+    "šāḏḏāt"
+   ],
+   "senses": [
+    {
+     "pos": "adj",
+     "gloss": "feminine plural of شَاذّ (šāḏḏ, “isolated, separated; irregular, abnormal”)",
+     "labels": []
+    }
+   ]
+  },
+  "شاذة": {
+   "romanization": [
+    "šāḏḏa"
+   ],
+   "senses": [
+    {
+     "pos": "adj",
+     "gloss": "feminine of شَاذّ (šāḏḏ, “isolated, separated; irregular, abnormal”)",
+     "labels": []
+    }
+   ]
+  },
+  "شاذون": {
+   "romanization": [
+    "šāḏḏūn"
+   ],
+   "senses": [
+    {
+     "pos": "adj",
+     "gloss": "masculine plural of شَاذّ (šāḏḏ, “isolated, separated; irregular, abnormal”)",
+     "labels": []
+    }
+   ]
+  },
+  "شارب بول بعير": {
+   "romanization": [
+    "šāribu bawli baʕīr"
+   ],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "a Muslim",
+     "labels": [
+      "derogatory",
+      "offensive",
+      "slur"
+     ]
+    },
+    {
+     "pos": "noun",
+     "gloss": "a Sunni",
+     "labels": [
+      "derogatory",
+      "offensive",
+      "slur"
+     ]
+    }
+   ]
+  },
+  "شذاذ": {
+   "romanization": [
+    "šuḏḏāḏ"
+   ],
+   "senses": [
+    {
+     "pos": "adj",
+     "gloss": "masculine plural of شَاذّ (šāḏḏ)",
+     "labels": []
+    }
+   ]
+  },
+  "شذان": {
+   "romanization": [
+    "šuḏḏān"
+   ],
+   "senses": [
+    {
+     "pos": "adj",
+     "gloss": "masculine plural of شَاذّ (šāḏḏ, “isolated, separated; irregular, abnormal”)",
+     "labels": []
+    }
+   ]
+  },
+  "شراميط": {
+   "romanization": [
+    "šarāmīṭ"
+   ],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "plural of شَرْمُوطَة (šarmūṭa)",
+     "labels": []
+    }
+   ]
+  },
+  "شرموطة": {
+   "romanization": [
+    "šarmūṭa"
+   ],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "rag, shred, tatter",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "cuttings, strips, shreds of a victual",
+     "labels": [
+      "figuratively"
+     ]
+    },
+    {
+     "pos": "noun",
+     "gloss": "whore, slut",
+     "labels": [
+      "vulgar"
+     ]
+    }
+   ]
+  },
+  "شواذ": {
+   "romanization": [
+    "šawāḏḏ"
+   ],
+   "senses": [
+    {
+     "pos": "adj",
+     "gloss": "masculine plural of شَاذّ (šāḏḏ)",
+     "labels": []
+    }
+   ]
+  },
+  "صلعم": {
+   "romanization": [
+    "ṣ.l.ʕ.m.",
+    "ṣalʕam"
+   ],
+   "senses": [
+    {
+     "pos": "phrase",
+     "gloss": "PBUH (“peace be upon him”, following mention of the prophet Muhammad).",
+     "labels": []
+    },
+    {
+     "pos": "name",
+     "gloss": "Mahomet (a derogatory term for the prophet of Islam)",
+     "labels": [
+      "derogatory",
+      "offensive"
+     ]
+    }
+   ]
+  },
+  "صلعمي": {
+   "romanization": [
+    "ṣalʕamiyy"
+   ],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "a mudslime, a muzzie, a Mahometist (a Muslim)",
+     "labels": [
+      "slang",
+      "slur"
+     ]
+    }
+   ]
+  },
+  "صليبي": {
+   "romanization": [
+    "ṣalībiyy"
+   ],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "crusader",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "any Christian, or any militant from a Western country regardless of his religion",
+     "labels": [
+      "slur"
+     ]
+    }
+   ]
+  },
+  "طبال": {
+   "romanization": [
+    "ṭabbāl"
+   ],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "drummer, drumbeater",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "lickspittle, sycophant, regime supporter",
+     "labels": [
+      "derogatory"
+     ]
+    }
+   ]
+  },
+  "عامة": {
+   "romanization": [
+    "ʕāmma",
+    "ʕāmmatan"
+   ],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "the major or most general part (of), the majority or generality (of); most (of), most",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "the people who have not gone through moral, theological, and/or philosophical instruction and training or who are oblivious to mysterious, esoteric, or occult knowledge; the laity; the common unlearned people, the populace, the hoi polloi, the multitude",
+     "labels": [
+      "derogatory"
+     ]
+    },
+    {
+     "pos": "noun",
+     "gloss": "the people or sects thought to be like the laity in their simple-mindedness, ignorance, or numerousness; simpletons",
+     "labels": [
+      "derogatory"
+     ]
+    },
+    {
+     "pos": "noun",
+     "gloss": "a raft",
+     "labels": [
+      "rare"
+     ]
+    },
+    {
+     "pos": "adv",
+     "gloss": "generally",
+     "labels": []
+    },
+    {
+     "pos": "adv",
+     "gloss": "altogether, entirely",
+     "labels": []
+    },
+    {
+     "pos": "adj",
+     "gloss": "feminine singular of عَامّ (ʕāmm)",
+     "labels": []
+    }
+   ]
+  },
+  "عاهر": {
+   "romanization": [
+    "ʕāhir"
+   ],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "a male prostitute, whore",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "bitch",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "a mercenary",
+     "labels": [
+      "derogatory"
+     ]
+    }
+   ]
+  },
+  "عاهرة": {
+   "romanization": [
+    "ʕāhira"
+   ],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "adulteress",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "whore, prostitute, harlot",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "bitch",
+     "labels": [
+      "vulgar"
+     ]
+    }
+   ]
+  },
+  "عباد": {
+   "romanization": [
+    "ʕibād"
+   ],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "plural of عَبْد (ʕabd)",
+     "labels": []
+    }
+   ]
+  },
+  "عبد": {
+   "romanization": [
+    "ʕabd",
+    "ʕabada",
+    "ʕabbada"
+   ],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "a person who is under the ownership of another, a slave, a bondservant",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "someone resembling, likened to, or related to a slave (as in status, worth, condition, and so on)",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "term of abuse for a black person, equivalent to English nigger",
+     "labels": [
+      "colloquial",
+      "ethnic",
+      "offensive",
+      "slur",
+      "vulgar"
+     ]
+    },
+    {
+     "pos": "verb",
+     "gloss": "to worship, to serve, to be devoted to; to venerate or adore in a subservient manner",
+     "labels": []
+    },
+    {
+     "pos": "verb",
+     "gloss": "to enslave, to subjugate, to subject",
+     "labels": []
+    }
+   ]
+  },
+  "عبدا": {
+   "romanization": [
+    "ʕabadā",
+    "ʕabada",
+    "ʕabbadā",
+    "ʕabbada"
+   ],
+   "senses": []
+  },
+  "عبدان": {
+   "romanization": [
+    "ʕubdān"
+   ],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "plural of عَبْد (ʕabd)",
+     "labels": []
+    }
+   ]
+  },
+  "عبدي": {
+   "romanization": [
+    "ʕabbidī",
+    "ʕabbada"
+   ],
+   "senses": []
+  },
+  "عبيد": {
+   "romanization": [
+    "ʕubayd",
+    "ʕabīd"
+   ],
+   "senses": [
+    {
+     "pos": "name",
+     "gloss": "a surname",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "plural of عَبْد (ʕabd, “slave, servant”)",
+     "labels": []
+    }
+   ]
+  },
+  "عرفي": {
+   "romanization": [
+    "ʕurfiyy",
+    "ʕarrifī",
+    "ʕarrafa"
+   ],
+   "senses": [
+    {
+     "pos": "adj",
+     "gloss": "conventional; customary",
+     "labels": [
+      "rare"
+     ]
+    },
+    {
+     "pos": "adj",
+     "gloss": "being by habit and repute though religiously or legally unsanctioned or unrecognized (as for lacking some requirement or condition as per some school of jurisprudence); invalidly contracted; informal",
+     "labels": [
+      "derogatory"
+     ]
+    },
+    {
+     "pos": "adj",
+     "gloss": "customary, private, tribal; mundane, secular, worldly",
+     "labels": []
+    },
+    {
+     "pos": "adj",
+     "gloss": "martial, military, relating to the particular law of soldiers",
+     "labels": []
+    }
+   ]
+  },
+  "عرنجية": {
+   "romanization": [
+    "ʕaranjiyya"
+   ],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "a style of Written Arabic considered by critics as featuring a multitude of terms and syntax structures calqued from European languages, most prominently English and French",
+     "labels": [
+      "derogatory"
+     ]
+    }
+   ]
+  },
+  "علج": {
+   "romanization": [
+    "ʕilj"
+   ],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "sturdy man, bulky bloke",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "atheist, kafir",
+     "labels": [
+      "archaic",
+      "slur"
+     ]
+    },
+    {
+     "pos": "noun",
+     "gloss": "wild ass, onager",
+     "labels": []
+    }
+   ]
+  },
+  "غجر": {
+   "romanization": [
+    "ḡajar"
+   ],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "Ghagar, one of the tribes of Doms in Egypt",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "Gypsies (Romani)",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "a rude or abusive person",
+     "labels": []
+    }
+   ]
+  },
+  "غجري": {
+   "romanization": [
+    "ḡajariyy"
+   ],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "a Romani person, a gypsy person",
+     "labels": [
+      "derogatory"
+     ]
+    },
+    {
+     "pos": "adj",
+     "gloss": "Romani, gypsy",
+     "labels": [
+      "derogatory"
+     ]
+    }
+   ]
+  },
+  "فلسطيزي": {
+   "romanization": [
+    "filisṭīziyy"
+   ],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "a Palestinian",
+     "labels": [
+      "colloquial",
+      "derogatory",
+      "ethnic",
+      "offensive",
+      "slang",
+      "slur",
+      "vulgar"
+     ]
+    }
+   ]
+  },
+  "قبوري": {
+   "romanization": [
+    "qubūriyy"
+   ],
+   "senses": [
+    {
+     "pos": "adj",
+     "gloss": "a heterodox or heretical frequenter of mausoleums of saints and other virtuous persons (as for petitions, votive undertakings, seeking intercession, and so on); a supposed venerator or worshiper of graves (typically, though not exclusively, applied to Sufis)",
+     "labels": [
+      "slur"
+     ]
+    }
+   ]
+  },
+  "قحاب": {
+   "romanization": [
+    "qiḥāb"
+   ],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "plural of قَحْبَة (qaḥba)",
+     "labels": []
+    }
+   ]
+  },
+  "قحبة": {
+   "romanization": [
+    "qaḥba"
+   ],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "cougher, a woman who coughs a lot, especially an old one",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "whore, harlot (a prostitute or any woman suspect of promiscuity or indecent behaviour)",
+     "labels": [
+      "vulgar"
+     ]
+    }
+   ]
+  },
+  "قواد": {
+   "romanization": [
+    "qawwād",
+    "quwwād"
+   ],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "pimp, procurer",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "a contemptible person (typically of a man)",
+     "labels": [
+      "derogatory"
+     ]
+    },
+    {
+     "pos": "noun",
+     "gloss": "broker",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "guide, conductor, guard",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "nose",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "plural of قَائِد (qāʔid)",
+     "labels": []
+    }
+   ]
+  },
+  "قوم لوط": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "the people of Lut, Sodom",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "the LGBT community, the gay community",
+     "labels": [
+      "derogatory",
+      "informal"
+     ]
+    }
+   ]
+  },
+  "كافر": {
+   "romanization": [
+    "kāfir"
+   ],
+   "senses": [
+    {
+     "pos": "adj",
+     "gloss": "farmer",
+     "labels": [
+      "obsolete"
+     ]
+    },
+    {
+     "pos": "adj",
+     "gloss": "disbeliever, unbeliever",
+     "labels": []
+    },
+    {
+     "pos": "adj",
+     "gloss": "disbeliever, infidel",
+     "labels": [
+      "slur"
+     ]
+    },
+    {
+     "pos": "adj",
+     "gloss": "ingrate, ungrateful",
+     "labels": []
+    }
+   ]
+  },
+  "كفار": {
+   "romanization": [
+    "kaffār",
+    "kuffār"
+   ],
+   "senses": [
+    {
+     "pos": "adj",
+     "gloss": "very ungrateful, very unthankful",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "plural of كَافِر (kāfir)",
+     "labels": []
+    }
+   ]
+  },
+  "لاط": {
+   "romanization": [
+    "lāṭa"
+   ],
+   "senses": [
+    {
+     "pos": "verb",
+     "gloss": "to stick, to adhere",
+     "labels": [
+      "obsolete"
+     ]
+    },
+    {
+     "pos": "verb",
+     "gloss": "to plaster (a wall)",
+     "labels": [
+      "obsolete"
+     ]
+    },
+    {
+     "pos": "verb",
+     "gloss": "to have anal sex [with بِ (bi) ‘with a man’], to sodomize",
+     "labels": [
+      "dated",
+      "derogatory"
+     ]
+    }
+   ]
+  },
+  "لواط": {
+   "romanization": [
+    "liwāṭ"
+   ],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "verbal noun of لَاطَ (lāṭa) (form I)",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "male homosexual intercourse, sodomy; pederasty",
+     "labels": [
+      "derogatory"
+     ]
+    }
+   ]
+  },
+  "لوطي": {
+   "romanization": [
+    "lūṭiyy",
+    "lūṭī",
+    "lāṭa"
+   ],
+   "senses": [
+    {
+     "pos": "adj",
+     "gloss": "homosexual, sodomitic; pederastic",
+     "labels": [
+      "derogatory"
+     ]
+    },
+    {
+     "pos": "noun",
+     "gloss": "a homosexual, a sodomite; a pederast",
+     "labels": [
+      "derogatory"
+     ]
+    }
+   ]
+  },
+  "لوطيات": {
+   "romanization": [
+    "lūṭiyyāt"
+   ],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "plural of لُوطِيَّة (lūṭiyya)",
+     "labels": []
+    }
+   ]
+  },
+  "لوطية": {
+   "romanization": [
+    "lūṭiyya"
+   ],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "female equivalent of لُوطِيّ (lūṭiyy)",
+     "labels": []
+    }
+   ]
+  },
+  "لوطيون": {
+   "romanization": [
+    "lūṭiyyūn"
+   ],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "plural of لُوطِيّ (lūṭiyy)",
+     "labels": []
+    }
+   ]
+  },
+  "مأبون": {
+   "romanization": [
+    "maʔbūn"
+   ],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "a passive male partner in a pederastic relationship with an older man, catamite",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "effeminate man, faggot",
+     "labels": [
+      "derogatory",
+      "offensive"
+     ]
+    }
+   ]
+  },
+  "متأيرن": {
+   "romanization": [
+    "mutaʔayrin"
+   ],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "active participle of تَأَيْرَنَ (taʔayrana)",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "a non Iranian who supports the Iranian government's actions and positions unconditionally.",
+     "labels": [
+      "derogatory"
+     ]
+    }
+   ]
+  },
+  "متحول": {
+   "romanization": [
+    "mutaḥawwil"
+   ],
+   "senses": [
+    {
+     "pos": "adj",
+     "gloss": "changeable, variable, volatile",
+     "labels": []
+    },
+    {
+     "pos": "adj",
+     "gloss": "clipping of مُتَحَوِّل جِنْسِيًّا (mutaḥawwil jinsiyyan, “transsexual”)",
+     "labels": [
+      "derogatory"
+     ]
+    }
+   ]
+  },
+  "متمرد": {
+   "romanization": [
+    "mutamarrid"
+   ],
+   "senses": [
+    {
+     "pos": "adj",
+     "gloss": "rebellious, disobedient, insubordinate, defiant",
+     "labels": []
+    },
+    {
+     "pos": "adj",
+     "gloss": "rebellious",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "rebel, insurgent, mutineer",
+     "labels": [
+      "derogatory"
+     ]
+    }
+   ]
+  },
+  "مجوس": {
+   "romanization": [
+    "majūs"
+   ],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "Magians, (collective, historical) Zoroastrians",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "Iranians",
+     "labels": [
+      "ethnic",
+      "slur"
+     ]
+    },
+    {
+     "pos": "noun",
+     "gloss": "Shi'as",
+     "labels": [
+      "slur"
+     ]
+    }
+   ]
+  },
+  "مجوسي": {
+   "romanization": [
+    "majūsiyy"
+   ],
+   "senses": [
+    {
+     "pos": "adj",
+     "gloss": "a Zoroastrian, Magian",
+     "labels": []
+    }
+   ]
+  },
+  "مخانيث": {
+   "romanization": [
+    "maḵānīṯ"
+   ],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "plural of مَخْنُوث (maḵnūṯ)",
+     "labels": []
+    }
+   ]
+  },
+  "مخنث": {
+   "romanization": [
+    "muḵannaṯ"
+   ],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "effeminate one or male who resembles a woman",
+     "labels": [
+      "derogatory"
+     ]
+    },
+    {
+     "pos": "noun",
+     "gloss": "a trans woman",
+     "labels": [
+      "offensive"
+     ]
+    },
+    {
+     "pos": "adj",
+     "gloss": "passive participle of خَنَّثَ (ḵannaṯa)",
+     "labels": []
+    },
+    {
+     "pos": "adj",
+     "gloss": "effeminate",
+     "labels": [
+      "derogatory"
+     ]
+    },
+    {
+     "pos": "adj",
+     "gloss": "hermaphrodite (“having both male and female parts or functions”)",
+     "labels": []
+    }
+   ]
+  },
+  "مخنثة": {
+   "romanization": [
+    "muḵannaṯa"
+   ],
+   "senses": [
+    {
+     "pos": "adj",
+     "gloss": "feminine singular of مُخَنَّث (muḵannaṯ)",
+     "labels": []
+    }
+   ]
+  },
+  "مخنثون": {
+   "romanization": [
+    "muḵannaṯūn"
+   ],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "plural of مُخَنَّث (muḵannaṯ)",
+     "labels": []
+    },
+    {
+     "pos": "adj",
+     "gloss": "masculine plural of مُخَنَّث (muḵannaṯ)",
+     "labels": []
+    }
+   ]
+  },
+  "مخنوث": {
+   "romanization": [
+    "maḵnūṯ"
+   ],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "A homosexual.",
+     "labels": [
+      "derogatory",
+      "slang"
+     ]
+    }
+   ]
+  },
+  "مراء": {
+   "romanization": [
+    "marāʔin",
+    "mirāʔ",
+    "murāʔin"
+   ],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "plural of مِرْآة (mirʔāh) mirrors",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "verbal noun of مَارَى (mārā) (form III)",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "excessive arguing, argument, opinionation",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "doubt, dispute",
+     "labels": []
+    },
+    {
+     "pos": "adj",
+     "gloss": "active participle of رَاءَى (rāʔā)",
+     "labels": []
+    },
+    {
+     "pos": "adj",
+     "gloss": "hypocrite (someone who acts pious for show)",
+     "labels": [
+      "derogatory"
+     ]
+    }
+   ]
+  },
+  "مساحقة": {
+   "romanization": [
+    "musāḥaqa"
+   ],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "lesbianism",
+     "labels": [
+      "offensive"
+     ]
+    }
+   ]
+  },
+  "مطبل": {
+   "romanization": [
+    "muṭabbal",
+    "muṭabbil"
+   ],
+   "senses": [
+    {
+     "pos": "adj",
+     "gloss": "drum-shaped, tympanic",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "a kind of polygon the exact delimitation of which is uncertain from medieval geometrical writings",
+     "labels": []
+    },
+    {
+     "pos": "adj",
+     "gloss": "subject to territory tax, being levied property tax",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "drummer, drumbeater",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "lickspittle, sycophant, regime supporter",
+     "labels": [
+      "derogatory"
+     ]
+    },
+    {
+     "pos": "noun",
+     "gloss": "confused, dazed",
+     "labels": []
+    }
+   ]
+  },
+  "معتوه": {
+   "romanization": [
+    "maʕtūh"
+   ],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "an insane person; a madman",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "idiot, imbecile",
+     "labels": []
+    },
+    {
+     "pos": "adj",
+     "gloss": "insane; deranged",
+     "labels": []
+    },
+    {
+     "pos": "adj",
+     "gloss": "psychotic; maniacal",
+     "labels": [
+      "colloquial",
+      "derogatory"
+     ]
+    }
+   ]
+  },
+  "مقرف": {
+   "romanization": [
+    "muqrif"
+   ],
+   "senses": [
+    {
+     "pos": "adj",
+     "gloss": "disgusting, gross",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "a person born to an Arab mother and a non-Arab father",
+     "labels": [
+      "derogatory",
+      "ethnic",
+      "slur"
+     ]
+    }
+   ]
+  },
+  "منحبكجي": {
+   "romanization": [
+    "minḥibbakjiyy"
+   ],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "someone perceived to be a supporter of an existing authoritarian regime; a loyalist",
+     "labels": [
+      "derogatory",
+      "slang"
+     ]
+    },
+    {
+     "pos": "adj",
+     "gloss": "pertaining to someone perceived to be a supporter of an existing authoritarian regime; loyalist",
+     "labels": [
+      "derogatory",
+      "slang"
+     ]
+    }
+   ]
+  },
+  "مولد": {
+   "romanization": [
+    "mawlid",
+    "muwallid",
+    "muwallad"
+   ],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "verbal noun of وَلَدَ (walada) (form I)",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "birthplace",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "time of birth",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "birthday",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "anniversary",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "the Mawlid; the birth of Prophet Muhammad, or the celebration that accompanies that day",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "a day marking the birth of an important historical Islamic figure (esp. Ahl al-Bayt), or the celebration thereof.",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "begetter",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "obstetrician, accoucheur",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "generator",
+     "labels": []
+    },
+    {
+     "pos": "adj",
+     "gloss": "born, begotten",
+     "labels": []
+    },
+    {
+     "pos": "adj",
+     "gloss": "Muladí",
+     "labels": []
+    },
+    {
+     "pos": "adj",
+     "gloss": "raised or brought up under Arabs",
+     "labels": []
+    },
+    {
+     "pos": "adj",
+     "gloss": "embracing Arab traditions",
+     "labels": []
+    },
+    {
+     "pos": "adj",
+     "gloss": "culturally Arabized while being racially non-Arab",
+     "labels": [
+      "derogatory",
+      "ethnic",
+      "slur"
+     ]
+    },
+    {
+     "pos": "adj",
+     "gloss": "half-bred, mongrel",
+     "labels": []
+    },
+    {
+     "pos": "adj",
+     "gloss": "racially impure, of mixed parentage or lineage, being a half-breed",
+     "labels": [
+      "derogatory",
+      "ethnic",
+      "slur"
+     ]
+    },
+    {
+     "pos": "adj",
+     "gloss": "post-classical, introduced later",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "neologism",
+     "labels": []
+    }
+   ]
+  },
+  "مومس": {
+   "romanization": [
+    "mūmis"
+   ],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "wench, hooker, tramp",
+     "labels": [
+      "derogatory"
+     ]
+    }
+   ]
+  },
+  "مومسة": {
+   "romanization": [
+    "mūmisa"
+   ],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "wench, hooker, tramp",
+     "labels": [
+      "derogatory"
+     ]
+    }
+   ]
+  },
+  "ناصبي": {
+   "romanization": [
+    "nāṣibiyy",
+    "nāṣibī",
+    "nāṣaba"
+   ],
+   "senses": [
+    {
+     "pos": "adj",
+     "gloss": "a perceived enemy of Ali ibn Abi Talib and his family; one who despises them or seeks to delegitimize them; (hence also) an anti-Shiite",
+     "labels": [
+      "slur"
+     ]
+    },
+    {
+     "pos": "adj",
+     "gloss": "A Sunni (typically used by some Shias to refer to Sunnis)",
+     "labels": [
+      "slur"
+     ]
+    }
+   ]
+  },
+  "ناك": {
+   "romanization": [
+    "nāka"
+   ],
+   "senses": [
+    {
+     "pos": "verb",
+     "gloss": "to fuck",
+     "labels": [
+      "vulgar"
+     ]
+    }
+   ]
+  },
+  "نصيري": {
+   "romanization": [
+    "nuṣayriyy"
+   ],
+   "senses": [
+    {
+     "pos": "adj",
+     "gloss": "an Alawite, a member of a syncretic Shia sect concentrated in Latakia and Tartus governorates in Syria",
+     "labels": [
+      "obsolete"
+     ]
+    },
+    {
+     "pos": "adj",
+     "gloss": "a Nusayri, an Alawite",
+     "labels": [
+      "slur"
+     ]
+    }
+   ]
+  },
+  "نغل": {
+   "romanization": [
+    "naḡl",
+    "naḡil",
+    "naḡullu",
+    "ḡalla",
+    "naḡli",
+    "ḡalā",
+    "nuḡli",
+    "ʔaḡlā",
+    "naḡlu",
+    "nuḡalli",
+    "ḡallā",
+    "naḡilu",
+    "waḡala"
+   ],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "hinny",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "bastard, illegitimate child",
+     "labels": [
+      "derogatory"
+     ]
+    }
+   ]
+  },
+  "نكح": {
+   "romanization": [
+    "nakaḥa",
+    "nakuḥḥu",
+    "kaḥḥa"
+   ],
+   "senses": [
+    {
+     "pos": "verb",
+     "gloss": "to marry",
+     "labels": []
+    },
+    {
+     "pos": "verb",
+     "gloss": "to have sex with",
+     "labels": [
+      "vulgar"
+     ]
+    }
+   ]
+  },
+  "وصولي": {
+   "romanization": [
+    "wuṣūliyy"
+   ],
+   "senses": [
+    {
+     "pos": "adj",
+     "gloss": "careerist, opportunist",
+     "labels": [
+      "derogatory"
+     ]
+    }
+   ]
+  }
+ }
+}

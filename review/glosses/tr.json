@@ -1,0 +1,5671 @@
+{
+ "source": "Wiktionary, via Kaikki.org (wiktextract); glosses are Wiktionary text, CC BY-SA 4.0",
+ "lang": "tr",
+ "words": {
+  "Almancı": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "name",
+     "gloss": "a German sympathizer",
+     "labels": []
+    },
+    {
+     "pos": "name",
+     "gloss": "someone with a Turkish origin who lives and works in Germany, particularly with a working-class background.",
+     "labels": [
+      "derogatory"
+     ]
+    }
+   ]
+  },
+  "Apo": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "name",
+     "gloss": "clipping of Abdullah",
+     "labels": []
+    },
+    {
+     "pos": "name",
+     "gloss": "nickname of Abdullah Öcalan",
+     "labels": [
+      "derogatory"
+     ]
+    }
+   ]
+  },
+  "Arap": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "name",
+     "gloss": "A Semitic person, whose antecedents were from Arabia and/or speak Arabic",
+     "labels": []
+    },
+    {
+     "pos": "name",
+     "gloss": "black person of African descent, Negro",
+     "labels": [
+      "colloquial",
+      "dated",
+      "ethnic",
+      "offensive",
+      "slur"
+     ]
+    }
+   ]
+  },
+  "Dağ Türkü": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "name",
+     "gloss": "Kurd",
+     "labels": [
+      "dated",
+      "derogatory",
+      "euphemistic"
+     ]
+    }
+   ]
+  },
+  "Ermeni gelini gibi kırıtmak": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "verb",
+     "gloss": "to behave coquettishly",
+     "labels": [
+      "offensive"
+     ]
+    }
+   ]
+  },
+  "Hintkiye": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "name",
+     "gloss": "Turkey, used pejoratively to compare the country to India in terms of infrastructural, economical, and cultural traits.",
+     "labels": [
+      "derogatory"
+     ]
+    }
+   ]
+  },
+  "Kürdo": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "Kurds",
+     "labels": [
+      "derogatory",
+      "slang"
+     ]
+    }
+   ]
+  },
+  "Lepako": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "a Turk (Turkish person)",
+     "labels": [
+      "derogatory",
+      "ethnic",
+      "slur"
+     ]
+    }
+   ]
+  },
+  "Moğol": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "adj",
+     "gloss": "Mongolian (of or relating to Mongolia or its peoples, languages, or cultures)",
+     "labels": []
+    },
+    {
+     "pos": "name",
+     "gloss": "Mongol, Mongolian (nationality)",
+     "labels": []
+    },
+    {
+     "pos": "name",
+     "gloss": "Turkish people; used as an insult by left-wing nationalist Kurds who think that there is no difference, or do so to deny Turkic identity of Turkish people in disputes. Compare English Mongol used by Greeks and Armenians.",
+     "labels": [
+      "ethnic",
+      "offensive",
+      "slur"
+     ]
+    }
+   ]
+  },
+  "Sirkiye": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "name",
+     "gloss": "Turkey",
+     "labels": [
+      "derogatory"
+     ]
+    }
+   ]
+  },
+  "Sirkiye Çamuriyeti": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "name",
+     "gloss": "the Republic of Turkey",
+     "labels": [
+      "derogatory",
+      "humorous"
+     ]
+    }
+   ]
+  },
+  "Tayyipçi": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "a supporter of Recep Tayyip Erdoğan (born 1954), Turkish politician and the 12th president of Turkey.",
+     "labels": [
+      "derogatory"
+     ]
+    }
+   ]
+  },
+  "Türko": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "Turk",
+     "labels": [
+      "derogatory",
+      "slang"
+     ]
+    }
+   ]
+  },
+  "aklı bokuna karışmak": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "verb",
+     "gloss": "alternative spelling of akı bokuna karışmak",
+     "labels": [
+      "vulgar"
+     ]
+    }
+   ]
+  },
+  "aktrol": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "a troll who works for Erdoğan and his party",
+     "labels": [
+      "derogatory"
+     ]
+    }
+   ]
+  },
+  "akı bokuna karışmak": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "verb",
+     "gloss": "to be extremely terrified, to be scared shitless",
+     "labels": [
+      "vulgar"
+     ]
+    }
+   ]
+  },
+  "akıl hastası": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "mental patient",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "lunatic, loony, crazy",
+     "labels": [
+      "derogatory"
+     ]
+    }
+   ]
+  },
+  "akıllı": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "adj",
+     "gloss": "intelligent, smart",
+     "labels": []
+    },
+    {
+     "pos": "adj",
+     "gloss": "(someone) who thinks oneself as cunning or sly",
+     "labels": [
+      "derogatory"
+     ]
+    },
+    {
+     "pos": "adj",
+     "gloss": "genius",
+     "labels": []
+    }
+   ]
+  },
+  "alet": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "tool",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "instrument",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "device",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "apparatus",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "appliance",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "penis",
+     "labels": [
+      "slang",
+      "vulgar"
+     ]
+    }
+   ]
+  },
+  "altına sıçmak": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "verb",
+     "gloss": "to shit one's pants, soil oneself, crap one's pants",
+     "labels": [
+      "vulgar"
+     ]
+    },
+    {
+     "pos": "verb",
+     "gloss": "to shit one's pants, piss one's pants, crap one's pants",
+     "labels": [
+      "vulgar"
+     ]
+    }
+   ]
+  },
+  "alçak": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "adj",
+     "gloss": "Not having much distance from the ground, not high; low.",
+     "labels": []
+    },
+    {
+     "pos": "adj",
+     "gloss": "Not tall; short.",
+     "labels": []
+    },
+    {
+     "pos": "adj",
+     "gloss": "Vile, immoral, dishonorable.",
+     "labels": [
+      "derogatory",
+      "figuratively"
+     ]
+    }
+   ]
+  },
+  "amcı": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "A man who would do any disingenious thing to have sex with a woman; a simp, a white knight.",
+     "labels": [
+      "Internet",
+      "humorous",
+      "vulgar"
+     ]
+    }
+   ]
+  },
+  "amcık": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "cunt",
+     "labels": [
+      "slang",
+      "vulgar"
+     ]
+    },
+    {
+     "pos": "noun",
+     "gloss": "swear word used to show anger",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "pussy, chickenshit (a man, whose behaviour is perceived as cowardly)",
+     "labels": []
+    }
+   ]
+  },
+  "amk": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "intj",
+     "gloss": "abbreviation of amına koyayım",
+     "labels": [
+      "Internet",
+      "vulgar"
+     ]
+    }
+   ]
+  },
+  "amlamak": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "verb",
+     "gloss": "to have sex specifically using one's female genitalia, strictly as opposed to copulating with another organ",
+     "labels": [
+      "vulgar"
+     ]
+    }
+   ]
+  },
+  "amparator": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "synonym of amcı",
+     "labels": [
+      "Internet",
+      "derogatory",
+      "humorous"
+     ]
+    }
+   ]
+  },
+  "ampul": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "ampoule, light bulb",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "AKP",
+     "labels": [
+      "derogatory"
+     ]
+    },
+    {
+     "pos": "noun",
+     "gloss": "a voter, a supporter of AKP",
+     "labels": [
+      "derogatory"
+     ]
+    }
+   ]
+  },
+  "ampüte": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "adj",
+     "gloss": "amputated",
+     "labels": []
+    },
+    {
+     "pos": "adj",
+     "gloss": "unskilled, indextrous",
+     "labels": [
+      "offensive"
+     ]
+    }
+   ]
+  },
+  "amq": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "intj",
+     "gloss": "abbreviation of amına koyayım",
+     "labels": [
+      "Internet",
+      "vulgar"
+     ]
+    }
+   ]
+  },
+  "amsalak": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "adj",
+     "gloss": "stupid, foolish, ditzy, confused, spacey",
+     "labels": [
+      "vulgar"
+     ]
+    },
+    {
+     "pos": "noun",
+     "gloss": "moron, fool, idiot, ditz",
+     "labels": [
+      "vulgar"
+     ]
+    },
+    {
+     "pos": "noun",
+     "gloss": "a man who is made stupid by the charms of women, womanizer",
+     "labels": [
+      "vulgar"
+     ]
+    }
+   ]
+  },
+  "amına koduğum": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "motherfucker, fucker, son of a bitch; a term of abuse",
+     "labels": [
+      "offensive",
+      "slang"
+     ]
+    },
+    {
+     "pos": "adj",
+     "gloss": "motherfucking, fucking; a strong, negative intensifier",
+     "labels": [
+      "offensive",
+      "slang"
+     ]
+    }
+   ]
+  },
+  "amına koduğumun": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "adj",
+     "gloss": "motherfucking, fucking; a strong, negative intensifier",
+     "labels": [
+      "offensive",
+      "slang"
+     ]
+    }
+   ]
+  },
+  "amına koyayım": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "intj",
+     "gloss": "used as intensifier or filler, fucking (used only at the end of a sentence like a full stop \".\")",
+     "labels": [
+      "vulgar"
+     ]
+    }
+   ]
+  },
+  "ananın amı": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "intj",
+     "gloss": "used to express great annoyance, contempt, disrespect, hostility etc.",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "a placeholder vulgarity used to express the same or similar sentiments as above",
+     "labels": []
+    }
+   ]
+  },
+  "anasını siktiğim": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "motherfucker, son of a bitch; a term of abuse",
+     "labels": [
+      "offensive"
+     ]
+    },
+    {
+     "pos": "adj",
+     "gloss": "motherfucking, fucking; a strong, negative intensifier",
+     "labels": [
+      "offensive"
+     ]
+    }
+   ]
+  },
+  "anasını siktiğimin": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "adj",
+     "gloss": "motherfucking, fucking; a strong, negative intensifier",
+     "labels": [
+      "offensive"
+     ]
+    }
+   ]
+  },
+  "angut": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "ruddy shelduck",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "bumpkin, fool, idiot, twerp",
+     "labels": [
+      "derogatory",
+      "slang"
+     ]
+    },
+    {
+     "pos": "adj",
+     "gloss": "foolish",
+     "labels": [
+      "slang"
+     ]
+    }
+   ]
+  },
+  "at hırsızı": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "Used other than figuratively or idiomatically: see at, hırsız..",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "one whose appearance and behavior isn't reassuring.",
+     "labels": [
+      "figuratively"
+     ]
+    },
+    {
+     "pos": "noun",
+     "gloss": "A person of Circassian or other North Caucasian origin.",
+     "labels": [
+      "ethnic",
+      "offensive",
+      "slur",
+      "vulgar"
+     ]
+    }
+   ]
+  },
+  "ateşi bol olsun": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "phrase",
+     "gloss": "may they burn in hell, rest in piss, rest in pieces",
+     "labels": [
+      "derogatory"
+     ]
+    }
+   ]
+  },
+  "avel": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "adj",
+     "gloss": "retarded, stupid, foolish",
+     "labels": [
+      "offensive",
+      "slang"
+     ]
+    },
+    {
+     "pos": "noun",
+     "gloss": "idiot, retard, fool",
+     "labels": [
+      "offensive",
+      "slang"
+     ]
+    }
+   ]
+  },
+  "aynı bokun laciverti": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "phrase",
+     "gloss": "same old crap, same difference",
+     "labels": [
+      "informal",
+      "vulgar"
+     ]
+    }
+   ]
+  },
+  "ayılık": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "The state of being a bear.",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "rudeness, assholery.",
+     "labels": [
+      "vulgar"
+     ]
+    }
+   ]
+  },
+  "ağzına sıçmak": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "verb",
+     "gloss": "to put someone in a very bad situation",
+     "labels": [
+      "vulgar"
+     ]
+    },
+    {
+     "pos": "verb",
+     "gloss": "to make something useless",
+     "labels": [
+      "vulgar"
+     ]
+    }
+   ]
+  },
+  "aşağılık": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "adj",
+     "gloss": "In the position of being low.",
+     "labels": []
+    },
+    {
+     "pos": "adj",
+     "gloss": "Less of worth, lower of value.",
+     "labels": []
+    },
+    {
+     "pos": "adj",
+     "gloss": "Lacking of morality, immoral.",
+     "labels": [
+      "derogatory"
+     ]
+    },
+    {
+     "pos": "adj",
+     "gloss": "jerk",
+     "labels": [
+      "derogatory"
+     ]
+    },
+    {
+     "pos": "noun",
+     "gloss": "The state of being low.",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "Jerk.",
+     "labels": [
+      "derogatory"
+     ]
+    }
+   ]
+  },
+  "bala göte": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "adv",
+     "gloss": "barely, by chance",
+     "labels": [
+      "vulgar"
+     ]
+    }
+   ]
+  },
+  "barbar": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "adj",
+     "gloss": "barbarian (uncivilized)",
+     "labels": []
+    }
+   ]
+  },
+  "barzo": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "boor",
+     "labels": [
+      "derogatory"
+     ]
+    }
+   ]
+  },
+  "basmak": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "verb",
+     "gloss": "to step on, to stand on",
+     "labels": []
+    },
+    {
+     "pos": "verb",
+     "gloss": "(of toddlers) to stand",
+     "labels": []
+    },
+    {
+     "pos": "verb",
+     "gloss": "to press (e.g. on a pedal, button, key)",
+     "labels": []
+    },
+    {
+     "pos": "verb",
+     "gloss": "(of a button, key, etc.) to function properly, to do what it's meant to",
+     "labels": []
+    },
+    {
+     "pos": "verb",
+     "gloss": "to stuff",
+     "labels": []
+    },
+    {
+     "pos": "verb",
+     "gloss": "to print, to publish, to press",
+     "labels": []
+    },
+    {
+     "pos": "verb",
+     "gloss": "to cover",
+     "labels": []
+    },
+    {
+     "pos": "verb",
+     "gloss": "to impress, to imprint, to stamp (the tool used, such as a stamp or a seal, is the direct object; and the document which gets stamped is the indirect object)",
+     "labels": []
+    },
+    {
+     "pos": "verb",
+     "gloss": "to raid",
+     "labels": []
+    },
+    {
+     "pos": "verb",
+     "gloss": "to turn, to reach a certain age",
+     "labels": []
+    },
+    {
+     "pos": "verb",
+     "gloss": "(of fog, smoke, etc.) to cover",
+     "labels": []
+    },
+    {
+     "pos": "verb",
+     "gloss": "to pump (to use a pump to move liquid or gas)",
+     "labels": []
+    },
+    {
+     "pos": "verb",
+     "gloss": "(of poultry) to incubate",
+     "labels": []
+    },
+    {
+     "pos": "verb",
+     "gloss": "to catch (to discover in an unpleasant state)",
+     "labels": []
+    },
+    {
+     "pos": "verb",
+     "gloss": "to get overwhelmed by an emotion",
+     "labels": [
+      "figuratively"
+     ]
+    },
+    {
+     "pos": "verb",
+     "gloss": "to lift an amount of weight, to do an exercise with said amount of load",
+     "labels": [
+      "slang"
+     ]
+    },
+    {
+     "pos": "verb",
+     "gloss": "(of motored vehicles) to be able to go at a said speed",
+     "labels": [
+      "informal"
+     ]
+    },
+    {
+     "pos": "verb",
+     "gloss": "(usually in negative clauses) to comprehend",
+     "labels": [
+      "figuratively"
+     ]
+    },
+    {
+     "pos": "verb",
+     "gloss": "to fuck",
+     "labels": [
+      "vulgar"
+     ]
+    }
+   ]
+  },
+  "bayır turpu": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "horseradish (Armoracia rusticana)",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "a male boor",
+     "labels": [
+      "derogatory",
+      "figuratively"
+     ]
+    }
+   ]
+  },
+  "baş": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "head",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "leader of a group, chief",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "outset of something",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "beginning",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "top, summit",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "glans penis",
+     "labels": [
+      "vulgar"
+     ]
+    },
+    {
+     "pos": "adj",
+     "gloss": "first, primal, principal",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "wound",
+     "labels": []
+    }
+   ]
+  },
+  "bebek katili": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "name",
+     "gloss": "Abdullah Öcalan",
+     "labels": [
+      "derogatory"
+     ]
+    }
+   ]
+  },
+  "bellemek": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "verb",
+     "gloss": "to keep in mind",
+     "labels": []
+    },
+    {
+     "pos": "verb",
+     "gloss": "to learn",
+     "labels": []
+    },
+    {
+     "pos": "verb",
+     "gloss": "to think, suppose",
+     "labels": []
+    },
+    {
+     "pos": "verb",
+     "gloss": "to note",
+     "labels": []
+    },
+    {
+     "pos": "verb",
+     "gloss": "to fuck",
+     "labels": [
+      "slang",
+      "vulgar"
+     ]
+    },
+    {
+     "pos": "verb",
+     "gloss": "to spade",
+     "labels": []
+    }
+   ]
+  },
+  "bok": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "shit (solid excretory product evacuated from the bowel)",
+     "labels": [
+      "vulgar"
+     ]
+    },
+    {
+     "pos": "noun",
+     "gloss": "slag, dross",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "a hard situation; shit",
+     "labels": [
+      "vulgar"
+     ]
+    },
+    {
+     "pos": "noun",
+     "gloss": "something highly disliked or loathed; shit",
+     "labels": [
+      "derogatory",
+      "vulgar"
+     ]
+    },
+    {
+     "pos": "adj",
+     "gloss": "shitty, fucking",
+     "labels": [
+      "vulgar"
+     ]
+    }
+   ]
+  },
+  "bok atmak": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "verb",
+     "gloss": "to smear, to slander, to badmouth, to mudslinging",
+     "labels": [
+      "vulgar"
+     ]
+    },
+    {
+     "pos": "verb",
+     "gloss": "to shit on, to disparage",
+     "labels": [
+      "vulgar"
+     ]
+    },
+    {
+     "pos": "verb",
+     "gloss": "Used other than figuratively or idiomatically: see bok, atmak.",
+     "labels": []
+    }
+   ]
+  },
+  "bok böceği": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "Geotrupes stercorarius",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "a miserable and annoying person",
+     "labels": [
+      "derogatory",
+      "offensive"
+     ]
+    }
+   ]
+  },
+  "bok etmek": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "verb",
+     "gloss": "to ruin, to spoil, to botch, to fuck up",
+     "labels": [
+      "vulgar"
+     ]
+    }
+   ]
+  },
+  "bok gibi": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "adv",
+     "gloss": "like shit, terrible, awful, crappy",
+     "labels": [
+      "vulgar"
+     ]
+    },
+    {
+     "pos": "adv",
+     "gloss": "loads of, shitton of, filthy amount of (indicates an excessive abundance of something, usually money or possessions)",
+     "labels": [
+      "vulgar"
+     ]
+    },
+    {
+     "pos": "adv",
+     "gloss": "Used other than figuratively or idiomatically: see bok, gibi. like shit",
+     "labels": []
+    }
+   ]
+  },
+  "bok götürmek": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "verb",
+     "gloss": "to be extremely dirty, filthy, or messy",
+     "labels": [
+      "vulgar"
+     ]
+    },
+    {
+     "pos": "verb",
+     "gloss": "to be in a terrible, chaotic, or ruined state",
+     "labels": [
+      "vulgar"
+     ]
+    },
+    {
+     "pos": "verb",
+     "gloss": "Used other than figuratively or idiomatically: see bok, götürmek.",
+     "labels": []
+    }
+   ]
+  },
+  "bok yemek": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "verb",
+     "gloss": "to do (a wrong/inappropriate thing); to fuck up",
+     "labels": [
+      "vulgar"
+     ]
+    },
+    {
+     "pos": "verb",
+     "gloss": "to do (usually in moments of anger, weariness, helplessness)",
+     "labels": [
+      "vulgar"
+     ]
+    },
+    {
+     "pos": "verb",
+     "gloss": "Used other than figuratively or idiomatically: see bok, yemek.",
+     "labels": []
+    }
+   ]
+  },
+  "bok yoluna gitmek": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "verb",
+     "gloss": "to go down the toilet, to go to waste for absolutely nothing",
+     "labels": [
+      "vulgar"
+     ]
+    },
+    {
+     "pos": "verb",
+     "gloss": "to die in vain, to die for nothing (a person)",
+     "labels": [
+      "vulgar"
+     ]
+    }
+   ]
+  },
+  "boka sarmak": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "verb",
+     "gloss": "for things to worsen, to turn into shit, to become a total mess",
+     "labels": [
+      "vulgar"
+     ]
+    }
+   ]
+  },
+  "boklamak": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "verb",
+     "gloss": "to shit on, to disparage, to badmouth",
+     "labels": [
+      "vulgar"
+     ]
+    },
+    {
+     "pos": "verb",
+     "gloss": "to shit",
+     "labels": [
+      "vulgar"
+     ]
+    },
+    {
+     "pos": "verb",
+     "gloss": "to dirty",
+     "labels": [
+      "vulgar"
+     ]
+    },
+    {
+     "pos": "verb",
+     "gloss": "to ruin a situation",
+     "labels": [
+      "vulgar"
+     ]
+    }
+   ]
+  },
+  "boklu": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "adj",
+     "gloss": "shitty, feculent",
+     "labels": [
+      "vulgar"
+     ]
+    }
+   ]
+  },
+  "bokmanlı": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "The Ottoman Empire or dynasty.",
+     "labels": [
+      "Internet",
+      "derogatory",
+      "humorous",
+      "vulgar"
+     ]
+    }
+   ]
+  },
+  "boktan": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "ablative singular of bok",
+     "labels": []
+    },
+    {
+     "pos": "adj",
+     "gloss": "shitty, crappy",
+     "labels": [
+      "vulgar"
+     ]
+    }
+   ]
+  },
+  "boku bokuna": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "adv",
+     "gloss": "avoidably, wastefully, for a particularly stupid or nonsensical reason, for shit",
+     "labels": [
+      "vulgar"
+     ]
+    }
+   ]
+  },
+  "boku yemek": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "verb",
+     "gloss": "to be in deep trouble, to be screwed, to be doomed",
+     "labels": [
+      "vulgar"
+     ]
+    }
+   ]
+  },
+  "boku çıkmak": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "verb",
+     "gloss": "for someting to become distasteful or unpleasant",
+     "labels": [
+      "vulgar"
+     ]
+    },
+    {
+     "pos": "verb",
+     "gloss": "to overuse or overdo something good until it is not likeable anymore",
+     "labels": [
+      "vulgar"
+     ]
+    },
+    {
+     "pos": "verb",
+     "gloss": "Used other than figuratively or idiomatically: see bok, çıkmak.",
+     "labels": []
+    }
+   ]
+  },
+  "bokunda boncuk bulmak": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "verb",
+     "gloss": "to value someone who doesn't deserve it",
+     "labels": [
+      "vulgar"
+     ]
+    }
+   ]
+  },
+  "bokunu çıkarmak": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "verb",
+     "gloss": "to ruin something, especially by actively messing with it",
+     "labels": [
+      "vulgar"
+     ]
+    },
+    {
+     "pos": "verb",
+     "gloss": "to overuse or overdo something until it becomes unpleasant",
+     "labels": [
+      "vulgar"
+     ]
+    }
+   ]
+  },
+  "bombok": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "adj",
+     "gloss": "in a very bad state",
+     "labels": [
+      "vulgar"
+     ]
+    }
+   ]
+  },
+  "boyunsakal": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "neckbeard",
+     "labels": [
+      "Internet",
+      "derogatory"
+     ]
+    }
+   ]
+  },
+  "bozuntu": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "Remnants of something broken; scrap, bits and pieces.",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "Something that is no longer used for its original purpose due to deterioration, neglect or being substituted for something else; formerly, previously, once.",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "Someone or something that does not possess the qualities they are supposed to, a bad example of what they are supposed to be; a sorry or poor excuse for something, a travesty of something.",
+     "labels": [
+      "derogatory",
+      "figuratively"
+     ]
+    },
+    {
+     "pos": "noun",
+     "gloss": "Being befuddled, flabbergasted, nonplussed.",
+     "labels": []
+    }
+   ]
+  },
+  "cüce": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "dwarf (small person)",
+     "labels": [
+      "offensive"
+     ]
+    },
+    {
+     "pos": "noun",
+     "gloss": "dwarf (something much smaller than the usual of its sort)",
+     "labels": []
+    }
+   ]
+  },
+  "dalyarak": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "adj",
+     "gloss": "douchey, jerky",
+     "labels": [
+      "offensive",
+      "vulgar"
+     ]
+    },
+    {
+     "pos": "noun",
+     "gloss": "douchebag, jerk, asshole",
+     "labels": [
+      "offensive",
+      "vulgar"
+     ]
+    }
+   ]
+  },
+  "davar": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "Group of sheep or goats",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "cattle, livestock",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "stupid and rude person",
+     "labels": [
+      "derogatory",
+      "slang"
+     ]
+    },
+    {
+     "pos": "noun",
+     "gloss": "sheep",
+     "labels": []
+    }
+   ]
+  },
+  "defol": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "verb",
+     "gloss": "second-person singular imperative of defolmak",
+     "labels": []
+    },
+    {
+     "pos": "intj",
+     "gloss": "Get out!, Beat it!, Piss off!",
+     "labels": [
+      "offensive"
+     ]
+    }
+   ]
+  },
+  "domalmak": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "verb",
+     "gloss": "to get on all fours, to bend over",
+     "labels": [
+      "vulgar"
+     ]
+    },
+    {
+     "pos": "verb",
+     "gloss": "to pay (an amount deemed much higher than the product or the service merited)",
+     "labels": [
+      "figuratively",
+      "vulgar"
+     ]
+    }
+   ]
+  },
+  "domuz": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "pig, swine",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "a pig, swine, a contemptible, mean, extremely disagreeable person",
+     "labels": [
+      "derogatory"
+     ]
+    },
+    {
+     "pos": "noun",
+     "gloss": "pork",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "a children's game",
+     "labels": []
+    }
+   ]
+  },
+  "duyar kasmak": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "verb",
+     "gloss": "to virtue signal, to practice performative activism",
+     "labels": [
+      "derogatory",
+      "slang"
+     ]
+    }
+   ]
+  },
+  "döküntü": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "Things spilled or scattered; debris, detritus, refuse.",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "Scrap material like paper or metal that gets spilled during production and then put back into the cycle.",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "Useless, worthless junk, shoddy thing(s).",
+     "labels": [
+      "figuratively"
+     ]
+    },
+    {
+     "pos": "noun",
+     "gloss": "Member(s) of the lowest class of society; mob, rabble, riffraff.",
+     "labels": [
+      "derogatory",
+      "figuratively"
+     ]
+    },
+    {
+     "pos": "noun",
+     "gloss": "Skin eruption, rash, hives.",
+     "labels": []
+    },
+    {
+     "pos": "adj",
+     "gloss": "shoddy, flimsy, in bad shape",
+     "labels": []
+    }
+   ]
+  },
+  "döl": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "progeny, spawn, seed, offspring, child",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "cum",
+     "labels": [
+      "vulgar"
+     ]
+    }
+   ]
+  },
+  "dönme": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "verbal noun of dönmek",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "A transgender person, usually a trans women",
+     "labels": [
+      "derogatory",
+      "slang"
+     ]
+    },
+    {
+     "pos": "noun",
+     "gloss": "A convert to Islam",
+     "labels": [
+      "derogatory",
+      "slang"
+     ]
+    },
+    {
+     "pos": "verb",
+     "gloss": "second-person singular negative imperative of dönmek",
+     "labels": []
+    }
+   ]
+  },
+  "dört göz": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "four-eyes",
+     "labels": [
+      "derogatory"
+     ]
+    }
+   ]
+  },
+  "düzmek": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "verb",
+     "gloss": "to arrange, set right; to put together",
+     "labels": []
+    },
+    {
+     "pos": "verb",
+     "gloss": "to create, to compose, to produce",
+     "labels": []
+    },
+    {
+     "pos": "verb",
+     "gloss": "to make up, to lie",
+     "labels": []
+    },
+    {
+     "pos": "verb",
+     "gloss": "to fuck, to screw",
+     "labels": [
+      "slang",
+      "vulgar"
+     ]
+    },
+    {
+     "pos": "verb",
+     "gloss": "to decorate, to tidy up",
+     "labels": []
+    }
+   ]
+  },
+  "düşük": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "adj",
+     "gloss": "Low in height, drooping, fallen.",
+     "labels": []
+    },
+    {
+     "pos": "adj",
+     "gloss": "Low in amount, little, small, nominal.",
+     "labels": []
+    },
+    {
+     "pos": "adj",
+     "gloss": "Fallen or overthrown from power; deposed, toppled.",
+     "labels": []
+    },
+    {
+     "pos": "adj",
+     "gloss": "Not complying with grammar rules.",
+     "labels": []
+    },
+    {
+     "pos": "adj",
+     "gloss": "Having lost its former value.",
+     "labels": [
+      "figuratively"
+     ]
+    },
+    {
+     "pos": "adj",
+     "gloss": "An immoral or sinful woman.",
+     "labels": [
+      "colloquial",
+      "derogatory",
+      "regional"
+     ]
+    },
+    {
+     "pos": "noun",
+     "gloss": "A miscarriage, pregnancy loss.",
+     "labels": []
+    }
+   ]
+  },
+  "enayi": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "chump (gullible person)",
+     "labels": [
+      "derogatory"
+     ]
+    }
+   ]
+  },
+  "erko": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "synonym of erkek (“man, male”)",
+     "labels": [
+      "derogatory"
+     ]
+    }
+   ]
+  },
+  "eşek": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "donkey, ass a domesticated animal of the species Equus asinus asinus which is similar to a horse",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "donkey, ass, mule, jackass, jackaninny, a person considered silly, stupid, or obstinate",
+     "labels": [
+      "derogatory"
+     ]
+    }
+   ]
+  },
+  "feminazi": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "adj",
+     "gloss": "feminazi",
+     "labels": [
+      "derogatory",
+      "slang"
+     ]
+    },
+    {
+     "pos": "noun",
+     "gloss": "feminazi",
+     "labels": [
+      "derogatory",
+      "slang"
+     ]
+    }
+   ]
+  },
+  "fuckbuddy": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "fuck buddy",
+     "labels": [
+      "slang",
+      "vulgar"
+     ]
+    }
+   ]
+  },
+  "füze": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "rocket (vehicle)",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "rocket (weapon)",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "bazooka, gazonga, a large female breast",
+     "labels": [
+      "slang",
+      "vulgar"
+     ]
+    }
+   ]
+  },
+  "gaco": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "a Turk from Turkey.",
+     "labels": [
+      "ethnic",
+      "slur"
+     ]
+    }
+   ]
+  },
+  "geberik": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "adj",
+     "gloss": "dead (of a disliked person or animal)",
+     "labels": [
+      "derogatory"
+     ]
+    },
+    {
+     "pos": "adj",
+     "gloss": "terrible, dreadful, poor (of a thing)",
+     "labels": [
+      "derogatory",
+      "figuratively",
+      "slang"
+     ]
+    }
+   ]
+  },
+  "geberip gitmek": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "verb",
+     "gloss": "to die (unpleasantly and/or unexpectedly); to croak, to bite the dust",
+     "labels": [
+      "derogatory"
+     ]
+    }
+   ]
+  },
+  "gebermek": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "verb",
+     "gloss": "to die, to bite the dust, to croak",
+     "labels": [
+      "derogatory"
+     ]
+    }
+   ]
+  },
+  "gebertilmek": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "verb",
+     "gloss": "passive of gebertmek; to be killed, to be croaked",
+     "labels": [
+      "derogatory"
+     ]
+    }
+   ]
+  },
+  "gebertmek": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "verb",
+     "gloss": "causative of gebermek: to kill, to croak",
+     "labels": [
+      "derogatory"
+     ]
+    }
+   ]
+  },
+  "geri kalmış": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "adj",
+     "gloss": "(of a country, region, community) Not developed, underdeveloped, backward.",
+     "labels": [
+      "derogatory"
+     ]
+    }
+   ]
+  },
+  "gerici": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "adj",
+     "gloss": "backward, undeveloped",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "reactionary, antiprogressive, backwards",
+     "labels": [
+      "derogatory"
+     ]
+    },
+    {
+     "pos": "adj",
+     "gloss": "distressing, distressful",
+     "labels": []
+    }
+   ]
+  },
+  "gâvur": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "adj",
+     "gloss": "cruel, merciless",
+     "labels": []
+    },
+    {
+     "pos": "adj",
+     "gloss": "stubborn",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "giaour; a non-Muslim living under Ottoman rule",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "an infidel person",
+     "labels": [
+      "derogatory",
+      "slur"
+     ]
+    },
+    {
+     "pos": "noun",
+     "gloss": "any person of Western origin, foreigner",
+     "labels": [
+      "slang"
+     ]
+    }
+   ]
+  },
+  "göt": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "arse, ass (buttocks)",
+     "labels": [
+      "vulgar"
+     ]
+    },
+    {
+     "pos": "noun",
+     "gloss": "courage, balls",
+     "labels": [
+      "figuratively",
+      "slang"
+     ]
+    },
+    {
+     "pos": "noun",
+     "gloss": "motherfucker, dickhead, asshole (generic strong insult)",
+     "labels": [
+      "offensive",
+      "slang"
+     ]
+    }
+   ]
+  },
+  "göt etmek": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "verb",
+     "gloss": "to humble by proving someone wrong",
+     "labels": [
+      "vulgar"
+     ]
+    }
+   ]
+  },
+  "göt içi kadar": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "phrase",
+     "gloss": "(of a space) very small",
+     "labels": [
+      "vulgar"
+     ]
+    }
+   ]
+  },
+  "götten bacaklı": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "a very short person",
+     "labels": [
+      "vulgar"
+     ]
+    }
+   ]
+  },
+  "götten dolma": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "adj",
+     "gloss": "breech-loading",
+     "labels": [
+      "vulgar"
+     ]
+    }
+   ]
+  },
+  "götveren": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "queer, fag, faggot",
+     "labels": [
+      "slang",
+      "vulgar"
+     ]
+    }
+   ]
+  },
+  "götverende": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "singular locative of götveren",
+     "labels": []
+    }
+   ]
+  },
+  "götverenden": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "singular ablative of götveren",
+     "labels": []
+    }
+   ]
+  },
+  "götverene": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "singular dative of götveren",
+     "labels": []
+    }
+   ]
+  },
+  "götvereni": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "singular definite accusative of götveren",
+     "labels": []
+    }
+   ]
+  },
+  "götverenin": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "definite genitive singular of götveren",
+     "labels": []
+    }
+   ]
+  },
+  "götverenler": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "nominative plural of götveren",
+     "labels": []
+    }
+   ]
+  },
+  "götverenlerde": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "locative plural of götveren",
+     "labels": []
+    }
+   ]
+  },
+  "götverenlerden": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "ablative plural of götveren",
+     "labels": []
+    }
+   ]
+  },
+  "götverenlere": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "dative plural of götveren",
+     "labels": []
+    }
+   ]
+  },
+  "götverenleri": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "definite accusative plural of götveren",
+     "labels": []
+    }
+   ]
+  },
+  "götverenlerin": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "definite genitive plural of götveren",
+     "labels": []
+    }
+   ]
+  },
+  "götünü yırtmak": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "verb",
+     "gloss": "to bust one's ass",
+     "labels": [
+      "vulgar"
+     ]
+    }
+   ]
+  },
+  "güruh": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "a group of people",
+     "labels": [
+      "derogatory"
+     ]
+    }
+   ]
+  },
+  "hadsiz": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "adj",
+     "gloss": "limitless, borderless",
+     "labels": []
+    },
+    {
+     "pos": "adj",
+     "gloss": "someone who crosses a line or doesn't know their place; insolent, impudent, disrespectful",
+     "labels": [
+      "informal",
+      "offensive"
+     ]
+    }
+   ]
+  },
+  "halt": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "an inappropriate act; mistake, blunder, screwup",
+     "labels": [
+      "colloquial"
+     ]
+    },
+    {
+     "pos": "noun",
+     "gloss": "an inappropriate or disliked thing",
+     "labels": [
+      "colloquial",
+      "derogatory"
+     ]
+    },
+    {
+     "pos": "noun",
+     "gloss": "mixing",
+     "labels": [
+      "archaic",
+      "colloquial"
+     ]
+    }
+   ]
+  },
+  "haspa": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "a remark made to females in a joking or mocking manner, small fry, naughty",
+     "labels": [
+      "derogatory",
+      "humorous"
+     ]
+    }
+   ]
+  },
+  "hayvan": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "animal (organism; organism other than human)",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "person behaving rudely, disrespectfully or insensitively",
+     "labels": [
+      "derogatory",
+      "figuratively"
+     ]
+    },
+    {
+     "pos": "noun",
+     "gloss": "livestock",
+     "labels": [
+      "regional"
+     ]
+    }
+   ]
+  },
+  "herbokolog": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "know-it-all",
+     "labels": [
+      "derogatory",
+      "vulgar"
+     ]
+    }
+   ]
+  },
+  "herif": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "comrade, colleague",
+     "labels": [
+      "obsolete"
+     ]
+    },
+    {
+     "pos": "noun",
+     "gloss": "A term of unspecific contempt for a generally (but not exclusively) unfamiliar male person, implying distrust or lack of refinement, somewhat similar to oaf or wanker",
+     "labels": [
+      "derogatory"
+     ]
+    },
+    {
+     "pos": "noun",
+     "gloss": "man of the house, husband",
+     "labels": []
+    }
+   ]
+  },
+  "hiç": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "adv",
+     "gloss": "Used to emphasize the verb in negative sentences; not at all, not in the least, no, any.",
+     "labels": []
+    },
+    {
+     "pos": "adv",
+     "gloss": "Used to indicate an indefinite time period, mainly in sentences regarding life experiences; ever, never.",
+     "labels": []
+    },
+    {
+     "pos": "intj",
+     "gloss": "Used at the beginning of an ambiguous answer to question; nothing.",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "A worthless, insignificant thing or a person.",
+     "labels": [
+      "derogatory",
+      "figuratively"
+     ]
+    },
+    {
+     "pos": "noun",
+     "gloss": "pebble",
+     "labels": []
+    }
+   ]
+  },
+  "hırt": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "adj",
+     "gloss": "boorish, uncouth; thuggish",
+     "labels": [
+      "slang"
+     ]
+    },
+    {
+     "pos": "noun",
+     "gloss": "an uncouth, thuggish, ill-mannered person; boor, roughneck",
+     "labels": [
+      "slang"
+     ]
+    },
+    {
+     "pos": "noun",
+     "gloss": "an uncouth, thuggish, extremely ill-mannered and antisocial individual, oftentimes a member of a delinquent subculture, who behaves unconventionally and is prone to committing crimes.",
+     "labels": [
+      "informal",
+      "slang"
+     ]
+    },
+    {
+     "pos": "noun",
+     "gloss": "a Kurdish person.",
+     "labels": [
+      "colloquial",
+      "derogatory",
+      "ethnic",
+      "offensive",
+      "slur"
+     ]
+    }
+   ]
+  },
+  "hırtiye": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "female equivalent of hırt",
+     "labels": [
+      "colloquial",
+      "derogatory",
+      "ethnic",
+      "humorous",
+      "slur"
+     ]
+    }
+   ]
+  },
+  "hıyar": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "cucumber, any widely-cultivated vine of the species Cucumis sativus",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "prick, jerk, dick, scumbag, a rude or annoying person",
+     "labels": [
+      "derogatory"
+     ]
+    },
+    {
+     "pos": "adj",
+     "gloss": "rude, impolite, bad-mannered, discourteous",
+     "labels": []
+    }
+   ]
+  },
+  "ibne": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "faggot (homosexual)",
+     "labels": [
+      "derogatory"
+     ]
+    },
+    {
+     "pos": "noun",
+     "gloss": "arsehole",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "scoundrel, bastard",
+     "labels": []
+    }
+   ]
+  },
+  "ibneler": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "nominative plural of ibne",
+     "labels": []
+    }
+   ]
+  },
+  "ibneyi": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "definite singular accusative of ibne",
+     "labels": []
+    }
+   ]
+  },
+  "ihtiyar": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "adj",
+     "gloss": "old (person)",
+     "labels": []
+    },
+    {
+     "pos": "adj",
+     "gloss": "geezer",
+     "labels": [
+      "derogatory",
+      "slang"
+     ]
+    },
+    {
+     "pos": "noun",
+     "gloss": "free will, decide",
+     "labels": [
+      "obsolete"
+     ]
+    }
+   ]
+  },
+  "imam osurursa cemaat sıçar": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "proverb",
+     "gloss": "when leaders do a bad job, their subordinates or followers will do a worse job",
+     "labels": [
+      "vulgar"
+     ]
+    }
+   ]
+  },
+  "incel": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "verb",
+     "gloss": "second-person singular imperative of incelmek",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "incel",
+     "labels": [
+      "derogatory"
+     ]
+    }
+   ]
+  },
+  "inekçi": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "cowherd, cowherder, a tender or keeper of cattle, especially cows, in order to sell dairy products",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "student who studies excessively and prefers learning by heart rather than reasoning",
+     "labels": [
+      "derogatory"
+     ]
+    }
+   ]
+  },
+  "itin götüne sokmak": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "verb",
+     "gloss": "to put someone in a humiliating position by attacking them heavily from their various traits",
+     "labels": [
+      "vulgar"
+     ]
+    }
+   ]
+  },
+  "itperest": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "adj",
+     "gloss": "A person who possesses undermentioned qualities.",
+     "labels": [
+      "derogatory"
+     ]
+    },
+    {
+     "pos": "noun",
+     "gloss": "A fanatic of stray dogs often to the point where they still defend their well-beings when they gang up and attack passers-by.",
+     "labels": [
+      "derogatory"
+     ]
+    }
+   ]
+  },
+  "içine sıçmak": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "verb",
+     "gloss": "to shit into something",
+     "labels": []
+    },
+    {
+     "pos": "verb",
+     "gloss": "to ruin something",
+     "labels": [
+      "vulgar"
+     ]
+    }
+   ]
+  },
+  "kahpe": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "whore",
+     "labels": [
+      "derogatory",
+      "slang"
+     ]
+    },
+    {
+     "pos": "noun",
+     "gloss": "bitch",
+     "labels": [
+      "derogatory",
+      "slang"
+     ]
+    },
+    {
+     "pos": "adj",
+     "gloss": "treacherous",
+     "labels": []
+    }
+   ]
+  },
+  "kahrolsun": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "intj",
+     "gloss": "goddamn!; an interjection of anger or frustration",
+     "labels": [
+      "offensive"
+     ]
+    },
+    {
+     "pos": "intj",
+     "gloss": "down with ...!; an expression of disapproval, especially in protests",
+     "labels": []
+    }
+   ]
+  },
+  "kaltak": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "slut, bitch",
+     "labels": [
+      "slang",
+      "vulgar"
+     ]
+    }
+   ]
+  },
+  "kaltaklar": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "nominative plural of kaltak",
+     "labels": []
+    }
+   ]
+  },
+  "kaltağı": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "definite accusative singular of kaltak",
+     "labels": []
+    }
+   ]
+  },
+  "kancık": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "she, female",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "renegade, turncoat",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "bitch",
+     "labels": [
+      "derogatory",
+      "vulgar"
+     ]
+    },
+    {
+     "pos": "noun",
+     "gloss": "bitch (female dog)",
+     "labels": []
+    }
+   ]
+  },
+  "kanzi": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "used by male teenagers to address peers of the same sex; bro",
+     "labels": [
+      "informal"
+     ]
+    },
+    {
+     "pos": "noun",
+     "gloss": "a secular nationalist teenager with statist, authoritarian views, especially one who is submissive towards authorities",
+     "labels": [
+      "derogatory",
+      "offensive",
+      "slang"
+     ]
+    }
+   ]
+  },
+  "kapı kulu": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "standing army in the Ottoman Empire, composed of salaried cavalry and infantry troops",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "servant, lackey, lap dog, especially of a government or governing body",
+     "labels": [
+      "derogatory"
+     ]
+    }
+   ]
+  },
+  "karga bok yemeden": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "adv",
+     "gloss": "very early",
+     "labels": [
+      "vulgar"
+     ]
+    }
+   ]
+  },
+  "kartlaşmak": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "verb",
+     "gloss": "to grow old",
+     "labels": [
+      "offensive",
+      "slang"
+     ]
+    }
+   ]
+  },
+  "karımak": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "verb",
+     "gloss": "to get old",
+     "labels": [
+      "derogatory"
+     ]
+    }
+   ]
+  },
+  "kasıntı": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "Temporary stitching to tighten or to gather a part of a garment; tacking or basting stitches.",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "The act of bragging, showing off, tooting one's own horn.",
+     "labels": [
+      "figuratively"
+     ]
+    },
+    {
+     "pos": "noun",
+     "gloss": "Someone who brags, shows off; a braggart, a peacock, stuck up.",
+     "labels": [
+      "derogatory",
+      "figuratively"
+     ]
+    }
+   ]
+  },
+  "kavat": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "cuckold",
+     "labels": [
+      "derogatory",
+      "vulgar"
+     ]
+    }
+   ]
+  },
+  "kaymak": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "kaymak",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "best part of something",
+     "labels": [
+      "figuratively"
+     ]
+    },
+    {
+     "pos": "verb",
+     "gloss": "to slide; to slip, skid",
+     "labels": []
+    },
+    {
+     "pos": "verb",
+     "gloss": "to shift",
+     "labels": []
+    },
+    {
+     "pos": "verb",
+     "gloss": "to move over",
+     "labels": []
+    },
+    {
+     "pos": "verb",
+     "gloss": "to fuck, insult, swear",
+     "labels": [
+      "slang"
+     ]
+    },
+    {
+     "pos": "verb",
+     "gloss": "to fuck, copulate",
+     "labels": [
+      "slang",
+      "vulgar"
+     ]
+    },
+    {
+     "pos": "verb",
+     "gloss": "to ski",
+     "labels": []
+    }
+   ]
+  },
+  "kaşık düşmanı": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "ball and chain, one's wife, especially one who does not contribute to the household income",
+     "labels": [
+      "derogatory",
+      "humorous"
+     ]
+    }
+   ]
+  },
+  "kepaze": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "adj",
+     "gloss": "base, low, contemptible, despicable",
+     "labels": [
+      "derogatory"
+     ]
+    },
+    {
+     "pos": "adj",
+     "gloss": "disreputable, deplorable, infamous",
+     "labels": [
+      "derogatory"
+     ]
+    },
+    {
+     "pos": "adj",
+     "gloss": "shameless, impertinent",
+     "labels": [
+      "derogatory"
+     ]
+    },
+    {
+     "pos": "adj",
+     "gloss": "laughable, derisible, risible, pathetic",
+     "labels": [
+      "derogatory"
+     ]
+    },
+    {
+     "pos": "noun",
+     "gloss": "bowlike metal equipment used for exercise",
+     "labels": [
+      "derogatory"
+     ]
+    },
+    {
+     "pos": "noun",
+     "gloss": "laughing stock",
+     "labels": [
+      "derogatory"
+     ]
+    }
+   ]
+  },
+  "keriz": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "simpleton, fall guy",
+     "labels": [
+      "derogatory"
+     ]
+    },
+    {
+     "pos": "noun",
+     "gloss": "an easily fooled gambler",
+     "labels": [
+      "derogatory"
+     ]
+    },
+    {
+     "pos": "noun",
+     "gloss": "gamble",
+     "labels": [
+      "slang"
+     ]
+    },
+    {
+     "pos": "noun",
+     "gloss": "a sort of fun event involving musical instruments",
+     "labels": [
+      "slang"
+     ]
+    },
+    {
+     "pos": "noun",
+     "gloss": "a sort of dance performed in these events",
+     "labels": [
+      "slang"
+     ]
+    }
+   ]
+  },
+  "kevaşe": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "slut, bitch",
+     "labels": [
+      "slang",
+      "vulgar"
+     ]
+    }
+   ]
+  },
+  "keçi": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "goat, any ruminant of the genus Capra, mostly kept as livestock",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "goat, cad, a lecherous, creep, and repulsive man",
+     "labels": [
+      "offensive",
+      "slang"
+     ]
+    },
+    {
+     "pos": "adj",
+     "gloss": "synonym of inatçı (“stubborn, obstinate”)",
+     "labels": []
+    }
+   ]
+  },
+  "kocakarı": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "old woman",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "a person, especially a woman, who acts grumpy, stubborn and shrewish",
+     "labels": [
+      "derogatory",
+      "informal"
+     ]
+    },
+    {
+     "pos": "noun",
+     "gloss": "one's mother",
+     "labels": [
+      "slang"
+     ]
+    }
+   ]
+  },
+  "kokmuş": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "adj",
+     "gloss": "Having become fetid, putrid, foul-smelling.",
+     "labels": []
+    },
+    {
+     "pos": "adj",
+     "gloss": "Too lazy to move; indolent, lackadaisical",
+     "labels": [
+      "derogatory",
+      "figuratively"
+     ]
+    },
+    {
+     "pos": "adj",
+     "gloss": "worthless, overrated",
+     "labels": [
+      "derogatory",
+      "figuratively"
+     ]
+    },
+    {
+     "pos": "adj",
+     "gloss": "corrupt, dirty",
+     "labels": [
+      "figuratively"
+     ]
+    }
+   ]
+  },
+  "koyun": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "sheep",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "A person who tends to be led by others easily.",
+     "labels": [
+      "derogatory",
+      "figuratively"
+     ]
+    },
+    {
+     "pos": "noun",
+     "gloss": "in-between the arms, embrace",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "Place between the bosom and clothing, sometimes used as storage of valuables.",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "protective and compassionate environment",
+     "labels": [
+      "figuratively"
+     ]
+    },
+    {
+     "pos": "verb",
+     "gloss": "second-person plural imperative of koymak",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "genitive singular",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "second-person singular possessive",
+     "labels": []
+    }
+   ]
+  },
+  "kuş beyinli": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "adj",
+     "gloss": "dumb, stupid",
+     "labels": [
+      "derogatory",
+      "informal"
+     ]
+    }
+   ]
+  },
+  "kâfir": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "kafir, non-believer, non-Muslim",
+     "labels": [
+      "slur"
+     ]
+    }
+   ]
+  },
+  "kâfiri": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "definite accusative singular of kâfir",
+     "labels": []
+    }
+   ]
+  },
+  "kâfirler": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "nominative plural",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "third-person singular predicative of the plural",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "third-person plural predicative of the singular",
+     "labels": []
+    }
+   ]
+  },
+  "köklemek": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "verb",
+     "gloss": "to uproot, weed out, disroot",
+     "labels": []
+    },
+    {
+     "pos": "verb",
+     "gloss": "to floorboard",
+     "labels": [
+      "figuratively"
+     ]
+    },
+    {
+     "pos": "verb",
+     "gloss": "to go in balls-deep",
+     "labels": [
+      "vulgar"
+     ]
+    }
+   ]
+  },
+  "kömür": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "coal",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "charcoal",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "A black person; a person of black African descent.",
+     "labels": [
+      "ethnic",
+      "offensive",
+      "rare",
+      "slur",
+      "vulgar"
+     ]
+    }
+   ]
+  },
+  "köpek": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "dog",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "scoundrel, detestable person",
+     "labels": [
+      "derogatory"
+     ]
+    }
+   ]
+  },
+  "köpektapar": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "adj",
+     "gloss": "A term used for people who are obsessed with dogs.",
+     "labels": [
+      "derogatory"
+     ]
+    }
+   ]
+  },
+  "köylü": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "villager",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "someone of the same village",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "a person with poor manners",
+     "labels": [
+      "derogatory"
+     ]
+    }
+   ]
+  },
+  "kıro": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "Any person from Turkey's eastern/southeastern countryside, especially, but not exlusively, Kurdish origin.",
+     "labels": [
+      "derogatory",
+      "offensive"
+     ]
+    },
+    {
+     "pos": "noun",
+     "gloss": "any uncultured, crude or uncouth person",
+     "labels": [
+      "derogatory"
+     ]
+    },
+    {
+     "pos": "noun",
+     "gloss": "clodhopper, peasant, yokel",
+     "labels": [
+      "derogatory"
+     ]
+    }
+   ]
+  },
+  "kıç": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "butt",
+     "labels": [
+      "vulgar"
+     ]
+    },
+    {
+     "pos": "noun",
+     "gloss": "stern",
+     "labels": []
+    }
+   ]
+  },
+  "kıçına tekmeyi atmak": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "verb",
+     "gloss": "to kick out",
+     "labels": [
+      "vulgar"
+     ]
+    }
+   ]
+  },
+  "kıçını yırtmak": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "verb",
+     "gloss": "to bend over backwards, to bust one's butt",
+     "labels": [
+      "vulgar"
+     ]
+    }
+   ]
+  },
+  "lafı götünden anlamak": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "verb",
+     "gloss": "alternative form of lafı kıçından anlamak (“to misunderstand”)",
+     "labels": [
+      "slang",
+      "vulgar"
+     ]
+    }
+   ]
+  },
+  "lafı kıçından anlamak": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "verb",
+     "gloss": "to misunderstand",
+     "labels": [
+      "slang",
+      "vulgar"
+     ]
+    }
+   ]
+  },
+  "lanet": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "curse, malediction, a prayer or imprecation that harm may befall someone",
+     "labels": []
+    },
+    {
+     "pos": "adj",
+     "gloss": "damn, damned, bloody, fricking (used as an intensifier)",
+     "labels": [
+      "vulgar"
+     ]
+    }
+   ]
+  },
+  "lanet olsun": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "intj",
+     "gloss": "goddamn!; an interjection of anger or frustration",
+     "labels": [
+      "vulgar"
+     ]
+    }
+   ]
+  },
+  "lavuk": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "jerk",
+     "labels": [
+      "derogatory",
+      "offensive"
+     ]
+    },
+    {
+     "pos": "noun",
+     "gloss": "a derogatory word to mention a person",
+     "labels": [
+      "derogatory"
+     ]
+    }
+   ]
+  },
+  "leş": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "animal carcass, carrion",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "a human corpse, especially of a very hated person",
+     "labels": [
+      "derogatory",
+      "figuratively"
+     ]
+    },
+    {
+     "pos": "noun",
+     "gloss": "an unlikable or obnoxious person",
+     "labels": [
+      "derogatory",
+      "figuratively"
+     ]
+    },
+    {
+     "pos": "noun",
+     "gloss": "something that has a very pungent stink",
+     "labels": []
+    }
+   ]
+  },
+  "livata": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "male homosexual intercourse, sodomy",
+     "labels": [
+      "derogatory"
+     ]
+    }
+   ]
+  },
+  "madara": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "adj",
+     "gloss": "bad, foul, unlikable",
+     "labels": [
+      "archaic",
+      "vulgar"
+     ]
+    }
+   ]
+  },
+  "madaralaşmak": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "verb",
+     "gloss": "to become unlikable, to turn ugly",
+     "labels": [
+      "rare",
+      "vulgar"
+     ]
+    }
+   ]
+  },
+  "madrabaz": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "engrosser, agioteur",
+     "labels": [
+      "obsolete"
+     ]
+    },
+    {
+     "pos": "noun",
+     "gloss": "fraud or trickster, one who obtains their own interests through fraudulent means.",
+     "labels": [
+      "derogatory",
+      "rare"
+     ]
+    }
+   ]
+  },
+  "mal": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "cattle",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "goods, property",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "asset",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "merchandise",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "goods, commodity",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "(no equivalent expression; likely) an expendable or ignorable stupid and annoying person, douche, prick",
+     "labels": [
+      "colloquial",
+      "derogatory"
+     ]
+    },
+    {
+     "pos": "noun",
+     "gloss": "a prostitute",
+     "labels": [
+      "slang",
+      "vulgar"
+     ]
+    },
+    {
+     "pos": "noun",
+     "gloss": "marijuana, weed",
+     "labels": [
+      "slang"
+     ]
+    }
+   ]
+  },
+  "mala": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "trowel, a plasterer's tool used in spreading and dressing mortar",
+     "labels": []
+    }
+   ]
+  },
+  "mallar": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "nominative plural of mal",
+     "labels": []
+    }
+   ]
+  },
+  "malı": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "accusative singular of mal",
+     "labels": []
+    }
+   ]
+  },
+  "mamada": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "locative singular of mama",
+     "labels": []
+    }
+   ]
+  },
+  "marsık": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "partially or imperfectly burnt charcoal that emits smoke and a foul odor",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "coon, nigger, boogie, any dark-skinned person",
+     "labels": [
+      "ethnic",
+      "offensive",
+      "slur"
+     ]
+    }
+   ]
+  },
+  "muz cumhuriyeti": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "banana republic",
+     "labels": [
+      "derogatory"
+     ]
+    }
+   ]
+  },
+  "müslo": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "Muslim",
+     "labels": [
+      "derogatory",
+      "offensive",
+      "slur"
+     ]
+    }
+   ]
+  },
+  "nah": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "intj",
+     "gloss": "lo!, there it is!",
+     "labels": [
+      "informal"
+     ]
+    },
+    {
+     "pos": "intj",
+     "gloss": "Makes the following word negative",
+     "labels": [
+      "vulgar"
+     ]
+    },
+    {
+     "pos": "intj",
+     "gloss": "accompanies the fig sign (compare Russian кукиш (kukiš))",
+     "labels": [
+      "vulgar"
+     ]
+    }
+   ]
+  },
+  "nataşa": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "a prostitute, especially of Eastern European origin",
+     "labels": [
+      "colloquial",
+      "derogatory",
+      "slang"
+     ]
+    },
+    {
+     "pos": "noun",
+     "gloss": "any woman of Eastern European origin",
+     "labels": []
+    }
+   ]
+  },
+  "ofansif": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "adj",
+     "gloss": "offensive",
+     "labels": [
+      "offensive"
+     ]
+    }
+   ]
+  },
+  "oktrol": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "a troll who supports the Republican People’s Party",
+     "labels": [
+      "derogatory"
+     ]
+    }
+   ]
+  },
+  "orobje": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "A self sexual objectifying attention-seeking woman.",
+     "labels": [
+      "derogatory",
+      "rare",
+      "vulgar"
+     ]
+    }
+   ]
+  },
+  "orospu": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "whore, bitch, hoe, slut",
+     "labels": [
+      "derogatory",
+      "offensive",
+      "vulgar"
+     ]
+    }
+   ]
+  },
+  "orospu evladı": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "son of a bitch (contemptible person)",
+     "labels": [
+      "vulgar"
+     ]
+    }
+   ]
+  },
+  "orospu çocuğu": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "son of a bitch (contemptible person)",
+     "labels": [
+      "vulgar"
+     ]
+    }
+   ]
+  },
+  "otuz birci": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "wanker",
+     "labels": [
+      "slang",
+      "vulgar"
+     ]
+    }
+   ]
+  },
+  "oğlancı": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "pederast",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "a derogatory term used for men engaging in gay sex; sodomite, faggot",
+     "labels": [
+      "derogatory"
+     ]
+    },
+    {
+     "pos": "noun",
+     "gloss": "an active homosexual man",
+     "labels": [
+      "dated"
+     ]
+    }
+   ]
+  },
+  "palavra": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "nonsense, bullshit, bollocks",
+     "labels": [
+      "colloquial",
+      "derogatory",
+      "vulgar"
+     ]
+    },
+    {
+     "pos": "noun",
+     "gloss": "lie",
+     "labels": [
+      "colloquial",
+      "derogatory",
+      "vulgar"
+     ]
+    }
+   ]
+  },
+  "papaz": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "clergyman, priest",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "the king card in a pack of playing cards",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "someone who has twisted, dirty, tangled hair, beard and moustache",
+     "labels": [
+      "derogatory"
+     ]
+    }
+   ]
+  },
+  "pasaklı": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "adj",
+     "gloss": "dirty, having poor hygiene",
+     "labels": [
+      "derogatory",
+      "vulgar"
+     ]
+    }
+   ]
+  },
+  "patlak": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "adj",
+     "gloss": "Having burst or blown open.",
+     "labels": []
+    },
+    {
+     "pos": "adj",
+     "gloss": "a non-virgin, deflowered woman",
+     "labels": [
+      "derogatory",
+      "offensive",
+      "slang"
+     ]
+    },
+    {
+     "pos": "noun",
+     "gloss": "Burst or blown open place.",
+     "labels": []
+    }
+   ]
+  },
+  "paçavra": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "rag, dirty cloth",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "rag (poor quality newspaper)",
+     "labels": [
+      "derogatory",
+      "figuratively"
+     ]
+    },
+    {
+     "pos": "noun",
+     "gloss": "something worthless",
+     "labels": [
+      "figuratively"
+     ]
+    }
+   ]
+  },
+  "paçoz": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "slut",
+     "labels": [
+      "vulgar"
+     ]
+    },
+    {
+     "pos": "noun",
+     "gloss": "who is dressed inappropriately or carelessly",
+     "labels": [
+      "vulgar"
+     ]
+    },
+    {
+     "pos": "noun",
+     "gloss": "flathead mullet; Mugil cephalus",
+     "labels": []
+    }
+   ]
+  },
+  "pezevenk": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "pimp, procurer",
+     "labels": [
+      "vulgar"
+     ]
+    },
+    {
+     "pos": "noun",
+     "gloss": "a worthless, obnoxious person, usually male, without honor, morals or virtue",
+     "labels": [
+      "derogatory",
+      "vulgar"
+     ]
+    }
+   ]
+  },
+  "pezo": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "pimp, procurer",
+     "labels": [
+      "vulgar"
+     ]
+    },
+    {
+     "pos": "noun",
+     "gloss": "a worthless, obnoxious person, usually male, without honor, morals or virtue",
+     "labels": [
+      "derogatory",
+      "vulgar"
+     ]
+    }
+   ]
+  },
+  "pislik": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "the state or quality of being dirty: dirtiness",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "dirt, filth, gunk",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "feces, excretion, waste",
+     "labels": [
+      "euphemistic"
+     ]
+    },
+    {
+     "pos": "noun",
+     "gloss": "jerk, asshole",
+     "labels": [
+      "derogatory"
+     ]
+    },
+    {
+     "pos": "noun",
+     "gloss": "filth, a filthy action",
+     "labels": [
+      "figuratively"
+     ]
+    },
+    {
+     "pos": "noun",
+     "gloss": "a filthy situation",
+     "labels": [
+      "figuratively"
+     ]
+    }
+   ]
+  },
+  "piç": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "bastard (near-all senses)",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "bastard (an objectionable person)",
+     "labels": [
+      "derogatory",
+      "vulgar"
+     ]
+    },
+    {
+     "pos": "noun",
+     "gloss": "a sprout that appears near the main plant",
+     "labels": []
+    }
+   ]
+  },
+  "poşa": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "Someone who makes and sells sieves.",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "A Gypsy, or a Gypsy woman.",
+     "labels": [
+      "derogatory"
+     ]
+    }
+   ]
+  },
+  "puta": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "dative singular of put",
+     "labels": []
+    }
+   ]
+  },
+  "puşt": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "prick, bastard",
+     "labels": [
+      "derogatory"
+     ]
+    },
+    {
+     "pos": "noun",
+     "gloss": "faggot, queer",
+     "labels": [
+      "derogatory"
+     ]
+    }
+   ]
+  },
+  "rant": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "unearned income",
+     "labels": [
+      "derogatory"
+     ]
+    }
+   ]
+  },
+  "sakso çekmek": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "verb",
+     "gloss": "to blow, fellate, suck, suck off, perform fellatio on",
+     "labels": [
+      "vulgar"
+     ]
+    }
+   ]
+  },
+  "saksocu": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "cocksucker, dicksucker, fellator",
+     "labels": [
+      "slang",
+      "vulgar"
+     ]
+    }
+   ]
+  },
+  "salak": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "adj",
+     "gloss": "foolish, stupidish",
+     "labels": []
+    },
+    {
+     "pos": "adj",
+     "gloss": "silly, unserious",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "fool, someone stupid, idiot.",
+     "labels": [
+      "derogatory",
+      "offensive"
+     ]
+    }
+   ]
+  },
+  "sik": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "penis, dick, cock",
+     "labels": [
+      "vulgar"
+     ]
+    },
+    {
+     "pos": "adj",
+     "gloss": "dumb, fuckass, dumbass, idiotic",
+     "labels": [
+      "vulgar"
+     ]
+    },
+    {
+     "pos": "verb",
+     "gloss": "second-person singular imperative of sikmek",
+     "labels": []
+    }
+   ]
+  },
+  "sikik": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "adj",
+     "gloss": "fucked; bitch, bitchass",
+     "labels": [
+      "vulgar"
+     ]
+    }
+   ]
+  },
+  "sikilmek": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "verb",
+     "gloss": "to be fucked, to get fucked",
+     "labels": [
+      "vulgar"
+     ]
+    }
+   ]
+  },
+  "sikimsonik": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "adj",
+     "gloss": "dumb, trashy, fucking stupid, nonsensical",
+     "labels": [
+      "Internet",
+      "vulgar"
+     ]
+    }
+   ]
+  },
+  "sikindirik": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "adj",
+     "gloss": "crappy, shitty, of very poor quality, worthless",
+     "labels": [
+      "slang",
+      "vulgar"
+     ]
+    }
+   ]
+  },
+  "sikiş": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "a fuck (an act of sexual intercourse)",
+     "labels": [
+      "vulgar"
+     ]
+    },
+    {
+     "pos": "verb",
+     "gloss": "second-person singular imperative of sikişmek",
+     "labels": []
+    }
+   ]
+  },
+  "sikişmek": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "verb",
+     "gloss": "to fuck",
+     "labels": [
+      "vulgar"
+     ]
+    }
+   ]
+  },
+  "sikko": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "adj",
+     "gloss": "dumbass, fucking stupid, nonsensical",
+     "labels": [
+      "Internet",
+      "vulgar"
+     ]
+    }
+   ]
+  },
+  "siklemek": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "verb",
+     "gloss": "to give a shit, to give a fuck",
+     "labels": [
+      "vulgar"
+     ]
+    }
+   ]
+  },
+  "sikmek": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "verb",
+     "gloss": "to fuck, to screw",
+     "labels": [
+      "vulgar"
+     ]
+    },
+    {
+     "pos": "verb",
+     "gloss": "to destroy, to ruin, to fuck up, to screw up",
+     "labels": [
+      "figuratively",
+      "vulgar"
+     ]
+    }
+   ]
+  },
+  "siktir": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "intj",
+     "gloss": "Shows pain, anger or an unexpected event.: fuck!",
+     "labels": [
+      "vulgar"
+     ]
+    },
+    {
+     "pos": "intj",
+     "gloss": "Shows anger or annoyance directed towards a specific person.: fuck off!",
+     "labels": [
+      "vulgar"
+     ]
+    },
+    {
+     "pos": "verb",
+     "gloss": "second-person singular imperative of siktirmek",
+     "labels": []
+    }
+   ]
+  },
+  "siktir git": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "intj",
+     "gloss": "Vacate the area; please go away; fuck off; get stuffed.",
+     "labels": [
+      "vulgar"
+     ]
+    }
+   ]
+  },
+  "siktirboktan": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "adj",
+     "gloss": "shitty",
+     "labels": [
+      "vulgar"
+     ]
+    }
+   ]
+  },
+  "siktirmek": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "verb",
+     "gloss": "causative of sikmek",
+     "labels": [
+      "vulgar"
+     ]
+    },
+    {
+     "pos": "verb",
+     "gloss": "to fuck off",
+     "labels": [
+      "vulgar"
+     ]
+    }
+   ]
+  },
+  "siktiğim": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "motherfucker, son of a bitch; a term of abuse, especially in compounds",
+     "labels": [
+      "colloquial",
+      "vulgar"
+     ]
+    },
+    {
+     "pos": "adj",
+     "gloss": "fucking, goddamn; a generic negative intensifier",
+     "labels": [
+      "colloquial",
+      "vulgar"
+     ]
+    }
+   ]
+  },
+  "siktiğimin": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "adj",
+     "gloss": "fucking, goddamn; a generic negative intensifier",
+     "labels": [
+      "colloquial",
+      "vulgar"
+     ]
+    }
+   ]
+  },
+  "sokmak": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "verb",
+     "gloss": "to insert, to put in",
+     "labels": []
+    },
+    {
+     "pos": "verb",
+     "gloss": "to let (someone) in",
+     "labels": []
+    },
+    {
+     "pos": "verb",
+     "gloss": "to penetrate",
+     "labels": []
+    },
+    {
+     "pos": "verb",
+     "gloss": "to fuck, to shag",
+     "labels": [
+      "vulgar"
+     ]
+    },
+    {
+     "pos": "verb",
+     "gloss": "to tuck, stuff",
+     "labels": []
+    },
+    {
+     "pos": "verb",
+     "gloss": "to sting, bite",
+     "labels": []
+    },
+    {
+     "pos": "verb",
+     "gloss": "to sneak in, smuggle",
+     "labels": []
+    },
+    {
+     "pos": "verb",
+     "gloss": "to sneak in, wind into (ideas etc.)",
+     "labels": []
+    },
+    {
+     "pos": "verb",
+     "gloss": "to hurt someone's feelings",
+     "labels": [
+      "figuratively"
+     ]
+    }
+   ]
+  },
+  "soktuğum": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "fucker, motherfucker, son of a bitch; a term of abuse, especially in compounds",
+     "labels": [
+      "colloquial",
+      "vulgar"
+     ]
+    },
+    {
+     "pos": "adj",
+     "gloss": "fucking, freaking, goddamn; a generic negative intensifier",
+     "labels": [
+      "colloquial",
+      "vulgar"
+     ]
+    }
+   ]
+  },
+  "soktuğumun": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "adj",
+     "gloss": "fucking, freaking, goddamn; a generic negative intensifier",
+     "labels": [
+      "colloquial",
+      "vulgar"
+     ]
+    }
+   ]
+  },
+  "sosyal faşizm": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "social fascism (social democracy); mainly used by communists.",
+     "labels": [
+      "derogatory"
+     ]
+    }
+   ]
+  },
+  "süprüntü": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "The dust and garbage collected during sweeping.",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "Common, worthless thing or people; rabble.",
+     "labels": [
+      "derogatory",
+      "figuratively"
+     ]
+    }
+   ]
+  },
+  "sürtük": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "slut, bitch",
+     "labels": [
+      "derogatory",
+      "slang"
+     ]
+    }
+   ]
+  },
+  "sürtükler": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "nominative plural of sürtük",
+     "labels": []
+    }
+   ]
+  },
+  "sürtüklerde": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "locative plural of sürtük",
+     "labels": []
+    }
+   ]
+  },
+  "sürtüklerden": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "ablative plural of sürtük",
+     "labels": []
+    }
+   ]
+  },
+  "sürtüklere": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "dative plural of sürtük",
+     "labels": []
+    }
+   ]
+  },
+  "sürtükleri": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "definite accusative plural of sürtük",
+     "labels": []
+    }
+   ]
+  },
+  "sürtüklerin": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "definite genitive plural of sürtük",
+     "labels": []
+    }
+   ]
+  },
+  "sürtükte": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "locative singular of sürtük",
+     "labels": []
+    }
+   ]
+  },
+  "sürtükten": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "ablative singular of sürtük",
+     "labels": []
+    }
+   ]
+  },
+  "sürtüğe": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "dative singular of sürtük",
+     "labels": []
+    }
+   ]
+  },
+  "sürtüğü": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "definite accusative singular of sürtük",
+     "labels": []
+    }
+   ]
+  },
+  "sürtüğün": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "definite genitive singular of sürtük",
+     "labels": []
+    }
+   ]
+  },
+  "sıçmak": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "verb",
+     "gloss": "to shit (to excrete (something) through the anus)",
+     "labels": [
+      "slang",
+      "vulgar"
+     ]
+    },
+    {
+     "pos": "verb",
+     "gloss": "to shit (to be stricken from fear)",
+     "labels": []
+    },
+    {
+     "pos": "verb",
+     "gloss": "to ruin, mess up, screw up",
+     "labels": []
+    }
+   ]
+  },
+  "sığıntı": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "A person who is made to feel their stay is too much, whose presence is deemed unwelcome or unnecessary; freeloader, free rider or fifth wheel.",
+     "labels": [
+      "derogatory"
+     ]
+    }
+   ]
+  },
+  "taşak": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "ball, testicle",
+     "labels": [
+      "vulgar"
+     ]
+    },
+    {
+     "pos": "noun",
+     "gloss": "jibe",
+     "labels": [
+      "slang",
+      "vulgar"
+     ]
+    }
+   ]
+  },
+  "taşak geçmek": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "verb",
+     "gloss": "to take the piss",
+     "labels": [
+      "slang",
+      "vulgar"
+     ]
+    }
+   ]
+  },
+  "taşaklı": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "adj",
+     "gloss": "ballsy",
+     "labels": [
+      "colloquial",
+      "vulgar"
+     ]
+    }
+   ]
+  },
+  "tekerlek": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "wheel (a circular device facilitating movement or transportation)",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "a gay man",
+     "labels": [
+      "offensive",
+      "slang"
+     ]
+    }
+   ]
+  },
+  "tekerlekler": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "nominative plural of tekerlek",
+     "labels": []
+    }
+   ]
+  },
+  "tekerleği": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "definite singular accusative of tekerlek",
+     "labels": []
+    }
+   ]
+  },
+  "tilcik": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "word",
+     "labels": [
+      "derogatory",
+      "rare"
+     ]
+    }
+   ]
+  },
+  "top": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "ball",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "cannon",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "scoop (of an ice cream)",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "gay man",
+     "labels": [
+      "derogatory",
+      "slang"
+     ]
+    }
+   ]
+  },
+  "topa": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "dative singular of top",
+     "labels": []
+    }
+   ]
+  },
+  "toplar": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "nominative plural of top",
+     "labels": []
+    },
+    {
+     "pos": "verb",
+     "gloss": "third-person singular indicative aorist of toplamak",
+     "labels": []
+    }
+   ]
+  },
+  "topları": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "definite accusative plural of top",
+     "labels": []
+    }
+   ]
+  },
+  "toptan": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "adj",
+     "gloss": "wholesale (of or relating to sale in large quantities, for resale)",
+     "labels": []
+    },
+    {
+     "pos": "adv",
+     "gloss": "wholesale (in bulk or large quantity)",
+     "labels": []
+    }
+   ]
+  },
+  "topu": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "definite singular accusative of top",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "third-person singular possessive of top",
+     "labels": []
+    }
+   ]
+  },
+  "travesti": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "transvestite",
+     "labels": [
+      "derogatory",
+      "offensive",
+      "slang"
+     ]
+    }
+   ]
+  },
+  "travestiler": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "plural of travesti",
+     "labels": []
+    }
+   ]
+  },
+  "travestiyi": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "definite accusative singular of travesti",
+     "labels": []
+    }
+   ]
+  },
+  "türban": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "turban (man’s and women’s head-dress)",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "headscarf; hijab",
+     "labels": [
+      "offensive"
+     ]
+    }
+   ]
+  },
+  "ucube": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "freak, oddball",
+     "labels": [
+      "derogatory",
+      "informal"
+     ]
+    }
+   ]
+  },
+  "ukala": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "adj",
+     "gloss": "pedantic, smart-aleck",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "know-it-all, smart aleck",
+     "labels": [
+      "derogatory"
+     ]
+    },
+    {
+     "pos": "noun",
+     "gloss": "plural of akil",
+     "labels": [
+      "obsolete"
+     ]
+    }
+   ]
+  },
+  "varoş": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "adj",
+     "gloss": "showbizzy, base, suburbial",
+     "labels": [
+      "derogatory",
+      "slang"
+     ]
+    },
+    {
+     "pos": "noun",
+     "gloss": "suburb",
+     "labels": []
+    }
+   ]
+  },
+  "veledizina": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "bastard",
+     "labels": [
+      "vulgar"
+     ]
+    }
+   ]
+  },
+  "velet": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "boy, kid, child",
+     "labels": [
+      "dated"
+     ]
+    },
+    {
+     "pos": "noun",
+     "gloss": "brat",
+     "labels": [
+      "derogatory"
+     ]
+    }
+   ]
+  },
+  "vicdan mastürbasyonu": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "pseudoconscience",
+     "labels": [
+      "vulgar"
+     ]
+    }
+   ]
+  },
+  "yaban": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "wilderness",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "backwoods",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "stranger, foreigner",
+     "labels": []
+    },
+    {
+     "pos": "adj",
+     "gloss": "wild",
+     "labels": []
+    },
+    {
+     "pos": "adj",
+     "gloss": "uninhabited",
+     "labels": []
+    },
+    {
+     "pos": "adj",
+     "gloss": "stranger, outsider: someone who is not a local",
+     "labels": [
+      "derogatory"
+     ]
+    }
+   ]
+  },
+  "yarak": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "penis",
+     "labels": [
+      "vulgar"
+     ]
+    },
+    {
+     "pos": "noun",
+     "gloss": "dickhead",
+     "labels": [
+      "derogatory",
+      "offensive",
+      "vulgar"
+     ]
+    },
+    {
+     "pos": "noun",
+     "gloss": "weapon",
+     "labels": [
+      "archaic"
+     ]
+    },
+    {
+     "pos": "noun",
+     "gloss": "equipments",
+     "labels": [
+      "archaic"
+     ]
+    }
+   ]
+  },
+  "yarak kürek": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "adj",
+     "gloss": "nonsensical, bullshit, absurd, crappy",
+     "labels": [
+      "slang",
+      "vulgar"
+     ]
+    },
+    {
+     "pos": "adv",
+     "gloss": "nonsensically, in a bullshit manner",
+     "labels": [
+      "slang",
+      "vulgar"
+     ]
+    }
+   ]
+  },
+  "yavşak": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "adj",
+     "gloss": "a rude or inappropriate man; a jerk",
+     "labels": [
+      "derogatory"
+     ]
+    },
+    {
+     "pos": "adj",
+     "gloss": "pert",
+     "labels": [
+      "colloquial",
+      "derogatory"
+     ]
+    },
+    {
+     "pos": "noun",
+     "gloss": "young louse",
+     "labels": []
+    }
+   ]
+  },
+  "yer cücesi": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "a short, sly, and mischevious know-it-all",
+     "labels": [
+      "derogatory",
+      "figuratively"
+     ]
+    }
+   ]
+  },
+  "yollu": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "adj",
+     "gloss": "roaded, pathed, containing roads or paths",
+     "labels": []
+    },
+    {
+     "pos": "adj",
+     "gloss": "striped",
+     "labels": []
+    },
+    {
+     "pos": "adj",
+     "gloss": "fast",
+     "labels": []
+    },
+    {
+     "pos": "adj",
+     "gloss": "compliant, compatible to rules",
+     "labels": [
+      "figuratively"
+     ]
+    },
+    {
+     "pos": "adj",
+     "gloss": "possessing money",
+     "labels": [
+      "slang"
+     ]
+    },
+    {
+     "pos": "noun",
+     "gloss": "slut",
+     "labels": [
+      "derogatory",
+      "vulgar"
+     ]
+    }
+   ]
+  },
+  "yuh": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "intj",
+     "gloss": "Interjection expressing surprise",
+     "labels": [
+      "vulgar"
+     ]
+    }
+   ]
+  },
+  "yuvarlak": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "adj",
+     "gloss": "round (circular or cylindrical)",
+     "labels": []
+    },
+    {
+     "pos": "adj",
+     "gloss": "A gay man.",
+     "labels": [
+      "offensive",
+      "slang"
+     ]
+    }
+   ]
+  },
+  "zargana": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "needlefish, garfish, any long and slender fish of the species Belone belone",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "skinny male chav or skinny young man",
+     "labels": [
+      "colloquial",
+      "derogatory"
+     ]
+    }
+   ]
+  },
+  "zilli": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "adj",
+     "gloss": "with bell",
+     "labels": []
+    },
+    {
+     "pos": "adj",
+     "gloss": "impolite, rude, ill-mannered woman",
+     "labels": [
+      "figuratively",
+      "vulgar"
+     ]
+    }
+   ]
+  },
+  "zıbarmak": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "verb",
+     "gloss": "to die (miserably); to croak; to bite the dust",
+     "labels": [
+      "vulgar"
+     ]
+    },
+    {
+     "pos": "verb",
+     "gloss": "to sleep (deeply); to fall asleep, to pass out",
+     "labels": [
+      "colloquial",
+      "vulgar"
+     ]
+    }
+   ]
+  },
+  "zıkkım": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "poison",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "a pejorative word used to refer to alcohol, drugs, cigarettes, or other addictive materials",
+     "labels": [
+      "derogatory",
+      "figuratively",
+      "informal"
+     ]
+    },
+    {
+     "pos": "noun",
+     "gloss": "something or someone annoying",
+     "labels": [
+      "derogatory",
+      "figuratively",
+      "informal"
+     ]
+    }
+   ]
+  },
+  "zıkkımlanmak": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "verb",
+     "gloss": "to eat",
+     "labels": [
+      "vulgar"
+     ]
+    },
+    {
+     "pos": "verb",
+     "gloss": "to consume an addictive material that's also harmful, such as tobacco or drugs, but especially alcohol.",
+     "labels": [
+      "vulgar"
+     ]
+    }
+   ]
+  },
+  "Çingene": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "name",
+     "gloss": "Rom, gypsy",
+     "labels": [
+      "offensive"
+     ]
+    }
+   ]
+  },
+  "çakal": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "jackal, any of certain wild canids of the genera Lupulella and Canis, specifically Canis aureus",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "jackal, a person who behaves in an opportunistic way, a wily and deceptive man",
+     "labels": [
+      "derogatory"
+     ]
+    },
+    {
+     "pos": "noun",
+     "gloss": "scoundrel, rascal, varmint, a detestable and obnoxious person or troublemaker",
+     "labels": [
+      "derogatory"
+     ]
+    }
+   ]
+  },
+  "çakmak": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "lighter (fire-making device)",
+     "labels": []
+    },
+    {
+     "pos": "verb",
+     "gloss": "to knock in, to nail",
+     "labels": []
+    },
+    {
+     "pos": "verb",
+     "gloss": "to flash, to blink",
+     "labels": []
+    },
+    {
+     "pos": "verb",
+     "gloss": "to strike fire",
+     "labels": []
+    },
+    {
+     "pos": "verb",
+     "gloss": "to notice, to savvy, to understand",
+     "labels": [
+      "informal"
+     ]
+    },
+    {
+     "pos": "verb",
+     "gloss": "to fuck",
+     "labels": [
+      "slang",
+      "vulgar"
+     ]
+    }
+   ]
+  },
+  "çamuriyet": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "only used in Sirkiye Çamuriyeti",
+     "labels": [
+      "derogatory"
+     ]
+    },
+    {
+     "pos": "noun",
+     "gloss": "a republic",
+     "labels": [
+      "derogatory",
+      "humorous",
+      "rare"
+     ]
+    }
+   ]
+  },
+  "çekik gözlü": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "adj",
+     "gloss": "having an epicanthic fold",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "East Asian",
+     "labels": [
+      "offensive"
+     ]
+    }
+   ]
+  },
+  "çomar": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "a bigger sheepdog",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "an innkeeper",
+     "labels": [
+      "slang"
+     ]
+    },
+    {
+     "pos": "noun",
+     "gloss": "a pig, boor: an ill-mannered, rude, agressive person",
+     "labels": [
+      "offensive"
+     ]
+    },
+    {
+     "pos": "noun",
+     "gloss": "an ignorant, rural, poor, and politically conservative person: a redneck",
+     "labels": [
+      "derogatory",
+      "offensive"
+     ]
+    }
+   ]
+  },
+  "çorapçı": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "maker or seller of socks and stockings",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "Islamist",
+     "labels": [
+      "Internet",
+      "derogatory"
+     ]
+    }
+   ]
+  },
+  "çorapçılar": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "nominative plural of çorapçı",
+     "labels": []
+    }
+   ]
+  },
+  "çorapçıyı": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "definite accusative singular of çorapçı",
+     "labels": []
+    }
+   ]
+  },
+  "çormak": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "verb",
+     "gloss": "to steal",
+     "labels": [
+      "vulgar"
+     ]
+    }
+   ]
+  },
+  "çük": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "small penis",
+     "labels": [
+      "vulgar"
+     ]
+    }
+   ]
+  },
+  "çüş": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "intj",
+     "gloss": "Interjection expressing surprise",
+     "labels": [
+      "vulgar"
+     ]
+    }
+   ]
+  },
+  "özenti": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "The effort to be or look like someone or something one likes.",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "Someone who imitates someone or something they look up to, or wants to be a part of a group; wannabe, ape, copycat.",
+     "labels": [
+      "derogatory",
+      "figuratively"
+     ]
+    }
+   ]
+  },
+  "özürlü": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "adj",
+     "gloss": "defective, faulty",
+     "labels": []
+    },
+    {
+     "pos": "adj",
+     "gloss": "handicapped",
+     "labels": [
+      "dated",
+      "offensive"
+     ]
+    },
+    {
+     "pos": "adj",
+     "gloss": "with an excuse",
+     "labels": []
+    }
+   ]
+  },
+  "şarapçı": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "a person who produces and/or sells wine",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "a person who is fond of wine",
+     "labels": []
+    },
+    {
+     "pos": "noun",
+     "gloss": "alcoholic, drunkard, pisshead",
+     "labels": [
+      "derogatory",
+      "slang"
+     ]
+    }
+   ]
+  },
+  "şişko": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "adj",
+     "gloss": "fat",
+     "labels": [
+      "derogatory"
+     ]
+    }
+   ]
+  },
+  "şopar": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "a gypsy child",
+     "labels": [
+      "offensive"
+     ]
+    }
+   ]
+  },
+  "şıllık": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "a bitch: a despicable and disagreeable woman",
+     "labels": [
+      "offensive",
+      "vulgar"
+     ]
+    }
+   ]
+  },
+  "şırfıntı": {
+   "romanization": [],
+   "senses": [
+    {
+     "pos": "noun",
+     "gloss": "slut, bitch",
+     "labels": [
+      "slang",
+      "vulgar"
+     ]
+    }
+   ]
+  }
+ }
+}
