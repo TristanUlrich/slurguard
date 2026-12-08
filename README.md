@@ -6,7 +6,7 @@ line. It reads letters the way a person sees them, so a slur written with lookal
 digits, invisible characters or a fancy-text font is still found, and it knows where those same
 letters are innocent, so the people of Scunthorpe, a woman called Laura and a user called
 `proud_gay` are not turned away. It is a library for JavaScript and Python with identical
-verdicts, no dependencies, and a vocabulary of 49,066 entries in 325 languages.
+verdicts, no dependencies, and a vocabulary of 49,068 entries in 325 languages.
 
 [![ci](https://github.com/TristanUlrich/slurguard/actions/workflows/ci.yml/badge.svg)](https://github.com/TristanUlrich/slurguard/actions/workflows/ci.yml)
 ![status: early](https://img.shields.io/badge/status-early%20%280.1%29-orange)
@@ -606,7 +606,7 @@ moderation queue.
 
 ## Languages
 
-49,066 entries in 325 languages: a core of 795 (written by hand, a curated English list, codes and
+49,068 entries in 325 languages: a core of 797 (written by hand, a curated English list, codes and
 symbols documented by the ADL, Bellingcat and the KAS) and 48,074 extracted from Wiktionary. Each
 Wiktionary entry was checked against every ordinary word of every language in Wiktionary, then
 against 670,742 real names, places and words, to find where its letters are innocent.
