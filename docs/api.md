@@ -71,6 +71,9 @@ code points in Python (like Python slicing): each is right for its own language.
 | `SELF_HARM_INCITEMENT` / `SELF_HARM_INCITEMENT_DISGUISED` | text mode: pushing someone to kill or hurt themselves ("go jump off a bridge") |
 | `DEHUMANIZATION` / `DEHUMANIZATION_DISGUISED` | text mode: a group called vermin, filth or not human ("immigrants are parasites") |
 | `INTIMIDATION` / `INTIMIDATION_DISGUISED` | text mode: a menace that names no violence: "I know where you live", doxxing, "watch your back" |
+| `IDENTITY_ATTACK` / `IDENTITY_ATTACK_DISGUISED` | text mode: a group insulted or excluded with a neutral word ("sale arabe", "go back to your country") |
+| `INSULT` / `INSULT_DISGUISED` | text mode: harassment aimed at one person ("nobody wants you here", "you are worthless") |
+| `GROOMING` / `GROOMING_DISGUISED` | text mode: signs of grooming a child (age asked, moving to another app, secrecy, photos asked) |
 | `RESERVED` | a name you reserved (`admin`, `support`...) |
 | `IMPERSONATION` | a protected name imitated with lookalike letters (`paypaI`) |
 | `PERSONAL_DATA` | an email address, a phone number, a link |

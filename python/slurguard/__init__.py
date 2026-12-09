@@ -18,7 +18,7 @@ import sys
 import unicodedata
 from collections.abc import Mapping
 
-from ._phrases import MAX_PHRASE_WORDS, compile_phrases, layout as _phrase_layout, phrase_matches
+from ._phrases import MAX_PHRASE_WORDS, compile_phrases, exclamations, layout as _phrase_layout, phrase_matches
 
 __all__ = ['create_guard', 'check', 'is_allowed', 'PRESETS', 'Guard', 'SlurguardError', 'available_languages']
 
@@ -1910,21 +1910,58 @@ def _phrase_pass(text, items, tokens, policy, t, matches):
     for tok in tokens:
         if len(words) >= MAX_PHRASE_WORDS:
             break
-        start, end = items[tok['from']]['i'], items[tok['to'] - 1]['j']
-        allr = list(dict.fromkeys(r['s'] for r in _readings(items, tok['from'], tok['to'], t, 4) if r['s']))
+        # a question or exclamation mark glued to the end of a word ("you?") is punctuation here, not
+        # a masked letter: it is left to the separator, where it marks the question
+        to = tok['to']
+        while to - tok['from'] > 1 and text[items[to - 1]['i']:items[to - 1]['j']] in ('?', '!', '.'):
+            to -= 1
+        start, end = items[tok['from']]['i'], items[to - 1]['j']
+        allr = list(dict.fromkeys(r['s'] for r in _readings(items, tok['from'], to, t, 4) if r['s']))
+        # the word as written is a reading too: the readings fold other scripts into latin lookalikes
+        # (an Arabic word can read as "o"), and the rules of those languages are written in their script
+        raw = unicodedata.normalize('NFC', text[start:end]).lower()
+        if raw not in allr:
+            allr.append(raw)
         rs = [x for x in allr if '*' not in x]
         masked = [x for x in allr if '*' in x]
-        leet = any(items[k]['leet'] or (items[k]['SL'] and items[k]['script'] != 'latin') for k in range(tok['from'], tok['to']))
+        # a letter of another script is a disguise only among latin letters ("kіll" with a Cyrillic і),
+        # not in a word written in that script
+        leet = any(items[k]['leet'] for k in range(tok['from'], to))
+        other_l = any(items[k]['SL'] and items[k]['script'] != 'latin' for k in range(tok['from'], to))
+        latin_l = any(not (items[k]['SL'] and items[k]['script'] != 'latin') and items[k]['az'] for k in range(tok['from'], to))
+        if latin_l and other_l:
+            leet = True
         words.append({'rs': rs, 'masked': masked, 'start': start, 'end': end, 'sep': text[prev_end:start],
                       'leet': leet or bool(masked)})
         prev_end = end
     _phrase_layout(words, text[prev_end:])
     cats = policy['categories']
-    for p in phrase_matches(t.phrases, words, text):
+    # the rules of the project's languages, or of every language when none is declared
+    langs = [L for L in t.phrases if L['lang'] in policy['locale']] if policy['locale'] else t.phrases
+    # a swear word said as an exclamation, to no one ("putain, je suis nul"): judged as profanity,
+    # whatever its entry says (a word list cannot know it was not aimed at a woman)
+    excl = exclamations(langs, words)
+    if excl:
+        prof = policy['categories'].get('profanity', 'allow')
+        for k in range(len(matches) - 1, -1, -1):
+            m = matches[k]
+            if m['pass'] == 'sentence':
+                continue
+            w = next((n for n in excl if words[n]['start'] <= m['start'] and m['end'] <= words[n]['end']), None)
+            if w is None:
+                continue
+            rule = prof
+            rule = _rule_at(rule, m.get('severity') or 4)
+            if rule == 'allow':
+                del matches[k]
+                continue
+            if RANK[rule] < RANK[m['action']]:
+                m['action'] = rule
+            m['category'] = 'profanity'
+    for p in phrase_matches(langs, words, text):
         rule_ = p['rule']
         r = cats[rule_['category']] if rule_['category'] in cats else 'allow'
-        if isinstance(r, dict):
-            r = r.get('action', 'refuse') if rule_['severity'] >= r.get('minSeverity', r.get('min_severity', 1)) else 'allow'
+        r = _rule_at(r, rule_['severity'])
         if r == 'allow':
             continue
         action = r
@@ -2018,7 +2055,7 @@ _HATE_CODE = {'racism', 'antisemitism', 'religious', 'homophobia', 'transphobia'
 # sentence rules: one code per family (_phrases.py)
 _PHRASE_CODE = {'threat': 'THREAT', 'sexual-threat': 'SEXUAL_THREAT', 'self-harm': 'SELF_HARM_INCITEMENT',
                 'intimidation': 'INTIMIDATION', 'dehumanization': 'DEHUMANIZATION', 'identity-attack': 'IDENTITY_ATTACK',
-                'insult': 'INSULT'}
+                'harassment': 'INSULT', 'grooming': 'GROOMING'}
 _DISGUISES = {'leetspeak', 'mixed-scripts', 'invisible-characters', 'styled-letters', 'letter-separators',
               'masked-letters', 'upside-down', 'spelled-letters', 'right-to-left', 'symbols-for-letters', 'reversed',
               'transliterated', 'keyboard-layout', 'vowels-removed', 'letters-run-together', 'split-word', 'one-letter-off'}

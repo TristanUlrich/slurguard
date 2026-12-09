@@ -11,7 +11,7 @@ MAX_PHRASE_MATCHES = 32
 # steps of the matcher: at most STEPS_PER_TRY per rule and starting word, STEPS_PER_TEXT in all per
 # language (a text built to make it search stops being read, it does not slow the server)
 STEPS_PER_TRY, STEPS_PER_TEXT = 2000, 12000
-NEG_WINDOW = 4
+NEG_WINDOW = 6
 # the en dash and the long dash, written by code point (they also cut a clause)
 DASHES = chr(0x2013) + chr(0x2014)
 _LAUGH = re.compile('[\U0001F602\U0001F923\U0001F606\U0001F61C\U0001F61D\U0001F61B\U0001F609\U0001F643'
@@ -333,6 +333,31 @@ def _fit(L, words, seq, i, pos, clause, doubt, memo, budget):
         p += 1
         c += 1
     return None
+
+
+def exclamations(langs, words):
+    """The words used as an exclamation ("putain, je suis nul", "kurwa, przegrałem", "fuck, I lost"):
+    a swear word of the class SWEAR at the start of its clause (after interjections only), not
+    followed by a word of SWEARNOT ("putain de", "fuck you"), in a sentence that addresses no one
+    (no word of YOU or YOUR). Swearing at oneself or at the game is not insulting a person."""
+    out = set()
+    for L in langs:
+        if 'SWEAR' not in L['classes']:
+            continue
+        for w in words:
+            w['cls'] = _classes_of(L, w)
+        for k, w in enumerate(words):
+            w['open'] = k == 0 or w['clause'] != words[k - 1]['clause'] or (
+                words[k - 1]['open'] and _has(L, 'INTERJ', words[k - 1]))
+        addressed = {w['sentence'] for w in words if _has(L, 'YOU', w) or _has(L, 'YOUR', w)}
+        for k, w in enumerate(words):
+            nxt = words[k + 1] if k + 1 < len(words) else None
+            if not _has(L, 'SWEAR', w) or not w['open'] or w['sentence'] in addressed:
+                continue
+            if nxt is not None and nxt['clause'] == w['clause'] and _has(L, 'SWEARNOT', nxt):
+                continue
+            out.add(k)
+    return out
 
 
 def phrase_matches(langs, words, text):

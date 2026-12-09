@@ -21,6 +21,13 @@
   傻屄 was refused and 傻逼, the way most players write it, passed. Every Chinese entry is now also
   sought in the other script (Unicode's Unihan variants) and with the characters typed in place of
   a rare one (逼 for 屄, 操 for 肏).
+- **Sentence rules in ten languages, attacks on a group, grooming.** French, German, Spanish,
+  Italian, Portuguese, Dutch, Polish, Arabic and Hindi (Latin script) join English. New reason
+  codes `IDENTITY_ATTACK` ("sale arabe", "go back to your country"), `INSULT` ("nobody wants you
+  here, just die") and `GROOMING` (age asked, "add me on snap", "don't tell your parents"), new
+  categories `identity-attack`, `harassment`, `grooming`. Rules run only for the languages in
+  `locale`. A swear word said to no one is profanity, not an insult. In `kids`, a threat said as a
+  game or a joke is held, not refused. Numbers per language: [docs/sentences.md](docs/sentences.md).
 
 - **Threats, self-harm incitement, sexual threats, intimidation and dehumanization, in text mode.** Sentences
   with no bad word in them ("I'm going to kill you", "ill come to ur work and break your legs",

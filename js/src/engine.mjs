@@ -10,7 +10,7 @@
 const RANK = Object.freeze(Object.assign(Object.create(null), { allow: 0, mask: 1, review: 2, refuse: 3 }));
 // the actions a setting other than a category rule may take (ambiguous, evasive, phraseDoubt)
 const isAction3 = (a) => a === 'allow' || a === 'review' || a === 'refuse';
-import { compilePhrases, layout, phraseMatches, MAX_PHRASE_WORDS } from './phrases.mjs';
+import { compilePhrases, layout, phraseMatches, exclamations, MAX_PHRASE_WORDS } from './phrases.mjs';
 
 const own = (o, k) => o != null && Object.prototype.hasOwnProperty.call(o, k);
 const MATCH_KINDS = new Set(['anywhere', 'word', 'phrase', 'script', 'code', 'symbol', 'echo']);
@@ -1589,18 +1589,53 @@ function phrasePass(text, items, tokens, policy, t, matches) {
   let prevEnd = 0;
   for (const tok of tokens) {
     if (words.length >= MAX_PHRASE_WORDS) break;
-    const start = items[tok.from].i, end = items[tok.to - 1].j;
-    const all = [...new Set(readings(items, tok.from, tok.to, t, 4).map((r) => r.s).filter(Boolean))];
+    // a question or exclamation mark glued to the end of a word ("you?") is punctuation here, not
+    // a masked letter: it is left to the separator, where it marks the question
+    let to = tok.to;
+    while (to - tok.from > 1 && '?!.'.includes(text.slice(items[to - 1].i, items[to - 1].j))) to--;
+    const start = items[tok.from].i, end = items[to - 1].j;
+    const all = [...new Set(readings(items, tok.from, to, t, 4).map((r) => r.s).filter(Boolean))];
+    // the word as written is a reading too: the readings fold other scripts into latin lookalikes
+    // (an Arabic word can read as "o"), and the rules of those languages are written in their script
+    const raw = text.slice(start, end).normalize('NFC').toLowerCase();
+    if (!all.includes(raw)) all.push(raw);
     const rs = all.filter((x) => !x.includes('*')), masked = all.filter((x) => x.includes('*'));
     let leet = false;
-    for (let k = tok.from; k < tok.to; k++) if (items[k].leet || (items[k].SL && items[k].script !== 'latin')) leet = true;
+    // a letter of another script is a disguise only among latin letters ("kіll" with a Cyrillic і),
+    // not in a word written in that script
+    let latinL = false, otherL = false;
+    for (let k = tok.from; k < to; k++) {
+      if (items[k].leet) leet = true;
+      if (items[k].SL && items[k].script !== 'latin') otherL = true;
+      else if (items[k].az) latinL = true;
+    }
+    if (latinL && otherL) leet = true;
     words.push({ rs, masked, start, end, sep: text.slice(prevEnd, start), leet: leet || masked.length > 0 });
     prevEnd = end;
   }
   layout(words, text.slice(prevEnd));
-  for (const p of phraseMatches(t.phrases, words, text)) {
+  // the rules of the project's languages, or of every language when none is declared
+  const langs = policy.locale.length ? t.phrases.filter((L) => policy.locale.includes(L.lang)) : t.phrases;
+  // a swear word said as an exclamation, to no one ("putain, je suis nul"): judged as profanity,
+  // whatever its entry says (a word list cannot know it was not aimed at a woman)
+  const excl = exclamations(langs, words);
+  if (excl.size) {
+    let prof = own(policy.categories, 'profanity') ? policy.categories.profanity : 'allow';
+    for (let k = matches.length - 1; k >= 0; k--) {
+      const m = matches[k];
+      if (m.pass === 'sentence') continue;
+      const w = [...excl].find((n) => words[n].start <= m.start && m.end <= words[n].end);
+      if (w === undefined) continue;
+      let rule = prof;
+      rule = ruleAt(rule, m.severity ?? 4);
+      if (rule === 'allow') { matches.splice(k, 1); continue; }
+      if (RANK[rule] < RANK[m.action]) m.action = rule;
+      m.category = 'profanity';
+    }
+  }
+  for (const p of phraseMatches(langs, words, text)) {
     let rule = own(policy.categories, p.rule.category) ? policy.categories[p.rule.category] : 'allow';
-    if (typeof rule === 'object') rule = (p.rule.severity >= (rule.minSeverity ?? rule.min_severity ?? 1)) ? (rule.action ?? 'refuse') : 'allow';
+    rule = ruleAt(rule, p.rule.severity);
     if (rule === 'allow') continue;
     let action = rule;
     if (p.doubt && RANK[action] > RANK[policy.phraseDoubt]) action = policy.phraseDoubt;
@@ -1641,7 +1676,7 @@ const HATE_CODE = new Set(['racism', 'antisemitism', 'religious', 'homophobia', 
   'extremism', 'incitement', 'hate']);
 // sentence rules: one code per family (phrases.mjs)
 const PHRASE_CODE = { threat: 'THREAT', 'sexual-threat': 'SEXUAL_THREAT', 'self-harm': 'SELF_HARM_INCITEMENT',
-  intimidation: 'INTIMIDATION', dehumanization: 'DEHUMANIZATION', 'identity-attack': 'IDENTITY_ATTACK', insult: 'INSULT' };
+  intimidation: 'INTIMIDATION', dehumanization: 'DEHUMANIZATION', 'identity-attack': 'IDENTITY_ATTACK', harassment: 'INSULT', grooming: 'GROOMING' };
 const DISGUISES = new Set(['leetspeak', 'mixed-scripts', 'invisible-characters', 'styled-letters', 'letter-separators',
   'masked-letters', 'upside-down', 'spelled-letters', 'right-to-left', 'symbols-for-letters', 'reversed', 'transliterated',
   'keyboard-layout', 'vowels-removed', 'letters-run-together', 'split-word', 'one-letter-off']);
