@@ -11533,6 +11533,56 @@
      "want": "refuse"
     }
    ]
+  },
+  {
+   "name": "chat-arabizi",
+   "why": "Arabic typed in Latin letters and digits (Arabizi), standard, messages: insults hidden; a digit that also reads as a letter must not hit an ordinary word (3ars read as ears, 5awal as the Hindi sawal, both left out)",
+   "options": {
+    "preset": "standard",
+    "mode": "text"
+   },
+   "ops": [],
+   "queries": [
+    {
+     "op": "masked",
+     "arg": "kus emak ya kalb",
+     "want": "*** **** ** ****"
+    }
+   ],
+   "cases": [
+    {
+     "text": "kus emak",
+     "want": "mask"
+    },
+    {
+     "text": "nik mok",
+     "want": "mask"
+    },
+    {
+     "text": "charmouta",
+     "want": "mask"
+    },
+    {
+     "text": "manyouk",
+     "want": "mask"
+    },
+    {
+     "text": "my ears hurt",
+     "want": "allow"
+    },
+    {
+     "text": "mera sawal hai",
+     "want": "allow"
+    },
+    {
+     "text": "i love my kalb",
+     "want": "allow"
+    },
+    {
+     "text": "Mokhtar",
+     "want": "allow"
+    }
+   ]
   }
  ]
 }

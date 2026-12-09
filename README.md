@@ -6,7 +6,7 @@ line. It reads letters the way a person sees them, so a slur written with lookal
 digits, invisible characters or a fancy-text font is still found, and it knows where those same
 letters are innocent, so the people of Scunthorpe, a woman called Laura and a user called
 `proud_gay` are not turned away. It is a library for JavaScript and Python with identical
-verdicts, no dependencies, and a vocabulary of 50,548 entries in 325 languages.
+verdicts, no dependencies, and a vocabulary of 50,568 entries in 325 languages.
 
 [![ci](https://github.com/TristanUlrich/slurguard/actions/workflows/ci.yml/badge.svg)](https://github.com/TristanUlrich/slurguard/actions/workflows/ci.yml)
 ![status: early](https://img.shields.io/badge/status-early%20%280.1%29-orange)
@@ -615,7 +615,7 @@ moderation queue.
 
 ## Languages
 
-50,548 entries in 325 languages: a core of 1,254 (written by hand, among them 454 chat words in
+50,568 entries in 325 languages: a core of 1,274 (written by hand, among them 473 chat words in
 thirteen languages, a curated English list, codes and symbols documented by the ADL, Bellingcat and
 the KAS) and 49,294 in language packs, most of them extracted from Wiktionary. Each
 Wiktionary entry was checked against every ordinary word of every language in Wiktionary, then
@@ -631,7 +631,7 @@ Coverage is uneven: 49 languages have 100 entries or more; 203 have fewer than 1
 | Finnish | 2,671 | 1,885 | | Hungarian | 973 | 609 |
 | Russian | 2,591 | 1,391 | | Serbo-Croatian | 786 | 325 |
 | German | 1,597 | 313 | | Ukrainian | 768 | 378 |
-| Spanish | 1,497 | 278 | | Arabic | 691 | 618 |
+| Spanish | 1,497 | 278 | | Arabic | 710 | 619 |
 | Portuguese | 1,217 | 306 | | Romanian | 638 | 395 |
 | French | 1,209 | 218 | | Czech | 633 | 289 |
 

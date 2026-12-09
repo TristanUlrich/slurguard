@@ -12,9 +12,10 @@
   hidden only where its language is declared; one that is first an ordinary word in its own language
   (`kanker`, cancer in Dutch) is off on its own and caught in compounds and sentences (`kankerlijer`,
   `kanker op`). `relaxed` is unchanged.
-- **Chat vocabulary for thirteen languages** (`data/sources/chat.json`, 454 entries, written by
+- **Chat vocabulary for thirteen languages** (`data/sources/chat.json`, 473 entries, written by
   hand, pending review by native speakers): the insults, swearing, slurs and chat abbreviations
-  players actually type (`ntm`, `fdp`, `vtnc`, `amk`, `bsdk`, `nmsl`, `cyka blyat`, `kos omak`),
+  players actually type (`ntm`, `fdp`, `vtnc`, `amk`, `bsdk`, `nmsl`, `cyka blyat`, `kos omak`, and
+  Arabic typed in Latin letters and digits: `kus emak`, `nik mok`, `9a7ba`),
   with a severity that says how hard each one hits. Each replaces the imported entry of the same
   word, whose dictionary label had switched off "salope" and "slut", rated "Hurensohn" like
   "Scheiße", and classed "con" and "putain" as hate words.
