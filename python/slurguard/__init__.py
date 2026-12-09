@@ -22,7 +22,11 @@ from ._phrases import MAX_PHRASE_WORDS, compile_phrases, layout as _phrase_layou
 
 __all__ = ['create_guard', 'check', 'is_allowed', 'PRESETS', 'Guard', 'SlurguardError', 'available_languages']
 
-RANK = {'allow': 0, 'review': 1, 'refuse': 2}
+# mask: show the text with the words hidden (text mode only; a name cannot be shown half-hidden, so
+# a mask rule refuses it in name mode)
+RANK = {'allow': 0, 'mask': 1, 'review': 2, 'refuse': 3}
+# the actions a setting other than a category rule may take (ambiguous, evasive, phraseDoubt)
+_ACTION3 = ('allow', 'review', 'refuse')
 MAX_INPUT = 4096          # code points; past this only the beginning is judged
 MAX_CENSOR = 65536        # characters censor() accepts in one call
 CENSOR_WINDOW = 64        # characters read on each side of a cut between two pieces in censor()
@@ -639,7 +643,28 @@ def _check_action(a, what):
             and ('action' not in a or (isinstance(a['action'], str) and a['action'] in RANK)) \
             and ('minSeverity' not in a or (_is_int(a['minSeverity']) and a['minSeverity'] in (1, 2, 3, 4))):
         return a
-    raise SlurguardError('BAD_VALUE', '%s must be "allow", "review", "refuse" or { action, minSeverity }' % what, what)
+    # by severity: { severity: { 2: 'mask', 3: 'refuse' } } (each severity takes the nearest one at or below it)
+    if isinstance(a, dict) and list(a) == ['severity'] and isinstance(a['severity'], dict) and a['severity'] \
+            and all(str(k) in ('1', '2', '3', '4') and not isinstance(k, bool) and isinstance(v, str) and v in RANK
+                    for k, v in a['severity'].items()):
+        return {'severity': {str(k): v for k, v in a['severity'].items()}}
+    raise SlurguardError('BAD_VALUE', '%s must be "allow", "mask", "review", "refuse", { action, minSeverity } or '
+                         '{ severity: { 2: "mask", 3: "refuse" } }' % what, what)
+
+
+def _rule_at(rule, severity):
+    """What a category rule asks for an entry of this severity."""
+    if not isinstance(rule, dict):
+        return rule
+    if 'severity' in rule:
+        action = 'allow'
+        for s in range(1, severity + 1):
+            if str(s) in rule['severity']:
+                action = rule['severity'][str(s)]
+        return action
+    if severity < rule.get('minSeverity', rule.get('min_severity', 1)):
+        return 'allow'
+    return rule.get('action', 'refuse')
 
 
 def _merge_policy(raw, data):
@@ -669,15 +694,15 @@ def _merge_policy(raw, data):
     for k, v in (amb or {}).items():
         if k not in ('low', 'high'):
             raise SlurguardError('UNKNOWN_OPTION', 'unknown setting "ambiguous.%s"' % k, 'ambiguous.' + k)
-        if not isinstance(v, str) or v not in RANK:
+        if not isinstance(v, str) or v not in _ACTION3:
             raise SlurguardError('BAD_VALUE', 'an ambiguous rule must be "allow", "review" or "refuse"', 'ambiguous.' + k)
         ambiguous[k] = v
     evasive = options.get('evasive') if options.get('evasive') is not None else preset['evasive']
     # what a sentence rule in doubt (a question, a quote, game talk) gets at most
     phrase_doubt = options.get('phraseDoubt') if options.get('phraseDoubt') is not None else preset.get('phrase_doubt', 'review')
-    if not isinstance(phrase_doubt, str) or phrase_doubt not in RANK:
+    if not isinstance(phrase_doubt, str) or phrase_doubt not in _ACTION3:
         raise SlurguardError('BAD_VALUE', 'phraseDoubt must be "allow", "review" or "refuse"', 'phraseDoubt')
-    if not isinstance(evasive, str) or evasive not in RANK:
+    if not isinstance(evasive, str) or evasive not in _ACTION3:
         raise SlurguardError('BAD_VALUE', 'evasive must be "allow", "review" or "refuse"', 'evasive')
     for k in ('polysemous', 'typos', 'wide'):
         if options.get(k) is not None and not isinstance(options[k], bool):
@@ -722,16 +747,13 @@ def _merge_policy(raw, data):
 
 def _action_for(c, policy, exact=False):
     e = c['entry']
-    rule = policy['categories'].get(e.get('category'), 'refuse')
-    min_severity = 1
-    if isinstance(rule, dict):
-        min_severity = rule.get('minSeverity', rule.get('min_severity', 1))
-        rule = rule.get('action', 'refuse')
+    rule = _category_rule(c, policy)
     if rule not in RANK:
         raise ValueError('slurguard: unknown action "%s"' % rule)
     if rule == 'allow':
         return 'allow'
-    if e.get('severity', 4) < min_severity:
+    # a swear word known only from the dictionary is hidden only where its language is declared
+    if str(c['id']).startswith('wikt.') and _raw_rule(c, policy) == 'mask' and str(e.get('lang')) not in policy['locale']:
         return 'allow'
     if e.get('ordinary_in') and any(l in policy['locale'] for l in e['ordinary_in']):
         return 'allow'
@@ -750,6 +772,11 @@ def _action_for(c, policy, exact=False):
         a = policy['ambiguous'].get(e['ambiguous'], 'review')
         if RANK[a] < RANK[rule]:
             rule = a
+        # a swear word that is also a frequent ordinary word (kanker: cancer; Opfer: victim) is hidden
+        # only where its language is declared: elsewhere it is far more often the ordinary word
+        # (in a name too: the surname Cumming is not refused because its category would be hidden in a message)
+        if e['ambiguous'] == 'high' and _raw_rule(c, policy) == 'mask' and str(e.get('lang')) not in policy['locale']:
+            return 'allow'
     return rule
 
 
@@ -2008,8 +2035,29 @@ def _is_name_field(k):
 def _category_rule(c, policy):
     """What the category of an entry asks for, before any doubt about the word lowers it."""
     cats = policy['categories']
+    a = _raw_rule(c, policy)
+    # a name cannot be shown half-hidden: refused when it hits hard (severity 3 and up), held otherwise
+    if a == 'mask' and policy.get('mode') != 'text':
+        return 'refuse' if c['entry'].get('severity', 4) >= 3 else 'review'
+    return a
+
+
+def _raw_rule(c, policy):
+    cats = policy['categories']
     rule = cats[c['entry'].get('category')] if c['entry'].get('category') in cats else 'refuse'
-    return rule.get('action', 'refuse') if isinstance(rule, dict) else rule
+    return _rule_at(rule, c['entry'].get('severity', 4))
+
+
+_MASK_KEEP = ' \t\n\r\f\v\u00a0\u3000'
+
+
+def _mask_spans(text, spans):
+    """The text with every character of these spans but spaces replaced by a star."""
+    hide = [False] * len(text)
+    for m in spans:
+        for i in range(max(0, m['start']), min(len(text), m['end'])):
+            hide[i] = True
+    return ''.join('*' if hide[i] and ch not in _MASK_KEEP else ch for i, ch in enumerate(text))
 
 
 def _reason_code(verdict, matches, reasons):
@@ -2230,6 +2278,15 @@ class Guard:
             verdict = policy['evasive']
         return verdict, matches, evasive, reasons
 
+    def _result(self, text, mode, with_term):
+        v, ms, ev, rs = self._run(text, mode)
+        o = {'verdict': v, 'code': _reason_code(v, ms, rs), 'matches': [self._pub(m, with_term) for m in ms],
+             'evasive': ev, 'reasons': rs}
+        # a masked verdict carries the text to show, every masked word replaced by stars
+        if v == 'mask':
+            o['masked'] = _mask_spans(text, [m for m in ms if m['action'] == 'mask'])
+        return o
+
     @staticmethod
     def _pub(m, with_term):
         o = {k: m[k] for k in ('id', 'category', 'severity', 'action', 'start', 'end', 'how', 'pass')}
@@ -2238,16 +2295,12 @@ class Guard:
         return o
 
     def check(self, text, mode=None):
-        """The verdict for a name or a short text: allow, review or refuse, and why. Never echoes the word."""
-        v, ms, ev, rs = self._run(text, mode)
-        return {'verdict': v, 'code': _reason_code(v, ms, rs), 'matches': [self._pub(m, False) for m in ms],
-                'evasive': ev, 'reasons': rs}
+        """The verdict for a name or a short text: allow, mask, review or refuse, and why. Never echoes the word."""
+        return self._result(text, mode, False)
 
     def explain(self, text, mode=None):
         """Same as check, with the listed term of every match, for logs only you read."""
-        v, ms, ev, rs = self._run(text, mode)
-        return {'verdict': v, 'code': _reason_code(v, ms, rs), 'matches': [self._pub(m, True) for m in ms],
-                'evasive': ev, 'reasons': rs}
+        return self._result(text, mode, True)
 
     def message(self, result, lang='en', mode='name'):
         """What to tell the person who typed it, in their language (en, fr, es, de, pt, it): never

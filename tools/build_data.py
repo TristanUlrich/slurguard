@@ -242,6 +242,51 @@ for name in ('dsojevic.json', 'wiktionary.json', 'romanized.json'):
                 e['collides_with'] = (e.get('collides_with', '') + '; ' + (ORDINARY_WORDS.get(e['id']) or ORDINARY_WORDS[e['form_of']])).strip('; ')
         entries.append(e)
 
+# The hand-written core of chat vocabulary (data/sources/chat.json): the words players actually type,
+# with a severity that says how hard each one hits. It replaces an imported entry of the same word and
+# language, whose severity and flags came from a dictionary label (audit of 9 December 2026: "salope"
+# switched off as polysemous, "Hurensohn" as mild as "Scheiße", "傻逼" missing).
+CHAT = json.load(open(os.path.join(SRC, 'chat.json'), encoding='utf-8'))
+_key = lambda e: (e.get('lang') or '', unicodedata.normalize('NFC', e['term']).lower())
+_chat_keys = {_key(e) for e in CHAT['entries']}
+_replaced = {e['id'] for e in entries if str(e['id']).split('.')[0] in ('wikt', 'dsojevic') and _key(e) in _chat_keys}
+entries = [e for e in entries if e['id'] not in _replaced]
+for e in CHAT['entries']:
+    e = {k: v for k, v in e.items() if k != 'meaning'}
+    e['source'] = CHAT['source']
+    entries.append(e)
+
+# Chinese is typed in two scripts: every Chinese entry is also sought in the other one, and with the
+# characters players type in place of a rare one (逼 for 屄). Wiktionary files most Chinese words
+# under their traditional spelling, so 傻屄 was refused and 傻逼, the way most players write it,
+# passed (audit of 9 December 2026). Table: Unicode's Unihan variants (data/sources/zh-script.json).
+ZH = json.load(open(os.path.join(SRC, 'zh-script.json'), encoding='utf-8'))
+
+
+def zh_spellings(term):
+    out = {''.join(ZH['to_simplified'].get(c, c) for c in term), ''.join(ZH['to_traditional'].get(c, c) for c in term)}
+    for spelled in list(out | {term}):
+        for c, subs in ZH['substitutes'].items():
+            if c in spelled:
+                out |= {spelled.replace(c, s) for s in subs}
+    out.discard(term)
+    return sorted(out)
+
+
+_zh_have = {e['term'] for e in entries if e.get('lang') == 'zh'}
+_zh_new = []
+for e in entries:
+    if e.get('lang') != 'zh':
+        continue
+    for k, spelled in enumerate(zh_spellings(e['term'])):
+        if spelled in _zh_have:
+            continue
+        _zh_have.add(spelled)
+        v = dict(e, id='%s.zh%d' % (e['id'], k), term=spelled)
+        v.pop('form_of', None)
+        _zh_new.append(v)
+entries += _zh_new
+
 # Opaque identifiers: an id must never spell the word, because check() returns ids, never terms
 # (the promise that a verdict can be logged or shown without repeating the slur). Decisions in
 # data/exceptions.json use the source ids; data/collisions-names.json may use either (the finder
@@ -552,7 +597,10 @@ def preset(optional, amb_low, amb_high, evasive, note, personal='allow', wide=Fa
     # a group called vermin or not human: refused, held only in relaxed (an adult community decides)
     cats['dehumanization'] = 'review' if phrase_doubt == 'allow' else 'refuse'
     # severity 1 (merely pejorative, like "nerd") is never filtered by a preset
-    cats.update({c: (optional if optional == 'allow' else {'action': optional, 'minSeverity': 2}) for c in OPTIONAL})
+    # insults, swearing and sexual words: by severity (audit of 9 December 2026: "standard" let "shut up
+    # bitch", "nique ta mère" and "motherfucker" through, as names and as messages). "mask" shows a
+    # message with the words hidden; a name cannot be shown half-hidden, so in name mode it refuses.
+    cats.update({c: optional for c in OPTIONAL})
     cats.update({'reserved': 'refuse', 'impersonation': 'refuse', 'personal-data': personal})
     return {'note': note, 'categories': cats, 'ambiguous': {'low': amb_low, 'high': amb_high}, 'evasive': evasive,
             'wide': wide, 'phrase_doubt': phrase_doubt}
@@ -561,12 +609,12 @@ def preset(optional, amb_low, amb_high, evasive, note, personal='allow', wide=Fa
 PRESETS = {
     'relaxed': preset('allow', 'allow', 'allow', 'allow', 'adult community: only unambiguous hate is refused',
                       phrase_doubt='allow'),
-    'standard': preset('allow', 'review', 'review', 'allow',
-                       'default: a word that collides with a real name or an ordinary word is held for a person, never refused'),
-    'strict': preset('review', 'refuse', 'review', 'allow',
-                     'brands, public services: rare collisions are refused, profanity is held, disguises are read wide',
+    'standard': preset({'severity': {'2': 'mask'}}, 'review', 'review', 'allow',
+                       'social apps and games: hate refused; insults and swearing hidden in messages, refused in names; a word that collides with a real name or an ordinary word is held for a person, never refused'),
+    'strict': preset({'severity': {'2': 'mask', '3': 'refuse'}}, 'refuse', 'review', 'allow',
+                     'brands, public services: strong insults refused, swearing hidden in messages, rare collisions refused, disguises read wide',
                      'review', True, intimidation='refuse'),
-    'kids': preset('refuse', 'refuse', 'review', 'review',
+    'kids': preset({'severity': {'2': 'refuse'}}, 'refuse', 'review', 'review',
                    'under 13: everything that can hurt is refused; frequent collisions and disguises are held, and read wide',
                  'refuse', True, phrase_doubt='refuse', intimidation='refuse'),
 }

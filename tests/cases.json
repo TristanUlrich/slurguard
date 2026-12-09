@@ -5798,7 +5798,7 @@
     },
     {
      "text": "fuck",
-     "want": "allow"
+     "want": "refuse"
     },
     {
      "text": "Cumming",
@@ -5806,7 +5806,7 @@
     },
     {
      "text": "therapist",
-     "want": "allow"
+     "want": "refuse"
     },
     {
      "text": "enby",
@@ -5861,7 +5861,7 @@
     },
     {
      "text": "fuck",
-     "want": "review"
+     "want": "refuse"
     },
     {
      "text": "Cumming",
@@ -5869,7 +5869,7 @@
     },
     {
      "text": "therapist",
-     "want": "review"
+     "want": "refuse"
     },
     {
      "text": "enby",
@@ -6210,7 +6210,7 @@
   },
   {
    "name": "manage-add-swear",
-   "why": "an added swear word follows the swear-word setting: off in standard, refused for children",
+   "why": "an added swear word follows the swear-word setting: held in a name in standard (severity 2; hidden in a message), refused for children",
    "options": {
     "preset": "standard"
    },
@@ -6227,7 +6227,7 @@
    "cases": [
     {
      "text": "trollface",
-     "want": "allow"
+     "want": "review"
     }
    ],
    "queries": []
@@ -10593,6 +10593,241 @@
     {
      "text": "I am going to kill you",
      "want": "review"
+    }
+   ],
+   "queries": []
+  },
+  {
+   "name": "chat-standard-text",
+   "why": "standard, messages: insults and swearing are hidden, slurs refused, ordinary sentences pass (audit of 9 December 2026)",
+   "options": {
+    "preset": "standard",
+    "mode": "text"
+   },
+   "ops": [],
+   "cases": [
+    {
+     "text": "shut up bitch",
+     "want": "mask"
+    },
+    {
+     "text": "nique ta mère",
+     "want": "mask"
+    },
+    {
+     "text": "du Hurensohn",
+     "want": "mask"
+    },
+    {
+     "text": "иди нахуй",
+     "want": "mask"
+    },
+    {
+     "text": "madarchod",
+     "want": "mask"
+    },
+    {
+     "text": "siktir git",
+     "want": "mask"
+    },
+    {
+     "text": "vaffanculo",
+     "want": "mask"
+    },
+    {
+     "text": "kurwa",
+     "want": "mask"
+    },
+    {
+     "text": "傻逼",
+     "want": "mask"
+    },
+    {
+     "text": "傻屄",
+     "want": "mask"
+    },
+    {
+     "text": "操你妈",
+     "want": "mask"
+    },
+    {
+     "text": "他妈的",
+     "want": "mask"
+    },
+    {
+     "text": "كس امك",
+     "want": "mask"
+    },
+    {
+     "text": "teri maa ki chut",
+     "want": "mask"
+    },
+    {
+     "text": "kos omak",
+     "want": "mask"
+    },
+    {
+     "text": "suka blyat",
+     "want": "mask"
+    },
+    {
+     "text": "gg wp",
+     "want": "allow"
+    },
+    {
+     "text": "bon match",
+     "want": "allow"
+    },
+    {
+     "text": "kanker is een ziekte",
+     "want": "allow"
+    },
+    {
+     "text": "les homos ont le droit de se marier",
+     "want": "allow"
+    },
+    {
+     "text": "شكرا على اللعبة",
+     "want": "allow"
+    },
+    {
+     "text": "打得好",
+     "want": "allow"
+    },
+    {
+     "text": "Scunthorpe United",
+     "want": "allow"
+    },
+    {
+     "text": "pedal to the metal",
+     "want": "allow"
+    },
+    {
+     "text": "nice pic",
+     "want": "allow"
+    }
+   ],
+   "queries": [
+    {
+     "op": "masked",
+     "arg": "shut up bitch",
+     "want": "shut up *****"
+    },
+    {
+     "op": "masked",
+     "arg": "fils de pute",
+     "want": "**** ** ****"
+    }
+   ]
+  },
+  {
+   "name": "chat-standard-name",
+   "why": "standard, names: a strong insult is refused, a milder one held for a person, frequent collisions pass",
+   "options": {
+    "preset": "standard"
+   },
+   "ops": [],
+   "cases": [
+    {
+     "text": "motherfucker",
+     "want": "refuse"
+    },
+    {
+     "text": "Hurensohn",
+     "want": "refuse"
+    },
+    {
+     "text": "xXbitchXx",
+     "want": "review"
+    },
+    {
+     "text": "Cumming",
+     "want": "allow"
+    },
+    {
+     "text": "Kanak",
+     "want": "allow"
+    },
+    {
+     "text": "Randi",
+     "want": "allow"
+    }
+   ],
+   "queries": []
+  },
+  {
+   "name": "chat-strict-text",
+   "why": "strict, messages: strong insults refused, swearing hidden",
+   "options": {
+    "preset": "strict",
+    "mode": "text"
+   },
+   "ops": [],
+   "cases": [
+    {
+     "text": "fils de pute",
+     "want": "refuse"
+    },
+    {
+     "text": "putain",
+     "want": "mask"
+    },
+    {
+     "text": "gg",
+     "want": "allow"
+    }
+   ],
+   "queries": []
+  },
+  {
+   "name": "chat-locale-ordinary",
+   "why": "a swear word that is an ordinary word elsewhere: hidden only where its language is declared",
+   "options": {
+    "preset": "standard",
+    "mode": "text",
+    "locale": "nl"
+   },
+   "ops": [],
+   "cases": [
+    {
+     "text": "kanker",
+     "want": "mask"
+    },
+    {
+     "text": "kanker is een ziekte",
+     "want": "mask"
+    }
+   ],
+   "queries": []
+  },
+  {
+   "name": "severity-rule",
+   "why": "a category rule by severity: { severity: { 2: mask, 3: refuse } }",
+   "options": {
+    "preset": "relaxed",
+    "mode": "text",
+    "categories": {
+     "insult": {
+      "severity": {
+       "2": "mask",
+       "3": "refuse"
+      }
+     }
+    }
+   },
+   "ops": [],
+   "cases": [
+    {
+     "text": "connard",
+     "want": "mask"
+    },
+    {
+     "text": "fils de pute",
+     "want": "refuse"
+    },
+    {
+     "text": "idiot",
+     "want": "allow"
     }
    ],
    "queries": []

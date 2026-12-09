@@ -8,10 +8,14 @@ passing that object to `createGuard` rebuilds the same guard.
 
 | preset | for | in one line |
 |---|---|---|
-| `relaxed` | adult communities | only unambiguous hate is refused |
-| `standard` (default) | social apps, games | hate refused; a word that is also a real name or an ordinary word is held for a person, never refused |
-| `strict` | brands, public services | rare collisions refused, profanity held, personal data held |
+| `relaxed` | adult communities | only unambiguous hate is refused; insults and swearing pass |
+| `standard` (default) | social apps, games | hate refused; insults and swearing hidden in a message (`mask`), refused in a name when they hit hard (severity 3) and held otherwise; a word that is also a real name or an ordinary word is held for a person, never refused |
+| `strict` | brands, public services | strong insults refused, swearing hidden, rare collisions refused, personal data held |
 | `kids` | under 13 | everything of severity 2 and up refused; frequent collisions and disguise attempts held |
+
+`mask` is the verdict a game chat wants for swearing: the message is shown with the words hidden.
+The result carries the text to show in `masked` (`"shut up *****"`), so the client never cuts it
+itself. A name cannot be shown half-hidden, so in name mode a `mask` rule refuses (severity 3 and up) or holds for a person (below). A swear word known only from the bulk dictionary is hidden only where its language is declared with `locale`.
 
 See [severity.md](severity.md) for exactly what each preset does with each kind of word.
 
@@ -21,7 +25,7 @@ See [severity.md](severity.md) for exactly what each preset does with each kind 
 |---|---|---|---|
 | `preset` | string | `standard` | the starting point |
 | `mode` | `name` or `text` | `name` | `name`: words glued together count (`xXslurXx`). `text`: sentences, word by word |
-| `categories` | object | from the preset | per category: `allow`, `review`, `refuse`, or `{ action, minSeverity }` |
+| `categories` | object | from the preset | per category: `allow`, `mask`, `review`, `refuse`, `{ action, minSeverity }`, or by severity: `{ severity: { 2: 'mask', 3: 'refuse' } }` (each severity takes the nearest rule at or below it; below the lowest, `allow`) |
 | `ambiguous` | `{ low, high }` | from the preset | what to do with words that collide with real names or ordinary words |
 | `evasive` | action | from the preset | what to do when a disguise is attempted but no known word is found |
 | `phraseDoubt` | action | `allow` in `relaxed`, `review` in `standard` and `strict`, `refuse` in `kids` | text mode: the most a threat gets when it may be innocent (a question, quotation marks, reported speech, game or joke talk, a third person). See [sentences.md](sentences.md) |

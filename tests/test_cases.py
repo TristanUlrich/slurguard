@@ -58,6 +58,8 @@ for g in table['groups']:
             ok = guard.censor(arg) == q['want']
         elif op == 'code':
             ok = guard.check(arg)['code'] == q['want']
+        elif op == 'masked':
+            ok = guard.check(arg).get('masked') == q['want']
         elif op == 'message':
             ok = guard.message(guard.check(arg[0]), arg[1], arg[2]) == q['want']
         elif op == 'same_fingerprint':

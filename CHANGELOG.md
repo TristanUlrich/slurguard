@@ -2,6 +2,26 @@
 
 ## Unreleased
 
+- **Insults and swearing are handled by default, and a new verdict, `mask`.** `standard` let "shut
+  up bitch", "nique ta mère", "du Hurensohn" and "motherfucker" through, as names and as messages.
+  It now hides insults and swearing of severity 2 and up in a message (verdict `mask`, with the
+  text to show in `masked`: `"shut up *****"`); in a name it refuses the strong ones (severity 3)
+  and holds the others for a person; `strict` refuses strong
+  insults (severity 3) and hides the rest. A category rule can now be set by severity:
+  `{ severity: { 2: 'mask', 3: 'refuse' } }`. A swear word that is also a frequent ordinary word
+  (`kanker`, cancer in Dutch), or known only from the bulk dictionary, is hidden only where its
+  language is declared. `relaxed` is unchanged.
+- **Chat vocabulary for thirteen languages** (`data/sources/chat.json`, 454 entries, written by
+  hand, pending review by native speakers): the insults, swearing, slurs and chat abbreviations
+  players actually type (`ntm`, `fdp`, `vtnc`, `amk`, `bsdk`, `nmsl`, `cyka blyat`, `kos omak`),
+  with a severity that says how hard each one hits. Each replaces the imported entry of the same
+  word, whose dictionary label had switched off "salope" and "slut", rated "Hurensohn" like
+  "Scheiße", and classed "con" and "putain" as hate words.
+- **Chinese in both scripts.** Wiktionary files most Chinese words under their traditional spelling:
+  傻屄 was refused and 傻逼, the way most players write it, passed. Every Chinese entry is now also
+  sought in the other script (Unicode's Unihan variants) and with the characters typed in place of
+  a rare one (逼 for 屄, 操 for 肏).
+
 - **Threats, self-harm incitement, sexual threats, intimidation and dehumanization, in text mode.** Sentences
   with no bad word in them ("I'm going to kill you", "ill come to ur work and break your legs",
   "go jump off a bridge", "I know where you live") are now read by written rules, after the

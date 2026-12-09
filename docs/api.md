@@ -41,7 +41,8 @@ guard.check('r4ghеad_99')
 
 | field | meaning |
 |---|---|
-| `verdict` | `allow`, `review` (hold it for a person) or `refuse` |
+| `verdict` | `allow`, `mask` (show it with the words hidden: text mode only), `review` (hold it for a person) or `refuse` |
+| `masked` | only when the verdict is `mask`: the text to show, every hidden word replaced by stars, one per character, spaces kept |
 | `code` | why, in one word, never which word (see below); `null` when allowed |
 | `matches` | every entry found: an opaque id, its category and severity, what was done with it, where it is in the original text, which disguises were seen through, and which reading found it |
 | `evasive` | a disguise was attempted (letters from several alphabets, invisible characters), even if no known word was found |
@@ -79,7 +80,7 @@ code points in Python (like Python slicing): each is right for its own language.
 
 ### `isAllowed(text)` / `is_allowed(text)`
 
-`true` when the verdict is `allow`.
+`true` when the verdict is `allow` (a `mask` verdict is not `allow`: show `masked` instead).
 
 ### `censor(text, { mask, mode })`
 

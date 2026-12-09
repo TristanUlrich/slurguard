@@ -5,7 +5,11 @@
 // verdict on every case of the shared test table and of the public bench.
 
 
-const RANK = Object.freeze(Object.assign(Object.create(null), { allow: 0, review: 1, refuse: 2 }));
+// mask: show the text with the words hidden (text mode only; a name cannot be shown half-hidden, so
+// a mask rule refuses it in name mode)
+const RANK = Object.freeze(Object.assign(Object.create(null), { allow: 0, mask: 1, review: 2, refuse: 3 }));
+// the actions a setting other than a category rule may take (ambiguous, evasive, phraseDoubt)
+const isAction3 = (a) => a === 'allow' || a === 'review' || a === 'refuse';
 import { compilePhrases, layout, phraseMatches, MAX_PHRASE_WORDS } from './phrases.mjs';
 
 const own = (o, k) => o != null && Object.prototype.hasOwnProperty.call(o, k);
@@ -455,7 +459,23 @@ function checkAction(a, what) {
   if (a && typeof a === 'object' && !Array.isArray(a) && Object.keys(a).every((k) => k === 'action' || k === 'minSeverity') &&
       (a.action === undefined || (isStr(a.action) && own(RANK, a.action))) &&
       (a.minSeverity === undefined || [1, 2, 3, 4].includes(a.minSeverity))) return a;
-  throw new SlurguardError('BAD_VALUE', `${what} must be "allow", "review", "refuse" or { action, minSeverity }`, what);
+  // by severity: { severity: { 2: 'mask', 3: 'refuse' } } (each severity takes the nearest one at or below it)
+  if (a && typeof a === 'object' && !Array.isArray(a) && Object.keys(a).length === 1 && a.severity &&
+      typeof a.severity === 'object' && !Array.isArray(a.severity) && Object.keys(a.severity).length &&
+      Object.keys(a.severity).every((k) => ['1', '2', '3', '4'].includes(k) && isStr(a.severity[k]) && own(RANK, a.severity[k]))) return a;
+  throw new SlurguardError('BAD_VALUE', `${what} must be "allow", "mask", "review", "refuse", { action, minSeverity } or { severity: { 2: "mask", 3: "refuse" } }`, what);
+}
+
+// What a category rule asks for an entry of this severity.
+function ruleAt(rule, severity) {
+  if (typeof rule !== 'object') return rule;
+  if (rule.severity) {
+    let action = 'allow';
+    for (let s = 1; s <= severity; s++) if (own(rule.severity, String(s))) action = rule.severity[String(s)];
+    return action;
+  }
+  if (severity < (rule.minSeverity ?? rule.min_severity ?? 1)) return 'allow';
+  return rule.action ?? 'refuse';
 }
 
 function mergePolicy(raw, data) {
@@ -482,14 +502,14 @@ function mergePolicy(raw, data) {
   for (const k of Object.keys(options.ambiguous ?? {})) {
     if (k !== 'low' && k !== 'high') throw new SlurguardError('UNKNOWN_OPTION', `unknown setting "ambiguous.${k}"`, 'ambiguous.' + k);
     const v = options.ambiguous[k];
-    if (!isStr(v) || !own(RANK, v)) throw new SlurguardError('BAD_VALUE', 'an ambiguous rule must be "allow", "review" or "refuse"', 'ambiguous.' + k);
+    if (!isStr(v) || !isAction3(v)) throw new SlurguardError('BAD_VALUE', 'an ambiguous rule must be "allow", "review" or "refuse"', 'ambiguous.' + k);
     ambiguous[k] = v;
   }
   const evasive = options.evasive ?? preset.evasive;
   // what a sentence rule in doubt (a question, a quote, game talk) gets at most
   const phraseDoubt = options.phraseDoubt ?? preset.phrase_doubt ?? 'review';
-  if (!isStr(phraseDoubt) || !own(RANK, phraseDoubt)) throw new SlurguardError('BAD_VALUE', 'phraseDoubt must be "allow", "review" or "refuse"', 'phraseDoubt');
-  if (!isStr(evasive) || !own(RANK, evasive)) throw new SlurguardError('BAD_VALUE', 'evasive must be "allow", "review" or "refuse"', 'evasive');
+  if (!isStr(phraseDoubt) || !isAction3(phraseDoubt)) throw new SlurguardError('BAD_VALUE', 'phraseDoubt must be "allow", "review" or "refuse"', 'phraseDoubt');
+  if (!isStr(evasive) || !isAction3(evasive)) throw new SlurguardError('BAD_VALUE', 'evasive must be "allow", "review" or "refuse"', 'evasive');
   for (const k of ['polysemous', 'typos', 'wide']) if (options[k] != null && typeof options[k] !== 'boolean') throw new SlurguardError('BAD_VALUE', `${k} must be true or false`, k);
   const maxLength = options.maxLength ?? MAX_INPUT;
   if (!Number.isInteger(maxLength) || maxLength < 1 || maxLength > MAX_INPUT)
@@ -527,18 +547,25 @@ function mergePolicy(raw, data) {
 }
 
 // What the category of an entry asks for, before any doubt about the word lowers it.
-function categoryRule(c, policy) {
+function rawRule(c, policy) {
   const rule = own(policy.categories, c.entry.category) ? policy.categories[c.entry.category] : 'refuse';
-  return typeof rule === 'object' ? (rule.action ?? 'refuse') : rule;
+  return ruleAt(rule, c.entry.severity ?? 4);
+}
+// A name cannot be shown half-hidden: what a message would hide is refused in a name when it
+// hits hard (severity 3 and up), and held for a person otherwise (a surname like Connard).
+function categoryRule(c, policy) {
+  const a = rawRule(c, policy);
+  if (a === 'mask' && policy.mode !== 'text') return (c.entry.severity ?? 4) >= 3 ? 'refuse' : 'review';
+  return a;
 }
 
 function actionFor(c, policy, exact = false) {
   const e = c.entry;
-  let rule = own(policy.categories, e.category) ? policy.categories[e.category] : 'refuse';
-  let minSeverity = 1;
-  if (typeof rule === 'object') { minSeverity = rule.minSeverity ?? rule.min_severity ?? 1; rule = rule.action ?? 'refuse'; }
+  let rule = categoryRule(c, policy);
   if (rule === 'allow') return 'allow';
-  if ((e.severity ?? 4) < minSeverity) return 'allow';
+  // a swear word known only from the dictionary is hidden only where its language is declared (an
+  // Estonian swear word has no business hiding a word in an English comment)
+  if (String(c.id).startsWith('wikt.') && rawRule(c, policy) === 'mask' && !policy.locale.includes(String(e.lang))) return 'allow';
   if (e.ordinary_in && e.ordinary_in.some((l) => policy.locale.includes(l))) return 'allow';
   // ambiguous outside its language, unless written exactly, accents included (pédé, pedał)
   if (e.requires_locale && !exact && !policy.locale.includes(String(e.lang))) {
@@ -553,6 +580,10 @@ function actionFor(c, policy, exact = false) {
   if (e.ambiguous) {
     const a = own(policy.ambiguous, e.ambiguous) ? policy.ambiguous[e.ambiguous] : 'review';
     if (RANK[a] < RANK[rule]) rule = a;
+    // a swear word that is also a frequent ordinary word (kanker: cancer; Opfer: victim) is hidden
+    // only where its language is declared: elsewhere it is far more often the ordinary word
+    // (in a name too: the surname Cumming is not refused because its category would be hidden in a message)
+    if (e.ambiguous === 'high' && rawRule(c, policy) === 'mask' && !policy.locale.includes(String(e.lang))) return 'allow';
   }
   return rule;
 }
@@ -1636,6 +1667,22 @@ function reasonCode(verdict, matches, reasons) {
   return 'DISGUISE_ATTEMPT';
 }
 
+// The text with every character of these spans but spaces replaced by a star (one star per
+// character, counted in code points, so that JavaScript and Python give the same string).
+const MASK_KEEP = ' \t\n\r\f\v\u00a0\u3000';
+function maskSpans(text, spans) {
+  const hide = new Uint8Array(text.length);
+  for (const m of spans) for (let i = Math.max(0, m.start); i < Math.min(text.length, m.end); i++) hide[i] = 1;
+  let out = '';
+  for (let i = 0; i < text.length;) {
+    const cp = text.codePointAt(i), n = cp > 0xffff ? 2 : 1;
+    const ch = text.slice(i, i + n);
+    out += hide[i] && !MASK_KEEP.includes(ch) ? '*' : ch;
+    i += n;
+  }
+  return out;
+}
+
 // FNV-1a, 64 bits, as 16 hexadecimal digits: the same in JavaScript and Python, no dependency.
 function fnv64(s) {
   let h = 0xcbf29ce484222325n;
@@ -1810,7 +1857,15 @@ function createGuardWith(BASE, options = {}) {
     if (reasons.includes('control-characters') && RANK.review > RANK[verdict]) verdict = 'review';
     const evasive = reasons.includes('invisible-characters') || reasons.includes('mixed-scripts');
     if (evasive && RANK[p.evasive] > RANK[verdict]) verdict = p.evasive;
-    return { verdict, matches, evasive, reasons };
+    return { verdict, matches, evasive, reasons, text };
+  };
+
+  // The result as it is returned; a masked verdict carries the text to show, every masked word
+  // replaced by stars (one per character, spaces kept), so a client never cuts it out itself.
+  const result = (r, withTerm) => {
+    const o = { verdict: r.verdict, code: reasonCode(r.verdict, r.matches, r.reasons), matches: r.matches.map((m) => pub(m, withTerm)), evasive: r.evasive, reasons: r.reasons };
+    if (r.verdict === 'mask') o.masked = maskSpans(r.text, r.matches.filter((m) => m.action === 'mask'));
+    return o;
   };
 
   const pub = (m, withTerm) => {
@@ -1826,13 +1881,11 @@ function createGuardWith(BASE, options = {}) {
     dataVersion: t.data.data_version ?? null,
     /** The verdict for a name or a short text: allow, review or refuse, and why. Never echoes the word. */
     check(text, opts) {
-      const r = run(text, opts);
-      return { verdict: r.verdict, code: reasonCode(r.verdict, r.matches, r.reasons), matches: r.matches.map((m) => pub(m, false)), evasive: r.evasive, reasons: r.reasons };
+      return result(run(text, opts), false);
     },
     /** Same as check, with the listed term of every match, for logs only you read. */
     explain(text, opts) {
-      const r = run(text, opts);
-      return { verdict: r.verdict, code: reasonCode(r.verdict, r.matches, r.reasons), matches: r.matches.map((m) => pub(m, true)), evasive: r.evasive, reasons: r.reasons };
+      return result(run(text, opts), true);
     },
     /** What to tell the person who typed it, in their language (en, fr, es, de, pt, it): never the
      *  word itself. Null when the verdict is allow. */

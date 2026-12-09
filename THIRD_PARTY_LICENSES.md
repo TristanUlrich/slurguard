@@ -62,8 +62,9 @@ SOFTWARE.
 
 ## Unicode (Unicode License v3)
 
-Used for: the lookalike letters, derived from the UTS #39 confusables data, version 17.0.0
-(data files © Unicode, Inc.).
+Used for: the lookalike letters, derived from the UTS #39 confusables data, version 17.0.0, and
+the traditional and simplified Chinese variants, from the Unicode Han Database (Unihan,
+`Unihan_Variants.txt`) (data files © Unicode, Inc.).
 
 ```
 UNICODE LICENSE V3

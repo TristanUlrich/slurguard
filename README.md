@@ -333,12 +333,16 @@ The second is **certainty**, whether the word is really an insult in the text at
 A preset decides what each combination of the two becomes, and the four presets are written for
 four kinds of community:
 
-| preset | written for | clear hate | hate that collides with a name or word | swear and sexual words | disguise with no known word | wide reading |
+| preset | written for | clear hate | hate that collides with a name or word | insults and swearing | disguise with no known word | wide reading |
 |---|---|---|---|---|---|---|
 | `relaxed` | adult communities | refuse | allow | allow | allow | no |
-| `standard` (default) | social apps, games | refuse | **review** | allow | allow | no |
-| `strict` | brands, public services | refuse | refuse (rare) or review (frequent) | review | allow | review |
+| `standard` (default) | social apps, games | refuse | **review** | **mask** in a message; in a name, refuse (strong) or review | allow | no |
+| `strict` | brands, public services | refuse | refuse (rare) or review (frequent) | strong ones refused, the rest masked | allow | review |
 | `kids` | under 13 | refuse | refuse or review | refuse | review | review |
+
+`mask` means: show the message with the words hidden. The result carries the text to show
+(`masked: "shut up *****"`); a name cannot be shown half-hidden, so a name is refused when the
+word hits hard (severity 3) and held for a person otherwise.
 
 The **wide reading** of `strict` and `kids` also looks for a slur typed one letter off on purpose
 (six letters or more) and for words written backwards from five letters (seven otherwise). Each is
@@ -485,23 +489,27 @@ For sign-up forms and usernames, which is the case the defaults are written for:
 createGuard({ preset: 'standard', locale: 'en', reserved: true, maxLength: 64 });
 ```
 
-For chat messages and bios, read word by word and masked rather than refused. The standard preset
-leaves swear words alone, and `censor` masks what is held as well as what is refused, so a
-surname that is also a slur is masked in a chat line:
+For chat messages, read word by word. The standard preset hides insults and swearing and refuses
+hate; show `masked` when the verdict is `mask`:
 
 ```js
 const chat = createGuard({ preset: 'standard', mode: 'text', maxLength: 2000 });
-chat.censor('you are a r4ghead')       // 'you are a *******'
-chat.censor('my name is Van Dyke')     // 'my name is Van ****'
-chat.censor('fuck this game')          // 'fuck this game'
+chat.check('shut up bitch')            // { verdict: 'mask', code: 'INSULT', masked: 'shut up *****', ... }
+chat.check('gg wp')                    // { verdict: 'allow', ... }
 ```
 
-A game chat that also masks swear words sets their categories to `refuse`:
+`censor` masks everything that is not allowed (held words too), for a log or a preview:
 
 ```js
-const gameChat = createGuard({ preset: 'standard', mode: 'text', maxLength: 2000,
-                               categories: { profanity: 'refuse', sexual: 'refuse' } });
-gameChat.censor('fuck this game')      // '********* game'
+chat.censor('you are a r4ghead')       // 'you are a *******'
+chat.censor('my name is Van Dyke')     // 'my name is Van ****'
+```
+
+An adult community that lets swearing through sets its categories back to `allow`, or picks
+`relaxed`:
+
+```js
+createGuard({ preset: 'standard', mode: 'text', categories: { insult: 'allow', profanity: 'allow', sexual: 'allow' } });
 ```
 
 For a game whose players are children, where swear words are refused and a disguise attempt is held even when no known word is behind it:

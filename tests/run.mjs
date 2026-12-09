@@ -37,6 +37,7 @@ for (const g of table.groups) {
     else if (q.op === 'censor_suffix') ok = guard.censor(q.arg).endsWith(q.want) && guard.censor(q.arg).length === q.arg.length;
     else if (q.op === 'list_has_field') ok = [...guard.list({}), ...guard.find('raghead')].some((e) => q.arg in e) === q.want;
     else if (q.op === 'code') ok = guard.check(q.arg).code === q.want;
+    else if (q.op === 'masked') ok = guard.check(q.arg).masked === q.want;
     else if (q.op === 'message') ok = guard.message(guard.check(q.arg[0]), q.arg[1], q.arg[2]) === q.want;
     else if (q.op === 'same_fingerprint') ok = q.arg.every((x) => guard.fingerprint(x) === guard.fingerprint(q.arg[0])) === q.want;
     else if (q.op === 'fields') { const r = guard.checkFields(q.arg); ok = r.verdict === q.want && (r.cross !== null) === q.want_cross; }
