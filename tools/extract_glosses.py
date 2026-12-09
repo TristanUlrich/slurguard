@@ -10,7 +10,8 @@ reduced to the languages wanted, for example:
 
 Writes review/glosses/<lang>.json: for every listed word of that language, its senses (part of
 speech, the English gloss, the usage labels such as "offensive" or "vulgar") and its
-romanization. Glosses are Wiktionary text (CC BY-SA 4.0), kept with their attribution.
+romanization; and, apart, the words Wiktionary labels offensive that the list does not have, so
+a reviewer can say whether they belong in it. Glosses are Wiktionary text (CC BY-SA 4.0), kept with their attribution.
 """
 import json, os, sys
 
@@ -18,6 +19,7 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 LABELS = {'derogatory', 'offensive', 'vulgar', 'slur', 'ethnic', 'pejorative', 'slang', 'dated',
           'humorous', 'informal', 'colloquial', 'figuratively', 'euphemistic', 'archaic', 'rare',
           'obsolete', 'regional', 'endearing', 'Internet'}
+OFFENSIVE = {'offensive', 'derogatory', 'slur', 'vulgar', 'ethnic'}
 
 
 def listed_words(langs):
@@ -35,11 +37,25 @@ def main():
     dump, langs = sys.argv[1], sys.argv[2:]
     want = listed_words(set(langs))
     out = {lang: {} for lang in langs}
+    unlisted = {lang: {} for lang in langs}
     with open(dump, encoding='utf-8') as f:
         for line in f:
             d = json.loads(line)
             lang = d.get('lang_code')
-            if lang not in out or d['word'] not in want.get(lang, ()):
+            if lang not in out:
+                continue
+            if d['word'] not in want.get(lang, ()):
+                # labelled offensive by Wiktionary but not in our list: shown to reviewers apart
+                if d.get('pos') in ('name', 'character', 'symbol', 'romanization'):
+                    continue
+                for s in d.get('senses', []):
+                    tags = set(s.get('tags', []))
+                    if tags & OFFENSIVE:
+                        gloss = (s.get('glosses') or [''])[-1].strip()
+                        item = {'pos': d.get('pos', ''), 'gloss': gloss, 'labels': sorted(tags & LABELS)}
+                        lst = unlisted[lang].setdefault(d['word'], [])
+                        if gloss and item not in lst:
+                            lst.append(item)
                 continue
             rom = [x['form'] for x in d.get('forms', []) if 'romanization' in x.get('tags', [])][:2]
             senses = out[lang].setdefault(d['word'], {'romanization': [], 'senses': []})
@@ -57,10 +73,12 @@ def main():
     os.makedirs(os.path.join(ROOT, 'review', 'glosses'), exist_ok=True)
     for lang, words in out.items():
         doc = {'source': 'Wiktionary, via Kaikki.org (wiktextract); glosses are Wiktionary text, CC BY-SA 4.0',
-               'lang': lang, 'words': dict(sorted(words.items()))}
+               'lang': lang, 'words': dict(sorted(words.items())),
+               'unlisted': dict(sorted(unlisted[lang].items()))}
         with open(os.path.join(ROOT, 'review', 'glosses', f'{lang}.json'), 'w', encoding='utf-8') as f:
             json.dump(doc, f, ensure_ascii=False, indent=1)
-        print(lang, len(words), 'of', len(want.get(lang, ())), 'listed words found')
+        print(lang, len(words), 'of', len(want.get(lang, ())), 'listed words found,',
+              len(unlisted[lang]), 'offensive words not listed')
 
 
 main()

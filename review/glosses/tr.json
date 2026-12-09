@@ -5667,5 +5667,110 @@
     }
    ]
   }
+ },
+ "unlisted": {
+  "Paki": [
+   {
+    "pos": "noun",
+    "gloss": "Pakistani",
+    "labels": [
+     "derogatory",
+     "slang"
+    ]
+   }
+  ],
+  "am": [
+   {
+    "pos": "noun",
+    "gloss": "cunt, pussy (genitalia)",
+    "labels": [
+     "vulgar"
+    ]
+   }
+  ],
+  "aq": [
+   {
+    "pos": "intj",
+    "gloss": "acronym of amına koyayım",
+    "labels": [
+     "Internet",
+     "vulgar"
+    ]
+   }
+  ],
+  "halamın taşakları olsaydı, amcam olurdu": [
+   {
+    "pos": "phrase",
+    "gloss": "if my aunt had balls, she'd be my uncle",
+    "labels": [
+     "vulgar"
+    ]
+   }
+  ],
+  "it": [
+   {
+    "pos": "noun",
+    "gloss": "dog",
+    "labels": [
+     "derogatory"
+    ]
+   },
+   {
+    "pos": "noun",
+    "gloss": "scoundrel, detestable person, cur",
+    "labels": [
+     "derogatory"
+    ]
+   }
+  ],
+  "kedi götünü görmüş, yaram var demiş": [
+   {
+    "pos": "proverb",
+    "gloss": "those who do not have real issues invent fake issues out of thin air",
+    "labels": [
+     "vulgar"
+    ]
+   }
+  ],
+  "mk": [
+   {
+    "pos": "intj",
+    "gloss": "abbreviation of amına koyayım",
+    "labels": [
+     "Internet",
+     "vulgar"
+    ]
+   }
+  ],
+  "mq": [
+   {
+    "pos": "intj",
+    "gloss": "abbreviation of amına koyayım",
+    "labels": [
+     "Internet",
+     "vulgar"
+    ]
+   }
+  ],
+  "oe": [
+   {
+    "pos": "noun",
+    "gloss": "Template:initialism of",
+    "labels": [
+     "Internet",
+     "vulgar"
+    ]
+   }
+  ],
+  "tavşan sikini taşa sürtmüş, \"dağı siktim\" demiş": [
+   {
+    "pos": "proverb",
+    "gloss": "a saying directed at those who boast as if they have done something important, even though they have done something trivial",
+    "labels": [
+     "humorous",
+     "vulgar"
+    ]
+   }
+  ]
  }
 }

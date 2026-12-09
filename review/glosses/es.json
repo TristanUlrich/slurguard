@@ -31012,5 +31012,527 @@
     }
    ]
   }
+ },
+ "unlisted": {
+  "Charo": [
+   {
+    "pos": "noun",
+    "gloss": "feminist, leftist woman and PSOE and Podemos voter",
+    "labels": [
+     "derogatory"
+    ]
+   }
+  ],
+  "Dios los cría y ellos se juntan": [
+   {
+    "pos": "proverb",
+    "gloss": "birds of a feather flock together",
+    "labels": [
+     "derogatory"
+    ]
+   }
+  ],
+  "a tomar por el culo": [
+   {
+    "pos": "adv",
+    "gloss": "miles away",
+    "labels": [
+     "colloquial",
+     "vulgar"
+    ]
+   }
+  ],
+  "aquí te pillo, aquí te mato": [
+   {
+    "pos": "phrase",
+    "gloss": "hit it and quit it; wham, bam, thank you ma'am",
+    "labels": [
+     "colloquial",
+     "vulgar"
+    ]
+   },
+   {
+    "pos": "noun",
+    "gloss": "smash and dash",
+    "labels": [
+     "colloquial",
+     "vulgar"
+    ]
+   }
+  ],
+  "chupe mantequilla de mi culo": [
+   {
+    "pos": "intj",
+    "gloss": "bugger off, eat a dick, fuck off, go to hell, piss off, sod off",
+    "labels": [
+     "rare",
+     "vulgar"
+    ]
+   }
+  ],
+  "cogérsela con papel de fumar": [
+   {
+    "pos": "verb",
+    "gloss": "to nitpick, to be overscrupulous",
+    "labels": [
+     "vulgar"
+    ]
+   }
+  ],
+  "como el coño de la Bernarda": [
+   {
+    "pos": "adj",
+    "gloss": "like a shithole; fucking messy",
+    "labels": [
+     "vulgar"
+    ]
+   }
+  ],
+  "con el culo al aire": [
+   {
+    "pos": "adv",
+    "gloss": "exposed; with one's pants down",
+    "labels": [
+     "colloquial",
+     "vulgar"
+    ]
+   }
+  ],
+  "cum": [
+   {
+    "pos": "noun",
+    "gloss": "cum, semen",
+    "labels": [
+     "slang",
+     "vulgar"
+    ]
+   }
+  ],
+  "donde tengas la olla no metas la polla": [
+   {
+    "pos": "proverb",
+    "gloss": "don't get your meat where you get your bread",
+    "labels": [
+     "vulgar"
+    ]
+   },
+   {
+    "pos": "proverb",
+    "gloss": "don't shit where you eat",
+    "labels": [
+     "vulgar"
+    ]
+   }
+  ],
+  "en tiempos de guerra cualquier agujero es trinchera": [
+   {
+    "pos": "proverb",
+    "gloss": "phrase used by someone who has a strong desire to have sexual intercourse and doesn't care who they would do it with (usually in the context of having sex between men); any hole's a goal",
+    "labels": [
+     "colloquial",
+     "vulgar"
+    ]
+   }
+  ],
+  "fuck": [
+   {
+    "pos": "intj",
+    "gloss": "fuck!",
+    "labels": [
+     "vulgar"
+    ]
+   }
+  ],
+  "fucking": [
+   {
+    "pos": "adj",
+    "gloss": "fucking",
+    "labels": [
+     "slang",
+     "vulgar"
+    ]
+   },
+   {
+    "pos": "adv",
+    "gloss": "fucking",
+    "labels": [
+     "slang",
+     "vulgar"
+    ]
+   }
+  ],
+  "hijo de la gran puta": [
+   {
+    "pos": "noun",
+    "gloss": "alternative form of hijo de puta",
+    "labels": [
+     "derogatory",
+     "vulgar"
+    ]
+   }
+  ],
+  "ir": [
+   {
+    "pos": "verb",
+    "gloss": "to come, to cum, to ejaculate, to orgasm",
+    "labels": [
+     "vulgar"
+    ]
+   }
+  ],
+  "irse a tomar por culo": [
+   {
+    "pos": "verb",
+    "gloss": "to go fuck oneself; to go to hell",
+    "labels": [
+     "vulgar"
+    ]
+   }
+  ],
+  "irse por la pata abajo": [
+   {
+    "pos": "verb",
+    "gloss": "to shit oneself",
+    "labels": [
+     "colloquial",
+     "vulgar"
+    ]
+   }
+  ],
+  "la cagada va en la taza": [
+   {
+    "pos": "proverb",
+    "gloss": "Used to indicate that an action was foolish or cringey.",
+    "labels": [
+     "Internet",
+     "derogatory",
+     "humorous",
+     "vulgar"
+    ]
+   }
+  ],
+  "la concha de la lora": [
+   {
+    "pos": "intj",
+    "gloss": "fucking shit; holy fuck (expression of extreme anger, frustration, disappointment, etc.)",
+    "labels": [
+     "vulgar"
+    ]
+   }
+  ],
+  "la concha de tu madre": [
+   {
+    "pos": "phrase",
+    "gloss": "you motherfucker!",
+    "labels": [
+     "vulgar"
+    ]
+   }
+  ],
+  "la madre que te parió": [
+   {
+    "pos": "intj",
+    "gloss": "fuck you",
+    "labels": [
+     "derogatory",
+     "informal",
+     "offensive",
+     "vulgar"
+    ]
+   }
+  ],
+  "la puta que te parió": [
+   {
+    "pos": "phrase",
+    "gloss": "alternative form of puta que te parió",
+    "labels": [
+     "derogatory",
+     "offensive",
+     "vulgar"
+    ]
+   }
+  ],
+  "la reconcha de la lora": [
+   {
+    "pos": "intj",
+    "gloss": "alternative form of la concha de la lora",
+    "labels": [
+     "vulgar"
+    ]
+   }
+  ],
+  "leso": [
+   {
+    "pos": "adj",
+    "gloss": "stupid, idiot (of a person)",
+    "labels": [
+     "derogatory"
+    ]
+   }
+  ],
+  "macaco": [
+   {
+    "pos": "noun",
+    "gloss": "Brazilian",
+    "labels": [
+     "derogatory",
+     "ethnic",
+     "offensive",
+     "slur"
+    ]
+   }
+  ],
+  "me cago en el mar": [
+   {
+    "pos": "phrase",
+    "gloss": "fuck; fuck it; holy crap on a stick",
+    "labels": [
+     "vulgar"
+    ]
+   }
+  ],
+  "me cago en la leche": [
+   {
+    "pos": "phrase",
+    "gloss": "Used to express anger, irritation, contempt, or disappointment: fuck",
+    "labels": [
+     "vulgar"
+    ]
+   }
+  ],
+  "me cago en la puta": [
+   {
+    "pos": "phrase",
+    "gloss": "fuck; fuck it",
+    "labels": [
+     "vulgar"
+    ]
+   }
+  ],
+  "me cago en tu familia": [
+   {
+    "pos": "phrase",
+    "gloss": "fuck you, fuck your mother, fuck it, go to hell",
+    "labels": [
+     "derogatory",
+     "offensive",
+     "rare",
+     "slang",
+     "vulgar"
+    ]
+   }
+  ],
+  "me cago en tu puta madre": [
+   {
+    "pos": "phrase",
+    "gloss": "fuck you",
+    "labels": [
+     "informal",
+     "vulgar"
+    ]
+   }
+  ],
+  "me cago en tu puta madre que te parió": [
+   {
+    "pos": "phrase",
+    "gloss": "fuck your mother, motherfucker, son of a bitch, fuck you",
+    "labels": [
+     "informal",
+     "offensive",
+     "vulgar"
+    ]
+   }
+  ],
+  "me cago en tus muertos": [
+   {
+    "pos": "intj",
+    "gloss": "fuck you!",
+    "labels": [
+     "informal",
+     "offensive",
+     "vulgar"
+    ]
+   }
+  ],
+  "me cago en tus vivos": [
+   {
+    "pos": "intj",
+    "gloss": "fuck you",
+    "labels": [
+     "humorous",
+     "informal",
+     "vulgar"
+    ]
+   }
+  ],
+  "mierda pinchada en un palo": [
+   {
+    "pos": "noun",
+    "gloss": "piece of shit (something of little or no value)",
+    "labels": [
+     "vulgar"
+    ]
+   }
+  ],
+  "mis cojones treinta y tres": [
+   {
+    "pos": "phrase",
+    "gloss": "I don't believe you, liar!",
+    "labels": [
+     "vulgar"
+    ]
+   }
+  ],
+  "más negro que los cojones de un burro": [
+   {
+    "pos": "adj",
+    "gloss": "pitch-black, black as coal",
+    "labels": [
+     "vulgar"
+    ]
+   }
+  ],
+  "no tener ni puta idea": [
+   {
+    "pos": "verb",
+    "gloss": "to have no idea",
+    "labels": [
+     "vulgar"
+    ]
+   }
+  ],
+  "por el culo te la hinco": [
+   {
+    "pos": "phrase",
+    "gloss": "a meaningless phrase said after the number cinco (“five”)",
+    "labels": [
+     "humorous",
+     "vulgar"
+    ]
+   }
+  ],
+  "que te den por el culo": [
+   {
+    "pos": "phrase",
+    "gloss": "go fuck yourself! get fucked! screw you!",
+    "labels": [
+     "informal",
+     "vulgar"
+    ]
+   }
+  ],
+  "que te folle un pez": [
+   {
+    "pos": "phrase",
+    "gloss": "alternative form of que te follen",
+    "labels": [
+     "informal",
+     "offensive",
+     "vulgar"
+    ]
+   }
+  ],
+  "querer cagar más arriba del culo": [
+   {
+    "pos": "verb",
+    "gloss": "To live beyond one's means",
+    "labels": [
+     "colloquial",
+     "vulgar"
+    ]
+   },
+   {
+    "pos": "verb",
+    "gloss": "To be proud as a peacock",
+    "labels": [
+     "colloquial",
+     "vulgar"
+    ]
+   },
+   {
+    "pos": "verb",
+    "gloss": "To bite off more than one can chew",
+    "labels": [
+     "colloquial",
+     "vulgar"
+    ]
+   }
+  ],
+  "qué tienen que ver los cojones con comer trigo": [
+   {
+    "pos": "phrase",
+    "gloss": "what does that have to do with the price of tea in China",
+    "labels": [
+     "vulgar"
+    ]
+   }
+  ],
+  "shit": [
+   {
+    "pos": "intj",
+    "gloss": "shit!",
+    "labels": [
+     "vulgar"
+    ]
+   }
+  ],
+  "sin arcada no hay mamada": [
+   {
+    "pos": "proverb",
+    "gloss": "a blowjob is not good unless it goes deep enough to make the person performing it gag",
+    "labels": [
+     "informal",
+     "vulgar"
+    ]
+   }
+  ],
+  "so": [
+   {
+    "pos": "adv",
+    "gloss": "blithering, bloody",
+    "labels": [
+     "derogatory"
+    ]
+   }
+  ],
+  "sudaca": [
+   {
+    "pos": "noun",
+    "gloss": "a Hispanic American, more precisely a South American, especially one considered to have Amerindian features or a non-European accent; spic/spick, greaser/greaseball, beaner",
+    "labels": [
+     "ethnic",
+     "slang",
+     "slur"
+    ]
+   }
+  ],
+  "tener agarrado por los cojones": [
+   {
+    "pos": "verb",
+    "gloss": "to have someone by the balls",
+    "labels": [
+     "vulgar"
+    ]
+   }
+  ],
+  "un huevo y parte del otro": [
+   {
+    "pos": "adv",
+    "gloss": "a fucking shitload; fucking loads; a motherfucking fuckton",
+    "labels": [
+     "colloquial",
+     "vulgar"
+    ]
+   }
+  ],
+  "vete a tomar por culo": [
+   {
+    "pos": "phrase",
+    "gloss": "fuck you, fuck off, get fucked, go fuck yourself, go to hell",
+    "labels": [
+     "vulgar"
+    ]
+   }
+  ]
  }
 }

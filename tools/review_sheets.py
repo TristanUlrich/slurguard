@@ -85,6 +85,7 @@ SECTION = {4: ('A', 'Severity 4: the worst'), 3: ('B', 'Severity 3: insulting to
            2: ('C', 'Severity 2: vulgar or sexual'), 1: ('D', 'Severity 1: mild insults (not filtered today)')}
 
 GUARDS = {}
+UNLISTED = {}
 
 
 def verdict(term, lang=None):
@@ -110,6 +111,9 @@ def load(lang):
     gpath = os.path.join(ROOT, 'review', 'glosses', f'{lang}.json')
     glosses = json.load(open(gpath, encoding='utf-8'))['words'] if os.path.exists(gpath) else None
     rows = sorted(base.values(), key=lambda e: (-e['severity'], e['category'], e['term']))
+    if glosses is not None:
+        doc = json.load(open(gpath, encoding='utf-8'))
+        UNLISTED[lang] = doc.get('unlisted', {})
     return rows, glosses
 
 
@@ -224,7 +228,8 @@ def intro(lang, g, n_rows, has_glosses):
         '',
         '## The columns',
         '',
-        '- **word**: the entry as listed (with its inflected forms when we have them).',
+        '- **word**: the entry as listed, its romanization in italics (from Wiktionary) and its '
+        'inflected forms in brackets when we have them.',
         '- **also matched as**: Latin-letter spellings we match for it.',
         f'- **meaning**: ' + ('what Wiktionary says, with its usage labels (offensive, vulgar, slang...). '
                              'Our classification comes from those labels: if the meaning is wrong, our '
@@ -248,7 +253,9 @@ def table(rows, start, lang, name, glosses, csv_rows, section_letter):
     for e in rows:
         n += 1
         m = meaning(e, glosses, name)
-        word = e['term'] + (f" ({', '.join(e['forms'])})" if e['forms'] else '')
+        rom = (glosses or {}).get(e['term'], {}).get('romanization', [])
+        word = e['term'] + (f" *{', '.join(rom)}*" if rom and rom[0] != e['term'] else '') \
+            + (f" ({', '.join(e['forms'])})" if e['forms'] else '')
         latin = ', '.join(e['latin'])
         today = f"{verdict(e['term'])} / {verdict(e['term'], lang)}"
         if e['latin']:
@@ -291,6 +298,23 @@ def sheet(lang):
               f'{xname} entries, worst first. The "today" column is for a project that declares {name}.', '']
         t, _ = table(xrows, 0, lang, xname, xgl, csv_rows, 'U')
         L += t + ['']
+    for code in [lang] + g['with']:
+        un = UNLISTED.get(code, {})
+        if not un:
+            continue
+        cname = name if code == lang else LANG_NAMES[code]
+        L += [f'## N. Not in our list: {cname} words Wiktionary labels offensive ({len(un)})', '',
+              'Wiktionary marks these as offensive, derogatory or vulgar in at least one sense, but our '
+              'program left them out (usually because their ordinary sense is far more common). Tell '
+              'us any that people really use as insults, with the row number.', '',
+              '| # | word | meaning | labels |', '|---|---|---|---|']
+        for i, (word, senses) in enumerate(un.items(), 1):
+            m = '; '.join(x['gloss'].replace('—', ', ') for x in senses[:3])
+            labs = ', '.join(sorted({l for x in senses for l in x['labels']}))
+            L.append(f'| N{i} | {esc(word)} | {esc(m)} | {labs} |')
+            csv_rows.append({k: '' for k in csv_rows[0]} | {'row': f'N{i}', 'word': word, 'meaning': m,
+                             'listed_category': 'not listed', 'listed_severity': ''})
+        L += ['']
     if g['groups']:
         L += ['## M. Missing words', '',
               'Slurs that people really use and that are not above. For each: the word as people type '

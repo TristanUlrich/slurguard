@@ -3030,5 +3030,34 @@
     }
    ]
   }
+ },
+ "unlisted": {
+  "زب": [
+   {
+    "pos": "noun",
+    "gloss": "dick, cock, slang for penis",
+    "labels": [
+     "vulgar"
+    ]
+   }
+  ],
+  "غب": [
+   {
+    "pos": "verb",
+    "gloss": "vulgar form of عَبَّ (ʕabba, “to gulp”)",
+    "labels": [
+     "vulgar"
+    ]
+   }
+  ],
+  "كس": [
+   {
+    "pos": "noun",
+    "gloss": "pussy",
+    "labels": [
+     "vulgar"
+    ]
+   }
+  ]
  }
 }

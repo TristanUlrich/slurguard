@@ -50,7 +50,7 @@ We check each point, change the list, and write the decision with your reason in
 
 ## The columns
 
-- **word**: the entry as listed (with its inflected forms when we have them).
+- **word**: the entry as listed, its romanization in italics (from Wiktionary) and its inflected forms in brackets when we have them.
 - **also matched as**: Latin-letter spellings we match for it.
 - **meaning**: what Wiktionary says, with its usage labels (offensive, vulgar, slang...). Our classification comes from those labels: if the meaning is wrong, our classification probably is too.
 - **listed as**: our category and severity.
@@ -345,4 +345,21 @@ We check each point, change the list, and write the decision with your reason in
 | D107 | özürlü |  | defective, faulty; handicapped (dated, offensive); with an excuse [↗](https://en.wiktionary.org/wiki/%C3%B6z%C3%BCrl%C3%BC#Turkish) | insult · 1 | allow / allow<br>treated as possibly innocent (also has an ordinary meaning) |
 | D108 | şarapçı |  | a person who produces and/or sells wine; a person who is fond of wine; alcoholic, drunkard, pisshead (derogatory, slang) [↗](https://en.wiktionary.org/wiki/%C5%9Farap%C3%A7%C4%B1#Turkish) | insult · 1 | allow / allow<br>treated as possibly innocent (also has an ordinary meaning) |
 | D109 | şişko |  | fat (derogatory) [↗](https://en.wiktionary.org/wiki/%C5%9Fi%C5%9Fko#Turkish) | insult · 1 | allow / allow<br>treated as possibly innocent (looks like an ordinary word in another language) |
+
+## N. Not in our list: Turkish words Wiktionary labels offensive (10)
+
+Wiktionary marks these as offensive, derogatory or vulgar in at least one sense, but our program left them out (usually because their ordinary sense is far more common). Tell us any that people really use as insults, with the row number.
+
+| # | word | meaning | labels |
+|---|---|---|---|
+| N1 | Paki | Pakistani | derogatory, slang |
+| N2 | am | cunt, pussy (genitalia) | vulgar |
+| N3 | aq | acronym of amına koyayım | Internet, vulgar |
+| N4 | halamın taşakları olsaydı, amcam olurdu | if my aunt had balls, she'd be my uncle | vulgar |
+| N5 | it | dog; scoundrel, detestable person, cur | derogatory |
+| N6 | kedi götünü görmüş, yaram var demiş | those who do not have real issues invent fake issues out of thin air | vulgar |
+| N7 | mk | abbreviation of amına koyayım | Internet, vulgar |
+| N8 | mq | abbreviation of amına koyayım | Internet, vulgar |
+| N9 | oe | Template:initialism of | Internet, vulgar |
+| N10 | tavşan sikini taşa sürtmüş, "dağı siktim" demiş | a saying directed at those who boast as if they have done something important, even though they have done something trivial | humorous, vulgar |
 

@@ -15866,5 +15866,273 @@
     }
    ]
   }
+ },
+ "unlisted": {
+  "Jap": [
+   {
+    "pos": "noun",
+    "gloss": "a Jap, a Japanese person",
+    "labels": [
+     "derogatory",
+     "ethnic",
+     "offensive",
+     "slur"
+    ]
+   }
+  ],
+  "als een lul op een drumstel slaan": [
+   {
+    "pos": "verb",
+    "gloss": "to make no sense, be illogical",
+    "labels": [
+     "vulgar"
+    ]
+   }
+  ],
+  "als kut op Dirk slaan": [
+   {
+    "pos": "verb",
+    "gloss": "to be complete nonsense, to make no sense whatsoever",
+    "labels": [
+     "vulgar"
+    ]
+   }
+  ],
+  "bitch": [
+   {
+    "pos": "noun",
+    "gloss": "bitch (somewhat general term of abuse for a woman; disagreeable, assertive, aggressive or malicious woman)",
+    "labels": [
+     "derogatory"
+    ]
+   },
+   {
+    "pos": "noun",
+    "gloss": "bitch (person in a submissive or low-placed position)",
+    "labels": [
+     "derogatory"
+    ]
+   }
+  ],
+  "demo-liberaal": [
+   {
+    "pos": "adj",
+    "gloss": "liberal democratic (seen as too rationalistic or egalitarian)",
+    "labels": [
+     "dated",
+     "derogatory"
+    ]
+   }
+  ],
+  "fuck": [
+   {
+    "pos": "intj",
+    "gloss": "fuck!",
+    "labels": [
+     "vulgar"
+    ]
+   }
+  ],
+  "fucken": [
+   {
+    "pos": "verb",
+    "gloss": "to fuck, fuck with (to mess with someone)",
+    "labels": [
+     "vulgar"
+    ]
+   },
+   {
+    "pos": "verb",
+    "gloss": "Used to express great displeasure with, or contemptuous dismissal of, someone or something.",
+    "labels": [
+     "vulgar"
+    ]
+   }
+  ],
+  "fucking": [
+   {
+    "pos": "adj",
+    "gloss": "fucking, intensifier, especially to indicate annoyance",
+    "labels": [
+     "slang",
+     "vulgar"
+    ]
+   },
+   {
+    "pos": "adv",
+    "gloss": "fucking",
+    "labels": [
+     "slang",
+     "vulgar"
+    ]
+   }
+  ],
+  "ka": [
+   {
+    "pos": "noun",
+    "gloss": "dominant woman",
+    "labels": [
+     "derogatory"
+    ]
+   }
+  ],
+  "klere-": [
+   {
+    "pos": "prefix",
+    "gloss": "fucking",
+    "labels": [
+     "vulgar"
+    ]
+   }
+  ],
+  "kut-": [
+   {
+    "pos": "prefix",
+    "gloss": "fucking, damned, stupid, shitty",
+    "labels": [
+     "vulgar"
+    ]
+   }
+  ],
+  "lul-de-behanger": [
+   {
+    "pos": "noun",
+    "gloss": "a clumsy man, a male bungler",
+    "labels": [
+     "derogatory"
+    ]
+   }
+  ],
+  "met zijn gat in de boter vallen": [
+   {
+    "pos": "verb",
+    "gloss": "to be in a comfortable situation through sheer luck; typically used to denote someone born into comfort",
+    "labels": [
+     "vulgar"
+    ]
+   }
+  ],
+  "neo-tofelemoon": [
+   {
+    "pos": "noun",
+    "gloss": "socialist with a Roman Catholic background",
+    "labels": [
+     "derogatory"
+    ]
+   }
+  ],
+  "niet aan zijn proefstuk toe zijn": [
+   {
+    "pos": "verb",
+    "gloss": "to be no newbie, not to be a first-timer, not to be new to a game",
+    "labels": [
+     "derogatory"
+    ]
+   }
+  ],
+  "op een oude fiets moet je het leren": [
+   {
+    "pos": "proverb",
+    "gloss": "sex with an older woman can be instructive to inexperienced young men",
+    "labels": [
+     "humorous",
+     "vulgar"
+    ]
+   }
+  ],
+  "popiejopie": [
+   {
+    "pos": "adj",
+    "gloss": "trying excessively to come across as popular and ordinary",
+    "labels": [
+     "derogatory",
+     "slang"
+    ]
+   },
+   {
+    "pos": "adj",
+    "gloss": "related to ordinary people; plebeian, familiar, colloquial, vulgar, popular",
+    "labels": [
+     "derogatory",
+     "slang"
+    ]
+   }
+  ],
+  "schijt een beer in het bos": [
+   {
+    "pos": "phrase",
+    "gloss": "Does a bear shit in the woods? A rhetorical question in response to a question to which the answer is an emphatic yes.",
+    "labels": [
+     "colloquial",
+     "vulgar"
+    ]
+   }
+  ],
+  "schijt hebben aan dronken Naatje": [
+   {
+    "pos": "verb",
+    "gloss": "to be indifferent, to not care, to not give a rat's arse",
+    "labels": [
+     "vulgar"
+    ]
+   }
+  ],
+  "sociaal-fascisme": [
+   {
+    "pos": "noun",
+    "gloss": "social fascism, social democracy",
+    "labels": [
+     "derogatory"
+    ]
+   }
+  ],
+  "spuit elf geeft ook modder": [
+   {
+    "pos": "phrase",
+    "gloss": "Indicating that a nobody (an irrelevant person) has given a belated, often irrelevant or ignorant, comment.",
+    "labels": [
+     "derogatory"
+    ]
+   }
+  ],
+  "takke-eind": [
+   {
+    "pos": "noun",
+    "gloss": "a long distance",
+    "labels": [
+     "vulgar"
+    ]
+   }
+  ],
+  "tering-": [
+   {
+    "pos": "prefix",
+    "gloss": "fucking, damned",
+    "labels": [
+     "vulgar"
+    ]
+   }
+  ],
+  "ver-van-mijn-bedshow": [
+   {
+    "pos": "noun",
+    "gloss": "a usually important event (or events) that the speaker considers irrelevant because they aren't affected by it personally, often because they happen far away from home.",
+    "labels": [
+     "derogatory",
+     "figuratively",
+     "humorous"
+    ]
+   }
+  ],
+  "zo gek als een ui": [
+   {
+    "pos": "adj",
+    "gloss": "completely crazy, utterly daft, batshit insane",
+    "labels": [
+     "colloquial",
+     "derogatory"
+    ]
+   }
+  ]
  }
 }

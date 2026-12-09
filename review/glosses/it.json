@@ -19753,5 +19753,110 @@
     }
    ]
   }
+ },
+ "unlisted": {
+  "Stato-balia": [
+   {
+    "pos": "noun",
+    "gloss": "nanny state",
+    "labels": [
+     "derogatory"
+    ]
+   }
+  ],
+  "avere la faccia come il culo": [
+   {
+    "pos": "verb",
+    "gloss": "to have a bare-faced cheek",
+    "labels": [
+     "vulgar"
+    ]
+   }
+  ],
+  "avere le pezze al culo": [
+   {
+    "pos": "verb",
+    "gloss": "to be very poor",
+    "labels": [
+     "vulgar"
+    ]
+   }
+  ],
+  "avere un culo così grande": [
+   {
+    "pos": "verb",
+    "gloss": "to be a jammy bastard (be lucky)",
+    "labels": [
+     "vulgar"
+    ]
+   }
+  ],
+  "finocchio": [
+   {
+    "pos": "noun",
+    "gloss": "queer, faggot, poof",
+    "labels": [
+     "derogatory",
+     "slang",
+     "vulgar"
+    ]
+   }
+  ],
+  "ladyboy": [
+   {
+    "pos": "noun",
+    "gloss": "ladyboy: a transsexual with a feminine outward aspect but with male genitalia, especially a transsexual from Thailand.",
+    "labels": [
+     "slang",
+     "slur",
+     "vulgar"
+    ]
+   }
+  ],
+  "mandare a fare in culo": [
+   {
+    "pos": "verb",
+    "gloss": "to tell (somebody) to fuck off",
+    "labels": [
+     "slang",
+     "vulgar"
+    ]
+   }
+  ],
+  "negro": [
+   {
+    "pos": "adj",
+    "gloss": "negro",
+    "labels": [
+     "offensive"
+    ]
+   },
+   {
+    "pos": "noun",
+    "gloss": "nigger",
+    "labels": [
+     "ethnic",
+     "offensive",
+     "slur",
+     "vulgar"
+    ]
+   },
+   {
+    "pos": "noun",
+    "gloss": "ghostwriter",
+    "labels": [
+     "offensive"
+    ]
+   }
+  ],
+  "vuoi anche una fetta di culo?": [
+   {
+    "pos": "phrase",
+    "gloss": "used to refute the other speaker's expectations as ludicrous.",
+    "labels": [
+     "vulgar"
+    ]
+   }
+  ]
  }
 }

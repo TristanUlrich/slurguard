@@ -50,7 +50,7 @@ We check each point, change the list, and write the decision with your reason in
 
 ## The columns
 
-- **word**: the entry as listed (with its inflected forms when we have them).
+- **word**: the entry as listed, its romanization in italics (from Wiktionary) and its inflected forms in brackets when we have them.
 - **also matched as**: Latin-letter spellings we match for it.
 - **meaning**: what Wiktionary says, with its usage labels (offensive, vulgar, slang...). Our classification comes from those labels: if the meaning is wrong, our classification probably is too.
 - **listed as**: our category and severity.
@@ -1132,4 +1132,81 @@ We check each point, change the list, and write the decision with your reason in
 | D576 | zé dos anzóis |  | a worthless or useless individual (derogatory) [↗](https://en.wiktionary.org/wiki/z%C3%A9_dos_anz%C3%B3is#Portuguese) | insult · 1 | allow / allow |
 | D577 | zé prequeté |  | no definition found [↗](https://en.wiktionary.org/wiki/z%C3%A9_prequet%C3%A9#Portuguese) | insult · 1 | allow / allow |
 | D578 | áulico |  | aulic; obsequious (derogatory); aulic [↗](https://en.wiktionary.org/wiki/%C3%A1ulico#Portuguese) | insult · 1 | allow / allow<br>treated as possibly innocent (also has an ordinary meaning, looks like an ordinary word in another language) |
+
+## N. Not in our list: Portuguese words Wiktionary labels offensive (70)
+
+Wiktionary marks these as offensive, derogatory or vulgar in at least one sense, but our program left them out (usually because their ordinary sense is far more common). Tell us any that people really use as insults, with the row number.
+
+| # | word | meaning | labels |
+|---|---|---|---|
+| N1 | -ão | forms nouns, from a verb X, meaning an agent of such verb | derogatory, informal |
+| N2 | 24 | gayness, homosexuality | offensive, slang |
+| N3 | advogado de porta de cadeia | A lawyer who, due to lack of clients or professional efficiency, has the habit of looking for clients in prisons. | derogatory, slang |
+| N4 | areia-gulosa | nympho | colloquial, derogatory |
+| N5 | até o cu fazer bico | until one is blue in the face (for a very long time and unworriedly) | humorous, vulgar |
+| N6 | beré-beré | a worthless or useless individual | derogatory |
+| N7 | bicha-louca | flamer | colloquial, derogatory |
+| N8 | bicho-careta | a worthless or useless individual | derogatory |
+| N9 | bolsa-estupro | Any of multiple laws proposed in Brazil where mothers who have children from rape would receive some monetary compensation from the government, as a way to discourage abortion. | derogatory |
+| N10 | bunda-mole | chicken; coward; wuss | colloquial, derogatory |
+| N11 | bunda-suja | a worthless or useless individual | derogatory |
+| N12 | caga-regras | tyrannical, bossy, demanding | vulgar |
+| N13 | cair o cu da bunda | describes the effect caused by a jaw-dropping revelation | slang, vulgar |
+| N14 | chapa-branca | blindly serving the interests of the government; manipulated by the government | derogatory, slang |
+| N15 | choro de puta Deus não escuta | The laments of bad or reprehensible people should not be considered. | derogatory, vulgar |
+| N16 | chupa-charque | a lesbian woman | derogatory, humorous, slang |
+| N17 | chupa-me o caralho | suck my dick, suck my cock | vulgar |
+| N18 | chupa-me os colhões | suck my balls | vulgar |
+| N19 | cocô do cavalo do bandido | a person or a thing that is extremely worthless | derogatory |
+| N20 | com o cu na mão | scared shitless | vulgar |
+| N21 | confundir o olho do cu com a feira de Borba | to completely mess things up; to make an utter muddle of something | humorous, vulgar |
+| N22 | contar com o ovo no cu da galinha | to count one's chickens before they hatch (to count on something before it happens) | vulgar |
+| N23 | coxa-branca | a German person. | ethnic, obsolete, offensive, slur |
+| N24 | cu | buttocks; arse, ass, butt, bum; anus; butthole; anything or anyone annoying, boring or somewhat bad | vulgar |
+| N25 | de cair o cu da bunda | fucking unbelievable (very implausible, very unlikely) | vulgar |
+| N26 | empata-foda | cockblocker; hinderer; busybody | derogatory, informal, vulgar |
+| N27 | fast foda | quickie (a brief sexual encounter) | slang, vulgar |
+| N28 | fazer cu-doce | to play hard to get | derogatory, vulgar |
+| N29 | foda-se | fuck, shit (expression of dismay or discontent); fuck it, whatever, who cares? (expression of indifference or nonchalance) | vulgar |
+| N30 | foder-se para | to give a shit; to care | slang, vulgar |
+| N31 | fuque-fuque | fucky-fucky (sexual intercourse) | vulgar |
+| N32 | gato-pingado | useless or worthless person | derogatory |
+| N33 | gordo, baleia, saco de areia | a rhyme intended to humiliate a fat person | derogatory |
+| N34 | joão-fernandes | a worthless or useless individual | derogatory |
+| N35 | k7 | abbreviation of cacete (“fuck!”) | Internet, vulgar |
+| N36 | macaco | ape; savage (an uncivilised or unruly person); monster; freak (a hideous person); monkey (derogatory term for a black person) | derogatory, ethnic, offensive, slur |
+| N37 | mais sossegado que pai de menina feia | calm, carefree | derogatory |
+| N38 | maria-chuteira | a woman who actively pursues relationships with soccer players, often seeking their money and fame; a WAG | colloquial, derogatory |
+| N39 | maria-gasolina | a woman who is only interested in actively pursuing relationships with men who own a car | colloquial, derogatory |
+| N40 | maria-hashi | a woman obsessed with Asian men or Asian culture | colloquial, derogatory |
+| N41 | maria-palheta | a woman who seeks intimacy with a musician, usually, a rock 'n' roll artist or band member. | colloquial, derogatory |
+| N42 | meia-foda | small in stature; half-pint (a short person) | derogatory, informal, vulgar |
+| N43 | mulher no volante, perigo constante | women are bad drivers | offensive |
+| N44 | mulher-homem | butch, tomboy (a masculine woman); lesbian; dyke | derogatory, informal |
+| N45 | mulher-macho | butch (masculine woman); lesbian; dyke | derogatory, informal |
+| N46 | negro | black; negro (dark-skinned person) | offensive |
+| N47 | ningres-ningres | a worthless or useless individual | derogatory |
+| N48 | novo-rico | nouveau riche, upstart (one who has gained wealth, but lacks the refinement of rich people whose fortune comes from generations) | derogatory |
+| N49 | o que que é um peido pra quem tá cagado | synonym of o que é um peido para quem está cagado | humorous, vulgar |
+| N50 | o que é um peido para quem está cagado | a small problem does not make a difference when there is a much bigger problem | humorous, vulgar |
+| N51 | o que é um peido pra quem tá cagado | synonym of o que é um peido para quem está cagado | humorous, vulgar |
+| N52 | ou caga, ou desocupa a moita | either do it, or let other people do it | vulgar |
+| N53 | papa-moscas | mouth breather | colloquial, derogatory |
+| N54 | pau-mandado | a person regarded as a witting puppet or tool for another/others | derogatory, informal |
+| N55 | pen-drive | electronic cigarette | derogatory, humorous |
+| N56 | peão quarta-feira | a stereotypical lazy cowboy or farmer in rural Brazil | derogatory |
+| N57 | pica-pau | a supporter of Júlio de Castilhos in the Federalist Revolution; republican | derogatory |
+| N58 | pimenta no cu dos outros é refresco | alternative form of pimenta nos olhos dos outros é refresco | vulgar |
+| N59 | pobre-diabo | a worthless, useless, weak, or inoffensive individual | derogatory |
+| N60 | puxa-saco | sycophant, apple polisher (one who uses compliments to gain self-serving favour or advantage from another person) | colloquial, derogatory |
+| N61 | pé-rapado | someone who is poor and wears shaggy, dirty clothes | derogatory |
+| N62 | sabe-tudo | know-it-all (someone who obnoxiously claims to be knowledgeable on a subject) | derogatory |
+| N63 | vai-te foder | fuck you!, go fuck yourself! | vulgar |
+| N64 | vai-te lixar | screw you | vulgar |
+| N65 | vsf | abbreviation of vai se foder (“go fuck yourself”) | Internet, offensive |
+| N66 | vá-se foder | alternative form of vai-te foder | offensive, vulgar |
+| N67 | zé | joe (stereotypical male given name) | derogatory |
+| N68 | zé-prequeté | a worthless or useless individual | derogatory |
+| N69 | é de cair o cu da bunda | Expresses that something is amazing, horrifying, bizarre, impressive. | humorous, vulgar |
+| N70 | 🥄 | filter-avoidance spelling of mulher (“woman”) | Internet, derogatory |
 

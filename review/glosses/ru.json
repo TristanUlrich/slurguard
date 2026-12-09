@@ -35404,5 +35404,288 @@
     }
    ]
   }
+ },
+ "unlisted": {
+  "-ня": [
+   {
+    "pos": "suffix",
+    "gloss": "forms nouns for groups of people",
+    "labels": [
+     "derogatory"
+    ]
+   }
+  ],
+  "до-": [
+   {
+    "pos": "prefix",
+    "gloss": "and get in trouble, and get what's coming to one (describing actions, often risky or excessive, which result in negative consequences)",
+    "labels": [
+     "colloquial",
+     "derogatory"
+    ]
+   }
+  ],
+  "дохуя": [
+   {
+    "pos": "adv",
+    "gloss": "alternative form of до хуя́ (do xujá)",
+    "labels": [
+     "vulgar"
+    ]
+   }
+  ],
+  "е5": [
+   {
+    "pos": "intj",
+    "gloss": "censored spelling of ебать (jebatʹ)",
+    "labels": [
+     "Internet",
+     "vulgar"
+    ]
+   }
+  ],
+  "если бы у бабушки был хуй, то она была бы дедушкой": [
+   {
+    "pos": "phrase",
+    "gloss": "if my aunt had balls, she'd be my uncle (used to mock wishful thinking or impossible hypotheticals)",
+    "labels": [
+     "vulgar"
+    ]
+   }
+  ],
+  "жид": [
+   {
+    "pos": "noun",
+    "gloss": "Jew, yid, kike",
+    "labels": [
+     "ethnic",
+     "offensive",
+     "slur"
+    ]
+   }
+  ],
+  "или крестик снимите, или трусы наденьте": [
+   {
+    "pos": "phrase",
+    "gloss": "you need to pick a lane; do not run with the hare and hunt with the hounds",
+    "labels": [
+     "derogatory",
+     "vulgar"
+    ]
+   }
+  ],
+  "ку-ку": [
+   {
+    "pos": "noun",
+    "gloss": "an insane person",
+    "labels": [
+     "colloquial",
+     "derogatory"
+    ]
+   }
+  ],
+  "нахуя": [
+   {
+    "pos": "adv",
+    "gloss": "alternative form of на хуя́ (na xujá)",
+    "labels": [
+     "vulgar"
+    ]
+   }
+  ],
+  "национал-предатель": [
+   {
+    "pos": "noun",
+    "gloss": "national traitor",
+    "labels": [
+     "derogatory"
+    ]
+   }
+  ],
+  "ни в пизду, ни в Красную Армию": [
+   {
+    "pos": "phrase",
+    "gloss": "(of someone or something) not good for anything",
+    "labels": [
+     "colloquial",
+     "vulgar"
+    ]
+   }
+  ],
+  "нихуя": [
+   {
+    "pos": "adv",
+    "gloss": "alternative form of ни хуя́ (ni xujá)",
+    "labels": [
+     "colloquial",
+     "vulgar"
+    ]
+   }
+  ],
+  "п****ц": [
+   {
+    "pos": "noun",
+    "gloss": "censored spelling of пиздец (pizdec)",
+    "labels": [
+     "vulgar"
+    ]
+   }
+  ],
+  "пиздеть — не мешки ворочать": [
+   {
+    "pos": "proverb",
+    "gloss": "talk is cheap, \"talk is easy\"",
+    "labels": [
+     "vulgar"
+    ]
+   }
+  ],
+  "по фиг": [
+   {
+    "pos": "adj",
+    "gloss": "don't care, no matter",
+    "labels": [
+     "slang",
+     "vulgar"
+    ]
+   }
+  ],
+  "подушка-пердушка": [
+   {
+    "pos": "noun",
+    "gloss": "whoopee cushion",
+    "labels": [
+     "colloquial",
+     "informal",
+     "vulgar"
+    ]
+   }
+  ],
+  "смех смехом, а пизда кверху мехом": [
+   {
+    "pos": "phrase",
+    "gloss": "Laughter is used to hide a dangerous or absurd situation.",
+    "labels": [
+     "vulgar"
+    ]
+   }
+  ],
+  "ура-патриот": [
+   {
+    "pos": "noun",
+    "gloss": "jingoist; aggressive patriot; hypernationalist",
+    "labels": [
+     "derogatory"
+    ]
+   }
+  ],
+  "ура-патриотизм": [
+   {
+    "pos": "noun",
+    "gloss": "jingoism, aggressive patriotism",
+    "labels": [
+     "derogatory"
+    ]
+   }
+  ],
+  "х*й": [
+   {
+    "pos": "noun",
+    "gloss": "censored spelling of хуй (xuj)",
+    "labels": [
+     "vulgar"
+    ]
+   }
+  ],
+  "х-слово": [
+   {
+    "pos": "noun",
+    "gloss": "a Ukrainian person.",
+    "labels": [
+     "derogatory",
+     "offensive",
+     "slang"
+    ]
+   }
+  ],
+  "хачик": [
+   {
+    "pos": "noun",
+    "gloss": "Armenian person",
+    "labels": [
+     "ethnic",
+     "offensive",
+     "slur"
+    ]
+   },
+   {
+    "pos": "noun",
+    "gloss": "commonly of any person native to the Caucasus region (Armenian, Georgian, Azerbaijani, Chechen, Abkhazian, etc.)",
+    "labels": [
+     "ethnic",
+     "offensive",
+     "slur"
+    ]
+   }
+  ],
+  "черножопый": [
+   {
+    "pos": "noun",
+    "gloss": "wog, nigger (an offensive term for a dark-skinned person, an immigrant from Central Asia or the Caucasus)",
+    "labels": [
+     "ethnic",
+     "offensive",
+     "slur",
+     "vulgar"
+    ]
+   },
+   {
+    "pos": "adj",
+    "gloss": "Of or related to dark-skinned people, immigrants from Central Asia or the Caucasus",
+    "labels": [
+     "ethnic",
+     "offensive",
+     "slur",
+     "vulgar"
+    ]
+   }
+  ],
+  "штучки-дрючки": [
+   {
+    "pos": "noun",
+    "gloss": "(little) things, bits and bobs, odds and ends (miscellaneous things)",
+    "labels": [
+     "derogatory",
+     "humorous"
+    ]
+   },
+   {
+    "pos": "noun",
+    "gloss": "mumbo-jumbo, (little) tricks (odd and hard-to-understand things)",
+    "labels": [
+     "derogatory",
+     "humorous"
+    ]
+   }
+  ],
+  "щи": [
+   {
+    "pos": "noun",
+    "gloss": "face, mug",
+    "labels": [
+     "offensive",
+     "slang"
+    ]
+   }
+  ],
+  "ёб": [
+   {
+    "pos": "intj",
+    "gloss": "fuck!",
+    "labels": [
+     "vulgar"
+    ]
+   }
+  ]
  }
 }

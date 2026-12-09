@@ -31604,5 +31604,378 @@
    "romanization": [],
    "senses": []
   }
+ },
+ "unlisted": {
+  "426": [
+   {
+    "pos": "noun",
+    "gloss": "alternative form of 死阿陸 /死阿陆 (sǐ'ālù)",
+    "labels": [
+     "Internet",
+     "derogatory"
+    ]
+   }
+  ],
+  "67": [
+   {
+    "pos": "intj",
+    "gloss": "alternative form of 碌柒 (luk1 cat6)",
+    "labels": [
+     "Internet",
+     "vulgar"
+    ]
+   }
+  ],
+  "7": [
+   {
+    "pos": "noun",
+    "gloss": "alternative form of 𨳍 (cat⁶)",
+    "labels": [
+     "Internet",
+     "slang",
+     "vulgar"
+    ]
+   },
+   {
+    "pos": "adj",
+    "gloss": "alternative form of 𨳍 (cat⁶)",
+    "labels": [
+     "Internet",
+     "slang",
+     "vulgar"
+    ]
+   },
+   {
+    "pos": "verb",
+    "gloss": "alternative form of 𨳍 (cat⁶)",
+    "labels": [
+     "Internet",
+     "slang",
+     "vulgar"
+    ]
+   }
+  ],
+  "748": [
+   {
+    "pos": "intj",
+    "gloss": "alternative spelling of 去死吧",
+    "labels": [
+     "slang",
+     "vulgar"
+    ]
+   }
+  ],
+  "78": [
+   {
+    "pos": "noun",
+    "gloss": "censored spelling of 雞巴 /鸡巴 (jībā)",
+    "labels": [
+     "Internet",
+     "vulgar"
+    ]
+   }
+  ],
+  "9": [
+   {
+    "pos": "noun",
+    "gloss": "alternative form of 鳩 /鸠",
+    "labels": [
+     "Internet",
+     "euphemistic",
+     "slang",
+     "vulgar"
+    ]
+   },
+   {
+    "pos": "infix",
+    "gloss": "alternative form of 鳩 /鸠",
+    "labels": [
+     "Internet",
+     "euphemistic",
+     "slang",
+     "vulgar"
+    ]
+   }
+  ],
+  "9up": [
+   {
+    "pos": "verb",
+    "gloss": "to talk nonsense; to bullshit",
+    "labels": [
+     "Internet",
+     "vulgar"
+    ]
+   }
+  ],
+  "C9S": [
+   {
+    "pos": "intj",
+    "gloss": "initialism of 痴鳩線 /痴鸠线 (“fucking crazy”)",
+    "labels": [
+     "Internet",
+     "derogatory",
+     "vulgar"
+    ]
+   }
+  ],
+  "D": [
+   {
+    "pos": "verb",
+    "gloss": "to like (a VTuber)",
+    "labels": [
+     "Internet",
+     "offensive"
+    ]
+   }
+  ],
+  "DC9": [
+   {
+    "pos": "noun",
+    "gloss": "taxi driver, considered to be rude and unprofessional (Classifier: 條／条 c)",
+    "labels": [
+     "Internet",
+     "derogatory"
+    ]
+   }
+  ],
+  "JJ": [
+   {
+    "pos": "noun",
+    "gloss": "alternative form of 雞雞 /鸡鸡 (jījī, “penis”)",
+    "labels": [
+     "slang",
+     "vulgar"
+    ]
+   }
+  ],
+  "MK": [
+   {
+    "pos": "adj",
+    "gloss": "attempting to be fashionable but fails to do so; resembling a chav",
+    "labels": [
+     "colloquial",
+     "derogatory"
+    ]
+   },
+   {
+    "pos": "noun",
+    "gloss": "one who attempts to be fashionable but fails to do so; chav; yob (Classifier: 個／个 c; 條／条 c)",
+    "labels": [
+     "colloquial",
+     "derogatory"
+    ]
+   }
+  ],
+  "PK": [
+   {
+    "pos": "noun",
+    "gloss": "synonym of 仆街 (Classifier: 個／个 c; 條／条 c)",
+    "labels": [
+     "vulgar"
+    ]
+   },
+   {
+    "pos": "verb",
+    "gloss": "synonym of 仆街",
+    "labels": [
+     "vulgar"
+    ]
+   },
+   {
+    "pos": "adj",
+    "gloss": "synonym of 仆街",
+    "labels": [
+     "vulgar"
+    ]
+   },
+   {
+    "pos": "intj",
+    "gloss": "synonym of 仆街",
+    "labels": [
+     "vulgar"
+    ]
+   }
+  ],
+  "Q": [
+   {
+    "pos": "infix",
+    "gloss": "fucking; bloody; damn",
+    "labels": [
+     "euphemistic",
+     "vulgar"
+    ]
+   }
+  ],
+  "SM": [
+   {
+    "pos": "noun",
+    "gloss": "alternative form of 死媽 /死妈 (sǐmā)",
+    "labels": [
+     "Internet",
+     "vulgar"
+    ]
+   }
+  ],
+  "TM": [
+   {
+    "pos": "phrase",
+    "gloss": "initialism of 他媽 /他妈 (tāmā)",
+    "labels": [
+     "slang",
+     "vulgar"
+    ]
+   }
+  ],
+  "b7": [
+   {
+    "pos": "noun",
+    "gloss": "alternative spelling of bitch",
+    "labels": [
+     "vulgar"
+    ]
+   }
+  ],
+  "ccb": [
+   {
+    "pos": "phrase",
+    "gloss": "fuck fuck cunt",
+    "labels": [
+     "Internet",
+     "euphemistic",
+     "vulgar"
+    ]
+   }
+  ],
+  "cn": [
+   {
+    "pos": "intj",
+    "gloss": "alternative form of 戳㑚 (“fuck; shit”)",
+    "labels": [
+     "vulgar"
+    ]
+   }
+  ],
+  "cnm": [
+   {
+    "pos": "phrase",
+    "gloss": "alternative letter-case form of CNM",
+    "labels": [
+     "vulgar"
+    ]
+   }
+  ],
+  "e04": [
+   {
+    "pos": "intj",
+    "gloss": "fuck",
+    "labels": [
+     "Internet",
+     "euphemistic",
+     "vulgar"
+    ]
+   }
+  ],
+  "on9": [
+   {
+    "pos": "adj",
+    "gloss": "alternative form of 戇鳩 /戆鸠",
+    "labels": [
+     "Internet",
+     "vulgar"
+    ]
+   },
+   {
+    "pos": "noun",
+    "gloss": "alternative form of 戇鳩 /戆鸠",
+    "labels": [
+     "Internet",
+     "vulgar"
+    ]
+   }
+  ],
+  "tmd": [
+   {
+    "pos": "phrase",
+    "gloss": "alternative letter-case form of TMD",
+    "labels": [
+     "vulgar"
+    ]
+   }
+  ],
+  "™": [
+   {
+    "pos": "phrase",
+    "gloss": "alternative form of 他媽 /他妈 (tāmā)",
+    "labels": [
+     "slang",
+     "vulgar"
+    ]
+   }
+  ],
+  "🐌": [
+   {
+    "pos": "noun",
+    "gloss": "Japan or a Japanese person",
+    "labels": [
+     "Internet",
+     "derogatory",
+     "humorous"
+    ]
+   }
+  ],
+  "👴": [
+   {
+    "pos": "pron",
+    "gloss": "alternative form of 爺 /爷 (yé, “I; me”)",
+    "labels": [
+     "Internet",
+     "colloquial",
+     "derogatory",
+     "humorous",
+     "offensive"
+    ]
+   }
+  ],
+  "👵": [
+   {
+    "pos": "pron",
+    "gloss": "alternative form of 老娘 (“form of self-address used by a conceited middle-aged or elderly married woman: I; me”)",
+    "labels": [
+     "Internet",
+     "colloquial",
+     "derogatory",
+     "humorous",
+     "offensive",
+     "rare"
+    ]
+   }
+  ],
+  "𲄨人": [
+   {
+    "pos": "noun",
+    "gloss": "capable person",
+    "labels": [
+     "derogatory"
+    ]
+   }
+  ],
+  "𲄨人頭": [
+   {
+    "pos": "noun",
+    "gloss": "capable person",
+    "labels": [
+     "derogatory"
+    ]
+   }
+  ],
+  "𲄨頭": [
+   {
+    "pos": "noun",
+    "gloss": "shrew; virago; vixen; bitch; dragon (unpleasant woman)",
+    "labels": [
+     "offensive"
+    ]
+   }
+  ]
  }
 }

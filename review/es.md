@@ -50,7 +50,7 @@ We check each point, change the list, and write the decision with your reason in
 
 ## The columns
 
-- **word**: the entry as listed (with its inflected forms when we have them).
+- **word**: the entry as listed, its romanization in italics (from Wiktionary) and its inflected forms in brackets when we have them.
 - **also matched as**: Latin-letter spellings we match for it.
 - **meaning**: what Wiktionary says, with its usage labels (offensive, vulgar, slang...). Our classification comes from those labels: if the meaning is wrong, our classification probably is too.
 - **listed as**: our category and severity.
@@ -1417,4 +1417,60 @@ We check each point, change the list, and write the decision with your reason in
 | D566 | ñora |  | a type of pepper, used to make paprika; old woman, hag (derogatory) [↗](https://en.wiktionary.org/wiki/%C3%B1ora#Spanish) | insult · 1 | allow / allow<br>treated as possibly innocent (also a name or place, looks like an ordinary word in another language) |
 | D567 | ñángara |  | left-wing (colloquial, derogatory); left-winger (colloquial, derogatory) [↗](https://en.wiktionary.org/wiki/%C3%B1%C3%A1ngara#Spanish) | insult · 1 | allow / allow |
 | D568 | único y detergente |  | distinctive, singular, extraordinary, especially in a quirky manner (Internet, derogatory, humorous) [↗](https://en.wiktionary.org/wiki/%C3%BAnico_y_detergente#Spanish) | insult · 1 | allow / allow |
+
+## N. Not in our list: Spanish words Wiktionary labels offensive (49)
+
+Wiktionary marks these as offensive, derogatory or vulgar in at least one sense, but our program left them out (usually because their ordinary sense is far more common). Tell us any that people really use as insults, with the row number.
+
+| # | word | meaning | labels |
+|---|---|---|---|
+| N1 | Charo | feminist, leftist woman and PSOE and Podemos voter | derogatory |
+| N2 | Dios los cría y ellos se juntan | birds of a feather flock together | derogatory |
+| N3 | a tomar por el culo | miles away | colloquial, vulgar |
+| N4 | aquí te pillo, aquí te mato | hit it and quit it; wham, bam, thank you ma'am; smash and dash | colloquial, vulgar |
+| N5 | chupe mantequilla de mi culo | bugger off, eat a dick, fuck off, go to hell, piss off, sod off | rare, vulgar |
+| N6 | cogérsela con papel de fumar | to nitpick, to be overscrupulous | vulgar |
+| N7 | como el coño de la Bernarda | like a shithole; fucking messy | vulgar |
+| N8 | con el culo al aire | exposed; with one's pants down | colloquial, vulgar |
+| N9 | cum | cum, semen | slang, vulgar |
+| N10 | donde tengas la olla no metas la polla | don't get your meat where you get your bread; don't shit where you eat | vulgar |
+| N11 | en tiempos de guerra cualquier agujero es trinchera | phrase used by someone who has a strong desire to have sexual intercourse and doesn't care who they would do it with (usually in the context of having sex between men); any hole's a goal | colloquial, vulgar |
+| N12 | fuck | fuck! | vulgar |
+| N13 | fucking | fucking; fucking | slang, vulgar |
+| N14 | hijo de la gran puta | alternative form of hijo de puta | derogatory, vulgar |
+| N15 | ir | to come, to cum, to ejaculate, to orgasm | vulgar |
+| N16 | irse a tomar por culo | to go fuck oneself; to go to hell | vulgar |
+| N17 | irse por la pata abajo | to shit oneself | colloquial, vulgar |
+| N18 | la cagada va en la taza | Used to indicate that an action was foolish or cringey. | Internet, derogatory, humorous, vulgar |
+| N19 | la concha de la lora | fucking shit; holy fuck (expression of extreme anger, frustration, disappointment, etc.) | vulgar |
+| N20 | la concha de tu madre | you motherfucker! | vulgar |
+| N21 | la madre que te parió | fuck you | derogatory, informal, offensive, vulgar |
+| N22 | la puta que te parió | alternative form of puta que te parió | derogatory, offensive, vulgar |
+| N23 | la reconcha de la lora | alternative form of la concha de la lora | vulgar |
+| N24 | leso | stupid, idiot (of a person) | derogatory |
+| N25 | macaco | Brazilian | derogatory, ethnic, offensive, slur |
+| N26 | me cago en el mar | fuck; fuck it; holy crap on a stick | vulgar |
+| N27 | me cago en la leche | Used to express anger, irritation, contempt, or disappointment: fuck | vulgar |
+| N28 | me cago en la puta | fuck; fuck it | vulgar |
+| N29 | me cago en tu familia | fuck you, fuck your mother, fuck it, go to hell | derogatory, offensive, rare, slang, vulgar |
+| N30 | me cago en tu puta madre | fuck you | informal, vulgar |
+| N31 | me cago en tu puta madre que te parió | fuck your mother, motherfucker, son of a bitch, fuck you | informal, offensive, vulgar |
+| N32 | me cago en tus muertos | fuck you! | informal, offensive, vulgar |
+| N33 | me cago en tus vivos | fuck you | humorous, informal, vulgar |
+| N34 | mierda pinchada en un palo | piece of shit (something of little or no value) | vulgar |
+| N35 | mis cojones treinta y tres | I don't believe you, liar! | vulgar |
+| N36 | más negro que los cojones de un burro | pitch-black, black as coal | vulgar |
+| N37 | no tener ni puta idea | to have no idea | vulgar |
+| N38 | por el culo te la hinco | a meaningless phrase said after the number cinco (“five”) | humorous, vulgar |
+| N39 | que te den por el culo | go fuck yourself! get fucked! screw you! | informal, vulgar |
+| N40 | que te folle un pez | alternative form of que te follen | informal, offensive, vulgar |
+| N41 | querer cagar más arriba del culo | To live beyond one's means; To be proud as a peacock; To bite off more than one can chew | colloquial, vulgar |
+| N42 | qué tienen que ver los cojones con comer trigo | what does that have to do with the price of tea in China | vulgar |
+| N43 | shit | shit! | vulgar |
+| N44 | sin arcada no hay mamada | a blowjob is not good unless it goes deep enough to make the person performing it gag | informal, vulgar |
+| N45 | so | blithering, bloody | derogatory |
+| N46 | sudaca | a Hispanic American, more precisely a South American, especially one considered to have Amerindian features or a non-European accent; spic/spick, greaser/greaseball, beaner | ethnic, slang, slur |
+| N47 | tener agarrado por los cojones | to have someone by the balls | vulgar |
+| N48 | un huevo y parte del otro | a fucking shitload; fucking loads; a motherfucking fuckton | colloquial, vulgar |
+| N49 | vete a tomar por culo | fuck you, fuck off, get fucked, go fuck yourself, go to hell | vulgar |
 

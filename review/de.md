@@ -50,7 +50,7 @@ We check each point, change the list, and write the decision with your reason in
 
 ## The columns
 
-- **word**: the entry as listed (with its inflected forms when we have them).
+- **word**: the entry as listed, its romanization in italics (from Wiktionary) and its inflected forms in brackets when we have them.
 - **also matched as**: Latin-letter spellings we match for it.
 - **meaning**: what Wiktionary says, with its usage labels (offensive, vulgar, slang...). Our classification comes from those labels: if the meaning is wrong, our classification probably is too.
 - **listed as**: our category and severity.
@@ -1460,4 +1460,46 @@ We check each point, change the list, and write the decision with your reason in
 | D970 | Ösi |  | Austrian (colloquial, humorous) [↗](https://en.wiktionary.org/wiki/%C3%96si#German) | insult · 1 | allow / allow<br>treated as possibly innocent (looks like an ordinary word in another language) |
 | D971 | Ösiland |  | Austria (colloquial, humorous) [↗](https://en.wiktionary.org/wiki/%C3%96siland#German) | insult · 1 | allow / allow |
 | D972 | Überfremdung |  | excessive immigration (derogatory) [↗](https://en.wiktionary.org/wiki/%C3%9Cberfremdung#German) | insult · 1 | allow / allow |
+
+## N. Not in our list: German words Wiktionary labels offensive (35)
+
+Wiktionary marks these as offensive, derogatory or vulgar in at least one sense, but our program left them out (usually because their ordinary sense is far more common). Tell us any that people really use as insults, with the row number.
+
+| # | word | meaning | labels |
+|---|---|---|---|
+| N1 | -i | Forms nouns from adjectives and verbs denoting someone characterized by that word.; Forms clippings, with a meaning of -ist, -ian, -an | colloquial, derogatory, endearing, informal |
+| N2 | Assi | antisocial person | derogatory |
+| N3 | Bafög-Schmarotzer | parasitic student who collects government grant money | offensive |
+| N4 | Bastard | bastard (person born to unmarried parents); bastard; mongrel (person born to parents considered incongruous in class, race, etc.; male or unspecified sex) | derogatory |
+| N5 | Bitch | bitch (despicable or disagreeable, aggressive woman) | derogatory, informal |
+| N6 | Ei | clown; foolish bloke | colloquial, derogatory |
+| N7 | Holohoax | Holohoax | offensive |
+| N8 | Kanake | A non-Germanic-looking person, particularly one of Balkan, Turkish, Arab or Iranian origin; a wog.; A working-class ethnic German supporter of Schalke 04 or another football team from the Ruhr region. | derogatory, ethnic, slang, slur |
+| N9 | Klein-Klein | irrelevant details; trifle | derogatory, informal |
+| N10 | Kraut | a German (from an Anglo-Saxon perspective) | derogatory, offensive, slang |
+| N11 | Mimimi | whining, complaining; whiner | colloquial, derogatory, informal |
+| N12 | Nigger | nigger (male or of unspecified gender) | derogatory, ethnic, offensive, slur |
+| N13 | Sodomist | one who engages in anal sex, especially homosexual, and especially the active partner | archaic, derogatory |
+| N14 | U-Boot-Christ | a Christian who only goes to church at Christmas | derogatory |
+| N15 | Untermensch | a subhuman, a morally or culturally inferior person; a racially or otherwise genetically inferior person (who accordingly deserves to be persecuted, enslaved, or exterminated) | derogatory |
+| N16 | am Arsch hängt der Hammer | absolutely not; how dare you; forget it! | colloquial, vulgar |
+| N17 | arsch- | Intensifies adjectives or (rarely) nouns. | colloquial, vulgar |
+| N18 | aus einem Furz einen Donnerschlag machen | to make a mountain out of a mole hill | vulgar |
+| N19 | draufscheißen | to shit on something or someone | vulgar |
+| N20 | fachchinesisch | not understandable (for technical terminology or words) | derogatory |
+| N21 | fressen | to stuff oneself; to gorge oneself; to eat like a pig | derogatory |
+| N22 | fucking | fucking | slang, vulgar |
+| N23 | i-Tüpferl-Reiter | pedant, bean counter, nitpicker, straw-splitter, pettifogger, miser | derogatory |
+| N24 | jemandem in den Arsch kriechen | to brown-nose, to kiss someone's ass | derogatory, vulgar |
+| N25 | jemandem in den Hintern kriechen | to brown-nose, to kiss someone's ass | derogatory, vulgar |
+| N26 | man hat schon Pferde kotzen sehen | nothing is impossible; even a very unexpected event might occur | vulgar |
+| N27 | neger | broke, bankrupt | colloquial, dated, offensive |
+| N28 | scheiß | shitty, shit; very, damn, piss | colloquial, vulgar |
+| N29 | scheiß- | Intensifies nouns and adjectives. | derogatory, vulgar |
+| N30 | scheiße | shit, bad, ill, poor; shitty, fucking bad | colloquial, slang, vulgar |
+| N31 | sich die Seele aus dem Leib scheißen | to shit one's gut out | vulgar |
+| N32 | von hinten Lyzeum, von vorne Museum | mutton dressed as lamb | dated, derogatory |
+| N33 | wer nichts wird, wird Wirt | The job of an innkeeper / publican / bar owner is relatively leisured and requires little expertise, making it optimal for anyone who has been unmotivated or unsuccessful in their educational and professional career. | derogatory, humorous |
+| N34 | wie Arsch auf Eimer passen | to fit together perfectly, to fit to a T | vulgar |
+| N35 | wie die Nase des Mannes, so sein Johannes | men with large noses tend to have large penises as well | humorous, vulgar |
 

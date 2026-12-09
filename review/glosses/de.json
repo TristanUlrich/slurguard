@@ -25490,5 +25490,404 @@
     }
    ]
   }
+ },
+ "unlisted": {
+  "-i": [
+   {
+    "pos": "suffix",
+    "gloss": "Forms nouns from adjectives and verbs denoting someone characterized by that word.",
+    "labels": [
+     "derogatory",
+     "endearing",
+     "informal"
+    ]
+   },
+   {
+    "pos": "suffix",
+    "gloss": "Forms clippings, with a meaning of -ist, -ian, -an",
+    "labels": [
+     "colloquial",
+     "derogatory",
+     "informal"
+    ]
+   }
+  ],
+  "Assi": [
+   {
+    "pos": "noun",
+    "gloss": "antisocial person",
+    "labels": [
+     "derogatory"
+    ]
+   }
+  ],
+  "Bafög-Schmarotzer": [
+   {
+    "pos": "noun",
+    "gloss": "parasitic student who collects government grant money",
+    "labels": [
+     "offensive"
+    ]
+   }
+  ],
+  "Bastard": [
+   {
+    "pos": "noun",
+    "gloss": "bastard (person born to unmarried parents)",
+    "labels": [
+     "derogatory"
+    ]
+   },
+   {
+    "pos": "noun",
+    "gloss": "bastard; mongrel (person born to parents considered incongruous in class, race, etc.; male or unspecified sex)",
+    "labels": [
+     "derogatory"
+    ]
+   }
+  ],
+  "Bitch": [
+   {
+    "pos": "noun",
+    "gloss": "bitch (despicable or disagreeable, aggressive woman)",
+    "labels": [
+     "derogatory",
+     "informal"
+    ]
+   }
+  ],
+  "Ei": [
+   {
+    "pos": "noun",
+    "gloss": "clown; foolish bloke",
+    "labels": [
+     "colloquial",
+     "derogatory"
+    ]
+   }
+  ],
+  "Holohoax": [
+   {
+    "pos": "noun",
+    "gloss": "Holohoax",
+    "labels": [
+     "offensive"
+    ]
+   }
+  ],
+  "Kanake": [
+   {
+    "pos": "noun",
+    "gloss": "A non-Germanic-looking person, particularly one of Balkan, Turkish, Arab or Iranian origin; a wog.",
+    "labels": [
+     "derogatory",
+     "ethnic",
+     "slur"
+    ]
+   },
+   {
+    "pos": "noun",
+    "gloss": "A working-class ethnic German supporter of Schalke 04 or another football team from the Ruhr region.",
+    "labels": [
+     "derogatory",
+     "slang"
+    ]
+   }
+  ],
+  "Klein-Klein": [
+   {
+    "pos": "noun",
+    "gloss": "irrelevant details; trifle",
+    "labels": [
+     "derogatory",
+     "informal"
+    ]
+   }
+  ],
+  "Kraut": [
+   {
+    "pos": "noun",
+    "gloss": "a German (from an Anglo-Saxon perspective)",
+    "labels": [
+     "derogatory",
+     "offensive",
+     "slang"
+    ]
+   }
+  ],
+  "Mimimi": [
+   {
+    "pos": "noun",
+    "gloss": "whining, complaining",
+    "labels": [
+     "derogatory",
+     "informal"
+    ]
+   },
+   {
+    "pos": "noun",
+    "gloss": "whiner",
+    "labels": [
+     "colloquial",
+     "derogatory"
+    ]
+   }
+  ],
+  "Nigger": [
+   {
+    "pos": "noun",
+    "gloss": "nigger (male or of unspecified gender)",
+    "labels": [
+     "derogatory",
+     "ethnic",
+     "offensive",
+     "slur"
+    ]
+   }
+  ],
+  "Sodomist": [
+   {
+    "pos": "noun",
+    "gloss": "one who engages in anal sex, especially homosexual, and especially the active partner",
+    "labels": [
+     "archaic",
+     "derogatory"
+    ]
+   }
+  ],
+  "U-Boot-Christ": [
+   {
+    "pos": "noun",
+    "gloss": "a Christian who only goes to church at Christmas",
+    "labels": [
+     "derogatory"
+    ]
+   }
+  ],
+  "Untermensch": [
+   {
+    "pos": "noun",
+    "gloss": "a subhuman, a morally or culturally inferior person",
+    "labels": [
+     "derogatory"
+    ]
+   },
+   {
+    "pos": "noun",
+    "gloss": "a racially or otherwise genetically inferior person (who accordingly deserves to be persecuted, enslaved, or exterminated)",
+    "labels": [
+     "derogatory"
+    ]
+   }
+  ],
+  "am Arsch hängt der Hammer": [
+   {
+    "pos": "intj",
+    "gloss": "absolutely not; how dare you; forget it!",
+    "labels": [
+     "colloquial",
+     "vulgar"
+    ]
+   }
+  ],
+  "arsch-": [
+   {
+    "pos": "prefix",
+    "gloss": "Intensifies adjectives or (rarely) nouns.",
+    "labels": [
+     "colloquial",
+     "vulgar"
+    ]
+   }
+  ],
+  "aus einem Furz einen Donnerschlag machen": [
+   {
+    "pos": "verb",
+    "gloss": "to make a mountain out of a mole hill",
+    "labels": [
+     "vulgar"
+    ]
+   }
+  ],
+  "draufscheißen": [
+   {
+    "pos": "verb",
+    "gloss": "to shit on something or someone",
+    "labels": [
+     "vulgar"
+    ]
+   }
+  ],
+  "fachchinesisch": [
+   {
+    "pos": "adj",
+    "gloss": "not understandable (for technical terminology or words)",
+    "labels": [
+     "derogatory"
+    ]
+   }
+  ],
+  "fressen": [
+   {
+    "pos": "verb",
+    "gloss": "to stuff oneself; to gorge oneself; to eat like a pig",
+    "labels": [
+     "derogatory"
+    ]
+   }
+  ],
+  "fucking": [
+   {
+    "pos": "adj",
+    "gloss": "fucking",
+    "labels": [
+     "slang",
+     "vulgar"
+    ]
+   }
+  ],
+  "i-Tüpferl-Reiter": [
+   {
+    "pos": "noun",
+    "gloss": "pedant, bean counter, nitpicker, straw-splitter, pettifogger, miser",
+    "labels": [
+     "derogatory"
+    ]
+   }
+  ],
+  "jemandem in den Arsch kriechen": [
+   {
+    "pos": "verb",
+    "gloss": "to brown-nose, to kiss someone's ass",
+    "labels": [
+     "derogatory",
+     "vulgar"
+    ]
+   }
+  ],
+  "jemandem in den Hintern kriechen": [
+   {
+    "pos": "verb",
+    "gloss": "to brown-nose, to kiss someone's ass",
+    "labels": [
+     "derogatory",
+     "vulgar"
+    ]
+   }
+  ],
+  "man hat schon Pferde kotzen sehen": [
+   {
+    "pos": "proverb",
+    "gloss": "nothing is impossible; even a very unexpected event might occur",
+    "labels": [
+     "vulgar"
+    ]
+   }
+  ],
+  "neger": [
+   {
+    "pos": "adj",
+    "gloss": "broke, bankrupt",
+    "labels": [
+     "colloquial",
+     "dated",
+     "offensive"
+    ]
+   }
+  ],
+  "scheiß": [
+   {
+    "pos": "adj",
+    "gloss": "shitty, shit",
+    "labels": [
+     "colloquial",
+     "vulgar"
+    ]
+   },
+   {
+    "pos": "adv",
+    "gloss": "very, damn, piss",
+    "labels": [
+     "colloquial",
+     "vulgar"
+    ]
+   }
+  ],
+  "scheiß-": [
+   {
+    "pos": "prefix",
+    "gloss": "Intensifies nouns and adjectives.",
+    "labels": [
+     "derogatory",
+     "vulgar"
+    ]
+   }
+  ],
+  "scheiße": [
+   {
+    "pos": "adj",
+    "gloss": "shit, bad, ill, poor",
+    "labels": [
+     "colloquial",
+     "vulgar"
+    ]
+   },
+   {
+    "pos": "adj",
+    "gloss": "shitty, fucking bad",
+    "labels": [
+     "slang",
+     "vulgar"
+    ]
+   }
+  ],
+  "sich die Seele aus dem Leib scheißen": [
+   {
+    "pos": "verb",
+    "gloss": "to shit one's gut out",
+    "labels": [
+     "vulgar"
+    ]
+   }
+  ],
+  "von hinten Lyzeum, von vorne Museum": [
+   {
+    "pos": "phrase",
+    "gloss": "mutton dressed as lamb",
+    "labels": [
+     "dated",
+     "derogatory"
+    ]
+   }
+  ],
+  "wer nichts wird, wird Wirt": [
+   {
+    "pos": "phrase",
+    "gloss": "The job of an innkeeper / publican / bar owner is relatively leisured and requires little expertise, making it optimal for anyone who has been unmotivated or unsuccessful in their educational and professional career.",
+    "labels": [
+     "derogatory",
+     "humorous"
+    ]
+   }
+  ],
+  "wie Arsch auf Eimer passen": [
+   {
+    "pos": "verb",
+    "gloss": "to fit together perfectly, to fit to a T",
+    "labels": [
+     "vulgar"
+    ]
+   }
+  ],
+  "wie die Nase des Mannes, so sein Johannes": [
+   {
+    "pos": "proverb",
+    "gloss": "men with large noses tend to have large penises as well",
+    "labels": [
+     "humorous",
+     "vulgar"
+    ]
+   }
+  ]
  }
 }

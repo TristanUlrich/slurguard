@@ -55873,5 +55873,723 @@
     }
    ]
   }
+ },
+ "unlisted": {
+  "-ce": [
+   {
+    "pos": "suffix",
+    "gloss": "deprecative nominative plural of -ca m pers",
+    "labels": [
+     "derogatory"
+    ]
+   }
+  ],
+  "Angol": [
+   {
+    "pos": "noun",
+    "gloss": "Englishman",
+    "labels": [
+     "colloquial",
+     "derogatory",
+     "ethnic",
+     "slur"
+    ]
+   }
+  ],
+  "Murzyn zrobił swoje, Murzyn może odejść": [
+   {
+    "pos": "proverb",
+    "gloss": "alternative letter-case form of murzyn zrobił swoje, murzyn może odejść",
+    "labels": [
+     "offensive"
+    ]
+   }
+  ],
+  "Sodoma i Gomora": [
+   {
+    "pos": "noun",
+    "gloss": "chaos (state of disorder)",
+    "labels": [
+     "derogatory"
+    ]
+   },
+   {
+    "pos": "noun",
+    "gloss": "debauchery, indulgence (situation involving events considered immoral)",
+    "labels": [
+     "derogatory"
+    ]
+   }
+  ],
+  "ZOMO-wiec": [
+   {
+    "pos": "noun",
+    "gloss": "ZOMO officer",
+    "labels": [
+     "derogatory"
+    ]
+   }
+  ],
+  "baba-chłop": [
+   {
+    "pos": "noun",
+    "gloss": "tomboy, butch",
+    "labels": [
+     "colloquial",
+     "derogatory"
+    ]
+   }
+  ],
+  "baba-jaga": [
+   {
+    "pos": "noun",
+    "gloss": "alternative spelling of baba jaga",
+    "labels": [
+     "colloquial",
+     "derogatory"
+    ]
+   }
+  ],
+  "bajka z mchu i paproci": [
+   {
+    "pos": "noun",
+    "gloss": "alternative form of opowieść z mchu i paproci",
+    "labels": [
+     "derogatory"
+    ]
+   }
+  ],
+  "bać się o swoją dupę": [
+   {
+    "pos": "verb",
+    "gloss": "alternative form of bać się o własną dupę",
+    "labels": [
+     "vulgar"
+    ]
+   }
+  ],
+  "bać się o własną dupę": [
+   {
+    "pos": "verb",
+    "gloss": "to be afraid for one's own affairs",
+    "labels": [
+     "vulgar"
+    ]
+   }
+  ],
+  "beksa-lala": [
+   {
+    "pos": "noun",
+    "gloss": "crybaby (someone who cries or complains a lot)",
+    "labels": [
+     "colloquial",
+     "derogatory"
+    ]
+   }
+  ],
+  "bystry jak woda w klozecie": [
+   {
+    "pos": "adj",
+    "gloss": "dull-witted; dumb",
+    "labels": [
+     "derogatory",
+     "humorous"
+    ]
+   }
+  ],
+  "być sto lat za Murzynami": [
+   {
+    "pos": "verb",
+    "gloss": "to be very backward in some area",
+    "labels": [
+     "colloquial",
+     "offensive"
+    ]
+   }
+  ],
+  "chłopek-roztropek": [
+   {
+    "pos": "noun",
+    "gloss": "know-it-all, wiseacre",
+    "labels": [
+     "colloquial",
+     "derogatory"
+    ]
+   }
+  ],
+  "ciemno jak w dupie u Murzyna": [
+   {
+    "pos": "adv",
+    "gloss": "completely dark, pitch black (devoid of any light)",
+    "labels": [
+     "humorous",
+     "vulgar"
+    ]
+   }
+  ],
+  "co wolno wojewodzie, to nie tobie, smrodzie": [
+   {
+    "pos": "proverb",
+    "gloss": "a person in position of authority is allowed to get away with more",
+    "labels": [
+     "derogatory"
+    ]
+   }
+  ],
+  "czary-mary": [
+   {
+    "pos": "noun",
+    "gloss": "witchcraft (strange, incomprehensible practices with no rational basis and resembling magical activities)",
+    "labels": [
+     "derogatory"
+    ]
+   }
+  ],
+  "dzidzia-piernik": [
+   {
+    "pos": "noun",
+    "gloss": "mutton dressed as lamb (middle-aged or elderly woman dressed in a style more suited to a young woman)",
+    "labels": [
+     "colloquial",
+     "derogatory",
+     "humorous"
+    ]
+   }
+  ],
+  "głupich nie sieją, sami się rodzą": [
+   {
+    "pos": "proverb",
+    "gloss": "used to express helplessness in the face of somebody's unwise behavior",
+    "labels": [
+     "derogatory"
+    ]
+   }
+  ],
+  "hip-hopolo": [
+   {
+    "pos": "noun",
+    "gloss": "alternative form of hiphopolo",
+    "labels": [
+     "derogatory"
+    ]
+   }
+  ],
+  "historia z mchu i paproci": [
+   {
+    "pos": "noun",
+    "gloss": "alternative form of opowieść z mchu i paproci",
+    "labels": [
+     "derogatory"
+    ]
+   }
+  ],
+  "jak nie urok, to sraczka": [
+   {
+    "pos": "phrase",
+    "gloss": "if it's not one thing it's another (several problems are taking place simultaneously)",
+    "labels": [
+     "vulgar"
+    ]
+   }
+  ],
+  "jak z kozich cycków kastaniety": [
+   {
+    "pos": "adv",
+    "gloss": "alternative form of jak z koziej dupy trąba",
+    "labels": [
+     "derogatory",
+     "humorous",
+     "vulgar"
+    ]
+   }
+  ],
+  "jak z koziego ogona waltornia": [
+   {
+    "pos": "adv",
+    "gloss": "alternative form of jak z koziej dupy trąba",
+    "labels": [
+     "colloquial",
+     "derogatory",
+     "humorous"
+    ]
+   }
+  ],
+  "jak z koziej dupy trąba": [
+   {
+    "pos": "adv",
+    "gloss": "very inept or inadequate",
+    "labels": [
+     "derogatory",
+     "humorous",
+     "vulgar"
+    ]
+   }
+  ],
+  "jak z koziej dupy trąbka": [
+   {
+    "pos": "adv",
+    "gloss": "alternative form of jak z koziej dupy trąba",
+    "labels": [
+     "derogatory",
+     "humorous",
+     "vulgar"
+    ]
+   }
+  ],
+  "janusz": [
+   {
+    "pos": "noun",
+    "gloss": "lukewarm or pretend football fan",
+    "labels": [
+     "derogatory",
+     "slang"
+    ]
+   },
+   {
+    "pos": "noun",
+    "gloss": "know-it-all person who is in fact extremely inept; someone doing shoddy work",
+    "labels": [
+     "Internet",
+     "derogatory"
+    ]
+   },
+   {
+    "pos": "noun",
+    "gloss": "cheapskate",
+    "labels": [
+     "Internet",
+     "derogatory"
+    ]
+   }
+  ],
+  "klituś-bajduś": [
+   {
+    "pos": "noun",
+    "gloss": "mumbo-jumbo",
+    "labels": [
+     "colloquial",
+     "derogatory"
+    ]
+   },
+   {
+    "pos": "noun",
+    "gloss": "one who says mumbo-jumbo",
+    "labels": [
+     "colloquial",
+     "derogatory"
+    ]
+   }
+  ],
+  "kombinować jak koń pod górę": [
+   {
+    "pos": "verb",
+    "gloss": "to overcomplicate, to come up with unnecessarily clever ways of solving a problem instead of using well-known solutions",
+    "labels": [
+     "colloquial",
+     "derogatory"
+    ]
+   },
+   {
+    "pos": "verb",
+    "gloss": "to put a lot of inept effort into something, especially by using trial and error",
+    "labels": [
+     "colloquial",
+     "derogatory"
+    ]
+   }
+  ],
+  "kozak w necie, pizda w świecie": [
+   {
+    "pos": "proverb",
+    "gloss": "used to describe someone who pretends to be tough online, but doesn't have the same attitude in person, all bark and no bite in internet contexts; keyboard warrior",
+    "labels": [
+     "colloquial",
+     "vulgar"
+    ]
+   }
+  ],
+  "krewni i znajomi królika": [
+   {
+    "pos": "noun",
+    "gloss": "alternative letter-case form of krewni i znajomi Królika",
+    "labels": [
+     "colloquial",
+     "derogatory",
+     "humorous"
+    ]
+   }
+  ],
+  "kręcić się jak gówno w przeręblu": [
+   {
+    "pos": "verb",
+    "gloss": "to fidget nervously, especially in a way that prevents someone from doing something",
+    "labels": [
+     "humorous",
+     "vulgar"
+    ]
+   }
+  ],
+  "kurwa kurwie łba nie urwie": [
+   {
+    "pos": "proverb",
+    "gloss": "people with shared interest are not likely to do harm to each other",
+    "labels": [
+     "vulgar"
+    ]
+   }
+  ],
+  "legenda z mchu i paproci": [
+   {
+    "pos": "noun",
+    "gloss": "alternative form of opowieść z mchu i paproci",
+    "labels": [
+     "derogatory"
+    ]
+   }
+  ],
+  "mieć nie po kolei w głowie": [
+   {
+    "pos": "verb",
+    "gloss": "to be few sandwiches short of a picnic, to have a screw loose, to not have one's elevator go all the way to the top",
+    "labels": [
+     "colloquial",
+     "derogatory"
+    ]
+   }
+  ],
+  "mowa-trawa": [
+   {
+    "pos": "noun",
+    "gloss": "claptrap (empty verbiage or nonsense)",
+    "labels": [
+     "colloquial",
+     "derogatory"
+    ]
+   }
+  ],
+  "murzyn zrobił swoje, murzyn może odejść": [
+   {
+    "pos": "proverb",
+    "gloss": "used to describe a situation where someone has been used to do something and then dismissed or abandoned",
+    "labels": [
+     "offensive"
+    ]
+   }
+  ],
+  "na łapu-capu": [
+   {
+    "pos": "adv",
+    "gloss": "hurry-skurry, on the fly (quickly and without due diligence and prior thought)",
+    "labels": [
+     "colloquial",
+     "derogatory"
+    ]
+   }
+  ],
+  "ni w pizdę, ni w oko": [
+   {
+    "pos": "adj",
+    "gloss": "good-for-nothing",
+    "labels": [
+     "offensive",
+     "vulgar"
+    ]
+   }
+  ],
+  "nie ma chuja we wsi": [
+   {
+    "pos": "phrase",
+    "gloss": "expression of approval",
+    "labels": [
+     "vulgar"
+    ]
+   },
+   {
+    "pos": "phrase",
+    "gloss": "not a chance; no fucking way",
+    "labels": [
+     "vulgar"
+    ]
+   },
+   {
+    "pos": "phrase",
+    "gloss": "definitely; no fucking doubt",
+    "labels": [
+     "vulgar"
+    ]
+   }
+  ],
+  "nie pierdolić się w tańcu": [
+   {
+    "pos": "verb",
+    "gloss": "to not fuck around",
+    "labels": [
+     "vulgar"
+    ]
+   }
+  ],
+  "nie strasz, bo się zesrasz": [
+   {
+    "pos": "phrase",
+    "gloss": "used as a taunt in response to non-credible promises or threats",
+    "labels": [
+     "humorous",
+     "vulgar"
+    ]
+   }
+  ],
+  "opowieść z mchu i paproci": [
+   {
+    "pos": "noun",
+    "gloss": "tall tale",
+    "labels": [
+     "derogatory"
+    ]
+   }
+  ],
+  "pan na zagrodzie równy wojewodzie": [
+   {
+    "pos": "proverb",
+    "gloss": "alternative form of szlachcic na zagrodzie równy wojewodzie",
+    "labels": [
+     "derogatory"
+    ]
+   }
+  ],
+  "pieprzenie kotka za pomocą młotka": [
+   {
+    "pos": "noun",
+    "gloss": "drivel, bullshit (talk considered irrelevant, unimportant, or nonsensical)",
+    "labels": [
+     "vulgar"
+    ]
+   }
+  ],
+  "pipi-prawica": [
+   {
+    "pos": "noun",
+    "gloss": "cuckservatism (weak-willed conservatism)",
+    "labels": [
+     "derogatory",
+     "slang"
+    ]
+   }
+  ],
+  "pozamieniać się z chujem na łby": [
+   {
+    "pos": "verb",
+    "gloss": "to think with one's penis (to act unwisely due to sexual motivations)",
+    "labels": [
+     "humorous",
+     "vulgar"
+    ]
+   },
+   {
+    "pos": "verb",
+    "gloss": "to have one's head up one's ass (to act extremely stupid or oblivious)",
+    "labels": [
+     "humorous",
+     "vulgar"
+    ]
+   }
+  ],
+  "rusek": [
+   {
+    "pos": "noun",
+    "gloss": "Russki",
+    "labels": [
+     "derogatory",
+     "ethnic",
+     "slur"
+    ]
+   }
+  ],
+  "siedzieć po uszy w gównie": [
+   {
+    "pos": "verb",
+    "gloss": "to be up shit creek (to be in a difficult or morally questionable situation)",
+    "labels": [
+     "vulgar"
+    ]
+   }
+  ],
+  "sr-": [
+   {
+    "pos": "prefix",
+    "gloss": "used in replies to show irony by modifying a previously mentioned word; schm-",
+    "labels": [
+     "humorous",
+     "vulgar"
+    ]
+   },
+   {
+    "pos": "prefix",
+    "gloss": "used to modify words to emphasise amount, size or extent",
+    "labels": [
+     "humorous",
+     "vulgar"
+    ]
+   }
+  ],
+  "szlachcic na zagrodzie równy wojewodzie": [
+   {
+    "pos": "proverb",
+    "gloss": "an Englishman's home is his castle, a man's home is his castle (owner can do whatever he wants with his property, disregarding the opinion of others)",
+    "labels": [
+     "derogatory"
+    ]
+   }
+  ],
+  "tu się zgina dziób pingwina": [
+   {
+    "pos": "phrase",
+    "gloss": "used to express complete disregard for someone or something",
+    "labels": [
+     "colloquial",
+     "derogatory",
+     "offensive"
+    ]
+   }
+  ],
+  "w dupie byłeś, gówno widziałeś": [
+   {
+    "pos": "phrase",
+    "gloss": "you don't know what you're talking about, you don't know shit from Shinola",
+    "labels": [
+     "humorous",
+     "slang",
+     "vulgar"
+    ]
+   }
+  ],
+  "wyglądać jak pół dupy zza krzaka": [
+   {
+    "pos": "verb",
+    "gloss": "to look funny and unserious",
+    "labels": [
+     "vulgar"
+    ]
+   }
+  ],
+  "wyżej sra, niż dupę ma": [
+   {
+    "pos": "phrase",
+    "gloss": "used when someone considers themselves better than the speaker thinks they ought to; (roughly) they have their head up their ass; they are full of themselves",
+    "labels": [
+     "vulgar"
+    ]
+   }
+  ],
+  "z tyłu liceum, z przodu muzeum": [
+   {
+    "pos": "adj",
+    "gloss": "mutton dressed as lamb (woman who tries to look like a very young person but her face shows her older age)",
+    "labels": [
+     "colloquial",
+     "derogatory",
+     "humorous"
+    ]
+   }
+  ],
+  "zesrać się metr przed kiblem": [
+   {
+    "pos": "verb",
+    "gloss": "to make a mistake on the home stretch and fail to achieve the goal",
+    "labels": [
+     "vulgar"
+    ]
+   }
+  ],
+  "zomowiec": [
+   {
+    "pos": "noun",
+    "gloss": "alternative spelling of ZOMO-wiec",
+    "labels": [
+     "derogatory"
+    ]
+   }
+  ],
+  "zrobić z dupy jesień średniowiecza": [
+   {
+    "pos": "verb",
+    "gloss": "to get medieval, to beat up severely, to fuck up (to inflict severe harm)",
+    "labels": [
+     "humorous",
+     "vulgar"
+    ]
+   }
+  ],
+  "złej baletnicy przeszkadza nawet rąbek spódnicy": [
+   {
+    "pos": "proverb",
+    "gloss": "alternative form of złej baletnicy przeszkadza rąbek spódnicy",
+    "labels": [
+     "derogatory"
+    ]
+   }
+  ],
+  "złej baletnicy przeszkadza nawet rąbek u spódnicy": [
+   {
+    "pos": "proverb",
+    "gloss": "alternative form of złej baletnicy przeszkadza rąbek spódnicy",
+    "labels": [
+     "derogatory"
+    ]
+   }
+  ],
+  "złej baletnicy przeszkadza rąbek spódnicy": [
+   {
+    "pos": "proverb",
+    "gloss": "a bad workman always blames his tools",
+    "labels": [
+     "derogatory"
+    ]
+   }
+  ],
+  "złej baletnicy przeszkadza rąbek u spódnicy": [
+   {
+    "pos": "proverb",
+    "gloss": "alternative form of złej baletnicy przeszkadza rąbek spódnicy",
+    "labels": [
+     "derogatory"
+    ]
+   }
+  ],
+  "złej tanecznicy przeszkadza nawet rąbek u spódnicy": [
+   {
+    "pos": "proverb",
+    "gloss": "alternative form of złej baletnicy przeszkadza rąbek spódnicy",
+    "labels": [
+     "derogatory"
+    ]
+   }
+  ],
+  "złej tanecznicy przeszkadza rąbek spódnicy": [
+   {
+    "pos": "proverb",
+    "gloss": "alternative form of złej baletnicy przeszkadza rąbek spódnicy",
+    "labels": [
+     "derogatory"
+    ]
+   }
+  ],
+  "złej tanecznicy przeszkadza rąbek u spódnicy": [
+   {
+    "pos": "proverb",
+    "gloss": "alternative form of złej baletnicy przeszkadza rąbek spódnicy",
+    "labels": [
+     "derogatory"
+    ]
+   }
+  ],
+  "złej tanecznicy zawadza rąbek u spódnicy": [
+   {
+    "pos": "proverb",
+    "gloss": "alternative form of złej baletnicy przeszkadza rąbek spódnicy",
+    "labels": [
+     "derogatory"
+    ]
+   }
+  ]
  }
 }

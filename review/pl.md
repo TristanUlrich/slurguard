@@ -50,7 +50,7 @@ We check each point, change the list, and write the decision with your reason in
 
 ## The columns
 
-- **word**: the entry as listed (with its inflected forms when we have them).
+- **word**: the entry as listed, its romanization in italics (from Wiktionary) and its inflected forms in brackets when we have them.
 - **also matched as**: Latin-letter spellings we match for it.
 - **meaning**: what Wiktionary says, with its usage labels (offensive, vulgar, slang...). Our classification comes from those labels: if the meaning is wrong, our classification probably is too.
 - **listed as**: our category and severity.
@@ -2695,4 +2695,78 @@ We check each point, change the list, and write the decision with your reason in
 | D1899 | żydostwo |  | Jewry (derogatory); Jewishness [↗](https://en.wiktionary.org/wiki/%C5%BCydostwo#Polish) | insult · 1 | allow / allow<br>treated as possibly innocent (also has an ordinary meaning) |
 | D1900 | żyleta |  | augmentative of żyletka; very demanding and overbearing teacher (colloquial, derogatory); bimbo (sexually attractive woman) (colloquial); high-resolution photo in which objects have clear contours and are well separated from the background (colloquial) (+2 more) [↗](https://en.wiktionary.org/wiki/%C5%BCyleta#Polish) | insult · 1 | allow / allow<br>treated as possibly innocent (also has an ordinary meaning) |
 | D1901 | żłób |  | trough (elongated container located in a stable or barn into which animal food is placed); trough (geological formation shaped like a riverbed); synonym of koryto (source of income and benefits related to the performance of public functions or the use of public funds) (derogatory, figuratively); trough (narrow, sunken ramp used in a mine to transport resources extracted from the ground) (+4 more) [↗](https://en.wiktionary.org/wiki/%C5%BC%C5%82%C3%B3b#Polish) | insult · 1 | allow / allow<br>treated as possibly innocent (also has an ordinary meaning, looks like an ordinary word in another language) |
+
+## N. Not in our list: Polish words Wiktionary labels offensive (67)
+
+Wiktionary marks these as offensive, derogatory or vulgar in at least one sense, but our program left them out (usually because their ordinary sense is far more common). Tell us any that people really use as insults, with the row number.
+
+| # | word | meaning | labels |
+|---|---|---|---|
+| N1 | -ce | deprecative nominative plural of -ca m pers | derogatory |
+| N2 | Angol | Englishman | colloquial, derogatory, ethnic, slur |
+| N3 | Murzyn zrobił swoje, Murzyn może odejść | alternative letter-case form of murzyn zrobił swoje, murzyn może odejść | offensive |
+| N4 | Sodoma i Gomora | chaos (state of disorder); debauchery, indulgence (situation involving events considered immoral) | derogatory |
+| N5 | ZOMO-wiec | ZOMO officer | derogatory |
+| N6 | baba-chłop | tomboy, butch | colloquial, derogatory |
+| N7 | baba-jaga | alternative spelling of baba jaga | colloquial, derogatory |
+| N8 | bajka z mchu i paproci | alternative form of opowieść z mchu i paproci | derogatory |
+| N9 | bać się o swoją dupę | alternative form of bać się o własną dupę | vulgar |
+| N10 | bać się o własną dupę | to be afraid for one's own affairs | vulgar |
+| N11 | beksa-lala | crybaby (someone who cries or complains a lot) | colloquial, derogatory |
+| N12 | bystry jak woda w klozecie | dull-witted; dumb | derogatory, humorous |
+| N13 | być sto lat za Murzynami | to be very backward in some area | colloquial, offensive |
+| N14 | chłopek-roztropek | know-it-all, wiseacre | colloquial, derogatory |
+| N15 | ciemno jak w dupie u Murzyna | completely dark, pitch black (devoid of any light) | humorous, vulgar |
+| N16 | co wolno wojewodzie, to nie tobie, smrodzie | a person in position of authority is allowed to get away with more | derogatory |
+| N17 | czary-mary | witchcraft (strange, incomprehensible practices with no rational basis and resembling magical activities) | derogatory |
+| N18 | dzidzia-piernik | mutton dressed as lamb (middle-aged or elderly woman dressed in a style more suited to a young woman) | colloquial, derogatory, humorous |
+| N19 | głupich nie sieją, sami się rodzą | used to express helplessness in the face of somebody's unwise behavior | derogatory |
+| N20 | hip-hopolo | alternative form of hiphopolo | derogatory |
+| N21 | historia z mchu i paproci | alternative form of opowieść z mchu i paproci | derogatory |
+| N22 | jak nie urok, to sraczka | if it's not one thing it's another (several problems are taking place simultaneously) | vulgar |
+| N23 | jak z kozich cycków kastaniety | alternative form of jak z koziej dupy trąba | derogatory, humorous, vulgar |
+| N24 | jak z koziego ogona waltornia | alternative form of jak z koziej dupy trąba | colloquial, derogatory, humorous |
+| N25 | jak z koziej dupy trąba | very inept or inadequate | derogatory, humorous, vulgar |
+| N26 | jak z koziej dupy trąbka | alternative form of jak z koziej dupy trąba | derogatory, humorous, vulgar |
+| N27 | janusz | lukewarm or pretend football fan; know-it-all person who is in fact extremely inept; someone doing shoddy work; cheapskate | Internet, derogatory, slang |
+| N28 | klituś-bajduś | mumbo-jumbo; one who says mumbo-jumbo | colloquial, derogatory |
+| N29 | kombinować jak koń pod górę | to overcomplicate, to come up with unnecessarily clever ways of solving a problem instead of using well-known solutions; to put a lot of inept effort into something, especially by using trial and error | colloquial, derogatory |
+| N30 | kozak w necie, pizda w świecie | used to describe someone who pretends to be tough online, but doesn't have the same attitude in person, all bark and no bite in internet contexts; keyboard warrior | colloquial, vulgar |
+| N31 | krewni i znajomi królika | alternative letter-case form of krewni i znajomi Królika | colloquial, derogatory, humorous |
+| N32 | kręcić się jak gówno w przeręblu | to fidget nervously, especially in a way that prevents someone from doing something | humorous, vulgar |
+| N33 | kurwa kurwie łba nie urwie | people with shared interest are not likely to do harm to each other | vulgar |
+| N34 | legenda z mchu i paproci | alternative form of opowieść z mchu i paproci | derogatory |
+| N35 | mieć nie po kolei w głowie | to be few sandwiches short of a picnic, to have a screw loose, to not have one's elevator go all the way to the top | colloquial, derogatory |
+| N36 | mowa-trawa | claptrap (empty verbiage or nonsense) | colloquial, derogatory |
+| N37 | murzyn zrobił swoje, murzyn może odejść | used to describe a situation where someone has been used to do something and then dismissed or abandoned | offensive |
+| N38 | na łapu-capu | hurry-skurry, on the fly (quickly and without due diligence and prior thought) | colloquial, derogatory |
+| N39 | ni w pizdę, ni w oko | good-for-nothing | offensive, vulgar |
+| N40 | nie ma chuja we wsi | expression of approval; not a chance; no fucking way; definitely; no fucking doubt | vulgar |
+| N41 | nie pierdolić się w tańcu | to not fuck around | vulgar |
+| N42 | nie strasz, bo się zesrasz | used as a taunt in response to non-credible promises or threats | humorous, vulgar |
+| N43 | opowieść z mchu i paproci | tall tale | derogatory |
+| N44 | pan na zagrodzie równy wojewodzie | alternative form of szlachcic na zagrodzie równy wojewodzie | derogatory |
+| N45 | pieprzenie kotka za pomocą młotka | drivel, bullshit (talk considered irrelevant, unimportant, or nonsensical) | vulgar |
+| N46 | pipi-prawica | cuckservatism (weak-willed conservatism) | derogatory, slang |
+| N47 | pozamieniać się z chujem na łby | to think with one's penis (to act unwisely due to sexual motivations); to have one's head up one's ass (to act extremely stupid or oblivious) | humorous, vulgar |
+| N48 | rusek | Russki | derogatory, ethnic, slur |
+| N49 | siedzieć po uszy w gównie | to be up shit creek (to be in a difficult or morally questionable situation) | vulgar |
+| N50 | sr- | used in replies to show irony by modifying a previously mentioned word; schm-; used to modify words to emphasise amount, size or extent | humorous, vulgar |
+| N51 | szlachcic na zagrodzie równy wojewodzie | an Englishman's home is his castle, a man's home is his castle (owner can do whatever he wants with his property, disregarding the opinion of others) | derogatory |
+| N52 | tu się zgina dziób pingwina | used to express complete disregard for someone or something | colloquial, derogatory, offensive |
+| N53 | w dupie byłeś, gówno widziałeś | you don't know what you're talking about, you don't know shit from Shinola | humorous, slang, vulgar |
+| N54 | wyglądać jak pół dupy zza krzaka | to look funny and unserious | vulgar |
+| N55 | wyżej sra, niż dupę ma | used when someone considers themselves better than the speaker thinks they ought to; (roughly) they have their head up their ass; they are full of themselves | vulgar |
+| N56 | z tyłu liceum, z przodu muzeum | mutton dressed as lamb (woman who tries to look like a very young person but her face shows her older age) | colloquial, derogatory, humorous |
+| N57 | zesrać się metr przed kiblem | to make a mistake on the home stretch and fail to achieve the goal | vulgar |
+| N58 | zomowiec | alternative spelling of ZOMO-wiec | derogatory |
+| N59 | zrobić z dupy jesień średniowiecza | to get medieval, to beat up severely, to fuck up (to inflict severe harm) | humorous, vulgar |
+| N60 | złej baletnicy przeszkadza nawet rąbek spódnicy | alternative form of złej baletnicy przeszkadza rąbek spódnicy | derogatory |
+| N61 | złej baletnicy przeszkadza nawet rąbek u spódnicy | alternative form of złej baletnicy przeszkadza rąbek spódnicy | derogatory |
+| N62 | złej baletnicy przeszkadza rąbek spódnicy | a bad workman always blames his tools | derogatory |
+| N63 | złej baletnicy przeszkadza rąbek u spódnicy | alternative form of złej baletnicy przeszkadza rąbek spódnicy | derogatory |
+| N64 | złej tanecznicy przeszkadza nawet rąbek u spódnicy | alternative form of złej baletnicy przeszkadza rąbek spódnicy | derogatory |
+| N65 | złej tanecznicy przeszkadza rąbek spódnicy | alternative form of złej baletnicy przeszkadza rąbek spódnicy | derogatory |
+| N66 | złej tanecznicy przeszkadza rąbek u spódnicy | alternative form of złej baletnicy przeszkadza rąbek spódnicy | derogatory |
+| N67 | złej tanecznicy zawadza rąbek u spódnicy | alternative form of złej baletnicy przeszkadza rąbek spódnicy | derogatory |
 

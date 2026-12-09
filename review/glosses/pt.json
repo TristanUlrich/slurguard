@@ -26403,5 +26403,767 @@
     }
    ]
   }
+ },
+ "unlisted": {
+  "-ão": [
+   {
+    "pos": "suffix",
+    "gloss": "forms nouns, from a verb X, meaning an agent of such verb",
+    "labels": [
+     "derogatory",
+     "informal"
+    ]
+   }
+  ],
+  "24": [
+   {
+    "pos": "noun",
+    "gloss": "gayness, homosexuality",
+    "labels": [
+     "offensive",
+     "slang"
+    ]
+   }
+  ],
+  "advogado de porta de cadeia": [
+   {
+    "pos": "noun",
+    "gloss": "A lawyer who, due to lack of clients or professional efficiency, has the habit of looking for clients in prisons.",
+    "labels": [
+     "derogatory",
+     "slang"
+    ]
+   }
+  ],
+  "areia-gulosa": [
+   {
+    "pos": "noun",
+    "gloss": "nympho",
+    "labels": [
+     "colloquial",
+     "derogatory"
+    ]
+   }
+  ],
+  "até o cu fazer bico": [
+   {
+    "pos": "adv",
+    "gloss": "until one is blue in the face (for a very long time and unworriedly)",
+    "labels": [
+     "humorous",
+     "vulgar"
+    ]
+   }
+  ],
+  "beré-beré": [
+   {
+    "pos": "noun",
+    "gloss": "a worthless or useless individual",
+    "labels": [
+     "derogatory"
+    ]
+   }
+  ],
+  "bicha-louca": [
+   {
+    "pos": "noun",
+    "gloss": "flamer",
+    "labels": [
+     "colloquial",
+     "derogatory"
+    ]
+   }
+  ],
+  "bicho-careta": [
+   {
+    "pos": "noun",
+    "gloss": "a worthless or useless individual",
+    "labels": [
+     "derogatory"
+    ]
+   }
+  ],
+  "bolsa-estupro": [
+   {
+    "pos": "noun",
+    "gloss": "Any of multiple laws proposed in Brazil where mothers who have children from rape would receive some monetary compensation from the government, as a way to discourage abortion.",
+    "labels": [
+     "derogatory"
+    ]
+   }
+  ],
+  "bunda-mole": [
+   {
+    "pos": "noun",
+    "gloss": "chicken; coward; wuss",
+    "labels": [
+     "colloquial",
+     "derogatory"
+    ]
+   }
+  ],
+  "bunda-suja": [
+   {
+    "pos": "noun",
+    "gloss": "a worthless or useless individual",
+    "labels": [
+     "derogatory"
+    ]
+   }
+  ],
+  "caga-regras": [
+   {
+    "pos": "adj",
+    "gloss": "tyrannical, bossy, demanding",
+    "labels": [
+     "vulgar"
+    ]
+   }
+  ],
+  "cair o cu da bunda": [
+   {
+    "pos": "verb",
+    "gloss": "describes the effect caused by a jaw-dropping revelation",
+    "labels": [
+     "slang",
+     "vulgar"
+    ]
+   }
+  ],
+  "chapa-branca": [
+   {
+    "pos": "adj",
+    "gloss": "blindly serving the interests of the government; manipulated by the government",
+    "labels": [
+     "derogatory",
+     "slang"
+    ]
+   }
+  ],
+  "choro de puta Deus não escuta": [
+   {
+    "pos": "proverb",
+    "gloss": "The laments of bad or reprehensible people should not be considered.",
+    "labels": [
+     "derogatory",
+     "vulgar"
+    ]
+   }
+  ],
+  "chupa-charque": [
+   {
+    "pos": "noun",
+    "gloss": "a lesbian woman",
+    "labels": [
+     "derogatory",
+     "humorous",
+     "slang"
+    ]
+   }
+  ],
+  "chupa-me o caralho": [
+   {
+    "pos": "phrase",
+    "gloss": "suck my dick, suck my cock",
+    "labels": [
+     "vulgar"
+    ]
+   }
+  ],
+  "chupa-me os colhões": [
+   {
+    "pos": "phrase",
+    "gloss": "suck my balls",
+    "labels": [
+     "vulgar"
+    ]
+   }
+  ],
+  "cocô do cavalo do bandido": [
+   {
+    "pos": "noun",
+    "gloss": "a person or a thing that is extremely worthless",
+    "labels": [
+     "derogatory"
+    ]
+   }
+  ],
+  "com o cu na mão": [
+   {
+    "pos": "prep_phrase",
+    "gloss": "scared shitless",
+    "labels": [
+     "vulgar"
+    ]
+   }
+  ],
+  "confundir o olho do cu com a feira de Borba": [
+   {
+    "pos": "verb",
+    "gloss": "to completely mess things up; to make an utter muddle of something",
+    "labels": [
+     "humorous",
+     "vulgar"
+    ]
+   }
+  ],
+  "contar com o ovo no cu da galinha": [
+   {
+    "pos": "verb",
+    "gloss": "to count one's chickens before they hatch (to count on something before it happens)",
+    "labels": [
+     "vulgar"
+    ]
+   }
+  ],
+  "coxa-branca": [
+   {
+    "pos": "noun",
+    "gloss": "a German person.",
+    "labels": [
+     "ethnic",
+     "obsolete",
+     "offensive",
+     "slur"
+    ]
+   }
+  ],
+  "cu": [
+   {
+    "pos": "noun",
+    "gloss": "buttocks; arse, ass, butt, bum",
+    "labels": [
+     "vulgar"
+    ]
+   },
+   {
+    "pos": "noun",
+    "gloss": "anus; butthole",
+    "labels": [
+     "vulgar"
+    ]
+   },
+   {
+    "pos": "noun",
+    "gloss": "anything or anyone annoying, boring or somewhat bad",
+    "labels": [
+     "vulgar"
+    ]
+   }
+  ],
+  "de cair o cu da bunda": [
+   {
+    "pos": "adj",
+    "gloss": "fucking unbelievable (very implausible, very unlikely)",
+    "labels": [
+     "vulgar"
+    ]
+   }
+  ],
+  "empata-foda": [
+   {
+    "pos": "noun",
+    "gloss": "cockblocker",
+    "labels": [
+     "derogatory",
+     "informal",
+     "vulgar"
+    ]
+   },
+   {
+    "pos": "noun",
+    "gloss": "hinderer",
+    "labels": [
+     "derogatory",
+     "informal",
+     "vulgar"
+    ]
+   },
+   {
+    "pos": "noun",
+    "gloss": "busybody",
+    "labels": [
+     "derogatory",
+     "informal",
+     "vulgar"
+    ]
+   },
+   {
+    "pos": "noun",
+    "gloss": "coward",
+    "labels": [
+     "derogatory",
+     "informal",
+     "vulgar"
+    ]
+   }
+  ],
+  "fast foda": [
+   {
+    "pos": "noun",
+    "gloss": "quickie (a brief sexual encounter)",
+    "labels": [
+     "slang",
+     "vulgar"
+    ]
+   }
+  ],
+  "fazer cu-doce": [
+   {
+    "pos": "verb",
+    "gloss": "to play hard to get",
+    "labels": [
+     "derogatory",
+     "vulgar"
+    ]
+   }
+  ],
+  "foda-se": [
+   {
+    "pos": "intj",
+    "gloss": "fuck, shit (expression of dismay or discontent)",
+    "labels": [
+     "vulgar"
+    ]
+   },
+   {
+    "pos": "intj",
+    "gloss": "fuck it, whatever, who cares? (expression of indifference or nonchalance)",
+    "labels": [
+     "vulgar"
+    ]
+   }
+  ],
+  "foder-se para": [
+   {
+    "pos": "verb",
+    "gloss": "to give a shit; to care",
+    "labels": [
+     "slang",
+     "vulgar"
+    ]
+   }
+  ],
+  "fuque-fuque": [
+   {
+    "pos": "noun",
+    "gloss": "fucky-fucky (sexual intercourse)",
+    "labels": [
+     "vulgar"
+    ]
+   }
+  ],
+  "gato-pingado": [
+   {
+    "pos": "noun",
+    "gloss": "useless or worthless person",
+    "labels": [
+     "derogatory"
+    ]
+   }
+  ],
+  "gordo, baleia, saco de areia": [
+   {
+    "pos": "phrase",
+    "gloss": "a rhyme intended to humiliate a fat person",
+    "labels": [
+     "derogatory"
+    ]
+   }
+  ],
+  "joão-fernandes": [
+   {
+    "pos": "noun",
+    "gloss": "a worthless or useless individual",
+    "labels": [
+     "derogatory"
+    ]
+   }
+  ],
+  "k7": [
+   {
+    "pos": "intj",
+    "gloss": "abbreviation of cacete (“fuck!”)",
+    "labels": [
+     "Internet",
+     "vulgar"
+    ]
+   }
+  ],
+  "macaco": [
+   {
+    "pos": "noun",
+    "gloss": "ape; savage (an uncivilised or unruly person)",
+    "labels": [
+     "derogatory"
+    ]
+   },
+   {
+    "pos": "noun",
+    "gloss": "monster; freak (a hideous person)",
+    "labels": [
+     "derogatory"
+    ]
+   },
+   {
+    "pos": "noun",
+    "gloss": "monkey (derogatory term for a black person)",
+    "labels": [
+     "ethnic",
+     "offensive",
+     "slur"
+    ]
+   }
+  ],
+  "mais sossegado que pai de menina feia": [
+   {
+    "pos": "adj",
+    "gloss": "calm, carefree",
+    "labels": [
+     "derogatory"
+    ]
+   }
+  ],
+  "maria-chuteira": [
+   {
+    "pos": "noun",
+    "gloss": "a woman who actively pursues relationships with soccer players, often seeking their money and fame; a WAG",
+    "labels": [
+     "colloquial",
+     "derogatory"
+    ]
+   }
+  ],
+  "maria-gasolina": [
+   {
+    "pos": "noun",
+    "gloss": "a woman who is only interested in actively pursuing relationships with men who own a car",
+    "labels": [
+     "colloquial",
+     "derogatory"
+    ]
+   }
+  ],
+  "maria-hashi": [
+   {
+    "pos": "noun",
+    "gloss": "a woman obsessed with Asian men or Asian culture",
+    "labels": [
+     "colloquial",
+     "derogatory"
+    ]
+   }
+  ],
+  "maria-palheta": [
+   {
+    "pos": "noun",
+    "gloss": "a woman who seeks intimacy with a musician, usually, a rock 'n' roll artist or band member.",
+    "labels": [
+     "colloquial",
+     "derogatory"
+    ]
+   }
+  ],
+  "meia-foda": [
+   {
+    "pos": "adj",
+    "gloss": "small in stature",
+    "labels": [
+     "derogatory",
+     "informal",
+     "vulgar"
+    ]
+   },
+   {
+    "pos": "noun",
+    "gloss": "half-pint (a short person)",
+    "labels": [
+     "derogatory",
+     "informal",
+     "vulgar"
+    ]
+   }
+  ],
+  "mulher no volante, perigo constante": [
+   {
+    "pos": "proverb",
+    "gloss": "women are bad drivers",
+    "labels": [
+     "offensive"
+    ]
+   }
+  ],
+  "mulher-homem": [
+   {
+    "pos": "noun",
+    "gloss": "butch, tomboy (a masculine woman)",
+    "labels": [
+     "derogatory",
+     "informal"
+    ]
+   },
+   {
+    "pos": "noun",
+    "gloss": "lesbian; dyke",
+    "labels": [
+     "derogatory",
+     "informal"
+    ]
+   }
+  ],
+  "mulher-macho": [
+   {
+    "pos": "noun",
+    "gloss": "butch (masculine woman)",
+    "labels": [
+     "derogatory",
+     "informal"
+    ]
+   },
+   {
+    "pos": "noun",
+    "gloss": "lesbian; dyke",
+    "labels": [
+     "derogatory",
+     "informal"
+    ]
+   }
+  ],
+  "negro": [
+   {
+    "pos": "noun",
+    "gloss": "black; negro (dark-skinned person)",
+    "labels": [
+     "offensive"
+    ]
+   }
+  ],
+  "ningres-ningres": [
+   {
+    "pos": "noun",
+    "gloss": "a worthless or useless individual",
+    "labels": [
+     "derogatory"
+    ]
+   }
+  ],
+  "novo-rico": [
+   {
+    "pos": "noun",
+    "gloss": "nouveau riche, upstart (one who has gained wealth, but lacks the refinement of rich people whose fortune comes from generations)",
+    "labels": [
+     "derogatory"
+    ]
+   }
+  ],
+  "o que que é um peido pra quem tá cagado": [
+   {
+    "pos": "intj",
+    "gloss": "synonym of o que é um peido para quem está cagado",
+    "labels": [
+     "humorous",
+     "vulgar"
+    ]
+   }
+  ],
+  "o que é um peido para quem está cagado": [
+   {
+    "pos": "intj",
+    "gloss": "a small problem does not make a difference when there is a much bigger problem",
+    "labels": [
+     "humorous",
+     "vulgar"
+    ]
+   }
+  ],
+  "o que é um peido pra quem tá cagado": [
+   {
+    "pos": "intj",
+    "gloss": "synonym of o que é um peido para quem está cagado",
+    "labels": [
+     "humorous",
+     "vulgar"
+    ]
+   }
+  ],
+  "ou caga, ou desocupa a moita": [
+   {
+    "pos": "phrase",
+    "gloss": "either do it, or let other people do it",
+    "labels": [
+     "vulgar"
+    ]
+   }
+  ],
+  "papa-moscas": [
+   {
+    "pos": "noun",
+    "gloss": "mouth breather",
+    "labels": [
+     "colloquial",
+     "derogatory"
+    ]
+   }
+  ],
+  "pau-mandado": [
+   {
+    "pos": "noun",
+    "gloss": "a person regarded as a witting puppet or tool for another/others",
+    "labels": [
+     "derogatory",
+     "informal"
+    ]
+   }
+  ],
+  "pen-drive": [
+   {
+    "pos": "noun",
+    "gloss": "electronic cigarette",
+    "labels": [
+     "derogatory",
+     "humorous"
+    ]
+   }
+  ],
+  "peão quarta-feira": [
+   {
+    "pos": "noun",
+    "gloss": "a stereotypical lazy cowboy or farmer in rural Brazil",
+    "labels": [
+     "derogatory"
+    ]
+   }
+  ],
+  "pica-pau": [
+   {
+    "pos": "noun",
+    "gloss": "a supporter of Júlio de Castilhos in the Federalist Revolution; republican",
+    "labels": [
+     "derogatory"
+    ]
+   }
+  ],
+  "pimenta no cu dos outros é refresco": [
+   {
+    "pos": "proverb",
+    "gloss": "alternative form of pimenta nos olhos dos outros é refresco",
+    "labels": [
+     "vulgar"
+    ]
+   }
+  ],
+  "pobre-diabo": [
+   {
+    "pos": "noun",
+    "gloss": "a worthless, useless, weak, or inoffensive individual",
+    "labels": [
+     "derogatory"
+    ]
+   }
+  ],
+  "puxa-saco": [
+   {
+    "pos": "noun",
+    "gloss": "sycophant, apple polisher (one who uses compliments to gain self-serving favour or advantage from another person)",
+    "labels": [
+     "colloquial",
+     "derogatory"
+    ]
+   }
+  ],
+  "pé-rapado": [
+   {
+    "pos": "noun",
+    "gloss": "someone who is poor and wears shaggy, dirty clothes",
+    "labels": [
+     "derogatory"
+    ]
+   }
+  ],
+  "sabe-tudo": [
+   {
+    "pos": "noun",
+    "gloss": "know-it-all (someone who obnoxiously claims to be knowledgeable on a subject)",
+    "labels": [
+     "derogatory"
+    ]
+   }
+  ],
+  "vai-te foder": [
+   {
+    "pos": "phrase",
+    "gloss": "fuck you!, go fuck yourself!",
+    "labels": [
+     "vulgar"
+    ]
+   }
+  ],
+  "vai-te lixar": [
+   {
+    "pos": "phrase",
+    "gloss": "screw you",
+    "labels": [
+     "vulgar"
+    ]
+   }
+  ],
+  "vsf": [
+   {
+    "pos": "phrase",
+    "gloss": "abbreviation of vai se foder (“go fuck yourself”)",
+    "labels": [
+     "Internet",
+     "offensive"
+    ]
+   }
+  ],
+  "vá-se foder": [
+   {
+    "pos": "intj",
+    "gloss": "alternative form of vai-te foder",
+    "labels": [
+     "offensive",
+     "vulgar"
+    ]
+   }
+  ],
+  "zé": [
+   {
+    "pos": "noun",
+    "gloss": "joe (stereotypical male given name)",
+    "labels": [
+     "derogatory"
+    ]
+   }
+  ],
+  "zé-prequeté": [
+   {
+    "pos": "noun",
+    "gloss": "a worthless or useless individual",
+    "labels": [
+     "derogatory"
+    ]
+   }
+  ],
+  "é de cair o cu da bunda": [
+   {
+    "pos": "intj",
+    "gloss": "Expresses that something is amazing, horrifying, bizarre, impressive.",
+    "labels": [
+     "humorous",
+     "vulgar"
+    ]
+   }
+  ],
+  "🥄": [
+   {
+    "pos": "noun",
+    "gloss": "filter-avoidance spelling of mulher (“woman”)",
+    "labels": [
+     "Internet",
+     "derogatory"
+    ]
+   }
+  ]
  }
 }

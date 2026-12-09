@@ -50,7 +50,7 @@ We check each point, change the list, and write the decision with your reason in
 
 ## The columns
 
-- **word**: the entry as listed (with its inflected forms when we have them).
+- **word**: the entry as listed, its romanization in italics (from Wiktionary) and its inflected forms in brackets when we have them.
 - **also matched as**: Latin-letter spellings we match for it.
 - **meaning**: what Wiktionary says, with its usage labels (offensive, vulgar, slang...). Our classification comes from those labels: if the meaning is wrong, our classification probably is too.
 - **listed as**: our category and severity.
@@ -213,7 +213,7 @@ We check each point, change the list, and write the decision with your reason in
 | B137 | 阿啄仔 (阿多仔, 阿斲仔, 阿桌仔, 阿督仔) |  | westerner; Caucasian; roundeye (Classifier: 個／个 mn) (derogatory, ethnic, slang, slur) [↗](https://en.wiktionary.org/wiki/%E9%98%BF%E5%95%84%E4%BB%94#Chinese) | racism · 3 | refuse / refuse |
 | B138 | 阿差 (阿叉) |  | a person from South Asia, especially someone from India (derogatory, ethnic, slur) [↗](https://en.wiktionary.org/wiki/%E9%98%BF%E5%B7%AE#Chinese) | racism · 3 | refuse / refuse |
 | B139 | 阿本仔 |  | Japanese person; Jap (derogatory, ethnic, slur) [↗](https://en.wiktionary.org/wiki/%E9%98%BF%E6%9C%AC%E4%BB%94#Chinese) | racism · 3 | refuse / refuse |
-| B140 | 阿里巴巴 |  | Ali Baba; Alibaba Group (major Chinese technology company) (Internet); Used by ethnic Han as a pejorative for a thieving Muslim in Xinjiang, Africa, etc. (derogatory, ethnic, slur) [↗](https://en.wiktionary.org/wiki/%E9%98%BF%E9%87%8C%E5%B7%B4%E5%B7%B4#Chinese) | racism · 3 | allow / review<br>treated as possibly innocent (also a name or place, looks like an ordinary word in another language) |
+| B140 | 阿里巴巴 *Ālǐbābā* |  | Ali Baba; Alibaba Group (major Chinese technology company) (Internet); Used by ethnic Han as a pejorative for a thieving Muslim in Xinjiang, Africa, etc. (derogatory, ethnic, slur) [↗](https://en.wiktionary.org/wiki/%E9%98%BF%E9%87%8C%E5%B7%B4%E5%B7%B4#Chinese) | racism · 3 | allow / review<br>treated as possibly innocent (also a name or place, looks like an ordinary word in another language) |
 | B141 | 韃虜 (鞑虏) |  | non-Han ethnic groups in North China, especially the Manchus (archaic, derogatory, ethnic, slur) [↗](https://en.wiktionary.org/wiki/%E9%9F%83%E8%99%9C#Chinese) | racism · 3 | refuse / refuse |
 | B142 | 韓國棒子 (韩国棒子) |  | a Korean (person) (derogatory, ethnic, slur) [↗](https://en.wiktionary.org/wiki/%E9%9F%93%E5%9C%8B%E6%A3%92%E5%AD%90#Chinese) | racism · 3 | refuse / refuse |
 | B143 | 香蕉 |  | banana (fruit) (Classifier: 隻／只 m c; 根 m; 條／条 m c; 串 m; 把 m; 梳 c); synonym of 香蕉人 (xiāngjiāorén) (Classifier: 個／个 m) (derogatory, ethnic, figuratively, slang, slur) [↗](https://en.wiktionary.org/wiki/%E9%A6%99%E8%95%89#Chinese) | racism · 3 | allow / review<br>treated as possibly innocent (also has an ordinary meaning) |
@@ -438,7 +438,7 @@ We check each point, change the list, and write the decision with your reason in
 | C196 | 撚樣 |  | bastard; cunt; dickhead (Classifier: 條／条 c) (vulgar) [↗](https://en.wiktionary.org/wiki/%E6%92%9A%E6%A8%A3#Chinese) | profanity · 2 | allow / allow |
 | C197 | 撬桿 |  | to die; to pass away (vulgar) [↗](https://en.wiktionary.org/wiki/%E6%92%AC%E6%A1%BF#Chinese) | profanity · 2 | allow / allow |
 | C198 | 撬桿兒 |  | to die; to pass away (vulgar) [↗](https://en.wiktionary.org/wiki/%E6%92%AC%E6%A1%BF%E5%85%92#Chinese) | profanity · 2 | allow / allow |
-| C199 | 擊敗 |  | to defeat; to vanquish; to overpower; alternative form of 雞掰 /鸡掰 (jībāi) (slang, vulgar) [↗](https://en.wiktionary.org/wiki/%E6%93%8A%E6%95%97#Chinese) | profanity · 2 | allow / allow |
+| C199 | 擊敗 *verb-complement* |  | to defeat; to vanquish; to overpower; alternative form of 雞掰 /鸡掰 (jībāi) (slang, vulgar) [↗](https://en.wiktionary.org/wiki/%E6%93%8A%E6%95%97#Chinese) | profanity · 2 | allow / allow |
 | C200 | 操你媽 |  | alternative form of 肏你媽 /肏你妈 (cào nǐ mā) (vulgar) [↗](https://en.wiktionary.org/wiki/%E6%93%8D%E4%BD%A0%E5%AA%BD#Chinese) | profanity · 2 | allow / allow |
 | C201 | 收皮 |  | to shut up (vulgar); to call it a day (vulgar); to be done for; to be finished (vulgar); to finish off (someone) (vulgar) [↗](https://en.wiktionary.org/wiki/%E6%94%B6%E7%9A%AE#Chinese) | profanity · 2 | allow / allow |
 | C202 | 放屁 |  | to fart; to break wind; to talk rubbish or nonsense; to talk bullshit (colloquial, derogatory, vulgar) [↗](https://en.wiktionary.org/wiki/%E6%94%BE%E5%B1%81#Chinese) | profanity · 2 | allow / allow<br>treated as possibly innocent (also has an ordinary meaning, looks like an ordinary word in another language) |
@@ -1976,4 +1976,41 @@ We check each point, change the list, and write the decision with your reason in
 | D1298 | 龜男 |  | man who passively endures an exploitative relationship (derogatory, slang) [↗](https://en.wiktionary.org/wiki/%E9%BE%9C%E7%94%B7#Chinese) | insult · 1 | allow / allow |
 | D1299 | 𠌖倯 |  | disgusting (obsolete, offensive) [↗](https://en.wiktionary.org/wiki/%F0%A0%8C%96%E5%80%AF#Chinese) | insult · 1 | allow / allow |
 | D1300 | 𡃁仔 |  | young man; mischievous boy; rascal; chap (derogatory) [↗](https://en.wiktionary.org/wiki/%F0%A1%83%81%E4%BB%94#Chinese) | insult · 1 | allow / allow |
+
+## N. Not in our list: Chinese words Wiktionary labels offensive (30)
+
+Wiktionary marks these as offensive, derogatory or vulgar in at least one sense, but our program left them out (usually because their ordinary sense is far more common). Tell us any that people really use as insults, with the row number.
+
+| # | word | meaning | labels |
+|---|---|---|---|
+| N1 | 426 | alternative form of 死阿陸 /死阿陆 (sǐ'ālù) | Internet, derogatory |
+| N2 | 67 | alternative form of 碌柒 (luk1 cat6) | Internet, vulgar |
+| N3 | 7 | alternative form of 𨳍 (cat⁶); alternative form of 𨳍 (cat⁶); alternative form of 𨳍 (cat⁶) | Internet, slang, vulgar |
+| N4 | 748 | alternative spelling of 去死吧 | slang, vulgar |
+| N5 | 78 | censored spelling of 雞巴 /鸡巴 (jībā) | Internet, vulgar |
+| N6 | 9 | alternative form of 鳩 /鸠; alternative form of 鳩 /鸠 | Internet, euphemistic, slang, vulgar |
+| N7 | 9up | to talk nonsense; to bullshit | Internet, vulgar |
+| N8 | C9S | initialism of 痴鳩線 /痴鸠线 (“fucking crazy”) | Internet, derogatory, vulgar |
+| N9 | D | to like (a VTuber) | Internet, offensive |
+| N10 | DC9 | taxi driver, considered to be rude and unprofessional (Classifier: 條／条 c) | Internet, derogatory |
+| N11 | JJ | alternative form of 雞雞 /鸡鸡 (jījī, “penis”) | slang, vulgar |
+| N12 | MK | attempting to be fashionable but fails to do so; resembling a chav; one who attempts to be fashionable but fails to do so; chav; yob (Classifier: 個／个 c; 條／条 c) | colloquial, derogatory |
+| N13 | PK | synonym of 仆街 (Classifier: 個／个 c; 條／条 c); synonym of 仆街; synonym of 仆街 | vulgar |
+| N14 | Q | fucking; bloody; damn | euphemistic, vulgar |
+| N15 | SM | alternative form of 死媽 /死妈 (sǐmā) | Internet, vulgar |
+| N16 | TM | initialism of 他媽 /他妈 (tāmā) | slang, vulgar |
+| N17 | b7 | alternative spelling of bitch | vulgar |
+| N18 | ccb | fuck fuck cunt | Internet, euphemistic, vulgar |
+| N19 | cn | alternative form of 戳㑚 (“fuck; shit”) | vulgar |
+| N20 | cnm | alternative letter-case form of CNM | vulgar |
+| N21 | e04 | fuck | Internet, euphemistic, vulgar |
+| N22 | on9 | alternative form of 戇鳩 /戆鸠; alternative form of 戇鳩 /戆鸠 | Internet, vulgar |
+| N23 | tmd | alternative letter-case form of TMD | vulgar |
+| N24 | ™ | alternative form of 他媽 /他妈 (tāmā) | slang, vulgar |
+| N25 | 🐌 | Japan or a Japanese person | Internet, derogatory, humorous |
+| N26 | 👴 | alternative form of 爺 /爷 (yé, “I; me”) | Internet, colloquial, derogatory, humorous, offensive |
+| N27 | 👵 | alternative form of 老娘 (“form of self-address used by a conceited middle-aged or elderly married woman: I; me”) | Internet, colloquial, derogatory, humorous, offensive, rare |
+| N28 | 𲄨人 | capable person | derogatory |
+| N29 | 𲄨人頭 | capable person | derogatory |
+| N30 | 𲄨頭 | shrew; virago; vixen; bitch; dragon (unpleasant woman) | offensive |
 

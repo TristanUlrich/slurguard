@@ -50,7 +50,7 @@ We check each point, change the list, and write the decision with your reason in
 
 ## The columns
 
-- **word**: the entry as listed (with its inflected forms when we have them).
+- **word**: the entry as listed, its romanization in italics (from Wiktionary) and its inflected forms in brackets when we have them.
 - **also matched as**: Latin-letter spellings we match for it.
 - **meaning**: what Wiktionary says, with its usage labels (offensive, vulgar, slang...). Our classification comes from those labels: if the meaning is wrong, our classification probably is too.
 - **listed as**: our category and severity.
@@ -943,4 +943,36 @@ We check each point, change the list, and write the decision with your reason in
 | D552 | zweefteef |  | a woman who has an unrealistic worldview, who is out of touch with reality (e.g. into New Age) (derogatory); a stewardess, an air hostess (derogatory) [↗](https://en.wiktionary.org/wiki/zweefteef#Dutch) | insult · 1 | allow / allow |
 | D553 | zweverig |  | vague, unclear; not based on reality; spiritual, new age (derogatory); dizzy, light-headed [↗](https://en.wiktionary.org/wiki/zweverig#Dutch) | insult · 1 | allow / allow<br>treated as possibly innocent (also has an ordinary meaning) |
 | D554 | à la dol |  | unrestrainedly, like crazy, at random (derogatory) [↗](https://en.wiktionary.org/wiki/%C3%A0_la_dol#Dutch) | insult · 1 | allow / allow |
+
+## N. Not in our list: Dutch words Wiktionary labels offensive (25)
+
+Wiktionary marks these as offensive, derogatory or vulgar in at least one sense, but our program left them out (usually because their ordinary sense is far more common). Tell us any that people really use as insults, with the row number.
+
+| # | word | meaning | labels |
+|---|---|---|---|
+| N1 | Jap | a Jap, a Japanese person | derogatory, ethnic, offensive, slur |
+| N2 | als een lul op een drumstel slaan | to make no sense, be illogical | vulgar |
+| N3 | als kut op Dirk slaan | to be complete nonsense, to make no sense whatsoever | vulgar |
+| N4 | bitch | bitch (somewhat general term of abuse for a woman; disagreeable, assertive, aggressive or malicious woman); bitch (person in a submissive or low-placed position) | derogatory |
+| N5 | demo-liberaal | liberal democratic (seen as too rationalistic or egalitarian) | dated, derogatory |
+| N6 | fuck | fuck! | vulgar |
+| N7 | fucken | to fuck, fuck with (to mess with someone); Used to express great displeasure with, or contemptuous dismissal of, someone or something. | vulgar |
+| N8 | fucking | fucking, intensifier, especially to indicate annoyance; fucking | slang, vulgar |
+| N9 | ka | dominant woman | derogatory |
+| N10 | klere- | fucking | vulgar |
+| N11 | kut- | fucking, damned, stupid, shitty | vulgar |
+| N12 | lul-de-behanger | a clumsy man, a male bungler | derogatory |
+| N13 | met zijn gat in de boter vallen | to be in a comfortable situation through sheer luck; typically used to denote someone born into comfort | vulgar |
+| N14 | neo-tofelemoon | socialist with a Roman Catholic background | derogatory |
+| N15 | niet aan zijn proefstuk toe zijn | to be no newbie, not to be a first-timer, not to be new to a game | derogatory |
+| N16 | op een oude fiets moet je het leren | sex with an older woman can be instructive to inexperienced young men | humorous, vulgar |
+| N17 | popiejopie | trying excessively to come across as popular and ordinary; related to ordinary people; plebeian, familiar, colloquial, vulgar, popular | derogatory, slang |
+| N18 | schijt een beer in het bos | Does a bear shit in the woods? A rhetorical question in response to a question to which the answer is an emphatic yes. | colloquial, vulgar |
+| N19 | schijt hebben aan dronken Naatje | to be indifferent, to not care, to not give a rat's arse | vulgar |
+| N20 | sociaal-fascisme | social fascism, social democracy | derogatory |
+| N21 | spuit elf geeft ook modder | Indicating that a nobody (an irrelevant person) has given a belated, often irrelevant or ignorant, comment. | derogatory |
+| N22 | takke-eind | a long distance | vulgar |
+| N23 | tering- | fucking, damned | vulgar |
+| N24 | ver-van-mijn-bedshow | a usually important event (or events) that the speaker considers irrelevant because they aren't affected by it personally, often because they happen far away from home. | derogatory, figuratively, humorous |
+| N25 | zo gek als een ui | completely crazy, utterly daft, batshit insane | colloquial, derogatory |
 

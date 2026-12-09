@@ -50,7 +50,7 @@ We check each point, change the list, and write the decision with your reason in
 
 ## The columns
 
-- **word**: the entry as listed (with its inflected forms when we have them).
+- **word**: the entry as listed, its romanization in italics (from Wiktionary) and its inflected forms in brackets when we have them.
 - **also matched as**: Latin-letter spellings we match for it.
 - **meaning**: what Wiktionary says, with its usage labels (offensive, vulgar, slang...). Our classification comes from those labels: if the meaning is wrong, our classification probably is too.
 - **listed as**: our category and severity.
@@ -1014,4 +1014,20 @@ We check each point, change the list, and write the decision with your reason in
 | D283 | vippame |  | the collective of famous people (VIPs), seen as out of touch or elitist (derogatory) [↗](https://en.wiktionary.org/wiki/vippame#Italian) | insult · 1 | allow / allow |
 | D284 | zingaro |  | Gypsy, Roma; a scruffy or slovenly person (offensive); tinker; a person who likes to travel, who cannot stay a long time in one place (figuratively) (+1 more) [↗](https://en.wiktionary.org/wiki/zingaro#Italian) | insult · 1 | allow / allow<br>treated as possibly innocent (also has an ordinary meaning, also a name or place, looks like an ordinary word in another language) |
 | D285 | zitella |  | a spinster; an old maid (derogatory) [↗](https://en.wiktionary.org/wiki/zitella#Italian) | insult · 1 | allow / allow |
+
+## N. Not in our list: Italian words Wiktionary labels offensive (9)
+
+Wiktionary marks these as offensive, derogatory or vulgar in at least one sense, but our program left them out (usually because their ordinary sense is far more common). Tell us any that people really use as insults, with the row number.
+
+| # | word | meaning | labels |
+|---|---|---|---|
+| N1 | Stato-balia | nanny state | derogatory |
+| N2 | avere la faccia come il culo | to have a bare-faced cheek | vulgar |
+| N3 | avere le pezze al culo | to be very poor | vulgar |
+| N4 | avere un culo così grande | to be a jammy bastard (be lucky) | vulgar |
+| N5 | finocchio | queer, faggot, poof | derogatory, slang, vulgar |
+| N6 | ladyboy | ladyboy: a transsexual with a feminine outward aspect but with male genitalia, especially a transsexual from Thailand. | slang, slur, vulgar |
+| N7 | mandare a fare in culo | to tell (somebody) to fuck off | slang, vulgar |
+| N8 | negro | negro; nigger; ghostwriter | ethnic, offensive, slur, vulgar |
+| N9 | vuoi anche una fetta di culo? | used to refute the other speaker's expectations as ludicrous. | vulgar |
 

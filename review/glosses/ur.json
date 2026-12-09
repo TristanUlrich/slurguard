@@ -1531,5 +1531,26 @@
     }
    ]
   }
+ },
+ "unlisted": {
+  "سگ": [
+   {
+    "pos": "noun",
+    "gloss": "bitch",
+    "labels": [
+     "offensive",
+     "vulgar"
+    ]
+   }
+  ],
+  "کس": [
+   {
+    "pos": "noun",
+    "gloss": "pussy, cunt",
+    "labels": [
+     "vulgar"
+    ]
+   }
+  ]
  }
 }
