@@ -68,6 +68,7 @@ code points in Python (like Python slicing): each is right for its own language.
 | `THREAT` / `THREAT_DISGUISED` | text mode: a sentence that threatens violence ("I'm going to kill you", "all of them should be shot"). See [sentences.md](sentences.md) |
 | `SEXUAL_THREAT` / `SEXUAL_THREAT_DISGUISED` | text mode: a threat of sexual violence |
 | `SELF_HARM_INCITEMENT` / `SELF_HARM_INCITEMENT_DISGUISED` | text mode: pushing someone to kill or hurt themselves ("go jump off a bridge") |
+| `DEHUMANIZATION` / `DEHUMANIZATION_DISGUISED` | text mode: a group called vermin, filth or not human ("immigrants are parasites") |
 | `INTIMIDATION` / `INTIMIDATION_DISGUISED` | text mode: a menace that names no violence: "I know where you live", doxxing, "watch your back" |
 | `RESERVED` | a name you reserved (`admin`, `support`...) |
 | `IMPERSONATION` | a protected name imitated with lookalike letters (`paypaI`) |

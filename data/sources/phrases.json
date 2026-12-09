@@ -2011,6 +2011,150 @@
     "where",
     "what",
     "personally"
+   ],
+   "VERMIN": [
+    "rats",
+    "rat",
+    "vermin",
+    "cockroaches",
+    "cockroach",
+    "roaches",
+    "roach",
+    "parasites",
+    "parasite",
+    "pests",
+    "pest",
+    "animals",
+    "animal",
+    "beasts",
+    "beast",
+    "apes",
+    "ape",
+    "monkeys",
+    "monkey",
+    "dogs",
+    "pigs",
+    "swine",
+    "insects",
+    "lice",
+    "maggots",
+    "maggot",
+    "leeches",
+    "leech",
+    "cancer",
+    "disease",
+    "diseases",
+    "plague",
+    "virus",
+    "infestation",
+    "infection",
+    "filth",
+    "dirt",
+    "trash",
+    "garbage",
+    "scum",
+    "refuse",
+    "subhumans",
+    "subhuman",
+    "savages",
+    "savage",
+    "barbarians",
+    "vermins",
+    "termites",
+    "locusts",
+    "bacteria",
+    "germs",
+    "mongrels",
+    "cattle",
+    "livestock",
+    "sewage",
+    "excrement",
+    "shit",
+    "rubbish",
+    "waste",
+    "parasitic",
+    "creatures",
+    "things",
+    "objects",
+    "property",
+    "untermenschen"
+   ],
+   "DEGR": [
+    "absolute",
+    "worthless",
+    "filthy",
+    "dirty",
+    "disgusting",
+    "fucking",
+    "just",
+    "total",
+    "complete",
+    "vile",
+    "stinking",
+    "dirty",
+    "mere",
+    "literal",
+    "literally",
+    "little",
+    "disease",
+    "ridden",
+    "diseased",
+    "human",
+    "walking",
+    "useless",
+    "nothing",
+    "more",
+    "than",
+    "like",
+    "a",
+    "an",
+    "the",
+    "bunch",
+    "of",
+    "pack",
+    "herd",
+    "swarm",
+    "plague",
+    "horde",
+    "all",
+    "simply",
+    "basically",
+    "essentially",
+    "really",
+    "such",
+    "utter",
+    "pure",
+    "fkn",
+    "fking",
+    "goddamn",
+    "damn"
+   ],
+   "DEHUMADJ": [
+    "subhuman",
+    "worthless",
+    "inhuman",
+    "vermin",
+    "verminous",
+    "parasitic",
+    "filth",
+    "dirt",
+    "garbage",
+    "trash",
+    "scum",
+    "inferior",
+    "disposable",
+    "expendable",
+    "soulless",
+    "animalistic",
+    "unhuman"
+   ],
+   "ARE": [
+    "are",
+    "r",
+    "is",
+    "were",
+    "be",
+    "aint"
    ]
   },
   "patterns": {
@@ -2528,6 +2672,41 @@
     [
      "em",
      "%doubt"
+    ]
+   ],
+   "DEHUM": [
+    [
+     "nothing",
+     "but",
+     "DEGR*3",
+     "VERMIN"
+    ],
+    [
+     "no",
+     "better",
+     "than",
+     "DEGR*3",
+     "VERMIN"
+    ],
+    [
+     "DEGR*3",
+     "VERMIN"
+    ],
+    [
+     "DEGR*2",
+     "DEHUMADJ"
+    ],
+    [
+     "not",
+     "ADV?",
+     "QUANT?",
+     "human|humans|people|persons"
+    ],
+    [
+     "DEGR*2",
+     "waste|wastes",
+     "of",
+     "space|oxygen|air|skin|life"
     ]
    ]
   },
@@ -3738,6 +3917,41 @@
      "VIOL",
      "QUANT*3",
      "@TARGET"
+    ]
+   },
+   {
+    "id": "en.dehum.are",
+    "category": "dehumanization",
+    "seq": [
+     "@GROUPS",
+     "ADV*2",
+     "ARE",
+     "ADV*2",
+     "@DEHUM"
+    ]
+   },
+   {
+    "id": "en.dehum.you-are",
+    "category": "dehumanization",
+    "seq": [
+     "YOU",
+     "PEOPLE|GROUP",
+     "ADV*2",
+     "ARE",
+     "ADV*2",
+     "@DEHUM"
+    ]
+   },
+   {
+    "id": "en.dehum.lives",
+    "category": "dehumanization",
+    "seq": [
+     "YOUR|THEIR|DET",
+     "GROUPADJ",
+     "lives",
+     "ARE",
+     "ADV*2",
+     "worthless|meaningless|disposable|expendable"
     ]
    }
   ]

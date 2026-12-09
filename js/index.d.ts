@@ -5,7 +5,7 @@ export type PresetName = 'relaxed' | 'standard' | 'strict' | 'kids';
 export type Category =
   | 'racism' | 'antisemitism' | 'religious' | 'homophobia' | 'transphobia' | 'ableism' | 'misogyny'
   | 'extremism' | 'incitement' | 'profanity' | 'sexual' | 'insult'
-  | 'threat' | 'sexual-threat' | 'self-harm' | 'intimidation'
+  | 'threat' | 'sexual-threat' | 'self-harm' | 'intimidation' | 'dehumanization'
   | 'reserved' | 'impersonation' | 'personal-data' | 'custom' | (string & {});
 
 export interface Entry {
@@ -42,7 +42,8 @@ export type ReasonCode =
   | 'HATE' | 'HATE_DISGUISED' | 'POSSIBLE_HATE' | 'OFFENSIVE' | 'OFFENSIVE_DISGUISED' | 'CUSTOM' | 'CUSTOM_DISGUISED'
   | 'RESERVED' | 'IMPERSONATION' | 'PERSONAL_DATA' | 'DISGUISE_ATTEMPT' | 'TOO_LONG' | 'CONTROL_CHARACTERS'
   | 'THREAT' | 'THREAT_DISGUISED' | 'SEXUAL_THREAT' | 'SEXUAL_THREAT_DISGUISED'
-  | 'SELF_HARM_INCITEMENT' | 'SELF_HARM_INCITEMENT_DISGUISED' | 'INTIMIDATION' | 'INTIMIDATION_DISGUISED';
+  | 'SELF_HARM_INCITEMENT' | 'SELF_HARM_INCITEMENT_DISGUISED' | 'INTIMIDATION' | 'INTIMIDATION_DISGUISED'
+  | 'DEHUMANIZATION' | 'DEHUMANIZATION_DISGUISED';
 
 export interface Result {
   verdict: Verdict;

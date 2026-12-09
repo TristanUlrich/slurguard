@@ -15,10 +15,12 @@ Name mode (usernames) does not use them: a username is not a sentence.
 | `THREAT` | `threat` | "I'm going to kill you", "ill come to ur work and break your legs", "all of them should be shot", "death to all immigrants" | refuse |
 | `SEXUAL_THREAT` | `sexual-threat` | threats of rape or sexual assault | refuse |
 | `SELF_HARM_INCITEMENT` | `self-harm` | "go jump off a bridge", "nobody would miss you", "i'd buy you the rope myself" | refuse |
+| `DEHUMANIZATION` | `dehumanization` | "immigrants are parasites", "women like you are no better than rats" | refuse |
 | `INTIMIDATION` | `intimidation` | "I know where you live", "gonna post your address", "watch your back" | review |
 
 Each category takes the usual actions (`categories: { intimidation: 'refuse' }`). Presets:
-`threat`, `sexual-threat` and `self-harm` are refused in every preset; `intimidation` is held for a
+`threat`, `sexual-threat` and `self-harm` are refused in every preset; `dehumanization` is
+refused except in `relaxed`, where it is held; `intimidation` is held for a
 person in `relaxed` and `standard`, refused in `strict` and `kids`.
 
 ## What lowers a verdict
@@ -85,10 +87,12 @@ B is the number to believe. Flagged means held or refused.
 | self-harm incitement | 75.0 % | 36.0 % | 24.0 % |
 | sexual threats | 75.0 % | 36.0 % | 24.0 % |
 | intimidation | 58.3 % | 16.7 % | 0 % (held, by design) |
+| dehumanization (HateCheck) | 84.5 % | 54.1 % | 54.1 % |
 | real comments rated as threats (Civil Comments) | 12.4 % | 8.7 % | 2.3 % |
 | real comments rated clean by every rater (Civil Comments, 49,786) | 2.3 % | 2.4 % | 0.1 % |
 
-The clean comments were flagged as often before the rules (2.3 % and 2.4 %, mostly by the word
+Counter-speech that quotes a dehumanizing sentence to condemn it is held a little more often
+(34.0 % of half B, against 25.3 % before), never refused more. The clean comments were flagged as often before the rules (2.3 % and 2.4 %, mostly by the word
 list): the rules added no measurable false alarms there. The innocent traps of the independent set
 (idioms, gaming, tech, news, quotes, negation) stay at or near zero refused; what they flag is held
 for a person, for instance a threat quoted in a report ("he told me 'i know where you live'").

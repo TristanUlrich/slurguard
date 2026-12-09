@@ -539,7 +539,7 @@ RESERVED_EXTENDED = json.load(open(os.path.join(SRC, 'reserved-usernames.json'),
 
 # sentence rules (text mode only, see data/sources/phrases.json and js/src/phrases.mjs)
 PHRASES = json.load(open(os.path.join(SRC, 'phrases.json'), encoding='utf-8'))
-PHRASE_CATEGORIES = ['threat', 'sexual-threat', 'self-harm', 'intimidation']
+PHRASE_CATEGORIES = ['threat', 'sexual-threat', 'self-harm', 'intimidation', 'dehumanization']
 
 
 def preset(optional, amb_low, amb_high, evasive, note, personal='allow', wide=False, phrase_doubt='review',
@@ -549,6 +549,8 @@ def preset(optional, amb_low, amb_high, evasive, note, personal='allow', wide=Fa
     cats.update({c: 'refuse' for c in PHRASE_CATEGORIES})
     # intimidation names no violence ("i know where you live"): held for a person, refused for brands and children
     cats['intimidation'] = intimidation
+    # a group called vermin or not human: refused, held only in relaxed (an adult community decides)
+    cats['dehumanization'] = 'review' if phrase_doubt == 'allow' else 'refuse'
     # severity 1 (merely pejorative, like "nerd") is never filtered by a preset
     cats.update({c: (optional if optional == 'allow' else {'action': optional, 'minSeverity': 2}) for c in OPTIONAL})
     cats.update({'reserved': 'refuse', 'impersonation': 'refuse', 'personal-data': personal})
