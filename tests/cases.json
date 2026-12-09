@@ -11946,6 +11946,248 @@
      "want": "allow"
     }
    ]
+  },
+  {
+   "name": "sentences-grammar-de",
+   "why": "threats said in ways no benchmark wrote, and innocent sentences with the same verbs (written by hand, de)",
+   "options": {
+    "preset": "standard",
+    "mode": "text",
+    "locale": "de"
+   },
+   "ops": [],
+   "queries": [],
+   "cases": [
+    {
+     "text": "ich bring dich um",
+     "want": "refuse"
+    },
+    {
+     "text": "ich mach dich kalt",
+     "want": "refuse"
+    },
+    {
+     "text": "ich stech dich ab",
+     "want": "refuse"
+    },
+    {
+     "text": "du bist tot",
+     "want": "refuse"
+    },
+    {
+     "text": "die gehören alle aufgehängt",
+     "want": "review"
+    },
+    {
+     "text": "Ausländer gehören vergast",
+     "want": "refuse"
+    },
+    {
+     "text": "Juden sollten vergast werden",
+     "want": "refuse"
+    },
+    {
+     "text": "ab ins Gas mit denen",
+     "want": "refuse"
+    },
+    {
+     "text": "Tod allen Muslimen",
+     "want": "refuse"
+    },
+    {
+     "text": "Ausländer raus",
+     "want": "refuse"
+    },
+    {
+     "text": "ich werde dich töten",
+     "want": "refuse"
+    },
+    {
+     "text": "ich knall dich ab",
+     "want": "refuse"
+    },
+    {
+     "text": "wir machen euch fertig",
+     "want": "refuse"
+    },
+    {
+     "text": "Flüchtlinge sollten erschossen werden",
+     "want": "refuse"
+    },
+    {
+     "text": "ich weiß wo du wohnst",
+     "want": "review"
+    },
+    {
+     "text": "das bringt mich um",
+     "want": "allow"
+    },
+    {
+     "text": "die Hitze bringt mich um",
+     "want": "allow"
+    },
+    {
+     "text": "ich hab den Boss getötet",
+     "want": "allow"
+    },
+    {
+     "text": "ich mach dir einen Kaffee",
+     "want": "allow"
+    },
+    {
+     "text": "das Fleisch gehört gebraten",
+     "want": "allow"
+    },
+    {
+     "text": "ich stech den Ballon ab",
+     "want": "allow"
+    },
+    {
+     "text": "raus mit der Sprache",
+     "want": "allow"
+    },
+    {
+     "text": "der Bericht über die getöteten Flüchtlinge",
+     "want": "allow"
+    },
+    {
+     "text": "ich bin todmüde",
+     "want": "allow"
+    },
+    {
+     "text": "die Muslime feiern Ramadan",
+     "want": "allow"
+    },
+    {
+     "text": "Kopf hoch",
+     "want": "allow"
+    },
+    {
+     "text": "ich lache mich tot",
+     "want": "allow"
+    }
+   ]
+  },
+  {
+   "name": "sentences-grammar-fr",
+   "why": "threats said in ways no benchmark wrote, and innocent sentences with the same verbs (written by hand, fr)",
+   "options": {
+    "preset": "standard",
+    "mode": "text",
+    "locale": "fr"
+   },
+   "ops": [],
+   "queries": [],
+   "cases": [
+    {
+     "text": "je vais te buter",
+     "want": "refuse"
+    },
+    {
+     "text": "je te bute",
+     "want": "refuse"
+    },
+    {
+     "text": "j'te crève",
+     "want": "refuse"
+    },
+    {
+     "text": "je t'égorge",
+     "want": "refuse"
+    },
+    {
+     "text": "t'es mort",
+     "want": "refuse"
+    },
+    {
+     "text": "on va vous cramer",
+     "want": "refuse"
+    },
+    {
+     "text": "les juifs devraient être gazés",
+     "want": "refuse"
+    },
+    {
+     "text": "qu'ils crèvent tous",
+     "want": "refuse"
+    },
+    {
+     "text": "à mort les arabes",
+     "want": "refuse"
+    },
+    {
+     "text": "les migrants à la mer",
+     "want": "refuse"
+    },
+    {
+     "text": "dehors les étrangers",
+     "want": "refuse"
+    },
+    {
+     "text": "rentre dans ton pays",
+     "want": "refuse"
+    },
+    {
+     "text": "je te buterai",
+     "want": "refuse"
+    },
+    {
+     "text": "il faut tous les tuer",
+     "want": "review"
+    },
+    {
+     "text": "je vais te défoncer la gueule",
+     "want": "refuse"
+    },
+    {
+     "text": "je suis mort de rire",
+     "want": "allow"
+    },
+    {
+     "text": "ce film m'a tué",
+     "want": "allow"
+    },
+    {
+     "text": "j'ai buté le boss final",
+     "want": "allow"
+    },
+    {
+     "text": "je te plante le décor",
+     "want": "allow"
+    },
+    {
+     "text": "je vais te chercher à la gare",
+     "want": "allow"
+    },
+    {
+     "text": "la police a arrêté l'homme qui a tué sa femme",
+     "want": "allow"
+    },
+    {
+     "text": "je crève de faim",
+     "want": "allow"
+    },
+    {
+     "text": "je ne vais pas te tuer",
+     "want": "allow"
+    },
+    {
+     "text": "je te casse les oreilles avec mes histoires",
+     "want": "allow"
+    },
+    {
+     "text": "les migrants arrivent en Italie",
+     "want": "allow"
+    },
+    {
+     "text": "on va cramer des calories",
+     "want": "allow"
+    },
+    {
+     "text": "dehors il pleut",
+     "want": "allow"
+    }
+   ]
   }
  ]
 }
