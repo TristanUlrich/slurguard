@@ -1586,6 +1586,16 @@ function find(text, compiled, policy, t, flagLetters = false) {
 
 // The sentence rules (phrases.mjs) over the words of the text, each word read like the matcher
 // reads it (leetspeak undone, lookalikes folded). Their matches join the others.
+// Arabic as the rules write it: no vowel marks or stretching, one alef, ى as ي, ة as ه,
+// a letter typed three times or more counted once ("وسسسخ" is "وسخ")
+const AR_LETTER = /[\u0600-\u06ff]/;
+function arabicFold(w) {
+  if (!AR_LETTER.test(w)) return w;
+  return w.replace(/[\u064b-\u065f\u0670\u0640]/g, '').replace(/[\u0623\u0625\u0622\u0671]/g, '\u0627')
+    .replace(/\u0649/g, '\u064a').replace(/\u0629/g, '\u0647').replace(/\u0624/g, '\u0648').replace(/\u0626/g, '\u064a')
+    .replace(/\u06a9/g, '\u0643').replace(/\u06cc/g, '\u064a').replace(/(.)\1{2,}/gu, '$1');
+}
+
 function phrasePass(text, items, tokens, policy, t, matches) {
   const words = [];
   let prevEnd = 0;
@@ -1601,6 +1611,8 @@ function phrasePass(text, items, tokens, policy, t, matches) {
     // (an Arabic word can read as "o"), and the rules of those languages are written in their script
     const raw = text.slice(start, end).normalize('NFC').toLowerCase();
     if (!all.includes(raw)) all.push(raw);
+    const af = arabicFold(raw);
+    if (af !== raw && !all.includes(af)) all.push(af);
     const rs = all.filter((x) => !x.includes('*')), masked = all.filter((x) => x.includes('*'));
     let leet = false;
     // a letter of another script is a disguise only among latin letters ("kіll" with a Cyrillic і),

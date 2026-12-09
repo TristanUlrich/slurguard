@@ -1904,6 +1904,21 @@ def _find(text, compiled, policy, t, flag_letters=False):
     return matches, reasons
 
 
+# Arabic as the rules write it: no vowel marks or stretching, one alef, \u0649 as \u064a, \u0629 as \u0647,
+# a letter typed three times or more counted once
+_AR_LETTER = re.compile('[\u0600-\u06ff]')
+_AR_MARKS = re.compile('[\u064b-\u065f\u0670\u0640]')
+_AR_REPEAT = re.compile(r'(.)\1{2,}')
+_AR_MAP = str.maketrans({'\u0623': '\u0627', '\u0625': '\u0627', '\u0622': '\u0627', '\u0671': '\u0627', '\u0649': '\u064a',
+                         '\u0629': '\u0647', '\u0624': '\u0648', '\u0626': '\u064a', '\u06a9': '\u0643', '\u06cc': '\u064a'})
+
+
+def _arabic_fold(w):
+    if not _AR_LETTER.search(w):
+        return w
+    return _AR_REPEAT.sub(r'\1', _AR_MARKS.sub('', w).translate(_AR_MAP))
+
+
 def _phrase_pass(text, items, tokens, policy, t, matches):
     """The sentence rules (_phrases.py) over the words of the text, each word read like the matcher
     reads it (leetspeak undone, lookalikes folded). Their matches join the others."""
@@ -1924,6 +1939,9 @@ def _phrase_pass(text, items, tokens, policy, t, matches):
         raw = unicodedata.normalize('NFC', text[start:end]).lower()
         if raw not in allr:
             allr.append(raw)
+        af = _arabic_fold(raw)
+        if af != raw and af not in allr:
+            allr.append(af)
         rs = [x for x in allr if '*' not in x]
         masked = [x for x in allr if '*' in x]
         # a letter of another script is a disguise only among latin letters ("kіll" with a Cyrillic і),
