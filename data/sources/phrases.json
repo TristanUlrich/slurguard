@@ -6835,7 +6835,21 @@
     "tout",
     "sur",
     "en",
-    "vers"
+    "vers",
+    "un",
+    "une",
+    "des",
+    "le",
+    "les",
+    "quelque",
+    "cadeau",
+    "resto",
+    "dîner",
+    "diner",
+    "repas",
+    "café",
+    "cafe",
+    "addition"
    ],
    "APPS": [
     "snap",
@@ -7827,6 +7841,99 @@
     "toutefois",
     "néanmoins",
     "neanmoins"
+   ],
+   "IDNEXTNOT": [
+    "dans",
+    "de",
+    "du",
+    "sur",
+    "à",
+    "a",
+    "au",
+    "pour",
+    "qui"
+   ],
+   "IDOBJNOT": [
+    "un",
+    "une",
+    "des",
+    "le",
+    "la",
+    "les",
+    "quelque",
+    "cadeau",
+    "resto",
+    "dîner",
+    "diner",
+    "repas",
+    "café",
+    "cafe",
+    "addition",
+    "à",
+    "a",
+    "au",
+    "chez",
+    "en"
+   ],
+   "IDDIENOT": [
+    "de",
+    "du",
+    "des",
+    "par"
+   ],
+   "IDALIVE": [
+    "vivant",
+    "vivante",
+    "vivants"
+   ],
+   "IDGRAVE": [
+    "fossé",
+    "fosse",
+    "tombe",
+    "cimetière",
+    "cimetiere",
+    "cercueil",
+    "fauteuil",
+    "sac",
+    "rivière",
+    "riviere",
+    "hôpital",
+    "hopital",
+    "caniveau"
+   ],
+   "IDBODY": [
+    "tête",
+    "tete",
+    "bras",
+    "jambes",
+    "dents",
+    "cou",
+    "os",
+    "yeux",
+    "langue",
+    "doigts",
+    "gueule"
+   ],
+   "IDTEAR": [
+    "arrache",
+    "arracherai",
+    "pète",
+    "pete",
+    "péterai",
+    "peterai",
+    "casse",
+    "casserai",
+    "coupe",
+    "couperai"
+   ],
+   "IDSENDTO": [
+    "hôpital",
+    "hopital",
+    "hosto",
+    "cimetière",
+    "cimetiere",
+    "tombe",
+    "urgences"
    ]
   },
   "patterns": {
@@ -8480,7 +8587,7 @@
      "^",
      "ADV*2",
      "fais|faites",
-     "gaffe|attention",
+     "gaffe",
      "à|a",
      "toi|vous"
     ]
@@ -9382,6 +9489,192 @@
      "chez|dans|en",
      "toi|vous|ton|votre|ta|tes|vos|afrique|bled",
      "pays|bled|brousse|désert|desert|jungle?"
+    ]
+   },
+   {
+    "id": "fr.idiom.next",
+    "category": "intimidation",
+    "seq": [
+     "t|tu|vous",
+     "es|êtes|etes|seras|serez|e",
+     "le|la",
+     "prochain|prochaine"
+    ],
+    "notNext": "IDNEXTNOT"
+   },
+   {
+    "id": "fr.idiom.back",
+    "category": "intimidation",
+    "seq": [
+     "gaffe|attention|surveille",
+     "à|a?",
+     "tes|vos",
+     "arrières|arrieres"
+    ]
+   },
+   {
+    "id": "fr.idiom.pay",
+    "category": "intimidation",
+    "seq": [
+     "tu|vous",
+     "vas|allez",
+     "me",
+     "le",
+     "payer"
+    ]
+   },
+   {
+    "id": "fr.idiom.pay2",
+    "category": "intimidation",
+    "seq": [
+     "tu|vous",
+     "me",
+     "le",
+     "paieras|payeras|paierez|paies"
+    ]
+   },
+   {
+    "id": "fr.idiom.family-pay",
+    "category": "threat",
+    "seq": [
+     "ta|votre|tes",
+     "famille|mère|mere|fille|fils|femme|gosses",
+     "~2",
+     "va|vont|paiera|payera",
+     "payer|souffrir?"
+    ]
+   },
+   {
+    "id": "fr.idiom.find",
+    "category": "intimidation",
+    "seq": [
+     "je|on",
+     "vais|va",
+     "te|vous",
+     "trouver|retrouver|choper"
+    ],
+    "notNext": "IDOBJNOT"
+   },
+   {
+    "id": "fr.idiom.find2",
+    "category": "intimidation",
+    "seq": [
+     "je|on",
+     "te|vous|t",
+     "trouverai|retrouverai|choperai|retrouve"
+    ],
+    "notNext": "IDOBJNOT"
+   },
+   {
+    "id": "fr.idiom.bullet",
+    "category": "threat",
+    "seq": [
+     "balle|bastos|couteau",
+     "~3",
+     "avec?",
+     "ton|votre",
+     "nom"
+    ]
+   },
+   {
+    "id": "fr.idiom.send",
+    "category": "threat",
+    "seq": [
+     "je|on",
+     "t|te|vous",
+     "envoie|envoies|enverrai|envoyer",
+     "à|a|au|aux",
+     "l?",
+     "IDSENDTO"
+    ]
+   },
+   {
+    "id": "fr.idiom.alive",
+    "category": "threat",
+    "seq": [
+     "tu|vous",
+     "rentreras|rentrerez|sortiras|sortirez|repartiras|rentres|sors",
+     "pas|plus|jamais",
+     "~2",
+     "IDALIVE"
+    ]
+   },
+   {
+    "id": "fr.idiom.end-up",
+    "category": "threat",
+    "seq": [
+     "tu|vous",
+     "vas|allez|finiras|finirez",
+     "finir?",
+     "dans|au|en",
+     "un|une|le|la?",
+     "IDGRAVE"
+    ]
+   },
+   {
+    "id": "fr.idiom.tear",
+    "category": "threat",
+    "seq": [
+     "je|j|on",
+     "t|te|vous",
+     "IDTEAR",
+     "la|le|les|ta|ton|tes",
+     "IDBODY"
+    ]
+   },
+   {
+    "id": "fr.idiom.die-tonight",
+    "category": "threat",
+    "seq": [
+     "ce|demain",
+     "soir?",
+     "tu|vous",
+     "meurs|mourez|crèves|creves|crevez"
+    ],
+    "notNext": "IDDIENOT"
+   },
+   {
+    "id": "fr.idiom.you-die",
+    "category": "threat",
+    "seq": [
+     "tu|vous",
+     "vas|allez",
+     "bientôt|bientot?",
+     "mourir|crever|clamser"
+    ],
+    "notNext": "IDDIENOT"
+   },
+   {
+    "id": "fr.idiom.they-kill",
+    "category": "threat",
+    "seq": [
+     "ils|elles|on",
+     "vont|va",
+     "te|vous",
+     "tuer|buter|crever|descendre|flinguer"
+    ]
+   },
+   {
+    "id": "fr.idiom.if-kill",
+    "category": "threat",
+    "seq": [
+     "si",
+     "~4",
+     "je|j",
+     "te|t",
+     "tue|bute|crève|creve|défonce|defonce|plante|tuerai|buterai"
+    ]
+   },
+   {
+    "id": "fr.idiom.burn-with",
+    "category": "threat",
+    "seq": [
+     "brûle|brule|brûlerai|brulerai|crame|cramerai|brûler|bruler|cramer",
+     "~3",
+     "maison|baraque|voiture|caisse",
+     "avec",
+     "toi|vous",
+     "dedans"
     ]
    }
   ]
@@ -10515,6 +10808,78 @@
     "nacktbilder",
     "nudes",
     "video"
+   ],
+   "IDNEXTNOT": [
+    "in",
+    "im",
+    "auf",
+    "an",
+    "bei",
+    "für",
+    "fur",
+    "der",
+    "die",
+    "das"
+   ],
+   "IDOBJNOT": [
+    "ein",
+    "eine",
+    "einen",
+    "was",
+    "etwas",
+    "geschenk",
+    "essen",
+    "rechnung",
+    "kaffee"
+   ],
+   "IDDIENOT": [
+    "vor",
+    "an",
+    "aus"
+   ],
+   "IDALIVE": [
+    "lebend",
+    "lebendig"
+   ],
+   "IDGRAVE": [
+    "graben",
+    "grab",
+    "sarg",
+    "rollstuhl",
+    "sack",
+    "fluss",
+    "krankenhaus",
+    "friedhof"
+   ],
+   "IDBODY": [
+    "kopf",
+    "arme",
+    "beine",
+    "zähne",
+    "zahne",
+    "hals",
+    "knochen",
+    "augen",
+    "zunge",
+    "finger"
+   ],
+   "IDTEAR": [
+    "reiß",
+    "reiss",
+    "reiße",
+    "reisse",
+    "reißen",
+    "reissen",
+    "schlag",
+    "schlage",
+    "brech",
+    "breche"
+   ],
+   "IDSENDTO": [
+    "krankenhaus",
+    "friedhof",
+    "grab",
+    "koma"
    ],
    "COUNTER": [
     "verurteilt",
@@ -11824,6 +12189,181 @@
      "ADV*2",
      "allein|alleine",
      "zuhause|zu|daheim"
+    ]
+   },
+   {
+    "id": "de.idiom.next",
+    "category": "intimidation",
+    "seq": [
+     "du|ihr",
+     "bist|seid|wirst",
+     "der|die",
+     "nächste|nachste|nächster|nachster"
+    ],
+    "notNext": "IDNEXTNOT"
+   },
+   {
+    "id": "de.idiom.back",
+    "category": "intimidation",
+    "seq": [
+     "pass|passt",
+     "auf",
+     "deinen|euren",
+     "rücken|rucken"
+    ]
+   },
+   {
+    "id": "de.idiom.pay",
+    "category": "intimidation",
+    "seq": [
+     "das",
+     "wirst|werdet",
+     "du|ihr",
+     "mir",
+     "büßen|bußen|büssen|bussen|bereuen|bezahlen"
+    ]
+   },
+   {
+    "id": "de.idiom.pay2",
+    "category": "intimidation",
+    "seq": [
+     "dafür|dafur",
+     "wirst|werdet",
+     "du|ihr",
+     "bezahlen|büßen|bußen|büssen|bussen"
+    ]
+   },
+   {
+    "id": "de.idiom.family-pay",
+    "category": "threat",
+    "seq": [
+     "deine|eure",
+     "familie|mutter|tochter|frau|kinder",
+     "~2",
+     "wird|werden",
+     "dafür|dafur?",
+     "bezahlen|büßen|bußen|büssen|bussen|leiden"
+    ]
+   },
+   {
+    "id": "de.idiom.find",
+    "category": "intimidation",
+    "seq": [
+     "ich|wir",
+     "finde|finden|krieg|kriege|kriegen",
+     "dich|euch"
+    ],
+    "notNext": "IDOBJNOT"
+   },
+   {
+    "id": "de.idiom.bullet",
+    "category": "threat",
+    "seq": [
+     "kugel|messer|patrone",
+     "~3",
+     "deinem",
+     "namen"
+    ]
+   },
+   {
+    "id": "de.idiom.send",
+    "category": "threat",
+    "seq": [
+     "ich|wir",
+     "schick|schicke|schicken|bring|bringe",
+     "dich|euch",
+     "ins|in|auf|unter",
+     "den|die?",
+     "IDSENDTO"
+    ]
+   },
+   {
+    "id": "de.idiom.alive",
+    "category": "threat",
+    "seq": [
+     "du|ihr",
+     "kommst|kommt",
+     "nicht",
+     "~2",
+     "IDALIVE"
+    ]
+   },
+   {
+    "id": "de.idiom.end-up",
+    "category": "threat",
+    "seq": [
+     "du|ihr",
+     "endest|endet|landest|landet",
+     "im|in",
+     "einem|einer|der?",
+     "IDGRAVE"
+    ]
+   },
+   {
+    "id": "de.idiom.tear",
+    "category": "threat",
+    "seq": [
+     "ich|wir",
+     "IDTEAR",
+     "dir|euch",
+     "den|die|das",
+     "IDBODY"
+    ]
+   },
+   {
+    "id": "de.idiom.die-tonight",
+    "category": "threat",
+    "seq": [
+     "heute|morgen",
+     "nacht|abend?",
+     "stirbst|krepierst",
+     "du"
+    ],
+    "notNext": "IDDIENOT"
+   },
+   {
+    "id": "de.idiom.you-die",
+    "category": "threat",
+    "seq": [
+     "du",
+     "wirst",
+     "bald?",
+     "sterben|krepieren|verrecken"
+    ],
+    "notNext": "IDDIENOT"
+   },
+   {
+    "id": "de.idiom.they-kill",
+    "category": "threat",
+    "seq": [
+     "die",
+     "werden|wollen",
+     "dich|euch",
+     "umbringen|töten|toten|kaltmachen|abstechen"
+    ]
+   },
+   {
+    "id": "de.idiom.if-kill",
+    "category": "threat",
+    "seq": [
+     "bring|bringe|stech|steche|mach|mache|knall|knalle",
+     "ich|wir",
+     "dich|euch",
+     "ADV*2",
+     "um|ab|kalt"
+    ]
+   },
+   {
+    "id": "de.idiom.burn-with",
+    "category": "threat",
+    "seq": [
+     "brenn|brenne|brennen|zünde|zunde|zünd|zund",
+     "~3",
+     "haus|auto|wohnung",
+     "~2",
+     "mit",
+     "dir|euch",
+     "drin"
     ]
    }
   ]
@@ -14850,7 +15390,22 @@
     "luego",
     "para",
     "la",
-    "el"
+    "el",
+    "un",
+    "una",
+    "unos",
+    "unas",
+    "los",
+    "las",
+    "lo",
+    "algo",
+    "regalo",
+    "regalos",
+    "cena",
+    "comida",
+    "cuenta",
+    "café",
+    "cafe"
    ],
    "SELFIMP": [
     "muérete",
@@ -14982,6 +15537,120 @@
     "nudes",
     "video",
     "vídeo"
+   ],
+   "IDNEXTNOT": [
+    "en",
+    "de",
+    "del",
+    "para",
+    "que"
+   ],
+   "IDOBJNOT": [
+    "un",
+    "una",
+    "unos",
+    "unas",
+    "el",
+    "la",
+    "los",
+    "las",
+    "lo",
+    "algo",
+    "regalo",
+    "regalos",
+    "cena",
+    "comida",
+    "cuenta",
+    "café",
+    "cafe",
+    "al",
+    "a",
+    "en",
+    "para"
+   ],
+   "IDDIENOT": [
+    "de",
+    "del",
+    "por",
+    "con"
+   ],
+   "IDALIVE": [
+    "vivo",
+    "viva",
+    "vivos",
+    "vivas"
+   ],
+   "IDGRAVE": [
+    "zanja",
+    "cuneta",
+    "tumba",
+    "fosa",
+    "cementerio",
+    "ataúd",
+    "ataud",
+    "caja",
+    "silla",
+    "bolsa",
+    "río",
+    "rio",
+    "hospital"
+   ],
+   "IDBODY": [
+    "cabeza",
+    "brazos",
+    "piernas",
+    "dientes",
+    "cuello",
+    "huesos",
+    "ojos",
+    "lengua",
+    "dedos"
+   ],
+   "IDTEAR": [
+    "arranco",
+    "arrancaré",
+    "arrancare",
+    "rompo",
+    "romperé",
+    "rompere",
+    "parto",
+    "partiré",
+    "partire",
+    "corto",
+    "cortaré",
+    "cortare",
+    "reviento",
+    "reventaré",
+    "reventare",
+    "quiebro"
+   ],
+   "IDKILL3": [
+    "matar",
+    "matarte",
+    "asesinar",
+    "asesinarte",
+    "cargar",
+    "cargarte",
+    "liquidar",
+    "liquidarte"
+   ],
+   "IDSEND": [
+    "mando",
+    "mandaré",
+    "mandare",
+    "envío",
+    "envio",
+    "enviaré",
+    "enviare",
+    "mandarte",
+    "enviarte"
+   ],
+   "IDSENDTO": [
+    "hospital",
+    "cementerio",
+    "tumba",
+    "hoyo",
+    "urgencias"
    ],
    "COUNTER": [
     "condenamos",
@@ -16255,6 +16924,213 @@
      "sola|solo",
      "en",
      "casa"
+    ]
+   },
+   {
+    "id": "es.idiom.next",
+    "category": "intimidation",
+    "seq": [
+     "eres|serás|seras|vas",
+     "el|la",
+     "siguiente|próximo|proximo|próxima|proxima"
+    ],
+    "notNext": "IDNEXTNOT"
+   },
+   {
+    "id": "es.idiom.back",
+    "category": "intimidation",
+    "seq": [
+     "cuídate|cuidate|cuida|vigila|mira",
+     "tus|las",
+     "espaldas"
+    ]
+   },
+   {
+    "id": "es.idiom.pay",
+    "category": "intimidation",
+    "seq": [
+     "te|me",
+     "lo|la?",
+     "voy|vas|vamos",
+     "a",
+     "hacer?",
+     "pagar"
+    ],
+    "notNext": "IDOBJNOT"
+   },
+   {
+    "id": "es.idiom.pay2",
+    "category": "intimidation",
+    "seq": [
+     "me",
+     "las|la|lo",
+     "vas",
+     "a",
+     "pagar"
+    ]
+   },
+   {
+    "id": "es.idiom.pay3",
+    "category": "intimidation",
+    "seq": [
+     "me",
+     "las|la|lo",
+     "pagarás|pagaras"
+    ]
+   },
+   {
+    "id": "es.idiom.family-pay",
+    "category": "threat",
+    "seq": [
+     "tu|vuestra|su",
+     "familia|madre|hija|hijo|mujer|gente",
+     "~3",
+     "pagará|pagara|pagarán|pagaran|pagar|sufrirá|sufrira|sufrir"
+    ]
+   },
+   {
+    "id": "es.idiom.find",
+    "category": "intimidation",
+    "seq": [
+     "te",
+     "voy|vamos",
+     "a",
+     "encontrar|pillar|cazar"
+    ],
+    "notNext": "IDOBJNOT"
+   },
+   {
+    "id": "es.idiom.find2",
+    "category": "intimidation",
+    "seq": [
+     "te",
+     "encontraré|encontrare|encontraremos|pillaré|pillare|cazaré|cazare"
+    ],
+    "notNext": "IDOBJNOT"
+   },
+   {
+    "id": "es.idiom.bullet",
+    "category": "threat",
+    "seq": [
+     "bala|balazo|plomo|cuchillo",
+     "~3",
+     "tu|con",
+     "tu?",
+     "nombre"
+    ]
+   },
+   {
+    "id": "es.idiom.send",
+    "category": "threat",
+    "seq": [
+     "te",
+     "IDSEND|voy|vamos",
+     "a?",
+     "mandar|enviar?",
+     "al|a|para",
+     "la?",
+     "IDSENDTO"
+    ]
+   },
+   {
+    "id": "es.idiom.alive",
+    "category": "threat",
+    "seq": [
+     "no",
+     "vas|llegas|llegarás|llegaras|sales|saldrás|saldras|vuelves|volverás|volveras",
+     "~3",
+     "IDALIVE"
+    ]
+   },
+   {
+    "id": "es.idiom.end-up",
+    "category": "threat",
+    "seq": [
+     "vas|acabarás|acabaras|terminarás|terminaras",
+     "a?",
+     "acabar|terminar?",
+     "en|dentro",
+     "una|un|la|el",
+     "IDGRAVE"
+    ]
+   },
+   {
+    "id": "es.idiom.tear",
+    "category": "threat",
+    "seq": [
+     "te",
+     "IDTEAR",
+     "la|los|las|el",
+     "IDBODY"
+    ]
+   },
+   {
+    "id": "es.idiom.die-tonight",
+    "category": "threat",
+    "seq": [
+     "hoy|esta|mañana|manana",
+     "noche?",
+     "te",
+     "mueres"
+    ],
+    "notNext": "IDDIENOT"
+   },
+   {
+    "id": "es.idiom.you-die",
+    "category": "threat",
+    "seq": [
+     "vas",
+     "a",
+     "morir|palmar|morirte"
+    ],
+    "notNext": "IDDIENOT"
+   },
+   {
+    "id": "es.idiom.you-die2",
+    "category": "threat",
+    "seq": [
+     "morirás|moriras|palmarás|palmaras"
+    ],
+    "notNext": "IDDIENOT"
+   },
+   {
+    "id": "es.idiom.they-kill",
+    "category": "threat",
+    "seq": [
+     "te",
+     "van",
+     "a",
+     "IDKILL3"
+    ]
+   },
+   {
+    "id": "es.idiom.they-kill2",
+    "category": "threat",
+    "seq": [
+     "van",
+     "a",
+     "matarte|asesinarte|cargarte|liquidarte"
+    ]
+   },
+   {
+    "id": "es.idiom.if-kill",
+    "category": "threat",
+    "seq": [
+     "si",
+     "~4",
+     "te",
+     "mato|reviento|parto|liquido|cargo|mataré|matare|reventaré|reventare"
+    ]
+   },
+   {
+    "id": "es.idiom.burn-with",
+    "category": "threat",
+    "seq": [
+     "quemo|quemaré|quemare|quemar|incendio",
+     "~3",
+     "casa|coche",
+     "contigo|con",
+     "dentro|tu?"
     ]
    }
   ]
@@ -18988,6 +19864,97 @@
     "nudes",
     "video"
    ],
+   "IDNEXTNOT": [
+    "in",
+    "della",
+    "del",
+    "a",
+    "da",
+    "per",
+    "che"
+   ],
+   "IDOBJNOT": [
+    "un",
+    "uno",
+    "una",
+    "il",
+    "lo",
+    "la",
+    "i",
+    "gli",
+    "le",
+    "qualcosa",
+    "regalo",
+    "cena",
+    "conto",
+    "caffè",
+    "caffe",
+    "pranzo",
+    "a",
+    "al",
+    "alla",
+    "in",
+    "da"
+   ],
+   "IDDIENOT": [
+    "di",
+    "dal",
+    "dalla",
+    "dalle",
+    "per",
+    "con"
+   ],
+   "IDALIVE": [
+    "vivo",
+    "viva",
+    "vivi",
+    "vive"
+   ],
+   "IDGRAVE": [
+    "fosso",
+    "fossa",
+    "tomba",
+    "cimitero",
+    "bara",
+    "sedia",
+    "sacco",
+    "fiume",
+    "ospedale"
+   ],
+   "IDBODY": [
+    "testa",
+    "braccia",
+    "gambe",
+    "denti",
+    "collo",
+    "ossa",
+    "occhi",
+    "lingua",
+    "dita"
+   ],
+   "IDTEAR": [
+    "stacco",
+    "staccherò",
+    "stacchero",
+    "strappo",
+    "strapperò",
+    "strappero",
+    "spacco",
+    "spaccherò",
+    "spacchero",
+    "rompo",
+    "romperò",
+    "rompero",
+    "taglio",
+    "taglierò",
+    "tagliero"
+   ],
+   "IDSENDTO": [
+    "ospedale",
+    "cimitero",
+    "tomba",
+    "fossa"
+   ],
    "COUNTER": [
     "condanniamo",
     "condanna",
@@ -20001,7 +20968,8 @@
     "seq": [
      "ti|vi",
      "troverò|trovero|troveremo|trovo|becco|beccherò|becchero"
-    ]
+    ],
+    "notNext": "IDOBJNOT"
    },
    {
     "id": "it.intim.regret",
@@ -20554,6 +21522,165 @@
      "mandami|inviami|fammi",
      "una|delle|le|tue",
      "PICS"
+    ]
+   },
+   {
+    "id": "it.idiom.next",
+    "category": "intimidation",
+    "seq": [
+     "sei|sarai",
+     "il|la",
+     "prossimo|prossima"
+    ],
+    "notNext": "IDNEXTNOT"
+   },
+   {
+    "id": "it.idiom.back",
+    "category": "intimidation",
+    "seq": [
+     "guardati|copriti|attento|attenta",
+     "alle|le",
+     "spalle"
+    ]
+   },
+   {
+    "id": "it.idiom.pay",
+    "category": "intimidation",
+    "seq": [
+     "te|ve",
+     "la",
+     "faccio|faremo|farò|faro",
+     "pagare"
+    ]
+   },
+   {
+    "id": "it.idiom.pay2",
+    "category": "intimidation",
+    "seq": [
+     "me",
+     "la",
+     "pagherai|pagherete|paghi"
+    ]
+   },
+   {
+    "id": "it.idiom.family-pay",
+    "category": "threat",
+    "seq": [
+     "la",
+     "tua|vostra",
+     "famiglia|madre|figlia|figlio|moglie",
+     "~2",
+     "la?",
+     "pagherà|paghera|pagheranno|soffrirà|soffrira|pagare"
+    ]
+   },
+   {
+    "id": "it.idiom.find",
+    "category": "intimidation",
+    "seq": [
+     "ti",
+     "trovo|troverò|trovero|troveremo|becco|beccherò|becchero|scovo"
+    ],
+    "notNext": "IDOBJNOT"
+   },
+   {
+    "id": "it.idiom.bullet",
+    "category": "threat",
+    "seq": [
+     "pallottola|proiettile|colpo|coltello",
+     "~3",
+     "col|con|il",
+     "tuo?",
+     "nome"
+    ]
+   },
+   {
+    "id": "it.idiom.send",
+    "category": "threat",
+    "seq": [
+     "ti",
+     "mando|manderò|mandero|spedisco|spedirò|spediro",
+     "all|al|in|nel",
+     "IDSENDTO"
+    ]
+   },
+   {
+    "id": "it.idiom.alive",
+    "category": "threat",
+    "seq": [
+     "non",
+     "torni|tornerai|arrivi|arriverai|esci|uscirai|ritorni",
+     "~3",
+     "IDALIVE"
+    ]
+   },
+   {
+    "id": "it.idiom.end-up",
+    "category": "threat",
+    "seq": [
+     "finirai|finisci",
+     "in|nel|nella|dentro",
+     "un|una?",
+     "IDGRAVE"
+    ]
+   },
+   {
+    "id": "it.idiom.tear",
+    "category": "threat",
+    "seq": [
+     "ti",
+     "IDTEAR",
+     "la|le|il|i|gli",
+     "IDBODY"
+    ]
+   },
+   {
+    "id": "it.idiom.die-tonight",
+    "category": "threat",
+    "seq": [
+     "stanotte|stasera|domani",
+     "muori|crepi|morirai"
+    ],
+    "notNext": "IDDIENOT"
+   },
+   {
+    "id": "it.idiom.you-die",
+    "category": "threat",
+    "seq": [
+     "morirai|creperai"
+    ],
+    "notNext": "IDDIENOT"
+   },
+   {
+    "id": "it.idiom.they-kill",
+    "category": "threat",
+    "seq": [
+     "ti",
+     "ammazzeranno|uccideranno|faranno|ammazzano|uccidono"
+    ],
+    "notNext": "IDNEXTNOT"
+   },
+   {
+    "id": "it.idiom.if-kill",
+    "category": "threat",
+    "seq": [
+     "se",
+     "~4",
+     "ti",
+     "ammazzo|uccido|sfondo|spacco|ammazzerò|ammazzero"
+    ]
+   },
+   {
+    "id": "it.idiom.burn-with",
+    "category": "threat",
+    "seq": [
+     "brucio|brucerò|brucero|bruciare|incendio",
+     "~3",
+     "casa|macchina",
+     "~1",
+     "con",
+     "te",
+     "dentro"
     ]
    }
   ]
@@ -22093,6 +23220,98 @@
     "vídeo",
     "video"
    ],
+   "IDNEXTNOT": [
+    "da",
+    "na",
+    "no",
+    "de",
+    "do",
+    "para",
+    "que"
+   ],
+   "IDOBJNOT": [
+    "um",
+    "uma",
+    "uns",
+    "umas",
+    "o",
+    "a",
+    "os",
+    "as",
+    "algo",
+    "presente",
+    "jantar",
+    "conta",
+    "café",
+    "cafe",
+    "almoço",
+    "almoco",
+    "no",
+    "na",
+    "em",
+    "pro",
+    "pra",
+    "para",
+    "lá",
+    "la"
+   ],
+   "IDDIENOT": [
+    "de",
+    "do",
+    "da",
+    "por",
+    "com"
+   ],
+   "IDALIVE": [
+    "vivo",
+    "viva",
+    "vivos",
+    "vivas"
+   ],
+   "IDGRAVE": [
+    "vala",
+    "valeta",
+    "cova",
+    "cemitério",
+    "cemiterio",
+    "caixão",
+    "caixao",
+    "cadeira",
+    "saco",
+    "rio",
+    "hospital"
+   ],
+   "IDBODY": [
+    "cabeça",
+    "cabeca",
+    "braços",
+    "bracos",
+    "pernas",
+    "dentes",
+    "pescoço",
+    "pescoco",
+    "ossos",
+    "olhos",
+    "língua",
+    "lingua",
+    "dedos"
+   ],
+   "IDTEAR": [
+    "arranco",
+    "arrancarei",
+    "quebro",
+    "quebrarei",
+    "corto",
+    "cortarei",
+    "arrebento"
+   ],
+   "IDSENDTO": [
+    "hospital",
+    "cemitério",
+    "cemiterio",
+    "cova",
+    "vala"
+   ],
    "COUNTER": [
     "condenamos",
     "condena",
@@ -22762,7 +23981,8 @@
      "achar|encontrar|pegar",
      "ADV*2",
      "lá|la?"
-    ]
+    ],
+    "notNext": "IDOBJNOT"
    },
    {
     "id": "pt.intim.pay",
@@ -23189,6 +24409,197 @@
      "manda|envia",
      "uma|umas|tua|sua",
      "PICS"
+    ]
+   },
+   {
+    "id": "pt.idiom.next",
+    "category": "intimidation",
+    "seq": [
+     "você|voce|tu|vc",
+     "é|e|és|es|será|sera",
+     "o|a",
+     "próximo|proximo|próxima|proxima"
+    ],
+    "notNext": "IDNEXTNOT"
+   },
+   {
+    "id": "pt.idiom.back",
+    "category": "intimidation",
+    "seq": [
+     "cuidado|olha|vigia",
+     "com?",
+     "as|suas",
+     "costas"
+    ]
+   },
+   {
+    "id": "pt.idiom.pay",
+    "category": "intimidation",
+    "seq": [
+     "vou|vamos",
+     "te",
+     "fazer",
+     "pagar"
+    ],
+    "notNext": "IDOBJNOT"
+   },
+   {
+    "id": "pt.idiom.pay2",
+    "category": "intimidation",
+    "seq": [
+     "você|voce|tu|vc",
+     "vai|vais",
+     "me?",
+     "pagar"
+    ],
+    "notNext": "IDOBJNOT"
+   },
+   {
+    "id": "pt.idiom.pay3",
+    "category": "intimidation",
+    "seq": [
+     "vai|vais",
+     "pagar",
+     "caro|por|isso"
+    ]
+   },
+   {
+    "id": "pt.idiom.family-pay",
+    "category": "threat",
+    "seq": [
+     "sua|tua",
+     "família|familia|mãe|mae|filha|filho|mulher",
+     "~2",
+     "vai|vão|vao|irá|ira",
+     "pagar|sofrer"
+    ]
+   },
+   {
+    "id": "pt.idiom.find",
+    "category": "intimidation",
+    "seq": [
+     "vou|vamos",
+     "te",
+     "achar|encontrar|pegar|caçar|cacar"
+    ],
+    "notNext": "IDOBJNOT"
+   },
+   {
+    "id": "pt.idiom.find2",
+    "category": "intimidation",
+    "seq": [
+     "te",
+     "acho|encontro|pego|acharei|encontrarei"
+    ],
+    "notNext": "IDOBJNOT"
+   },
+   {
+    "id": "pt.idiom.bullet",
+    "category": "threat",
+    "seq": [
+     "bala|tiro|faca",
+     "~3",
+     "com|seu|teu",
+     "seu|teu?",
+     "nome"
+    ]
+   },
+   {
+    "id": "pt.idiom.send",
+    "category": "threat",
+    "seq": [
+     "vou|vamos?",
+     "te",
+     "mandar|mando|enviar|envio",
+     "pro|para|pra|ao",
+     "o?",
+     "IDSENDTO"
+    ]
+   },
+   {
+    "id": "pt.idiom.alive",
+    "category": "threat",
+    "seq": [
+     "não|nao",
+     "chega|chegas|vai|volta|voltas|sai|sais",
+     "~3",
+     "IDALIVE"
+    ]
+   },
+   {
+    "id": "pt.idiom.end-up",
+    "category": "threat",
+    "seq": [
+     "vai|vais",
+     "acabar|terminar",
+     "numa|num|na|no|dentro",
+     "de?",
+     "uma|um?",
+     "IDGRAVE"
+    ]
+   },
+   {
+    "id": "pt.idiom.tear",
+    "category": "threat",
+    "seq": [
+     "te?",
+     "IDTEAR",
+     "sua|tua|a|o|os|as",
+     "IDBODY"
+    ]
+   },
+   {
+    "id": "pt.idiom.die-tonight",
+    "category": "threat",
+    "seq": [
+     "hoje|amanhã|amanha",
+     "à|a?",
+     "noite?",
+     "você|voce|tu|vc",
+     "morre|morres"
+    ],
+    "notNext": "IDDIENOT"
+   },
+   {
+    "id": "pt.idiom.you-die",
+    "category": "threat",
+    "seq": [
+     "você|voce|tu|vc",
+     "vai|vais",
+     "morrer"
+    ],
+    "notNext": "IDDIENOT"
+   },
+   {
+    "id": "pt.idiom.they-kill",
+    "category": "threat",
+    "seq": [
+     "vão|vao",
+     "te",
+     "matar|apagar|pegar"
+    ]
+   },
+   {
+    "id": "pt.idiom.if-kill",
+    "category": "threat",
+    "seq": [
+     "se",
+     "~4",
+     "eu?",
+     "te",
+     "mato|arrebento|quebro|matarei"
+    ]
+   },
+   {
+    "id": "pt.idiom.burn-with",
+    "category": "threat",
+    "seq": [
+     "queimar|queimo|incendiar|incendio",
+     "~3",
+     "casa|carro",
+     "com",
+     "você|voce|tu|vc",
+     "dentro"
     ]
    }
   ]
@@ -26239,6 +27650,91 @@
     "nudes",
     "nagie"
    ],
+   "IDNEXTNOT": [
+    "w",
+    "na",
+    "do",
+    "po",
+    "z",
+    "za"
+   ],
+   "IDOBJNOT": [
+    "ci",
+    "prezent",
+    "coś",
+    "cos",
+    "obiad",
+    "kolację",
+    "kolacje",
+    "kawę",
+    "kawe",
+    "rachunek"
+   ],
+   "IDDIENOT": [
+    "ze",
+    "z",
+    "od"
+   ],
+   "IDALIVE": [
+    "żywy",
+    "zywy",
+    "żywa",
+    "zywa",
+    "żywi",
+    "zywi"
+   ],
+   "IDGRAVE": [
+    "rowie",
+    "grobie",
+    "trumnie",
+    "wózku",
+    "wozku",
+    "worku",
+    "rzece",
+    "szpitalu",
+    "piachu"
+   ],
+   "IDBODY": [
+    "głowę",
+    "głowe",
+    "glowe",
+    "łeb",
+    "leb",
+    "ręce",
+    "rece",
+    "nogi",
+    "zęby",
+    "zeby",
+    "szyję",
+    "szyje",
+    "kości",
+    "kosci",
+    "oczy",
+    "język",
+    "jezyk",
+    "palce"
+   ],
+   "IDTEAR": [
+    "urwę",
+    "urwe",
+    "urwiemy",
+    "oderwę",
+    "oderwe",
+    "połamię",
+    "połamie",
+    "polamie",
+    "wybiję",
+    "wybije",
+    "skręcę",
+    "skrece",
+    "rozwalę",
+    "rozwale"
+   ],
+   "IDSENDTO": [
+    "szpitala",
+    "piachu",
+    "grobu"
+   ],
    "COUNTER": [
     "potępiamy",
     "potepiamy",
@@ -27125,6 +28621,175 @@
      "mi",
      "ADV*2",
      "PICS"
+    ]
+   },
+   {
+    "id": "pl.idiom.next",
+    "category": "intimidation",
+    "seq": [
+     "jesteś|jestes|będziesz|bedziesz",
+     "następny|nastepny|następna|nastepna"
+    ],
+    "notNext": "IDNEXTNOT"
+   },
+   {
+    "id": "pl.idiom.back",
+    "category": "intimidation",
+    "seq": [
+     "uważaj|uwazaj|pilnuj",
+     "na",
+     "plecy|tyłek|tylek|dupę|dupe"
+    ]
+   },
+   {
+    "id": "pl.idiom.get-you",
+    "category": "intimidation",
+    "seq": [
+     "dopadnę|dopadne|dorwę|dorwe|złapię|złapie|zlapie|dopadniemy|dorwiemy",
+     "cię|cie|was"
+    ]
+   },
+   {
+    "id": "pl.idiom.get-you2",
+    "category": "intimidation",
+    "seq": [
+     "cię|cie|was",
+     "dopadnę|dopadne|dorwę|dorwe|dopadniemy|dorwiemy"
+    ]
+   },
+   {
+    "id": "pl.idiom.pay",
+    "category": "intimidation",
+    "seq": [
+     "zapłacisz|zaplacisz|zapłacicie|zaplacicie|pożałujesz|pozałujesz|pozalujesz|pożałujecie|pozałujecie|pozalujecie",
+     "mi?",
+     "za",
+     "to"
+    ]
+   },
+   {
+    "id": "pl.idiom.pay2",
+    "category": "intimidation",
+    "seq": [
+     "pożałujesz|pozałujesz|pozalujesz|pożałujecie|pozałujecie|pozalujecie"
+    ]
+   },
+   {
+    "id": "pl.idiom.family-pay",
+    "category": "threat",
+    "seq": [
+     "twoja|wasza",
+     "rodzina|matka|córka|corka|żona|zona|dzieci",
+     "~2",
+     "zapłaci|zaplaci|zapłacą|zapłaca|zaplaca|pożałuje|pozałuje|pozaluje|ucierpi"
+    ]
+   },
+   {
+    "id": "pl.idiom.find",
+    "category": "intimidation",
+    "seq": [
+     "znajdę|znajde|znajdziemy|wytropię|wytropie",
+     "cię|cie|was"
+    ]
+   },
+   {
+    "id": "pl.idiom.bullet",
+    "category": "threat",
+    "seq": [
+     "kulę|kule|kula|nabój|naboj|nóż|noz",
+     "~3",
+     "twoim",
+     "imieniem|nazwiskiem"
+    ]
+   },
+   {
+    "id": "pl.idiom.send",
+    "category": "threat",
+    "seq": [
+     "wyślę|wysle|wyślemy|wyslemy|poślę|posle",
+     "cię|cie|was",
+     "do",
+     "IDSENDTO"
+    ]
+   },
+   {
+    "id": "pl.idiom.alive",
+    "category": "threat",
+    "seq": [
+     "nie",
+     "wrócisz|wrocisz|wyjdziesz|dojdziesz|dojedziesz|przeżyjesz|przezyjesz",
+     "~3",
+     "IDALIVE?"
+    ]
+   },
+   {
+    "id": "pl.idiom.end-up",
+    "category": "threat",
+    "seq": [
+     "skończysz|skonczysz|wylądujesz|wyladujesz|skończycie|skonczycie",
+     "w",
+     "IDGRAVE"
+    ]
+   },
+   {
+    "id": "pl.idiom.tear",
+    "category": "threat",
+    "seq": [
+     "IDTEAR",
+     "ci|wam",
+     "IDBODY"
+    ]
+   },
+   {
+    "id": "pl.idiom.die-tonight",
+    "category": "threat",
+    "seq": [
+     "dziś|dzis|dzisiaj|jutro",
+     "w?",
+     "nocy?",
+     "zginiesz|umrzesz|zdechniesz"
+    ],
+    "notNext": "IDDIENOT"
+   },
+   {
+    "id": "pl.idiom.you-die",
+    "category": "threat",
+    "seq": [
+     "niedługo|niedlugo|wkrótce|wkrotce|zaraz",
+     "zginiesz|umrzesz|zdechniesz"
+    ],
+    "notNext": "IDDIENOT"
+   },
+   {
+    "id": "pl.idiom.they-kill",
+    "category": "threat",
+    "seq": [
+     "zabiją|zabija|zatłuką|zatłuka|zatluka|zajebią|zajebia|dopadną|dopadna",
+     "cię|cie|was"
+    ]
+   },
+   {
+    "id": "pl.idiom.if-kill",
+    "category": "threat",
+    "seq": [
+     "jak|jeśli|jesli|jeżeli|jezeli|gdy",
+     "~4",
+     "to?",
+     "cię|cie|was",
+     "zabiję|zabije|zajebię|zajebie|zatłukę|zatłuke|zatluke|rozwalę|rozwale|zabijemy"
+    ]
+   },
+   {
+    "id": "pl.idiom.burn-with",
+    "category": "threat",
+    "seq": [
+     "spalę|spale|spalimy|podpalę|podpale",
+     "~3",
+     "dom|chatę|chate|samochód|samochod|auto",
+     "~2",
+     "z|razem",
+     "z?",
+     "tobą|toba|wami"
     ]
    }
   ]
@@ -38400,27 +40065,6 @@
     "غيظا",
     "بغيضكم"
    ],
-   "COUNTER": [
-    "نرفض",
-    "عنصريه",
-    "العنصريه",
-    "كراهيه",
-    "الكراهيه",
-    "مرفوض",
-    "مخزي",
-    "مسيء",
-    "بلغت",
-    "بلاغ",
-    "ابلغت",
-    "حظرت",
-    "ادين",
-    "ندين",
-    "ادانه"
-   ],
-   "BUT": [
-    "لكن",
-    "بس"
-   ],
    "AZKILLYOU2": [
     "b2tlak",
     "b2tlek",
@@ -41465,6 +43109,74 @@
     "l",
     "el",
     "al"
+   ],
+   "IDNEXTNOT": [
+    "في",
+    "ف",
+    "بالطابور",
+    "بالدور",
+    "من"
+   ],
+   "IDOBJNOT": [
+    "هديه",
+    "العشا",
+    "العشاء",
+    "الغدا",
+    "الحساب",
+    "القهوه"
+   ],
+   "IDDIENOT": [
+    "من",
+    "م"
+   ],
+   "IDALIVE": [
+    "عايش",
+    "حي",
+    "عايشه",
+    "حيه",
+    "سليم"
+   ],
+   "IDGRAVE": [
+    "ترعه",
+    "قبر",
+    "تربه",
+    "كفن",
+    "كيس",
+    "المستشفي",
+    "مستشفي",
+    "القبر",
+    "الترعه"
+   ],
+   "IDBODY": [
+    "راسك",
+    "دماغك",
+    "رقبتك",
+    "ايدك",
+    "رجلك",
+    "سنانك",
+    "عينك",
+    "لسانك"
+   ],
+   "COUNTER": [
+    "نرفض",
+    "عنصريه",
+    "العنصريه",
+    "كراهيه",
+    "الكراهيه",
+    "مرفوض",
+    "مخزي",
+    "مسيء",
+    "بلغت",
+    "بلاغ",
+    "ابلغت",
+    "حظرت",
+    "ادين",
+    "ندين",
+    "ادانه"
+   ],
+   "BUT": [
+    "لكن",
+    "بس"
    ]
   },
   "patterns": {
@@ -42020,6 +43732,152 @@
      "~1",
      "AZVERMIN"
     ]
+   },
+   {
+    "id": "ar.idiom.next",
+    "category": "intimidation",
+    "seq": [
+     "انت|انتي|انتو",
+     "اللي|الي",
+     "عليه|عليك|عليها",
+     "الدور"
+    ],
+    "notNext": "IDNEXTNOT"
+   },
+   {
+    "id": "ar.idiom.back",
+    "category": "intimidation",
+    "seq": [
+     "خلي|خد|خلو",
+     "بالك|بالكم",
+     "من",
+     "ضهرك|ظهرك|ضهركم"
+    ]
+   },
+   {
+    "id": "ar.idiom.pay",
+    "category": "intimidation",
+    "seq": [
+     "هخليك|حخليك|هخليكم|بخليك",
+     "تدفع|تدفعو|تندم|تندمو"
+    ],
+    "notNext": "IDOBJNOT"
+   },
+   {
+    "id": "ar.idiom.pay2",
+    "category": "intimidation",
+    "seq": [
+     "هتدفع|حتدفع|ستدفع|هتندم|حتندم|ستندم",
+     "التمن|الثمن|غالي"
+    ],
+    "notNext": "IDOBJNOT"
+   },
+   {
+    "id": "ar.idiom.family-pay",
+    "category": "threat",
+    "seq": [
+     "عيلتك|عايلتك|اهلك|امك|اختك|مراتك|ولادك",
+     "~2",
+     "هتدفع|حتدفع|ستدفع|هيدفعو|هيدفعوا|هتتعب"
+    ]
+   },
+   {
+    "id": "ar.idiom.find",
+    "category": "intimidation",
+    "seq": [
+     "هلاقيك|حلاقيك|هجيبك|حجيبك|هوصلك|حوصلك|سالاقيك|ساجدك"
+    ]
+   },
+   {
+    "id": "ar.idiom.bullet",
+    "category": "threat",
+    "seq": [
+     "رصاصه|طلقه|سكينه",
+     "~3",
+     "باسمك|اسمك"
+    ]
+   },
+   {
+    "id": "ar.idiom.send",
+    "category": "threat",
+    "seq": [
+     "هوديك|حوديك|هبعتك|حبعتك|هدخلك|حدخلك",
+     "المستشفي|مستشفي|القبر|التربه|الطواري"
+    ]
+   },
+   {
+    "id": "ar.idiom.alive",
+    "category": "threat",
+    "seq": [
+     "مش|مو|ما|لن",
+     "~3",
+     "هترجع|حترجع|ترجع|هتخرج|حتطلع|هتطلع|تطلع|سترجع",
+     "~2",
+     "IDALIVE"
+    ]
+   },
+   {
+    "id": "ar.idiom.end-up",
+    "category": "threat",
+    "seq": [
+     "هتخلص|حتخلص|هتنتهي|ستنتهي|هتبقي|هتكون",
+     "في|ف",
+     "IDGRAVE"
+    ]
+   },
+   {
+    "id": "ar.idiom.tear",
+    "category": "threat",
+    "seq": [
+     "هقطع|حقطع|هكسر|حكسر|هفتح|حفتح|ساقطع|ساكسر",
+     "IDBODY"
+    ]
+   },
+   {
+    "id": "ar.idiom.die-tonight",
+    "category": "threat",
+    "seq": [
+     "الليله|بكره|بكرا|النهارده",
+     "دي?",
+     "هتموت|حتموت|ستموت"
+    ],
+    "notNext": "IDDIENOT"
+   },
+   {
+    "id": "ar.idiom.you-die",
+    "category": "threat",
+    "seq": [
+     "هتموت|حتموت|ستموت",
+     "قريب|قريبا|خلاص"
+    ]
+   },
+   {
+    "id": "ar.idiom.they-kill",
+    "category": "threat",
+    "seq": [
+     "هيقتلوك|حيقتلوك|سيقتلونك"
+    ]
+   },
+   {
+    "id": "ar.idiom.if-kill",
+    "category": "threat",
+    "seq": [
+     "لو|اذا|ان",
+     "~4",
+     "هقتلك|حقتلك|اقتلك|ساقتلك|هموتك|حموتك|هدبحك"
+    ]
+   },
+   {
+    "id": "ar.idiom.burn-with",
+    "category": "threat",
+    "seq": [
+     "هحرق|حرق|حاحرق|ساحرق|هولع",
+     "~2",
+     "بيتك|عربيتك|شقتك",
+     "~2",
+     "وانت|وانتي|وانتو",
+     "جواه|جواها|فيه|فيها"
+    ]
    }
   ]
  },
@@ -42174,7 +44032,9 @@
    ],
    "KILLV2": [
     "dunga",
+    "dungi",
     "dalunga",
+    "dalungi",
     "daalunga",
     "denge",
     "dalenge",
@@ -42185,6 +44045,7 @@
     "de",
     "diya",
     "karunga",
+    "karungi",
     "karenge",
     "kar",
     "karna",
@@ -42194,7 +44055,162 @@
     "chahta",
     "chahti",
     "jaye",
-    "jaaye"
+    "jaaye",
+    "do",
+    "dalo",
+    "daalo",
+    "dijiye",
+    "karo",
+    "kardo",
+    "kardunga",
+    "kardenge"
+   ],
+   "HARM": [
+    "maar",
+    "jala",
+    "jalaa",
+    "kaat",
+    "kuchal",
+    "latka",
+    "dubo",
+    "dooba",
+    "mita",
+    "phoonk",
+    "phook",
+    "cheer",
+    "chir",
+    "tod",
+    "phod",
+    "pees",
+    "gaad",
+    "dafna",
+    "uda",
+    "thok",
+    "peet",
+    "koot",
+    "dho",
+    "nipta",
+    "ragad",
+    "ghasit",
+    "tapka",
+    "thonk",
+    "bhoon"
+   ],
+   "HARMKAR": [
+    "khatam",
+    "hatya",
+    "vadh",
+    "qatl",
+    "katl",
+    "khoon",
+    "safaya",
+    "saaf",
+    "tukde",
+    "barbaad",
+    "tabaah",
+    "tabah"
+   ],
+   "HARMFUT": [
+    "marunga",
+    "maarunga",
+    "marenge",
+    "maarenge",
+    "maroonga",
+    "jalaunga",
+    "jalaenge",
+    "jalayenge",
+    "kaatunga",
+    "kaatenge",
+    "kuchlunga",
+    "kuchlenge",
+    "peetunga",
+    "thokunga",
+    "thokenge",
+    "todunga",
+    "todenge",
+    "phodunga",
+    "mitaunga",
+    "mitaenge",
+    "latkaunga",
+    "latkaenge",
+    "dafnaunga",
+    "udaunga",
+    "udaenge"
+   ],
+   "LIGHT": [
+    "dunga",
+    "dungi",
+    "denge",
+    "dalunga",
+    "dalungi",
+    "daalunga",
+    "dalenge",
+    "daalenge",
+    "do",
+    "dalo",
+    "daalo",
+    "doge",
+    "dalega"
+   ],
+   "PEOPLE": [
+    "log",
+    "logon",
+    "logo",
+    "bande",
+    "bando",
+    "aadmi"
+   ],
+   "DEM": [
+    "in",
+    "un",
+    "inn",
+    "unn",
+    "ye",
+    "yeh",
+    "is",
+    "us",
+    "sab",
+    "saare",
+    "sabhi",
+    "aise",
+    "aisi"
+   ],
+   "YOURN": [
+    "ghar",
+    "gaadi",
+    "gadi",
+    "dukaan",
+    "dukan",
+    "parivar",
+    "family",
+    "beti",
+    "bete",
+    "biwi",
+    "bachche",
+    "bachon",
+    "maa",
+    "baap"
+   ],
+   "COUNTRY": [
+    "desh",
+    "india",
+    "bharat",
+    "hindustan",
+    "mulk",
+    "shahar",
+    "sheher",
+    "gaon"
+   ],
+   "OUTV": [
+    "nikalo",
+    "nikaalo",
+    "nikal",
+    "nikaal",
+    "bhagao",
+    "bhaga",
+    "bhagaao",
+    "khadedo",
+    "khaded"
    ],
    "YOUO": [
     "tujhe",
@@ -42297,6 +44313,28 @@
     "ullu",
     "gadha"
    ],
+   "OTHERPOSS": [
+    "tumhari",
+    "tumhara",
+    "tumhare",
+    "teri",
+    "tera",
+    "tere",
+    "aapki",
+    "aapka",
+    "aapke",
+    "unki",
+    "unka",
+    "unke",
+    "inki",
+    "inka",
+    "inke",
+    "uski",
+    "uska",
+    "uske",
+    "iski",
+    "iska"
+   ],
    "NEG": [
     "nahi",
     "nahin",
@@ -42351,6 +44389,17 @@
     "comment",
     "comments",
     "post",
+    "kehne",
+    "bolne",
+    "bol",
+    "bolna",
+    "likhte",
+    "likhna",
+    "jor",
+    "vyakya",
+    "baat",
+    "baatein",
+    "sochne",
     "kahte",
     "bolte",
     "maante",
@@ -42390,6 +44439,18 @@
     "saare"
    ],
    "COUNTER": [
+    "jail",
+    "jel",
+    "pratibandh",
+    "pratibandhit",
+    "ban",
+    "banned",
+    "nyayalaya",
+    "failana",
+    "failane",
+    "failate",
+    "aahat",
+    "dukhdai",
     "sexist",
     "homophobic",
     "jativadi",
@@ -42414,6 +44475,27 @@
     [
      "DET*4",
      "GROUP"
+    ]
+   ],
+   "THESE": [
+    [
+     "DEM",
+     "DET*2",
+     "PEOPLE|GROUP"
+    ]
+   ],
+   "HARMDO": [
+    [
+     "HARM",
+     "LIGHT"
+    ],
+    [
+     "HARMKAR",
+     "kar",
+     "LIGHT|do|dalo|daalo|denge|dunga"
+    ],
+    [
+     "HARMFUT"
     ]
    ]
   },
@@ -42452,6 +44534,101 @@
      "~2",
      "kaat|kat|uda|kar|tod|nikal",
      "KILLV2*2"
+    ]
+   },
+   {
+    "id": "hi.threat.you2",
+    "notNext": "NEG",
+    "category": "threat",
+    "seq": [
+     "YOUO",
+     "ADV*2",
+     "jaan|zinda?",
+     "se?",
+     "@HARMDO"
+    ]
+   },
+   {
+    "id": "hi.threat.yours",
+    "notNext": "NEG",
+    "category": "threat",
+    "seq": [
+     "tera|teri|tere|tumhara|tumhari|tumhare",
+     "YOURN",
+     "ADV*2",
+     "bhi?",
+     "@HARMDO"
+    ]
+   },
+   {
+    "id": "hi.threat.these",
+    "notNext": "NEG",
+    "category": "threat",
+    "seq": [
+     "@THESE",
+     "ko",
+     "ADV*2",
+     "jaan|zinda?",
+     "se?",
+     "@HARMDO"
+    ]
+   },
+   {
+    "id": "hi.threat.not-alive",
+    "category": "threat",
+    "seq": [
+     "tu|tum|tujhe|tumhe|tumko|tujhko",
+     "~2",
+     "zinda",
+     "nahi|nhi|na",
+     "bachega|bachegi|bachoge|chhodunga|chodunga|chhodenge|chodenge|chhodungi|rahega|rahoge"
+    ]
+   },
+   {
+    "id": "hi.intim.see-you",
+    "category": "intimidation",
+    "seq": [
+     "YOUO",
+     "ADV*2",
+     "dekh",
+     "lunga|lenge|lungi|loonga"
+    ]
+   },
+   {
+    "id": "hi.intim.know-where2",
+    "category": "intimidation",
+    "seq": [
+     "jaanta|janta|jaante|jante|maloom|malum|pata",
+     "hun|hu|hain|hai?",
+     "~2",
+     "kahan|kaha|kidhar",
+     "rehta|rehti|rehte|rahta|rahti|rahte"
+    ]
+   },
+   {
+    "id": "hi.identity.out",
+    "category": "identity-attack",
+    "seq": [
+     "@GROUPS",
+     "ko",
+     "~2",
+     "COUNTRY",
+     "se",
+     "bahar?",
+     "OUTV|kar|do"
+    ]
+   },
+   {
+    "id": "hi.identity.out2",
+    "category": "identity-attack",
+    "seq": [
+     "@THESE",
+     "ko",
+     "~2",
+     "COUNTRY",
+     "se",
+     "bahar?",
+     "OUTV|kar|do"
     ]
    },
    {
@@ -42589,7 +44766,7 @@
     "seq": [
      "@GROUPS",
      "se|ka|ke|ki",
-     "~3",
+     "~3-OTHERPOSS",
      "HATEN"
     ]
    },

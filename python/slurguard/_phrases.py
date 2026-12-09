@@ -190,7 +190,7 @@ def _counter_speech(L, words, s, end, quoted):
     reported), in the sentence of the match or the one after it, not denied by a negation just
     before it ("not racist") and not cut from the match by a "but" (class BUT). Returns 0 (none), 1
     (condemned) or 2 (condemned and someone else's words: quoted, or a word of REPORT in the
-    sentence, not cut by a "but")."""
+    sentence, not cut by a "but"; or a saying denied before the match: "I never said that")."""
     if 'COUNTER' not in L['classes']:
         return 0
     sent = words[s]['sentence']
@@ -214,6 +214,14 @@ def _counter_speech(L, words, s, end, quoted):
         if (not said and w['sentence'] == sent and _has(L, 'REPORT', w)
                 and not (k < s and but_between(k, s)) and not (k >= end and but_between(end - 1, k))):
             said = True
+        # "I never said that", "je n'ai jamais dit que", "maine kabhi nahi kaha ki": a saying denied just
+        # before the match (three words at most between them) takes it back, condemning word or not
+        if s - 4 <= k < s and w['sentence'] == sent and _has(L, 'REPORT', w) and not but_between(k, s):
+            j = k - 1
+            while j >= 0 and j >= k - 3 and words[j]['clause'] == w['clause']:
+                if _has(L, 'NEG', words[j]):
+                    return 2
+                j -= 1
     return (2 if said else 1) if counter else 0
 
 

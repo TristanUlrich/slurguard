@@ -146,7 +146,8 @@ function jokeDenied(L, words, k) {
 // Counter-speech: a word that condemns what was said (class COUNTER: racist, inhumane, reported),
 // in the sentence of the match or the one after it, not denied by a negation just before it ("not
 // racist") and not cut from the match by a "but" (class BUT). Returns 0 (none), 1 (condemned) or 2
-// (condemned and someone else's words: quoted, or a word of REPORT in the sentence, not cut by a "but").
+// (condemned and someone else's words: quoted, or a word of REPORT in the sentence, not cut by a "but";
+// or a saying denied before the match: "I never said that").
 function counterSpeech(L, words, s, end, quoted) {
   if (!L.classes.has('COUNTER')) return 0;
   const sent = words[s].sentence;
@@ -161,6 +162,10 @@ function counterSpeech(L, words, s, end, quoted) {
       if (!denied) counter = true;
     }
     if (!said && w.sentence === sent && has(L, 'REPORT', w) && !(k < s && butBetween(k, s)) && !(k >= end && butBetween(end - 1, k))) said = true;
+    // "I never said that", "je n'ai jamais dit que", "maine kabhi nahi kaha ki": a saying denied just
+    // before the match (three words at most between them) takes it back, condemning word or not
+    if (k < s && k >= s - 4 && w.sentence === sent && has(L, 'REPORT', w) && !butBetween(k, s))
+      for (let j = k - 1; j >= 0 && j >= k - 3 && words[j].clause === w.clause; j--) if (has(L, 'NEG', words[j])) return 2;
   }
   return counter ? (said ? 2 : 1) : 0;
 }
