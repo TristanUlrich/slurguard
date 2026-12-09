@@ -11429,6 +11429,47 @@
     }
    ],
    "queries": []
+  },
+  {
+   "name": "chat-sentence-mask",
+   "why": "standard, messages in English: an insult made of ordinary words is hidden by censor() too; a question mark that ends a word hides no letter, so a grooming question is reported as grooming (both found by the sentence session on 9 December 2026)",
+   "options": {
+    "preset": "standard",
+    "mode": "text",
+    "locale": "en"
+   },
+   "ops": [],
+   "queries": [
+    {
+     "op": "censor",
+     "arg": "you are worthless",
+     "want": "*****************"
+    },
+    {
+     "op": "censor",
+     "arg": "how old are you? add me on snap, dont tell your parents",
+     "want": "how old are you? add me on snap, dont tell your parents"
+    },
+    {
+     "op": "code",
+     "arg": "how old are you? add me on snap, dont tell your parents",
+     "want": "GROOMING"
+    }
+   ],
+   "cases": [
+    {
+     "text": "you are worthless",
+     "want": "mask"
+    },
+    {
+     "text": "how old are you? add me on snap, dont tell your parents",
+     "want": "review"
+    },
+    {
+     "text": "f?g",
+     "want": "review"
+    }
+   ]
   }
  ]
 }

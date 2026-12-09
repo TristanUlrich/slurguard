@@ -1319,7 +1319,9 @@ def _find(text, compiled, policy, t, flag_letters=False):
     fold_pool = {}              # folded readings, computed only where an entry is found folded
     hay_starts = fold_starts = None     # where each reading starts in hay and fold_hay
     # a masked letter is read only in a realistic word: 40 letters at most, 3 masks at most
-    masked = [r for r in all_readings if len(r['s']) <= 40 and '*' in r['s'] and r['s'].count('*') <= 6][:32]
+    # a question mark that ends a word ends a question ("how old are you?"), it hides no letter
+    masked = [r for r in all_readings if len(r['s']) <= 40 and '*' in r['s'] and r['s'].count('*') <= 6
+              and not (r['s'].endswith('*') and items[r['at'][-1]]['c'] == '?')][:32]
     # runs folded once per distinct reading: an adversarial text repeats the same readings
     run_fold = {}
 
@@ -2428,7 +2430,8 @@ class Guard:
             half = min(CENSOR_WINDOW, max_len // 2)
             spans, cuts, p = [], [], 0
             for piece in _chunks(s, max_len):
-                spans += [(p + m['start'], p + m['end']) for m in self._run(piece, mode)[1] if m['pass'] != 'sentence']
+                spans += [(p + m['start'], p + m['end']) for m in self._run(piece, mode)[1]
+                          if m['pass'] != 'sentence' or m['action'] == 'mask']
                 p += len(piece)
                 if p < len(s):
                     cuts.append(p)
@@ -2440,7 +2443,10 @@ class Guard:
                             spans.append((a + m['start'], a + m['end']))
             spans.sort()
         else:
-            spans = sorted((m['start'], m['end']) for m in self._run(s, mode)[1] if m['pass'] != 'sentence')
+            # a sentence rule hides its words only where the policy says mask (an insult made of
+            # ordinary words); a threat or a doubt is for a person to read, not to blank out
+            spans = sorted((m['start'], m['end']) for m in self._run(s, mode)[1]
+                           if m['pass'] != 'sentence' or m['action'] == 'mask')
         out, at = [], 0
         for a, b in spans:
             if b <= at:

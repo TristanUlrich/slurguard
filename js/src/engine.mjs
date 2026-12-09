@@ -1080,7 +1080,9 @@ function find(text, compiled, policy, t, flagLetters = false) {
   const foldPool = new Map();     // folded readings, computed only where an entry is found folded
   let hayStarts = null, foldStarts = null;    // where each reading starts in hay and foldHay
   // a masked letter is read only in a realistic word: 40 letters at most, 3 masks at most
-  const masked = allReadings.filter((r) => r.s.length <= 40 && r.s.includes('*') && r.s.split('*').length <= 7).slice(0, 32);
+  // a question mark that ends a word ends a question ("how old are you?"), it hides no letter
+  const masked = allReadings.filter((r) => r.s.length <= 40 && r.s.includes('*') && r.s.split('*').length <= 7 &&
+    !(r.s.endsWith('*') && items[r.at[r.at.length - 1]].c === '?')).slice(0, 32);
   const exact = new Map(), exactFold = new Map();
   for (const w of words) for (const r of w.all) {
     // every occurrence, not only the first: a plain copy written before must not hide the exact one
@@ -2019,7 +2021,7 @@ function createGuardWith(BASE, options = {}) {
         const cuts = [];
         let p = 0;
         for (const piece of chunks(s, policy.maxLength)) {
-          for (const m of run(piece, ro).matches) if (m.pass !== 'sentence') spans.push([off[p] + m.start, off[p] + m.end]);
+          for (const m of run(piece, ro).matches) if (m.pass !== 'sentence' || m.action === 'mask') spans.push([off[p] + m.start, off[p] + m.end]);
           p += [...piece].length;
           if (p < cps.length) cuts.push(p);
         }
@@ -2033,7 +2035,9 @@ function createGuardWith(BASE, options = {}) {
             }
           }
         }
-      } else spans = run(s, ro).matches.filter((m) => m.pass !== 'sentence').map((m) => [m.start, m.end]);
+      // a sentence rule hides its words only where the policy says mask (an insult made of ordinary
+      // words, "you are worthless"); a threat or a doubt is for a person to read, not to blank out
+      } else spans = run(s, ro).matches.filter((m) => m.pass !== 'sentence' || m.action === 'mask').map((m) => [m.start, m.end]);
       spans.sort((a, b) => a[0] - b[0] || a[1] - b[1]);
       let out = '', at = 0;
       for (const [a, b] of spans) {
