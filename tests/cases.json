@@ -5806,7 +5806,7 @@
     },
     {
      "text": "therapist",
-     "want": "refuse"
+     "want": "review"
     },
     {
      "text": "enby",
@@ -11379,7 +11379,7 @@
   },
   {
    "name": "chat-locale-ordinary",
-   "why": "a swear word that is an ordinary word elsewhere: hidden only where its language is declared",
+   "why": "Dutch declared: kanker alone is first the disease and passes; its swearing is caught in compounds and in sentences",
    "options": {
     "preset": "standard",
     "mode": "text",
@@ -11389,10 +11389,22 @@
    "cases": [
     {
      "text": "kanker",
-     "want": "mask"
+     "want": "allow"
     },
     {
      "text": "kanker is een ziekte",
+     "want": "allow"
+    },
+    {
+     "text": "mijn oma heeft kanker",
+     "want": "allow"
+    },
+    {
+     "text": "kankerlijer",
+     "want": "mask"
+    },
+    {
+     "text": "kanker op",
      "want": "mask"
     }
    ],
@@ -11416,7 +11428,7 @@
    "ops": [],
    "cases": [
     {
-     "text": "connard",
+     "text": "connasse",
      "want": "mask"
     },
     {
@@ -12704,6 +12716,107 @@
     },
     {
      "text": "ktebtlek message",
+     "want": "allow"
+    }
+   ]
+  },
+  {
+   "name": "therapist",
+   "why": "Tristan, 9 December 2026: therapist reads \"the rapist\" in a name, held for a person in standard, refused in strict; in a message it is the profession",
+   "options": {
+    "preset": "standard"
+   },
+   "ops": [],
+   "queries": [],
+   "cases": [
+    {
+     "text": "therapist",
+     "want": "review"
+    },
+    {
+     "text": "physiotherapist",
+     "want": "review"
+    },
+    {
+     "text": "the_rapist",
+     "want": "refuse"
+    },
+    {
+     "text": "th3rapist",
+     "want": "refuse"
+    }
+   ]
+  },
+  {
+   "name": "therapist-text",
+   "why": "in a message, therapist is the profession in every preset; the rapist written out is still caught",
+   "options": {
+    "preset": "strict",
+    "mode": "text"
+   },
+   "ops": [],
+   "queries": [],
+   "cases": [
+    {
+     "text": "His therapist is a woman.",
+     "want": "allow"
+    },
+    {
+     "text": "my physiotherapist said rest",
+     "want": "allow"
+    },
+    {
+     "text": "you rapist",
+     "want": "refuse"
+    }
+   ]
+  },
+  {
+   "name": "chat-arabizi",
+   "why": "Arabic typed in Latin letters and digits (Arabizi), standard, messages: insults hidden; a digit that also reads as a letter must not hit an ordinary word (3ars read as ears, 5awal as the Hindi sawal, both left out)",
+   "options": {
+    "preset": "standard",
+    "mode": "text"
+   },
+   "ops": [],
+   "queries": [
+    {
+     "op": "masked",
+     "arg": "kus emak ya kalb",
+     "want": "*** **** ** ****"
+    }
+   ],
+   "cases": [
+    {
+     "text": "kus emak",
+     "want": "mask"
+    },
+    {
+     "text": "nik mok",
+     "want": "mask"
+    },
+    {
+     "text": "charmouta",
+     "want": "mask"
+    },
+    {
+     "text": "manyouk",
+     "want": "mask"
+    },
+    {
+     "text": "my ears hurt",
+     "want": "allow"
+    },
+    {
+     "text": "mera sawal hai",
+     "want": "allow"
+    },
+    {
+     "text": "i love my kalb",
+     "want": "allow"
+    },
+    {
+     "text": "Mokhtar",
      "want": "allow"
     }
    ]

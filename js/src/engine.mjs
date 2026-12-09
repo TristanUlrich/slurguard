@@ -561,6 +561,8 @@ function categoryRule(c, policy) {
 
 function actionFor(c, policy, exact = false) {
   const e = c.entry;
+  // a word that reads as a slur only when someone picks it as a name (therapist: "the rapist")
+  if (e.names_only && policy.mode === 'text') return 'allow';
   let rule = categoryRule(c, policy);
   if (rule === 'allow') return 'allow';
   // a swear word known only from the dictionary is hidden only where its language is declared (an
@@ -1408,6 +1410,8 @@ function find(text, compiled, policy, t, flagLetters = false) {
       // names (the Czech negryni, one letter from Negroni)
       if (v.typo && (c.entry.requires_locale || c.entry.ambiguous || c.entry.polysemous || String(c.id).startsWith('wikt.'))) continue;
       if (c.excuses.includes(v.s) || policy.allowBare.includes(v.s)) continue;
+      // a word excused as a whole is not cut to find the entry again (therapist is not "the" + rapist)
+      if (v.r && (c.excuses.includes(v.r.s) || policy.allowBare.includes(v.r.s))) continue;
       let cap = v.cap ?? (v.capShort && c.bare.length < MIN_ANYWHERE ? 'review' : undefined);
       if (v.pair && policy.mode === 'text') {
         // in a message, two ordinary words glued are not a slur cut in two ("in dogs",
