@@ -143,6 +143,28 @@ function jokeDenied(L, words, k) {
   return false;
 }
 
+// Counter-speech: a word that condemns what was said (class COUNTER: racist, inhumane, reported),
+// in the sentence of the match or the one after it, not denied by a negation just before it ("not
+// racist") and not cut from the match by a "but" (class BUT). Returns 0 (none), 1 (condemned) or 2
+// (condemned and someone else's words: quoted, or a word of REPORT in the sentence, not cut by a "but").
+function counterSpeech(L, words, s, end, quoted) {
+  if (!L.classes.has('COUNTER')) return 0;
+  const sent = words[s].sentence;
+  const butBetween = (a, b) => { for (let j = a + 1; j < b; j++) if (has(L, 'BUT', words[j])) return true; return false; };
+  let counter = false, said = quoted;
+  for (let k = 0; k < words.length; k++) {
+    const w = words[k];
+    if ((w.sentence !== sent && w.sentence !== sent + 1) || (k >= s && k < end)) continue;
+    if (!counter && has(L, 'COUNTER', w) && !(k < s && butBetween(k, s))) {
+      let denied = false;
+      for (let j = k - 1; j >= 0 && j >= k - 3 && words[j].clause === w.clause; j--) if (has(L, 'NEG', words[j])) { denied = true; break; }
+      if (!denied) counter = true;
+    }
+    if (!said && w.sentence === sent && has(L, 'REPORT', w) && !(k < s && butBetween(k, s)) && !(k >= end && butBetween(end - 1, k))) said = true;
+  }
+  return counter ? (said ? 2 : 1) : 0;
+}
+
 // ^: only interjections between the start of the clause and pos. words[k].open (set once per text)
 // says that every word before k in its clause is an interjection.
 function anchorOk(L, words, pos, clause) {
@@ -278,7 +300,13 @@ export function phraseMatches(langs, words, text) {
         let doubt = r.doubt;
         const sent = words[s].sentence;
         if (words[s].question) doubt = true;
-        for (let k = s; k < r.end; k++) if (words[k].quote) doubt = true;
+        let quoted = false;
+        for (let k = s; k < r.end; k++) if (words[k].quote) quoted = true;
+        if (quoted) doubt = true;
+        // condemned someone else's words: not a threat; condemned only: held at most
+        const cs = counterSpeech(L, words, s, r.end, quoted);
+        if (cs === 2) continue;
+        if (cs === 1) doubt = true;
         for (let k = s - 1; k >= 0 && words[k].sentence === sent; k--) if (has(L, 'REPORT', words[k])) { doubt = true; break; }
         for (let k = 0; k < words.length; k++) {
           const w = words[k];

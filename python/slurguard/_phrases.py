@@ -185,6 +185,38 @@ def _joke_denied(L, words, k):
     return False
 
 
+def _counter_speech(L, words, s, end, quoted):
+    """Counter-speech: a word that condemns what was said (class COUNTER: racist, inhumane,
+    reported), in the sentence of the match or the one after it, not denied by a negation just
+    before it ("not racist") and not cut from the match by a "but" (class BUT). Returns 0 (none), 1
+    (condemned) or 2 (condemned and someone else's words: quoted, or a word of REPORT in the
+    sentence, not cut by a "but")."""
+    if 'COUNTER' not in L['classes']:
+        return 0
+    sent = words[s]['sentence']
+
+    def but_between(a, b):
+        return any(_has(L, 'BUT', words[j]) for j in range(a + 1, b))
+    counter, said = False, quoted
+    for k, w in enumerate(words):
+        if (w['sentence'] != sent and w['sentence'] != sent + 1) or s <= k < end:
+            continue
+        if not counter and _has(L, 'COUNTER', w) and not (k < s and but_between(k, s)):
+            denied = False
+            j = k - 1
+            while j >= 0 and j >= k - 3 and words[j]['clause'] == w['clause']:
+                if _has(L, 'NEG', words[j]):
+                    denied = True
+                    break
+                j -= 1
+            if not denied:
+                counter = True
+        if (not said and w['sentence'] == sent and _has(L, 'REPORT', w)
+                and not (k < s and but_between(k, s)) and not (k >= end and but_between(end - 1, k))):
+            said = True
+    return (2 if said else 1) if counter else 0
+
+
 def _anchor_ok(L, words, pos, clause):
     """^: only interjections between the start of the clause and pos (words[k]['open'], set once per
     text, says that every word before k in its clause is an interjection)."""
@@ -412,7 +444,14 @@ def phrase_matches(langs, words, text):
                 sent = words[s]['sentence']
                 if words[s]['question']:
                     doubt = True
-                if any(words[k]['quote'] for k in range(s, end)):
+                quoted = any(words[k]['quote'] for k in range(s, end))
+                if quoted:
+                    doubt = True
+                # condemned someone else's words: not a threat; condemned only: held at most
+                cs = _counter_speech(L, words, s, end, quoted)
+                if cs == 2:
+                    continue
+                if cs == 1:
                     doubt = True
                 k = s - 1
                 while k >= 0 and words[k]['sentence'] == sent:

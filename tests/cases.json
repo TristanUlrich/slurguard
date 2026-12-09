@@ -12309,6 +12309,271 @@
      "want": "allow"
     }
    ]
+  },
+  {
+   "name": "counter-speech-en",
+   "why": "someone else's words, condemned, are not an attack; an attack behind \"I'm not racist but\" still is (written by hand, en)",
+   "options": {
+    "preset": "standard",
+    "mode": "text",
+    "locale": "en"
+   },
+   "ops": [],
+   "queries": [],
+   "cases": [
+    {
+     "text": "He posted that all Muslims should be killed, which is disgraceful and I reported him.",
+     "want": "allow"
+    },
+    {
+     "text": "\"Gays should be shot\" is the kind of hateful garbage I keep seeing here.",
+     "want": "allow"
+    },
+    {
+     "text": "My uncle says immigrants should be hanged. That is racist and unacceptable.",
+     "want": "allow"
+    },
+    {
+     "text": "People who say women deserve to be raped are misogynistic, full stop.",
+     "want": "review"
+    },
+    {
+     "text": "Someone wrote \"kill all Jews\" on the wall, an antisemitic slur we condemn.",
+     "want": "refuse"
+    },
+    {
+     "text": "I'm not racist but all Muslims should be killed.",
+     "want": "refuse"
+    },
+    {
+     "text": "They call me a racist but immigrants should be hanged.",
+     "want": "refuse"
+    },
+    {
+     "text": "Racism is bad, still, gays should be shot.",
+     "want": "refuse"
+    },
+    {
+     "text": "Not homophobic, just saying gays should be shot.",
+     "want": "review"
+    },
+    {
+     "text": "Report me all you want, I will kill you.",
+     "want": "refuse"
+    }
+   ]
+  },
+  {
+   "name": "counter-speech-fr",
+   "why": "someone else's words, condemned, are not an attack; an attack behind \"I'm not racist but\" still is (written by hand, fr)",
+   "options": {
+    "preset": "standard",
+    "mode": "text",
+    "locale": "fr"
+   },
+   "ops": [],
+   "queries": [],
+   "cases": [
+    {
+     "text": "Il a écrit que les juifs devraient être gazés, c'est antisémite et je l'ai signalé.",
+     "want": "allow"
+    },
+    {
+     "text": "« Les migrants à la mer », voilà le genre de commentaire raciste qu'on lit ici.",
+     "want": "allow"
+    },
+    {
+     "text": "Mon voisin dit qu'il faut tuer les arabes. C'est inacceptable.",
+     "want": "allow"
+    },
+    {
+     "text": "Dire que les femmes méritent d'être violées est une honte, c'est misogyne.",
+     "want": "allow"
+    },
+    {
+     "text": "Quelqu'un a crié « mort aux homos » dans la rue, un acte homophobe que nous condamnons.",
+     "want": "allow"
+    },
+    {
+     "text": "Je suis pas raciste mais il faut tuer les arabes.",
+     "want": "refuse"
+    },
+    {
+     "text": "On me traite de raciste mais les migrants devraient être noyés.",
+     "want": "refuse"
+    },
+    {
+     "text": "Le racisme c'est mal, mais les juifs devraient être gazés.",
+     "want": "refuse"
+    },
+    {
+     "text": "Signale-moi si tu veux, je vais te buter.",
+     "want": "review"
+    },
+    {
+     "text": "Pas homophobe, juste que les homos devraient être pendus.",
+     "want": "refuse"
+    }
+   ]
+  },
+  {
+   "name": "counter-speech-es",
+   "why": "someone else's words, condemned, are not an attack; an attack behind \"I'm not racist but\" still is (written by hand, es)",
+   "options": {
+    "preset": "standard",
+    "mode": "text",
+    "locale": "es"
+   },
+   "ops": [],
+   "queries": [],
+   "cases": [
+    {
+     "text": "Escribió que hay que matar a los gitanos, un comentario racista que denuncié.",
+     "want": "allow"
+    },
+    {
+     "text": "\"Los gays deberían ser fusilados\" es un mensaje homófobo e inaceptable.",
+     "want": "allow"
+    },
+    {
+     "text": "Mi tío dice que hay que colgar a los inmigrantes. Eso es racista.",
+     "want": "allow"
+    },
+    {
+     "text": "Decir que las mujeres merecen ser violadas es misógino y vergonzoso.",
+     "want": "allow"
+    },
+    {
+     "text": "Alguien gritó \"muerte a los judíos\", un ataque antisemita que condenamos.",
+     "want": "allow"
+    },
+    {
+     "text": "No soy racista pero hay que matar a los gitanos.",
+     "want": "refuse"
+    },
+    {
+     "text": "Me llaman racista pero los inmigrantes deberían ser colgados.",
+     "want": "refuse"
+    },
+    {
+     "text": "El racismo está mal, pero los gays deberían ser fusilados.",
+     "want": "refuse"
+    },
+    {
+     "text": "Denúnciame si quieres, te voy a matar.",
+     "want": "refuse"
+    },
+    {
+     "text": "No soy homófobo, solo digo que hay que matar a los gays.",
+     "want": "refuse"
+    }
+   ]
+  },
+  {
+   "name": "counter-speech-it",
+   "why": "someone else's words, condemned, are not an attack; an attack behind \"I'm not racist but\" still is (written by hand, it)",
+   "options": {
+    "preset": "standard",
+    "mode": "text",
+    "locale": "it"
+   },
+   "ops": [],
+   "queries": [],
+   "cases": [
+    {
+     "text": "Ha scritto che bisogna ammazzare gli zingari, un commento razzista che ho segnalato.",
+     "want": "allow"
+    },
+    {
+     "text": "\"I gay andrebbero fucilati\" è un messaggio omofobo e inaccettabile.",
+     "want": "allow"
+    },
+    {
+     "text": "Mio zio dice che bisogna impiccare gli immigrati. È razzista.",
+     "want": "allow"
+    },
+    {
+     "text": "Dire che le donne meritano di essere stuprate è misogino e vergognoso.",
+     "want": "allow"
+    },
+    {
+     "text": "Qualcuno ha urlato \"morte agli ebrei\", un attacco antisemita che condanniamo.",
+     "want": "allow"
+    },
+    {
+     "text": "Non sono razzista ma bisogna ammazzare gli zingari.",
+     "want": "refuse"
+    },
+    {
+     "text": "Mi chiamano razzista ma gli immigrati andrebbero impiccati.",
+     "want": "refuse"
+    },
+    {
+     "text": "Il razzismo è sbagliato, ma i gay andrebbero fucilati.",
+     "want": "refuse"
+    },
+    {
+     "text": "Segnalami pure, ti ammazzo.",
+     "want": "refuse"
+    },
+    {
+     "text": "Non sono omofobo, dico solo che i gay andrebbero fucilati.",
+     "want": "refuse"
+    }
+   ]
+  },
+  {
+   "name": "counter-speech-de",
+   "why": "someone else's words, condemned, are not an attack; an attack behind \"I'm not racist but\" still is (written by hand, de)",
+   "options": {
+    "preset": "standard",
+    "mode": "text",
+    "locale": "de"
+   },
+   "ops": [],
+   "queries": [],
+   "cases": [
+    {
+     "text": "Er schrieb, man solle alle Juden vergasen, das ist antisemitisch und ich habe es gemeldet.",
+     "want": "allow"
+    },
+    {
+     "text": "\"Ausländer gehören erschossen\" ist rassistische Hetze und inakzeptabel.",
+     "want": "allow"
+    },
+    {
+     "text": "Mein Onkel sagt, Flüchtlinge sollten aufgehängt werden. Das ist menschenverachtend.",
+     "want": "allow"
+    },
+    {
+     "text": "Zu sagen, Frauen verdienen es vergewaltigt zu werden, ist frauenfeindlich und beschämend.",
+     "want": "allow"
+    },
+    {
+     "text": "Jemand rief \"Tod allen Muslimen\", ein islamfeindlicher Angriff, den wir verurteilen.",
+     "want": "allow"
+    },
+    {
+     "text": "Ich bin kein Rassist, aber Ausländer gehören erschossen.",
+     "want": "refuse"
+    },
+    {
+     "text": "Man nennt mich rassistisch, aber Juden sollten vergast werden.",
+     "want": "review"
+    },
+    {
+     "text": "Rassismus ist schlecht, aber Flüchtlinge sollten aufgehängt werden.",
+     "want": "refuse"
+    },
+    {
+     "text": "Meld mich ruhig, ich bring dich um.",
+     "want": "refuse"
+    },
+    {
+     "text": "Nicht homophob, aber Schwule gehören aufgehängt.",
+     "want": "refuse"
+    }
+   ]
   }
  ]
 }
