@@ -206,7 +206,7 @@
     {"id": "chat.nl.1", "term": "kankerlijer", "lang": "nl", "category": "insult", "severity": 3, "match": "anywhere", "meaning": "strong insult (cancer-based)"},
     {"id": "chat.nl.2", "term": "kankerhoer", "lang": "nl", "category": "insult", "severity": 3, "match": "anywhere", "meaning": "strong insult"},
     {"id": "chat.nl.3", "term": "kankermongool", "lang": "nl", "category": "ableism", "severity": 3, "match": "anywhere", "meaning": "strong insult"},
-    {"id": "chat.nl.4", "term": "kanker", "lang": "nl", "category": "profanity", "severity": 2, "match": "word", "meaning": "cancer, used as a strong swear word", "ambiguous": "high", "collides_with": "\"cancer\", the disease"},
+    {"id": "chat.nl.4", "term": "kanker", "lang": "nl", "category": "profanity", "severity": 2, "match": "word", "meaning": "cancer, used as a strong swear word", "ambiguous": "high", "collides_with": "\"cancer\", the disease", "polysemous": true},
     {"id": "chat.nl.5", "term": "kut", "lang": "nl", "category": "profanity", "severity": 2, "match": "word", "meaning": "swear word", "ambiguous": "low", "collides_with": "Kut, a town in Iraq; a surname"},
     {"id": "chat.nl.6", "term": "kutwijf", "lang": "nl", "category": "insult", "severity": 3, "match": "anywhere", "meaning": "insult aimed at a woman"},
     {"id": "chat.nl.7", "term": "kutmarokkaan", "lang": "nl", "category": "racism", "severity": 4, "match": "anywhere", "meaning": "racist insult"},

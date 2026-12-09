@@ -8,9 +8,10 @@
   text to show in `masked`: `"shut up *****"`); in a name it refuses the strong ones (severity 3)
   and holds the others for a person; `strict` refuses strong
   insults (severity 3) and hides the rest. A category rule can now be set by severity:
-  `{ severity: { 2: 'mask', 3: 'refuse' } }`. A swear word that is also a frequent ordinary word
-  (`kanker`, cancer in Dutch), or known only from the bulk dictionary, is hidden only where its
-  language is declared. `relaxed` is unchanged.
+  `{ severity: { 2: 'mask', 3: 'refuse' } }`. A swear word known only from the bulk dictionary is
+  hidden only where its language is declared; one that is first an ordinary word in its own language
+  (`kanker`, cancer in Dutch) is off on its own and caught in compounds and sentences (`kankerlijer`,
+  `kanker op`). `relaxed` is unchanged.
 - **Chat vocabulary for thirteen languages** (`data/sources/chat.json`, 454 entries, written by
   hand, pending review by native speakers): the insults, swearing, slurs and chat abbreviations
   players actually type (`ntm`, `fdp`, `vtnc`, `amk`, `bsdk`, `nmsl`, `cyka blyat`, `kos omak`),

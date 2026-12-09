@@ -11379,7 +11379,7 @@
   },
   {
    "name": "chat-locale-ordinary",
-   "why": "a swear word that is an ordinary word elsewhere: hidden only where its language is declared",
+   "why": "Dutch declared: kanker alone is first the disease and passes; its swearing is caught in compounds and in sentences",
    "options": {
     "preset": "standard",
     "mode": "text",
@@ -11389,10 +11389,22 @@
    "cases": [
     {
      "text": "kanker",
-     "want": "mask"
+     "want": "allow"
     },
     {
      "text": "kanker is een ziekte",
+     "want": "allow"
+    },
+    {
+     "text": "mijn oma heeft kanker",
+     "want": "allow"
+    },
+    {
+     "text": "kankerlijer",
+     "want": "mask"
+    },
+    {
+     "text": "kanker op",
      "want": "mask"
     }
    ],
