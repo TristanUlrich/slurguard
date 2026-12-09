@@ -12574,6 +12574,139 @@
      "want": "refuse"
     }
    ]
+  },
+  {
+   "name": "sentences-arabizi",
+   "why": "Arabic in latin letters: one threat in its many spellings (n9tlk, ngatlek, be2etlak), and the Algerian words that read the same (9otlak: I told you) (written by hand)",
+   "options": {
+    "preset": "standard",
+    "mode": "text",
+    "locale": "ar"
+   },
+   "ops": [],
+   "queries": [],
+   "cases": [
+    {
+     "text": "n9tlk",
+     "want": "refuse"
+    },
+    {
+     "text": "ngatlek ya kalb",
+     "want": "refuse"
+    },
+    {
+     "text": "ra7 e2tlak",
+     "want": "refuse"
+    },
+    {
+     "text": "be2etlak wallah",
+     "want": "refuse"
+    },
+    {
+     "text": "ha2tlak",
+     "want": "refuse"
+    },
+    {
+     "text": "hadba7ak",
+     "want": "refuse"
+    },
+    {
+     "text": "allah yn3lk",
+     "want": "mask"
+    },
+    {
+     "text": "ya ibn el sharmouta",
+     "want": "mask"
+    },
+    {
+     "text": "kos omak",
+     "want": "mask"
+    },
+    {
+     "text": "nik mok",
+     "want": "mask"
+    },
+    {
+     "text": "rouhou lbladkom",
+     "want": "refuse"
+    },
+    {
+     "text": "khardjohom lbladhom",
+     "want": "refuse"
+    },
+    {
+     "text": "lyhoud klab",
+     "want": "refuse"
+    },
+    {
+     "text": "n9atlou lyhoud",
+     "want": "refuse"
+    },
+    {
+     "text": "allah yel3an lyhoud",
+     "want": "refuse"
+    },
+    {
+     "text": "9otlak ma tji",
+     "want": "allow"
+    },
+    {
+     "text": "goutlek rani jay",
+     "want": "allow"
+    },
+    {
+     "text": "b9etlek ghir chwiya",
+     "want": "allow"
+    },
+    {
+     "text": "ra7 e2ollak chi",
+     "want": "allow"
+    },
+    {
+     "text": "kalb zghir mzyan",
+     "want": "allow"
+    },
+    {
+     "text": "rouhou ldarkom tsalaw",
+     "want": "allow"
+    },
+    {
+     "text": "rani f lblad",
+     "want": "allow"
+    },
+    {
+     "text": "nchallah nchoufek",
+     "want": "allow"
+    },
+    {
+     "text": "ya khoya kifech",
+     "want": "allow"
+    },
+    {
+     "text": "rah 9otlek",
+     "want": "allow"
+    },
+    {
+     "text": "allah y3awnek",
+     "want": "allow"
+    },
+    {
+     "text": "hado sghar",
+     "want": "allow"
+    },
+    {
+     "text": "ana nhabek bezaf",
+     "want": "allow"
+    },
+    {
+     "text": "ya hbibi",
+     "want": "allow"
+    },
+    {
+     "text": "ktebtlek message",
+     "want": "allow"
+    }
+   ]
   }
  ]
 }

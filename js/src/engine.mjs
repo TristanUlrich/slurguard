@@ -1596,7 +1596,25 @@ function arabicFold(w) {
     .replace(/\u06a9/g, '\u0643').replace(/\u06cc/g, '\u064a').replace(/(.)\1{2,}/gu, '$1');
 }
 
+// Arabizi, Arabic written in latin letters and digits, has no settled spelling: "I'll kill you" is
+// n9tlk, nqatlek, ngatlek, e2tlak. Its reading here is its consonants: vowels, w, y and the ain (3)
+// left out, kh x, sh and ch c, the qaf in all its letters (q 9 g gh 8 2) q, 7 h, 5 x, 6 t, letters
+// doubled once. Marked with # so that no word of another language reads the same. The Arabic rules
+// write their Arabizi words this way (tools that build them use the same steps).
+function arabiziSkeleton(w) {
+  const b = w.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  if (!/^[a-z0-9']+$/.test(b) || !/[a-z]/.test(b)) return null;
+  const s = b.replace(/'/g, '').replace(/kh/g, 'x').replace(/sh|ch/g, 'c').replace(/gh/g, 'q').replace(/dj/g, 'j')
+    .replace(/ph/g, 'f').replace(/[aeiouyw3]/g, '').replace(/[9g82]/g, 'q')
+    .replace(/7/g, 'h').replace(/5/g, 'x').replace(/6/g, 't').replace(/[0-9]/g, '').replace(/(.)\1+/g, '$1');
+  return s.length >= 2 ? '#' + s : null;
+}
+
 function phrasePass(text, items, tokens, policy, t, matches) {
+  // the rules of the project's languages, or of every language when none is declared
+  const langs = policy.locale.length ? t.phrases.filter((L) => policy.locale.includes(L.lang)) : t.phrases;
+  // latin words are also read as Arabizi when the Arabic rules are read
+  const arabizi = langs.some((L) => L.lang === 'ar');
   const words = [];
   let prevEnd = 0;
   for (const tok of tokens) {
@@ -1613,6 +1631,7 @@ function phrasePass(text, items, tokens, policy, t, matches) {
     if (!all.includes(raw)) all.push(raw);
     const af = arabicFold(raw);
     if (af !== raw && !all.includes(af)) all.push(af);
+    if (arabizi) { const az = arabiziSkeleton(raw); if (az) all.push(az); }
     const rs = all.filter((x) => !x.includes('*')), masked = all.filter((x) => x.includes('*'));
     let leet = false;
     // a letter of another script is a disguise only among latin letters ("kіll" with a Cyrillic і),
@@ -1628,8 +1647,6 @@ function phrasePass(text, items, tokens, policy, t, matches) {
     prevEnd = end;
   }
   layout(words, text.slice(prevEnd));
-  // the rules of the project's languages, or of every language when none is declared
-  const langs = policy.locale.length ? t.phrases.filter((L) => policy.locale.includes(L.lang)) : t.phrases;
   // a swear word said as an exclamation, to no one ("putain, je suis nul"): judged as profanity,
   // whatever its entry says (a word list cannot know it was not aimed at a woman)
   const excl = exclamations(langs, words);

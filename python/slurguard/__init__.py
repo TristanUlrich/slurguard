@@ -1919,9 +1919,33 @@ def _arabic_fold(w):
     return _AR_REPEAT.sub(r'\1', _AR_MARKS.sub('', w).translate(_AR_MAP))
 
 
+_AZ_WORD = re.compile(r"^[a-z0-9']+$")
+_AZ_STEPS = [(re.compile("'"), ''), (re.compile('kh'), 'x'), (re.compile('sh|ch'), 'c'), (re.compile('gh'), 'q'),
+             (re.compile('dj'), 'j'), (re.compile('ph'), 'f'),
+             (re.compile('[aeiouyw3]'), ''), (re.compile('[9g82]'), 'q'), (re.compile('7'), 'h'), (re.compile('5'), 'x'),
+             (re.compile('6'), 't'), (re.compile('[0-9]'), ''), (re.compile(r'(.)\1+'), r'\1')]
+
+
+def _arabizi_skeleton(w):
+    """Arabizi, Arabic written in latin letters and digits, has no settled spelling: "I'll kill you"
+    is n9tlk, nqatlek, ngatlek, e2tlak. Its reading here is its consonants: vowels, w, y and the ain
+    (3) left out, kh x, sh and ch c, the qaf in all its letters (q 9 g gh 8 2) q, 7 h, 5 x, 6 t,
+    letters doubled once. Marked with # so that no word of another language reads the same."""
+    b = ''.join(c for c in unicodedata.normalize('NFD', w) if not '\u0300' <= c <= '\u036f')
+    if not _AZ_WORD.match(b) or not re.search('[a-z]', b):
+        return None
+    for rx, to in _AZ_STEPS:
+        b = rx.sub(to, b)
+    return '#' + b if len(b) >= 2 else None
+
+
 def _phrase_pass(text, items, tokens, policy, t, matches):
     """The sentence rules (_phrases.py) over the words of the text, each word read like the matcher
     reads it (leetspeak undone, lookalikes folded). Their matches join the others."""
+    # the rules of the project's languages, or of every language when none is declared
+    langs = [L for L in t.phrases if L['lang'] in policy['locale']] if policy['locale'] else t.phrases
+    # latin words are also read as Arabizi when the Arabic rules are read
+    arabizi = any(L['lang'] == 'ar' for L in langs)
     words = []
     prev_end = 0
     for tok in tokens:
@@ -1942,6 +1966,10 @@ def _phrase_pass(text, items, tokens, policy, t, matches):
         af = _arabic_fold(raw)
         if af != raw and af not in allr:
             allr.append(af)
+        if arabizi:
+            az = _arabizi_skeleton(raw)
+            if az:
+                allr.append(az)
         rs = [x for x in allr if '*' not in x]
         masked = [x for x in allr if '*' in x]
         # a letter of another script is a disguise only among latin letters ("kіll" with a Cyrillic і),
@@ -1956,8 +1984,6 @@ def _phrase_pass(text, items, tokens, policy, t, matches):
         prev_end = end
     _phrase_layout(words, text[prev_end:])
     cats = policy['categories']
-    # the rules of the project's languages, or of every language when none is declared
-    langs = [L for L in t.phrases if L['lang'] in policy['locale']] if policy['locale'] else t.phrases
     # a swear word said as an exclamation, to no one ("putain, je suis nul"): judged as profanity,
     # whatever its entry says (a word list cannot know it was not aimed at a woman)
     excl = exclamations(langs, words)
