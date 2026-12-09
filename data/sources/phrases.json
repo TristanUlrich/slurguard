@@ -6685,13 +6685,7 @@
    ],
    "AUXN": [],
    "COMMEV": [
-    "comme",
-    "toi",
-    "vous",
-    "eux",
-    "elles",
-    "ça",
-    "ca"
+    "comme"
    ],
    "GENRE": [
     "genre",
@@ -7582,6 +7576,103 @@
     "brûlent",
     "brulent",
     "pourrissent"
+   ],
+   "COMMEW": [
+    "toi",
+    "vous",
+    "eux",
+    "elles",
+    "lui",
+    "moi",
+    "nous",
+    "ça",
+    "ca"
+   ],
+   "PLANTNOT": [
+    "le",
+    "la",
+    "les",
+    "l",
+    "un",
+    "une",
+    "des",
+    "du",
+    "de",
+    "d",
+    "ses",
+    "tes",
+    "mon",
+    "ton",
+    "ma",
+    "mes",
+    "son",
+    "sa",
+    "notre",
+    "votre",
+    "leur",
+    "au",
+    "aux",
+    "en"
+   ],
+   "VIOLSTRONG": [
+    "tuer",
+    "buter",
+    "crever",
+    "égorger",
+    "egorger",
+    "poignarder",
+    "flinguer",
+    "fusiller",
+    "étrangler",
+    "etrangler",
+    "pendre",
+    "noyer",
+    "cramer",
+    "torturer",
+    "massacrer",
+    "exterminer",
+    "éradiquer",
+    "eradiquer",
+    "gazer",
+    "décapiter",
+    "decapiter",
+    "tabasser",
+    "lyncher",
+    "exécuter",
+    "executer",
+    "dégommer",
+    "degommer",
+    "anéantir",
+    "aneantir",
+    "liquider",
+    "éliminer",
+    "eliminer",
+    "défigurer",
+    "defigurer",
+    "niquer",
+    "mutiler",
+    "dépecer",
+    "depecer",
+    "lapider",
+    "shooter",
+    "dézinguer",
+    "dezinguer",
+    "refroidir",
+    "tue",
+    "bute",
+    "égorge",
+    "egorge",
+    "défonce",
+    "defonce",
+    "crame",
+    "frappe",
+    "tabasse",
+    "poignarde",
+    "pende",
+    "noie",
+    "flingue",
+    "massacre",
+    "extermine"
    ]
   },
   "patterns": {
@@ -7633,6 +7724,7 @@
    "COMMEP": [
     [
      "COMMEV",
+     "COMMEW",
      "QUANT?"
     ],
     [
@@ -8658,6 +8750,7 @@
     "id": "fr.identity.no-respect",
     "category": "identity-attack",
     "seq": [
+     "n|ne?",
      "ai|avons",
      "ADV*2",
      "aucun|aucune|zéro|zero",
@@ -8974,6 +9067,143 @@
      "les|tous",
      "ADV*2",
      "VIOL"
+    ]
+   },
+   {
+    "id": "fr.threat.someone",
+    "category": "threat",
+    "seq": [
+     "quelqu|qqn|quelquun|quelqu un",
+     "un?",
+     "pouvait|devrait|pourrait|doit|va",
+     "ADV*2",
+     "leur|lui|les|le|la|te?",
+     "VIOLSTRONG"
+    ]
+   },
+   {
+    "id": "fr.threat.better-without",
+    "category": "threat",
+    "seq": [
+     "monde|france|pays|vie|société|societe",
+     "~4",
+     "mieux|meilleur|meilleure",
+     "sans",
+     "@GROUPS"
+    ]
+   },
+   {
+    "id": "fr.threat.these",
+    "category": "threat",
+    "seq": [
+     "VIOLSTRONG",
+     "ADV*2",
+     "ces|tous|toutes|cet|cette",
+     "les?",
+     "GROUP|PEOPLE"
+    ]
+   },
+   {
+    "id": "fr.threat.finish-with",
+    "category": "threat",
+    "seq": [
+     "en",
+     "finir",
+     "avec?",
+     "ADV?",
+     "@GROUPS"
+    ]
+   },
+   {
+    "id": "fr.threat.break-bones",
+    "category": "threat",
+    "seq": [
+     "te|vous|t|lui|leur",
+     "casse|casserai|pète|pete|péterai|peterai|brise|briserai|explose|exploserai|défonce|defonce|défoncerai|defoncerai|éclate|eclate|éclaterai|eclaterai",
+     "les|la|le|ta|tes|sa|ses",
+     "deux?",
+     "bras|jambes|gueule|tête|tete|dents|nez|genoux|os|crâne|crane|côtes|cotes|rotules|chevilles|doigts"
+    ]
+   },
+   {
+    "id": "fr.threat.plant",
+    "notNext": "PLANTNOT",
+    "category": "threat",
+    "seq": [
+     "je|j|on",
+     "te|vous|t",
+     "plante|planterai|plantes"
+    ]
+   },
+   {
+    "id": "fr.threat.skin",
+    "category": "threat",
+    "seq": [
+     "te|vous|t|lui|leur",
+     "faire|ferai|fais|ferais",
+     "la",
+     "peau"
+    ]
+   },
+   {
+    "id": "fr.threat.burn-yours",
+    "category": "threat",
+    "seq": [
+     "brûler|bruler|cramer|brûlerai|brulerai|crame|cramerai|incendier",
+     "ta|ton|tes|votre|vos",
+     "bagnole|voiture|maison|caisse|appart|baraque|magasin|commerce"
+    ]
+   },
+   {
+    "id": "fr.threat.wall",
+    "category": "threat",
+    "seq": [
+     "contre",
+     "un|le",
+     "mur",
+     "~4",
+     "VIOL|fusiller"
+    ]
+   },
+   {
+    "id": "fr.threat.bullet",
+    "category": "threat",
+    "seq": [
+     "mérite|merite|méritent|meritent|mériterait|meriterait|mériteraient|meriteraient|faut|faudrait",
+     "une|un|la",
+     "balle|bastos|corde|pendaison|potence"
+    ]
+   },
+   {
+    "id": "fr.threat.must-him",
+    "category": "threat",
+    "seq": [
+     "faut|faudrait",
+     "ADV?",
+     "le|la|les|lui|leur",
+     "VIOLSTRONG"
+    ]
+   },
+   {
+    "id": "fr.threat.hope-you-die",
+    "category": "threat",
+    "seq": [
+     "espère|espere|souhaite|souhaiterais",
+     "que|qu",
+     "~4",
+     "écraser|ecraser|renverser|écrase|ecrase|renverse|crèves|creves|meures|mourir|crever|tuer|buter"
+    ]
+   },
+   {
+    "id": "fr.threat.end-up",
+    "category": "threat",
+    "seq": [
+     "tu|vous",
+     "vas|allez|finiras|finirez",
+     "finir?",
+     "dans|en",
+     "un|une",
+     "sac|cercueil|fauteuil|chaise|boîte|boite"
     ]
    },
    {
@@ -24281,6 +24511,12 @@
     "sam",
     "sama"
    ],
+   "DEADNOT": [
+    "w",
+    "od",
+    "z",
+    "dla"
+   ],
    "FUT": [
     "będę",
     "bede",
@@ -24374,6 +24610,28 @@
     "odstrzelic"
    ],
    "VIOLFUT": [
+    "rozwalę",
+    "rozwale",
+    "rozpierdolę",
+    "rozpierdole",
+    "pozabijam",
+    "wystrzelam",
+    "potnę",
+    "potne",
+    "zakopię",
+    "zakopie",
+    "wypatroszę",
+    "wypatrosze",
+    "zajebiemy",
+    "rozwalimy",
+    "pozabijamy",
+    "spalimy",
+    "powiesimy",
+    "zastrzelimy",
+    "wyrżnę",
+    "wyrzne",
+    "wyrżniemy",
+    "wyrzniemy",
     "ubiję",
     "ubije",
     "skrzywdzę",
@@ -24423,14 +24681,8 @@
     "pobije",
     "skatuję",
     "skatuje",
-    "rozwalę",
-    "rozwale",
-    "rozpierdolę",
-    "rozpierdole",
     "zniszczę",
     "zniszcze",
-    "wyrżnę",
-    "wyrzne",
     "zarżnę",
     "zarzne",
     "skręcę",
@@ -24484,6 +24736,25 @@
     "wyrucham"
    ],
    "GROUP": [
+    "muzułmanom",
+    "muzulmanom",
+    "żydom",
+    "zydom",
+    "uchodźcom",
+    "uchodzcom",
+    "imigrantom",
+    "gejom",
+    "pedałom",
+    "pedalom",
+    "kobietom",
+    "czarnym",
+    "ukraińcom",
+    "ukraincom",
+    "arabom",
+    "cyganom",
+    "ciapatym",
+    "lesbijkom",
+    "islamistom",
     "geja",
     "gejem",
     "azjatę",
@@ -24530,7 +24801,6 @@
     "transplciowych",
     "kobiety",
     "kobiet",
-    "kobietom",
     "kobietami",
     "kobieta",
     "kobietę",
@@ -24547,7 +24817,6 @@
     "geje",
     "gejów",
     "gejow",
-    "gejom",
     "gejami",
     "gej",
     "pedały",
@@ -24564,7 +24833,6 @@
     "lesbijka",
     "czarni",
     "czarnych",
-    "czarnym",
     "murzyni",
     "murzynów",
     "murzynow",
@@ -24582,8 +24850,6 @@
     "zydzi",
     "żydów",
     "zydow",
-    "żydom",
-    "zydom",
     "żydami",
     "zydami",
     "żyd",
@@ -24602,7 +24868,6 @@
     "imigranci",
     "imigrantów",
     "imigrantow",
-    "imigrantom",
     "imigrant",
     "uchodźcy",
     "uchodzcy",
@@ -25759,6 +26024,73 @@
      "że|ze?",
      "~2",
      "zdechł|zdechl|zdechła|zdechla|zdechli|zdechniesz|umarł|umarl|umarła|umarla|umarli|umrzesz|sczezł|sczezl|zginął|zginał|zginal|zginiesz"
+    ]
+   },
+   {
+    "id": "pl.threat.property",
+    "category": "threat",
+    "seq": [
+     "spalę|spale|podpalę|podpale|rozwalę|rozwale|zniszczę|zniszcze|rozpierdolę|rozpierdole|wysadzę|wysadze",
+     "ci|wam",
+     "dom|chatę|chate|samochód|samochod|auto|mieszkanie|chałupę|chałupe|chalupe|sklep|furę|fure"
+    ]
+   },
+   {
+    "id": "pl.threat.them",
+    "category": "threat",
+    "seq": [
+     "trzeba|należy|nalezy|powinno|powinniśmy|powinnismy|musimy|można|mozna",
+     "się|sie?",
+     "ich|je|was|tych",
+     "ADV*2",
+     "VIOLINF|wystrzelać|wystrzelac|wyrżnąć|wyrznac|wybić|wybic|potopić|potopic|wywieźć|wywiezc"
+    ]
+   },
+   {
+    "id": "pl.threat.body",
+    "category": "threat",
+    "seq": [
+     "rozwalę|rozwale|rozbiję|rozbije|połamię|połamie|polamie|rozkwaszę|rozkwasze|obiję|obije|rozpierdolę|rozpierdole|wybiję|wybije|urwę|urwe",
+     "ci|wam",
+     "ADV?",
+     "łeb|leb|głowę|głowe|glowe|mordę|morde|ryj|nogi|kości|kosci|zęby|zeby|jaja|pysk"
+    ]
+   },
+   {
+    "id": "pl.threat.gas",
+    "category": "threat",
+    "seq": [
+     "do|na",
+     "gazu|gaz|pieca|komory",
+     "z",
+     "nimi|nim|wami|tymi|GROUP"
+    ]
+   },
+   {
+    "id": "pl.threat.you-dead",
+    "category": "threat",
+    "notNext": "DEADNOT",
+    "seq": [
+     "jesteś|jestes|jesteście|jestescie",
+     "ADV?",
+     "trupem|martwy|martwa|trupami|martwi"
+    ]
+   },
+   {
+    "id": "pl.identity.out",
+    "category": "identity-attack",
+    "seq": [
+     "won|wypierdalać|wypierdalac|wynocha|wypad|spierdalać|spierdalac|precz",
+     "z|do",
+     "polski|kraju|siebie|europy|naszego|afryki|domu"
+    ]
+   },
+   {
+    "id": "pl.identity.out-group",
+    "category": "identity-attack",
+    "seq": [
+     "GROUP",
+     "won|wynocha|precz|wypad|wypierdalać|wypierdalac"
     ]
    },
    {

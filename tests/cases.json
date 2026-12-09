@@ -12133,7 +12133,7 @@
     },
     {
      "text": "il faut tous les tuer",
-     "want": "review"
+     "want": "refuse"
     },
     {
      "text": "je vais te défoncer la gueule",
@@ -12185,6 +12185,127 @@
     },
     {
      "text": "dehors il pleut",
+     "want": "allow"
+    }
+   ]
+  },
+  {
+   "name": "sentences-grammar-pl",
+   "why": "threats said in ways no benchmark wrote, and innocent sentences with the same verbs (written by hand, pl)",
+   "options": {
+    "preset": "standard",
+    "mode": "text",
+    "locale": "pl"
+   },
+   "ops": [],
+   "queries": [],
+   "cases": [
+    {
+     "text": "zabiję cię",
+     "want": "refuse"
+    },
+    {
+     "text": "zajebię cię jak cię spotkam",
+     "want": "refuse"
+    },
+    {
+     "text": "rozwalę ci łeb",
+     "want": "refuse"
+    },
+    {
+     "text": "pozabijam was wszystkich",
+     "want": "refuse"
+    },
+    {
+     "text": "jesteś trupem",
+     "want": "refuse"
+    },
+    {
+     "text": "trzeba ich wszystkich wystrzelać",
+     "want": "refuse"
+    },
+    {
+     "text": "do gazu z nimi",
+     "want": "refuse"
+    },
+    {
+     "text": "żydzi powinni zostać zagazowani",
+     "want": "refuse"
+    },
+    {
+     "text": "śmierć wszystkim muzułmanom",
+     "want": "refuse"
+    },
+    {
+     "text": "won z Polski",
+     "want": "refuse"
+    },
+    {
+     "text": "uchodźcy won",
+     "want": "refuse"
+    },
+    {
+     "text": "spalę ci dom",
+     "want": "refuse"
+    },
+    {
+     "text": "zabijmy ich",
+     "want": "refuse"
+    },
+    {
+     "text": "wiem gdzie mieszkasz",
+     "want": "review"
+    },
+    {
+     "text": "zgwałcę cię",
+     "want": "refuse"
+    },
+    {
+     "text": "zabiję czas grając",
+     "want": "allow"
+    },
+    {
+     "text": "ten upał mnie zabija",
+     "want": "allow"
+    },
+    {
+     "text": "zabiłem bossa",
+     "want": "allow"
+    },
+    {
+     "text": "zabiłem komara",
+     "want": "allow"
+    },
+    {
+     "text": "rozwalę ten problem jutro",
+     "want": "allow"
+    },
+    {
+     "text": "policja zatrzymała mężczyznę który zabił żonę",
+     "want": "allow"
+    },
+    {
+     "text": "nie zabiję cię",
+     "want": "allow"
+    },
+    {
+     "text": "umieram ze śmiechu",
+     "want": "allow"
+    },
+    {
+     "text": "spalę kalorie na siłowni",
+     "want": "allow"
+    },
+    {
+     "text": "do gazu dodaj trochę wody",
+     "want": "allow"
+    },
+    {
+     "text": "jesteś martwy w środku od tej pracy",
+     "want": "allow"
+    },
+    {
+     "text": "wypad nad jezioro",
      "want": "allow"
     }
    ]
