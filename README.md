@@ -14,14 +14,14 @@ verdicts, no dependencies, and a vocabulary of 50,568 entries in 325 languages.
 ![data: CC BY-SA 4.0](https://img.shields.io/badge/data-CC%20BY--SA%204.0-blue)
 ![dependencies: 0](https://img.shields.io/badge/dependencies-0-brightgreen)
 
-On a public benchmark of 233,614 real names and places, slurguard refuses 11 and holds 69 for a
+On a public benchmark of 233,614 real names and places, slurguard refuses 11 and holds 71 for a
 person, while the most used filters on npm and PyPI refuse between 62 and 1,440 at their widest
 setting. Of 6,956 disguised slurs from HateCheck, it stops 44 %, and the next best filter 21 %.
 Each line below is one filter, with both numbers side by side:
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/figures/benchmark-dark.svg">
-  <img alt="Mirrored bar chart, one row per filter. On the left, real names and places refused or held out of 233,614; on the right, the share of 6,956 disguised HateCheck slurs stopped. slurguard: 11 refused and 69 held for a person, 44 %. namespace-guard: 371, 21 %. @2toad/profanity: 1,440, 18 %. allprofanity: 427, 14 %. glin-profanity: 930, 13 %. better_profanity: 206, 8 %. LDNOOBW list: 423, 5 %. obscenity: 595, 4 %. alt-profanity-check: 176, 1 %. bad-words: 113, 1 %. leo-profanity: 62, under 1 %." src="docs/figures/benchmark-light.svg" width="100%">
+  <img alt="Mirrored bar chart, one row per filter. On the left, real names and places refused or held out of 233,614; on the right, the share of 6,956 disguised HateCheck slurs stopped. slurguard: 11 refused and 71 held for a person, 44 %. namespace-guard: 371, 21 %. @2toad/profanity: 1,440, 18 %. allprofanity: 427, 14 %. glin-profanity: 930, 13 %. better_profanity: 206, 8 %. LDNOOBW list: 423, 5 %. obscenity: 595, 4 %. alt-profanity-check: 176, 1 %. bad-words: 113, 1 %. leo-profanity: 62, under 1 %." src="docs/figures/benchmark-light.svg" width="100%">
 </picture>
 
 Every column counts the same way for every filter: a text is stopped when it is refused or held
@@ -382,8 +382,8 @@ it, and its held slurs for it.
 
 | | real names and places stopped (of 233,614) | identity usernames stopped (of 720) | neutral phrases stopped (of 3,847) | unseen slurs stopped (of 215) | disguised slurs stopped (of 6,956) |
 |---|---|---|---|---|---|
-| **slurguard** (standard) | **80** (11 refused, 69 held) | **0** | 182 | **46.5 %** (23.7 % refused) | **43.9 %** |
-| slurguard (strict) | 141 | 0 | 182 | 47.9 % (30.2 % refused) | 45.9 % |
+| **slurguard** (standard) | **82** (11 refused, 71 held) | **0** | 182 | **46.5 %** (23.3 % refused) | **43.9 %** |
+| slurguard (strict) | 143 | 0 | 182 | 47.9 % (30.2 % refused) | 45.9 % |
 | namespace-guard | 371 | 60 | 427 | 16.3 % | 21.3 % |
 | obscenity | 595 | 5 | 185 | 7.9 % | 3.7 % |
 | glin-profanity (24 languages) | 930 | 8 | 388 | 14.0 % | 13.2 % |
@@ -395,7 +395,7 @@ What each column measures:
 
 - **Real names and places** are whole public lists, not samples: 151,671 US surnames from the
   Census, 36,963 French first names from INSEE, first names and surnames from 106 countries, and
-  39,175 towns from GeoNames. The 69 names slurguard holds are names such as *Coon* and *Dyke*,
+  39,175 towns from GeoNames. The 71 names slurguard holds are names such as *Coon* and *Dyke*,
   which are also slurs, or *Connard* and *Wichser*, which are also insults. The 11 it refuses are
   spelled exactly like a sexual word or a slur (*Rape*, *Horny*, *Rital*).
 - **Identity usernames** are 720 names that state an identity with pride, in four languages
@@ -420,7 +420,7 @@ What each column measures:
   moderator, the vocabulary and the reading of disguises together.
 - Every rival runs at its widest documented setting, the one that catches the most slurs and stops
   the most names. At their default settings, leo-profanity (35 names) and glin-profanity (39) stop
-  fewer names than slurguard standard (80), and catch far fewer slurs. Most of the names the
+  fewer names than slurguard standard (82), and catch far fewer slurs. Most of the names the
   rivals stop are swear-word collisions (*Cox*, *Dick*, *Fanny*). slurguard standard now handles
   swear words too, and lets these three names through.
 
@@ -435,9 +435,9 @@ The four presets trade these failures differently:
 | preset | names and places refused | held for a person | unseen slurs stopped | disguised slurs stopped | swear words refused |
 |---|---|---|---|---|---|
 | relaxed | 3 | 0 | 18.6 % | 18.4 % | 0.0 % |
-| **standard** | **11** | **69** | **46.5 %** | **43.9 %** | 27.7 % |
-| strict | 35 | 106 | 47.9 % | 45.9 % | 27.7 % |
-| kids | 59 | 110 | 47.9 % | 59.5 % | 43.9 % |
+| **standard** | **11** | **71** | **46.5 %** | **43.9 %** | 27.7 % |
+| strict | 35 | 108 | 47.9 % | 45.9 % | 27.7 % |
+| kids | 61 | 110 | 47.9 % | 59.5 % | 43.9 % |
 
 Two more sets push the disguises further. The **attack bench** (`node bench/attacks.mjs`) applies
 61 techniques gathered from research papers, Unicode security reports and the tricks people use
@@ -782,7 +782,7 @@ and what it cannot do: [docs/threat-model.md](docs/threat-model.md).
   like a sentence that uses it, and hate written without a listed word (a new code, a euphemism, an
   emoji standing for a word, a slur implied by context) passes.
 - **Most slurs it has never seen still get through.** On the half of HateCheck the vocabulary never
-  reads, it stops 46.5 % in the standard preset and refuses 23.7 % outright, which is more than any
+  reads, it stops 46.5 % in the standard preset and refuses 23.3 % outright, which is more than any
   filter we compared and still low.
 - **No native speaker has reviewed the vocabulary yet.** Most of it comes from Wiktionary; when only
   a definition suggests which group a word targets, the word is held rather than refused, and slurs
@@ -837,7 +837,7 @@ and changes you make to the data itself must be shared under the same licence. D
 [NOTICE.md](NOTICE.md).
 
 **Is the Python engine a port of the JavaScript one?** The two are written separately and kept
-identical by tests: 2,240 shared cases, a parity check on about 46,000 texts after every change,
+identical by tests: 2,523 shared cases, a parity check on about 46,000 texts after every change,
 and the whole benchmark run through both, where they disagree on none of the 234,988 texts.
 
 **How do I cite it?** GitHub's "Cite this repository" button reads [CITATION.cff](CITATION.cff).
@@ -867,7 +867,7 @@ Reference: [how it works](docs/how-it-works.md) · [API](docs/api.md) · [moving
 | `data/sources/` | what both engines are built from: the Wiktionary vocabulary, hand-written lists, the frozen Unicode table, the fancy-text fonts |
 | `data/` | human decisions: exceptions, real-name collisions, words decided ordinary |
 | `tools/` | builders: the data, the Wiktionary vocabulary, the tests, the false-positive finder, the figures |
-| `tests/` | 2,240 shared cases, parity between the engines, precomputed forms |
+| `tests/` | 2,523 shared cases, parity between the engines, precomputed forms |
 | `bench/` | the benchmark, the attack bench, the independent set, their results |
 | `docs/` | reference pages, articles, figures |
 | `examples/` | Express, FastAPI, Django, Discord, browser |
@@ -880,7 +880,7 @@ From a clone of this repository; the data is built from `data/sources`, not stor
 git clone https://github.com/TristanUlrich/slurguard.git && cd slurguard
 python3 tools/build_data.py         # data for both engines
 python3 tools/build_tests.py        # the shared test table
-node tests/run.mjs                  # 2,273 cases, JavaScript
+node tests/run.mjs                  # 2,556 cases, JavaScript
 python3 tests/test_cases.py         # the same, Python
 node tests/forms.mjs                # precomputed forms agree with the engine
 node tests/readme.mjs               # every verdict printed in this README is real
