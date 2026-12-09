@@ -182,9 +182,26 @@
    "wrapping"
   ],
   "dsojevic.raping.1": [
+   "bibliotherapist",
+   "chemotherapist",
+   "chromotherapist",
+   "electrotherapist",
+   "histotherapist",
+   "mechanotherapist",
+   "metrotherapist",
+   "neurotherapist",
+   "phototherapist",
+   "physiotherapist",
+   "psychotherapist",
+   "radiotherapist",
    "serapist",
+   "serotherapist",
+   "spondylotherapist",
+   "therapist",
+   "therapists",
    "trappist",
-   "trappistine"
+   "trappistine",
+   "tuberculotherapist"
   ],
   "dsojevic.rimjob.1": [
    "antipriming",
@@ -329,24 +346,7 @@
  },
  "rejected": {
   "unfagoted": "même raison",
-  "therapist": "se lit « the rapist » : refusé là où les mots sexuels le sont (Tristan, 2 décembre 2026)",
-  "therapists": "même raison",
   "finocchio": "c'est le mot lui-même : réglé par la langue (fenouil en italien), pas par une exception (Claude, 2 décembre 2026, à relire)",
-  "bibliotherapist": "contient « therapist » (décision de Tristan, 2 décembre 2026)",
-  "chemotherapist": "contient « therapist » (décision de Tristan, 2 décembre 2026)",
-  "chromotherapist": "contient « therapist » (décision de Tristan, 2 décembre 2026)",
-  "electrotherapist": "contient « therapist » (décision de Tristan, 2 décembre 2026)",
-  "histotherapist": "contient « therapist » (décision de Tristan, 2 décembre 2026)",
-  "mechanotherapist": "contient « therapist » (décision de Tristan, 2 décembre 2026)",
-  "metrotherapist": "contient « therapist » (décision de Tristan, 2 décembre 2026)",
-  "neurotherapist": "contient « therapist » (décision de Tristan, 2 décembre 2026)",
-  "phototherapist": "contient « therapist » (décision de Tristan, 2 décembre 2026)",
-  "physiotherapist": "contient « therapist » (décision de Tristan, 2 décembre 2026)",
-  "psychotherapist": "contient « therapist » (décision de Tristan, 2 décembre 2026)",
-  "radiotherapist": "contient « therapist » (décision de Tristan, 2 décembre 2026)",
-  "serotherapist": "contient « therapist » (décision de Tristan, 2 décembre 2026)",
-  "spondylotherapist": "contient « therapist » (décision de Tristan, 2 décembre 2026)",
-  "tuberculotherapist": "contient « therapist » (décision de Tristan, 2 décembre 2026)",
   "unretarded": "contient l'insulte validiste entière, se lit comme elle (Claude, 2 décembre 2026, à relire)",
   "swanker": "se lit comme l'insulte (Claude, 2 décembre 2026, à relire)",
   "twanker": "se lit comme l'insulte (Claude, 2 décembre 2026, à relire)",
@@ -362,7 +362,8 @@
   "fagot": "Tristan, 7 December 2026: same rule as snigger (en.homophobic.03), and let through when a language where it is an ordinary word is declared (French, Polish, Czech, Dutch...)",
   "contrafagotto": "Tristan, 7 December 2026: the bassoon written with two t (Fagott, fagotto, contrafagotto) is read by the same entry (en.homophobic.03), same rule, let through when German, Italian, Swedish, Hungarian... is declared",
   "uncle tom's cabin": "kept: the title of the 1852 novel; a phrase exception excuses only the whole title, written out word for word (red team of 7 December 2026)",
-  "kanak": "kept: the Kanak people of New Caledonia, one letter from the German slur Kanake (read a letter off in strict and kids, 7 December 2026)"
+  "kanak": "kept: the Kanak people of New Caledonia, one letter from the German slur Kanake (read a letter off in strict and kids, 7 December 2026)",
+  "therapist": "Tristan, 9 December 2026: \"retenu pour un humain\". Same rule as snigger and fagot: an entry of its own (en.sexual.therapist, a rare collision), so relaxed lets it through, standard holds it for a person, strict and kids refuse it. Replaces the decision of 2 December (refused wherever sexual words are). Every word containing it (physiotherapist...) follows"
  },
  "note_2_decembre": "Exceptions des entrées anglaises (dsojevic) acceptées par Claude selon les principes de Tristan : un vrai mot, nom ou lieu passe, sauf s'il se lit comme l'insulte. Liste complète relisible ici."
 }

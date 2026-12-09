@@ -747,6 +747,9 @@ def _merge_policy(raw, data):
 
 def _action_for(c, policy, exact=False):
     e = c['entry']
+    # a word that reads as a slur only when someone picks it as a name (therapist: "the rapist")
+    if e.get('names_only') and policy.get('mode') == 'text':
+        return 'allow'
     rule = _category_rule(c, policy)
     if rule not in RANK:
         raise ValueError('slurguard: unknown action "%s"' % rule)
@@ -1722,6 +1725,9 @@ def _find(text, compiled, policy, t, flag_letters=False):
                                   or str(c['id']).startswith('wikt.')):
                 continue
             if v['s'] in c['excuses'] or v['s'] in policy['allowBare']:
+                continue
+            # a word excused as a whole is not cut to find the entry again (therapist is not "the" + rapist)
+            if v.get('r') and (v['r']['s'] in c['excuses'] or v['r']['s'] in policy['allowBare']):
                 continue
             cap = v.get('cap') or ('review' if v.get('capShort') and len(c['bare']) < MIN_ANYWHERE else None)
             if v.get('pair') and policy['mode'] == 'text':

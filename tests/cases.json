@@ -5806,7 +5806,7 @@
     },
     {
      "text": "therapist",
-     "want": "refuse"
+     "want": "review"
     },
     {
      "text": "enby",
@@ -11480,6 +11480,57 @@
     {
      "text": "f?g",
      "want": "review"
+    }
+   ]
+  },
+  {
+   "name": "therapist",
+   "why": "Tristan, 9 December 2026: therapist reads \"the rapist\" in a name, held for a person in standard, refused in strict; in a message it is the profession",
+   "options": {
+    "preset": "standard"
+   },
+   "ops": [],
+   "queries": [],
+   "cases": [
+    {
+     "text": "therapist",
+     "want": "review"
+    },
+    {
+     "text": "physiotherapist",
+     "want": "review"
+    },
+    {
+     "text": "the_rapist",
+     "want": "refuse"
+    },
+    {
+     "text": "th3rapist",
+     "want": "refuse"
+    }
+   ]
+  },
+  {
+   "name": "therapist-text",
+   "why": "in a message, therapist is the profession in every preset; the rapist written out is still caught",
+   "options": {
+    "preset": "strict",
+    "mode": "text"
+   },
+   "ops": [],
+   "queries": [],
+   "cases": [
+    {
+     "text": "His therapist is a woman.",
+     "want": "allow"
+    },
+    {
+     "text": "my physiotherapist said rest",
+     "want": "allow"
+    },
+    {
+     "text": "you rapist",
+     "want": "refuse"
     }
    ]
   }

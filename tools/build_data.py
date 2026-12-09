@@ -160,6 +160,9 @@ for ident, term, cat, sev, match, amb, coll, src in CODES:
 # English is never one of them, Wiktionary lists fagot and fagott there as spellings of the slur.
 RARE_COLLISIONS = [
     ('en.racist.snigger', 'snigger', 'racism', [], 'snigger, sniggering: an English word for a sly laugh'),
+    # therapist reads "the rapist" (Tristan, 9 December 2026: held for a person, not refused, in standard);
+    # read inside physiotherapist, psychotherapist... by the same entry
+    ('en.sexual.therapist', 'therapist', 'sexual', [], 'therapist: an ordinary word that also reads "the rapist"'),
     # one entry for both spellings: "fagot" is read inside Fagott, fagotto, contrafagotto, and the
     # doubled t reads as one, so a second entry would only ever repeat this one
     ('en.homophobic.03', 'fagot', 'homophobia',
@@ -174,6 +177,8 @@ for ident, term, cat, ordinary, coll in RARE_COLLISIONS:
          'source': 'slurguard (hand-written, decision of 7 December 2026)'}
     if ordinary:
         e['ordinary_in'] = ordinary
+    if ident == 'en.sexual.therapist':
+        e['names_only'] = True     # in a message, "my therapist" is the profession: only a name is held
     entries.append(e)
 
 # ---------------------------------------------------------------- the imported lists

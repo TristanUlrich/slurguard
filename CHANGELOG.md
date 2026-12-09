@@ -18,6 +18,9 @@
   with a severity that says how hard each one hits. Each replaces the imported entry of the same
   word, whose dictionary label had switched off "salope" and "slut", rated "Hurensohn" like
   "Scheiße", and classed "con" and "putain" as hate words.
+- **therapist is held, not refused, in `standard`.** It reads "the rapist" in a name: `standard`
+  now holds it for a person and `strict` and `kids` refuse it, like snigger and Fagot; words that
+  contain it (physiotherapist) follow. In a message it is the profession and passes in every preset.
 - **Chinese in both scripts.** Wiktionary files most Chinese words under their traditional spelling:
   傻屄 was refused and 傻逼, the way most players write it, passed. Every Chinese entry is now also
   sought in the other script (Unicode's Unihan variants) and with the characters typed in place of
