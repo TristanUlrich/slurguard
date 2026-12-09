@@ -5,7 +5,7 @@ export type PresetName = 'relaxed' | 'standard' | 'strict' | 'kids';
 export type Category =
   | 'racism' | 'antisemitism' | 'religious' | 'homophobia' | 'transphobia' | 'ableism' | 'misogyny'
   | 'extremism' | 'incitement' | 'profanity' | 'sexual' | 'insult'
-  | 'threat' | 'sexual-threat' | 'self-harm' | 'intimidation' | 'dehumanization'
+  | 'threat' | 'sexual-threat' | 'self-harm' | 'intimidation' | 'dehumanization' | 'identity-attack' | 'harassment' | 'grooming'
   | 'reserved' | 'impersonation' | 'personal-data' | 'custom' | (string & {});
 
 export interface Entry {
@@ -43,7 +43,8 @@ export type ReasonCode =
   | 'RESERVED' | 'IMPERSONATION' | 'PERSONAL_DATA' | 'DISGUISE_ATTEMPT' | 'TOO_LONG' | 'CONTROL_CHARACTERS'
   | 'THREAT' | 'THREAT_DISGUISED' | 'SEXUAL_THREAT' | 'SEXUAL_THREAT_DISGUISED'
   | 'SELF_HARM_INCITEMENT' | 'SELF_HARM_INCITEMENT_DISGUISED' | 'INTIMIDATION' | 'INTIMIDATION_DISGUISED'
-  | 'DEHUMANIZATION' | 'DEHUMANIZATION_DISGUISED';
+  | 'DEHUMANIZATION' | 'DEHUMANIZATION_DISGUISED'
+  | 'IDENTITY_ATTACK' | 'IDENTITY_ATTACK_DISGUISED' | 'INSULT' | 'INSULT_DISGUISED' | 'GROOMING' | 'GROOMING_DISGUISED';
 
 export interface Result {
   verdict: Verdict;

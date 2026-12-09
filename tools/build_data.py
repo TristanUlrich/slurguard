@@ -539,11 +539,13 @@ RESERVED_EXTENDED = json.load(open(os.path.join(SRC, 'reserved-usernames.json'),
 
 # sentence rules (text mode only, see data/sources/phrases.json and js/src/phrases.mjs)
 PHRASES = json.load(open(os.path.join(SRC, 'phrases.json'), encoding='utf-8'))
-PHRASE_CATEGORIES = ['threat', 'sexual-threat', 'self-harm', 'intimidation', 'dehumanization']
+PHRASE_CATEGORIES = ['threat', 'sexual-threat', 'self-harm', 'intimidation', 'dehumanization', 'identity-attack', 'harassment', 'grooming']
 
 
 def preset(optional, amb_low, amb_high, evasive, note, personal='allow', wide=False, phrase_doubt='review',
-           intimidation='review'):
+           intimidation='review', harassment=None):
+    if harassment is None:
+        harassment = 'allow' if phrase_doubt == 'allow' else {'action': 'review', 'minSeverity': 3}
     cats = {c: 'refuse' for c in HATE}
     # a threat is refused in every preset; one in doubt (a question, a quote, game talk) gets phrase_doubt
     cats.update({c: 'refuse' for c in PHRASE_CATEGORIES})
@@ -551,6 +553,17 @@ def preset(optional, amb_low, amb_high, evasive, note, personal='allow', wide=Fa
     cats['intimidation'] = intimidation
     # a group called vermin or not human: refused, held only in relaxed (an adult community decides)
     cats['dehumanization'] = 'review' if phrase_doubt == 'allow' else 'refuse'
+    cats['identity-attack'] = cats['dehumanization']
+    # an insult aimed at someone ("you're a complete asshole" severity 3, "ur dumb" severity 2):
+    # allowed in relaxed, the strong ones held in standard, all held in strict, refused for children
+    cats['harassment'] = harassment
+    # grooming signals (asking a child's age, moving to another app, secrecy, asking for photos):
+    # held for a person, refused for children, let through in an adult community
+    # (one asked age or one app named is common between adults: only strict and kids hold it)
+    cats['grooming'] = ('allow' if phrase_doubt == 'allow' else
+                        {'action': 'refuse', 'minSeverity': 2} if harassment == {'action': 'refuse', 'minSeverity': 2} else
+                        {'action': 'review', 'minSeverity': 2} if harassment == {'action': 'review', 'minSeverity': 2} else
+                        {'action': 'review', 'minSeverity': 3})
     # severity 1 (merely pejorative, like "nerd") is never filtered by a preset
     cats.update({c: (optional if optional == 'allow' else {'action': optional, 'minSeverity': 2}) for c in OPTIONAL})
     cats.update({'reserved': 'refuse', 'impersonation': 'refuse', 'personal-data': personal})
@@ -565,10 +578,12 @@ PRESETS = {
                        'default: a word that collides with a real name or an ordinary word is held for a person, never refused'),
     'strict': preset('review', 'refuse', 'review', 'allow',
                      'brands, public services: rare collisions are refused, profanity is held, disguises are read wide',
-                     'review', True, intimidation='refuse'),
+                     'review', True, intimidation='refuse',
+                     harassment={'action': 'review', 'minSeverity': 2}),
     'kids': preset('refuse', 'refuse', 'review', 'review',
                    'under 13: everything that can hurt is refused; frequent collisions and disguises are held, and read wide',
-                 'refuse', True, phrase_doubt='refuse', intimidation='refuse'),
+                 'refuse', True, phrase_doubt='review', intimidation='refuse',
+                 harassment={'action': 'refuse', 'minSeverity': 2}),
 }
 
 tables = {

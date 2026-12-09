@@ -19,7 +19,7 @@ const MAX_PHRASE_MATCHES = 32;
 // steps of the matcher: at most STEPS_PER_TRY per rule and starting word, STEPS_PER_TEXT in all per
 // language (a text built to make it search stops being read, it does not slow the server)
 const STEPS_PER_TRY = 2000, STEPS_PER_TEXT = 12000;
-const NEG_WINDOW = 4;
+const NEG_WINDOW = 6;
 // the en dash and the long dash, written by code point (they also cut a clause)
 const DASHES = String.fromCharCode(0x2013, 0x2014);
 const LAUGH = /[\u{1F602}\u{1F923}\u{1F606}\u{1F61C}\u{1F61D}\u{1F61B}\u{1F609}\u{1F643}\u{1F480}\u{1F62D}\u{1F604}\u{1F601}\u{1F60F}]/u;
@@ -214,6 +214,29 @@ function fit(L, words, seq, i, pos, clause, doubt, memo, budget) {
     p++;
   }
   return null;
+}
+
+// The words used as an exclamation ("putain, je suis nul", "kurwa, przegrałem", "fuck, I lost"):
+// a swear word of the class SWEAR at the start of its clause (after interjections only), not
+// followed by a word of SWEARNOT ("putain de", "fuck you"), in a sentence that addresses no one
+// (no word of YOU or YOUR). Swearing at oneself or at the game is not insulting a person.
+export function exclamations(langs, words) {
+  const out = new Set();
+  for (const L of langs) {
+    if (!L.classes.has('SWEAR')) continue;
+    for (const w of words) w.cls = classesOf(L, w);
+    for (let k = 0; k < words.length; k++)
+      words[k].open = k === 0 || words[k].clause !== words[k - 1].clause || (words[k - 1].open && has(L, 'INTERJ', words[k - 1]));
+    const addressed = new Set();
+    for (const w of words) if (has(L, 'YOU', w) || has(L, 'YOUR', w)) addressed.add(w.sentence);
+    for (let k = 0; k < words.length; k++) {
+      const w = words[k], next = words[k + 1];
+      if (!has(L, 'SWEAR', w) || !w.open || addressed.has(w.sentence)) continue;
+      if (next && next.clause === w.clause && has(L, 'SWEARNOT', next)) continue;
+      out.add(k);
+    }
+  }
+  return out;
 }
 
 // The rule matches in a text, with whether each is in doubt. One per rule and starting word.
