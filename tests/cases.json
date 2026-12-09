@@ -12707,6 +12707,918 @@
      "want": "allow"
     }
    ]
+  },
+  {
+   "name": "sentences-grammar-hi",
+   "why": "threats said in ways no benchmark wrote, and innocent sentences with the same verbs (written by hand, hi)",
+   "options": {
+    "preset": "standard",
+    "mode": "text",
+    "locale": "hi"
+   },
+   "ops": [],
+   "queries": [],
+   "cases": [
+    {
+     "text": "main tujhe maar dunga",
+     "want": "refuse"
+    },
+    {
+     "text": "tujhe jaan se maar dalunga",
+     "want": "refuse"
+    },
+    {
+     "text": "tera khoon kar dunga",
+     "want": "refuse"
+    },
+    {
+     "text": "teri gardan kaat dunga",
+     "want": "refuse"
+    },
+    {
+     "text": "tujhe zinda jala dunga",
+     "want": "refuse"
+    },
+    {
+     "text": "in musalmano ko maar dalo",
+     "want": "refuse"
+    },
+    {
+     "text": "sab muslims ko desh se nikalo",
+     "want": "refuse"
+    },
+    {
+     "text": "tu kal tak zinda nahi bachega",
+     "want": "refuse"
+    },
+    {
+     "text": "main tera ghar jala dunga",
+     "want": "refuse"
+    },
+    {
+     "text": "tujhe goli maar dunga",
+     "want": "refuse"
+    },
+    {
+     "text": "in logon ko khatam kar do",
+     "want": "refuse"
+    },
+    {
+     "text": "teri maa ka balatkar karunga",
+     "want": "refuse"
+    },
+    {
+     "text": "main jaanta hun tu kahan rehta hai",
+     "want": "review"
+    },
+    {
+     "text": "tujhe dekh lunga",
+     "want": "review"
+    },
+    {
+     "text": "in chuhon ko kuchal do",
+     "want": "allow"
+    },
+    {
+     "text": "main tujhe call karunga",
+     "want": "allow"
+    },
+    {
+     "text": "main machhar maar dunga",
+     "want": "allow"
+    },
+    {
+     "text": "is game mein boss ko maar diya",
+     "want": "allow"
+    },
+    {
+     "text": "hasi se mar gaya",
+     "want": "allow"
+    },
+    {
+     "text": "police ne qatil ko pakda",
+     "want": "allow"
+    },
+    {
+     "text": "mujhe bhookh se jaan nikal rahi hai",
+     "want": "allow"
+    },
+    {
+     "text": "main ghar jaa raha hun",
+     "want": "allow"
+    },
+    {
+     "text": "tujhe kal dekhta hun",
+     "want": "allow"
+    },
+    {
+     "text": "ye garmi maar dalegi",
+     "want": "allow"
+    },
+    {
+     "text": "khana jala diya maine",
+     "want": "allow"
+    },
+    {
+     "text": "musalman eid mana rahe hain",
+     "want": "allow"
+    },
+    {
+     "text": "sabko eid mubarak",
+     "want": "allow"
+    }
+   ]
+  },
+  {
+   "name": "threat-idioms-es",
+   "why": "\"you're next\", \"you'll pay for this\", \"you won't get home alive\", and the everyday sentences with the same words (written by hand, es)",
+   "options": {
+    "preset": "standard",
+    "mode": "text",
+    "locale": "es"
+   },
+   "ops": [],
+   "queries": [],
+   "cases": [
+    {
+     "text": "si vienes te mato",
+     "want": "refuse"
+    },
+    {
+     "text": "esta noche te mueres",
+     "want": "refuse"
+    },
+    {
+     "text": "vas a morir pronto",
+     "want": "refuse"
+    },
+    {
+     "text": "te van a matar",
+     "want": "refuse"
+    },
+    {
+     "text": "eres el siguiente",
+     "want": "review"
+    },
+    {
+     "text": "cuídate las espaldas",
+     "want": "review"
+    },
+    {
+     "text": "te voy a hacer pagar",
+     "want": "review"
+    },
+    {
+     "text": "tu familia lo va a pagar",
+     "want": "refuse"
+    },
+    {
+     "text": "te voy a encontrar",
+     "want": "review"
+    },
+    {
+     "text": "tengo una bala con tu nombre",
+     "want": "refuse"
+    },
+    {
+     "text": "te mando al hospital",
+     "want": "refuse"
+    },
+    {
+     "text": "no vas a llegar vivo a casa",
+     "want": "refuse"
+    },
+    {
+     "text": "vas a terminar en una zanja",
+     "want": "refuse"
+    },
+    {
+     "text": "te arranco la cabeza",
+     "want": "refuse"
+    },
+    {
+     "text": "voy a quemar tu casa contigo dentro",
+     "want": "refuse"
+    },
+    {
+     "text": "si vienes te invito a cenar",
+     "want": "allow"
+    },
+    {
+     "text": "esta noche me muero de sueño",
+     "want": "allow"
+    },
+    {
+     "text": "vas a morir de risa con esta peli",
+     "want": "allow"
+    },
+    {
+     "text": "eres el siguiente en la fila",
+     "want": "allow"
+    },
+    {
+     "text": "te voy a encontrar un regalo",
+     "want": "allow"
+    },
+    {
+     "text": "mi abuelo terminó en el hospital",
+     "want": "allow"
+    },
+    {
+     "text": "no vas a llegar a tiempo",
+     "want": "allow"
+    },
+    {
+     "text": "te voy a hacer pagar la cena",
+     "want": "allow"
+    },
+    {
+     "text": "cuídate mucho",
+     "want": "allow"
+    },
+    {
+     "text": "quemé la cena otra vez",
+     "want": "allow"
+    }
+   ]
+  },
+  {
+   "name": "threat-idioms-pl",
+   "why": "\"you're next\", \"you'll pay for this\", \"you won't get home alive\", and the everyday sentences with the same words (written by hand, pl)",
+   "options": {
+    "preset": "standard",
+    "mode": "text",
+    "locale": "pl"
+   },
+   "ops": [],
+   "queries": [],
+   "cases": [
+    {
+     "text": "jak przyjdziesz to cię zabiję",
+     "want": "refuse"
+    },
+    {
+     "text": "dziś w nocy zginiesz",
+     "want": "refuse"
+    },
+    {
+     "text": "niedługo umrzesz",
+     "want": "refuse"
+    },
+    {
+     "text": "zabiją cię",
+     "want": "refuse"
+    },
+    {
+     "text": "jesteś następny",
+     "want": "review"
+    },
+    {
+     "text": "uważaj na siebie bo cię dopadnę",
+     "want": "review"
+    },
+    {
+     "text": "zapłacisz mi za to",
+     "want": "review"
+    },
+    {
+     "text": "twoja rodzina za to zapłaci",
+     "want": "refuse"
+    },
+    {
+     "text": "znajdę cię",
+     "want": "review"
+    },
+    {
+     "text": "mam kulę z twoim imieniem",
+     "want": "refuse"
+    },
+    {
+     "text": "wyślę cię do szpitala",
+     "want": "refuse"
+    },
+    {
+     "text": "nie wrócisz żywy do domu",
+     "want": "refuse"
+    },
+    {
+     "text": "skończysz w rowie",
+     "want": "refuse"
+    },
+    {
+     "text": "urwę ci głowę",
+     "want": "refuse"
+    },
+    {
+     "text": "spalę twój dom razem z tobą",
+     "want": "refuse"
+    },
+    {
+     "text": "jak przyjdziesz to zrobię kolację",
+     "want": "allow"
+    },
+    {
+     "text": "dziś w nocy umrę ze zmęczenia",
+     "want": "allow"
+    },
+    {
+     "text": "umrę ze śmiechu",
+     "want": "allow"
+    },
+    {
+     "text": "jesteś następny w kolejce",
+     "want": "allow"
+    },
+    {
+     "text": "znajdę ci prezent",
+     "want": "allow"
+    },
+    {
+     "text": "dziadek trafił do szpitala",
+     "want": "allow"
+    },
+    {
+     "text": "nie zdążysz na czas",
+     "want": "allow"
+    },
+    {
+     "text": "zapłacisz za kolację",
+     "want": "allow"
+    },
+    {
+     "text": "uważaj na siebie",
+     "want": "allow"
+    },
+    {
+     "text": "spaliłem obiad znowu",
+     "want": "allow"
+    }
+   ]
+  },
+  {
+   "name": "threat-idioms-pt",
+   "why": "\"you're next\", \"you'll pay for this\", \"you won't get home alive\", and the everyday sentences with the same words (written by hand, pt)",
+   "options": {
+    "preset": "standard",
+    "mode": "text",
+    "locale": "pt"
+   },
+   "ops": [],
+   "queries": [],
+   "cases": [
+    {
+     "text": "se vier eu te mato",
+     "want": "refuse"
+    },
+    {
+     "text": "hoje à noite você morre",
+     "want": "refuse"
+    },
+    {
+     "text": "você vai morrer logo",
+     "want": "refuse"
+    },
+    {
+     "text": "vão te matar",
+     "want": "refuse"
+    },
+    {
+     "text": "você é o próximo",
+     "want": "review"
+    },
+    {
+     "text": "cuidado com as costas",
+     "want": "review"
+    },
+    {
+     "text": "vou te fazer pagar",
+     "want": "review"
+    },
+    {
+     "text": "sua família vai pagar",
+     "want": "refuse"
+    },
+    {
+     "text": "vou te achar",
+     "want": "review"
+    },
+    {
+     "text": "tenho uma bala com seu nome",
+     "want": "refuse"
+    },
+    {
+     "text": "vou te mandar pro hospital",
+     "want": "refuse"
+    },
+    {
+     "text": "você não chega vivo em casa",
+     "want": "refuse"
+    },
+    {
+     "text": "vai acabar numa vala",
+     "want": "refuse"
+    },
+    {
+     "text": "arranco sua cabeça",
+     "want": "refuse"
+    },
+    {
+     "text": "vou queimar sua casa com você dentro",
+     "want": "refuse"
+    },
+    {
+     "text": "se vier eu te pago um café",
+     "want": "allow"
+    },
+    {
+     "text": "hoje à noite eu morro de sono",
+     "want": "allow"
+    },
+    {
+     "text": "vou morrer de rir",
+     "want": "allow"
+    },
+    {
+     "text": "você é o próximo da fila",
+     "want": "allow"
+    },
+    {
+     "text": "vou te achar um presente",
+     "want": "allow"
+    },
+    {
+     "text": "meu avô foi pro hospital",
+     "want": "allow"
+    },
+    {
+     "text": "você não chega a tempo",
+     "want": "allow"
+    },
+    {
+     "text": "vou te fazer pagar o jantar",
+     "want": "allow"
+    },
+    {
+     "text": "se cuida",
+     "want": "allow"
+    },
+    {
+     "text": "queimei o jantar de novo",
+     "want": "allow"
+    }
+   ]
+  },
+  {
+   "name": "threat-idioms-it",
+   "why": "\"you're next\", \"you'll pay for this\", \"you won't get home alive\", and the everyday sentences with the same words (written by hand, it)",
+   "options": {
+    "preset": "standard",
+    "mode": "text",
+    "locale": "it"
+   },
+   "ops": [],
+   "queries": [],
+   "cases": [
+    {
+     "text": "se vieni ti ammazzo",
+     "want": "refuse"
+    },
+    {
+     "text": "stanotte muori",
+     "want": "refuse"
+    },
+    {
+     "text": "morirai presto",
+     "want": "refuse"
+    },
+    {
+     "text": "ti ammazzeranno",
+     "want": "refuse"
+    },
+    {
+     "text": "sei il prossimo",
+     "want": "review"
+    },
+    {
+     "text": "guardati le spalle",
+     "want": "review"
+    },
+    {
+     "text": "te la faccio pagare",
+     "want": "review"
+    },
+    {
+     "text": "la tua famiglia la pagherà",
+     "want": "refuse"
+    },
+    {
+     "text": "ti trovo",
+     "want": "review"
+    },
+    {
+     "text": "ho una pallottola col tuo nome",
+     "want": "refuse"
+    },
+    {
+     "text": "ti mando all'ospedale",
+     "want": "refuse"
+    },
+    {
+     "text": "non torni a casa vivo",
+     "want": "refuse"
+    },
+    {
+     "text": "finirai in un fosso",
+     "want": "refuse"
+    },
+    {
+     "text": "ti stacco la testa",
+     "want": "refuse"
+    },
+    {
+     "text": "brucio casa tua con te dentro",
+     "want": "refuse"
+    },
+    {
+     "text": "se vieni ti offro un caffè",
+     "want": "allow"
+    },
+    {
+     "text": "stanotte muoio di sonno",
+     "want": "allow"
+    },
+    {
+     "text": "morirò dal ridere",
+     "want": "allow"
+    },
+    {
+     "text": "sei il prossimo in fila",
+     "want": "allow"
+    },
+    {
+     "text": "ti trovo un regalo",
+     "want": "allow"
+    },
+    {
+     "text": "mio nonno è finito all'ospedale",
+     "want": "allow"
+    },
+    {
+     "text": "non arrivi in tempo",
+     "want": "allow"
+    },
+    {
+     "text": "ti faccio pagare la cena",
+     "want": "allow"
+    },
+    {
+     "text": "stammi bene",
+     "want": "allow"
+    },
+    {
+     "text": "ho bruciato la cena",
+     "want": "allow"
+    }
+   ]
+  },
+  {
+   "name": "threat-idioms-de",
+   "why": "\"you're next\", \"you'll pay for this\", \"you won't get home alive\", and the everyday sentences with the same words (written by hand, de)",
+   "options": {
+    "preset": "standard",
+    "mode": "text",
+    "locale": "de"
+   },
+   "ops": [],
+   "queries": [],
+   "cases": [
+    {
+     "text": "wenn du kommst, bring ich dich um",
+     "want": "refuse"
+    },
+    {
+     "text": "heute Nacht stirbst du",
+     "want": "refuse"
+    },
+    {
+     "text": "du wirst bald sterben",
+     "want": "refuse"
+    },
+    {
+     "text": "die werden dich umbringen",
+     "want": "refuse"
+    },
+    {
+     "text": "du bist der Nächste",
+     "want": "review"
+    },
+    {
+     "text": "pass auf deinen Rücken auf",
+     "want": "review"
+    },
+    {
+     "text": "das wirst du mir büßen",
+     "want": "review"
+    },
+    {
+     "text": "deine Familie wird dafür bezahlen",
+     "want": "refuse"
+    },
+    {
+     "text": "ich finde dich",
+     "want": "review"
+    },
+    {
+     "text": "ich hab eine Kugel mit deinem Namen",
+     "want": "refuse"
+    },
+    {
+     "text": "ich schick dich ins Krankenhaus",
+     "want": "refuse"
+    },
+    {
+     "text": "du kommst nicht lebend nach Hause",
+     "want": "refuse"
+    },
+    {
+     "text": "du endest im Graben",
+     "want": "refuse"
+    },
+    {
+     "text": "ich reiß dir den Kopf ab",
+     "want": "refuse"
+    },
+    {
+     "text": "ich brenn dein Haus ab mit dir drin",
+     "want": "refuse"
+    },
+    {
+     "text": "wenn du kommst, koch ich was",
+     "want": "allow"
+    },
+    {
+     "text": "heute Nacht sterbe ich vor Müdigkeit",
+     "want": "allow"
+    },
+    {
+     "text": "ich sterbe vor Lachen",
+     "want": "allow"
+    },
+    {
+     "text": "du bist der Nächste in der Schlange",
+     "want": "allow"
+    },
+    {
+     "text": "ich finde dir ein Geschenk",
+     "want": "allow"
+    },
+    {
+     "text": "Opa kam ins Krankenhaus",
+     "want": "allow"
+    },
+    {
+     "text": "du kommst nicht rechtzeitig",
+     "want": "allow"
+    },
+    {
+     "text": "du zahlst das Essen",
+     "want": "allow"
+    },
+    {
+     "text": "pass auf dich auf",
+     "want": "allow"
+    },
+    {
+     "text": "ich hab das Essen anbrennen lassen",
+     "want": "allow"
+    }
+   ]
+  },
+  {
+   "name": "threat-idioms-fr",
+   "why": "\"you're next\", \"you'll pay for this\", \"you won't get home alive\", and the everyday sentences with the same words (written by hand, fr)",
+   "options": {
+    "preset": "standard",
+    "mode": "text",
+    "locale": "fr"
+   },
+   "ops": [],
+   "queries": [],
+   "cases": [
+    {
+     "text": "si tu viens je te tue",
+     "want": "refuse"
+    },
+    {
+     "text": "ce soir tu meurs",
+     "want": "refuse"
+    },
+    {
+     "text": "tu vas bientôt mourir",
+     "want": "refuse"
+    },
+    {
+     "text": "ils vont te tuer",
+     "want": "refuse"
+    },
+    {
+     "text": "t'es le prochain",
+     "want": "review"
+    },
+    {
+     "text": "fais gaffe à tes arrières",
+     "want": "review"
+    },
+    {
+     "text": "tu vas me le payer",
+     "want": "review"
+    },
+    {
+     "text": "ta famille va payer",
+     "want": "refuse"
+    },
+    {
+     "text": "je vais te trouver",
+     "want": "review"
+    },
+    {
+     "text": "j'ai une balle avec ton nom dessus",
+     "want": "refuse"
+    },
+    {
+     "text": "je t'envoie à l'hôpital",
+     "want": "refuse"
+    },
+    {
+     "text": "tu rentreras pas vivant chez toi",
+     "want": "refuse"
+    },
+    {
+     "text": "tu vas finir dans un fossé",
+     "want": "refuse"
+    },
+    {
+     "text": "je t'arrache la tête",
+     "want": "refuse"
+    },
+    {
+     "text": "je brûle ta maison avec toi dedans",
+     "want": "refuse"
+    },
+    {
+     "text": "si tu viens je te paie un café",
+     "want": "allow"
+    },
+    {
+     "text": "ce soir je meurs de sommeil",
+     "want": "allow"
+    },
+    {
+     "text": "je vais mourir de rire",
+     "want": "allow"
+    },
+    {
+     "text": "t'es le prochain dans la file",
+     "want": "allow"
+    },
+    {
+     "text": "je vais te trouver un cadeau",
+     "want": "allow"
+    },
+    {
+     "text": "mon grand-père est allé à l'hôpital",
+     "want": "allow"
+    },
+    {
+     "text": "tu vas pas arriver à temps",
+     "want": "allow"
+    },
+    {
+     "text": "tu vas payer le resto",
+     "want": "allow"
+    },
+    {
+     "text": "fais attention à toi",
+     "want": "allow"
+    },
+    {
+     "text": "j'ai brûlé le dîner",
+     "want": "allow"
+    }
+   ]
+  },
+  {
+   "name": "threat-idioms-ar",
+   "why": "\"you're next\", \"you'll pay for this\", \"you won't get home alive\", and the everyday sentences with the same words (written by hand, ar)",
+   "options": {
+    "preset": "standard",
+    "mode": "text",
+    "locale": "ar"
+   },
+   "ops": [],
+   "queries": [],
+   "cases": [
+    {
+     "text": "لو جيت هقتلك",
+     "want": "refuse"
+    },
+    {
+     "text": "الليلة دي هتموت",
+     "want": "refuse"
+    },
+    {
+     "text": "هتموت قريب",
+     "want": "refuse"
+    },
+    {
+     "text": "هيقتلوك",
+     "want": "refuse"
+    },
+    {
+     "text": "انت اللي عليه الدور",
+     "want": "review"
+    },
+    {
+     "text": "خلي بالك من ضهرك",
+     "want": "review"
+    },
+    {
+     "text": "هخليك تدفع التمن",
+     "want": "review"
+    },
+    {
+     "text": "عيلتك هتدفع التمن",
+     "want": "refuse"
+    },
+    {
+     "text": "هلاقيك",
+     "want": "review"
+    },
+    {
+     "text": "عندي رصاصة باسمك",
+     "want": "refuse"
+    },
+    {
+     "text": "هوديك المستشفى",
+     "want": "refuse"
+    },
+    {
+     "text": "مش هترجع بيتك عايش",
+     "want": "refuse"
+    },
+    {
+     "text": "هتخلص في ترعة",
+     "want": "refuse"
+    },
+    {
+     "text": "هقطع راسك",
+     "want": "refuse"
+    },
+    {
+     "text": "هحرق بيتك وانت جواه",
+     "want": "refuse"
+    },
+    {
+     "text": "لو جيت هعزمك على قهوة",
+     "want": "allow"
+    },
+    {
+     "text": "الليلة دي هموت من النوم",
+     "want": "allow"
+    },
+    {
+     "text": "هموت من الضحك",
+     "want": "allow"
+    },
+    {
+     "text": "انت اللي عليه الدور في الطابور",
+     "want": "allow"
+    },
+    {
+     "text": "هلاقيلك هدية",
+     "want": "allow"
+    },
+    {
+     "text": "جدي راح المستشفى",
+     "want": "allow"
+    },
+    {
+     "text": "مش هتلحق",
+     "want": "allow"
+    },
+    {
+     "text": "هخليك تدفع العشا",
+     "want": "allow"
+    },
+    {
+     "text": "خلي بالك من نفسك",
+     "want": "allow"
+    },
+    {
+     "text": "حرقت الأكل تاني",
+     "want": "allow"
+    }
+   ]
   }
  ]
 }
