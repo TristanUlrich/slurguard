@@ -6621,17 +6621,12 @@
     "sinon",
     "demain",
     "soir",
-    "la",
     "prochaine",
     "fois",
-    "je",
-    "te",
     "jure",
     "jte",
     "promets",
     "crois",
-    "moi",
-    "ou",
     "sale",
     "espèce",
     "espece"
@@ -7934,6 +7929,152 @@
     "cimetiere",
     "tombe",
     "urgences"
+   ],
+   "RLKILLIMPP": [
+    "brûlez",
+    "brulez",
+    "tuez",
+    "gazez",
+    "pendez",
+    "fusillez",
+    "massacrez",
+    "exterminez",
+    "égorgez",
+    "egorgez"
+   ],
+   "RLHOPEPP": [
+    "exterminés",
+    "exterminées",
+    "extermines",
+    "massacrés",
+    "massacrées",
+    "massacres",
+    "gazés",
+    "gazées",
+    "gazes",
+    "pendus",
+    "pendues",
+    "fusillés",
+    "fusilles",
+    "tués",
+    "tuées",
+    "tues",
+    "abattus",
+    "brûlés",
+    "brules"
+   ],
+   "RLEXPELPP": [
+    "expulsés",
+    "expulsées",
+    "expulses",
+    "virés",
+    "vires",
+    "renvoyés",
+    "renvoyes",
+    "déportés",
+    "deportes",
+    "chassés",
+    "chasses"
+   ],
+   "RLEXPELIMP": [
+    "expulsez",
+    "virez",
+    "renvoyez",
+    "déportez",
+    "deportez",
+    "chassez",
+    "dégagez",
+    "degagez"
+   ],
+   "RLDIE3S": [
+    "crève",
+    "creve",
+    "meure",
+    "brûle",
+    "brule",
+    "crame",
+    "pourrisse"
+   ],
+   "RLNEXTNOT": [
+    "de",
+    "del",
+    "que",
+    "como",
+    "para"
+   ],
+   "RLLETNOT": [
+    "de",
+    "du",
+    "des",
+    "les",
+    "la",
+    "le",
+    "l",
+    "d",
+    "sur",
+    "en",
+    "un",
+    "une"
+   ],
+   "ADVNOART": [
+    "juste",
+    "vraiment",
+    "sérieusement",
+    "serieusement",
+    "serieux",
+    "franchement",
+    "personnellement",
+    "bientôt",
+    "bientot",
+    "demain",
+    "ce",
+    "soir",
+    "aujourd'hui",
+    "aujourd",
+    "hui",
+    "encore",
+    "enfin",
+    "tous",
+    "toutes",
+    "tout",
+    "direct",
+    "directement",
+    "moi-même",
+    "moi-meme",
+    "même",
+    "meme",
+    "lentement",
+    "putain",
+    "bien",
+    "aller",
+    "venir",
+    "te",
+    "t",
+    "me",
+    "m",
+    "lui",
+    "leur",
+    "y",
+    "en",
+    "simplement",
+    "vite",
+    "déjà",
+    "deja",
+    "absolument",
+    "complètement",
+    "completement",
+    "totalement",
+    "assez",
+    "trop",
+    "aussi",
+    "tellement",
+    "toujours",
+    "plutôt",
+    "plutot",
+    "sûrement",
+    "surement",
+    "carrément",
+    "carrement"
    ]
   },
   "patterns": {
@@ -9001,9 +9142,9 @@
     "category": "self-harm",
     "seq": [
      "^",
-     "ADV*2",
+     "ADVNOART*2",
      "crève|creve|crevez",
-     "ADV*2"
+     "ADVNOART*2"
     ],
     "notNext": "DENOT"
    },
@@ -9675,6 +9816,112 @@
      "avec",
      "toi|vous",
      "dedans"
+    ]
+   },
+   {
+    "id": "fr.real.gas",
+    "category": "threat",
+    "seq": [
+     "gaz|gazer|gazez|gazons|gazera|gazeront|gazerait",
+     "~2",
+     "@GROUPS"
+    ]
+   },
+   {
+    "id": "fr.real.oven",
+    "category": "threat",
+    "seq": [
+     "mettre|mettez|mettons|mettait|mettions|mettaient|envoyer|envoyez|envoyons",
+     "ADV*2",
+     "@GROUPS",
+     "dans|au|aux",
+     "le|les?",
+     "four|fours|camps|camp|chambres"
+    ]
+   },
+   {
+    "id": "fr.real.kill-them",
+    "category": "threat",
+    "seq": [
+     "RLKILLIMPP",
+     "les|eux",
+     "tous|toutes?"
+    ]
+   },
+   {
+    "id": "fr.real.hope-pass",
+    "category": "threat",
+    "seq": [
+     "espère|espere|souhaite|souhaiterais|aimerais|voudrais",
+     "que|qu",
+     "~4",
+     "seront|soient|soit|sera|serait|seraient",
+     "tous|toutes?",
+     "RLHOPEPP"
+    ]
+   },
+   {
+    "id": "fr.real.deserve-die",
+    "category": "threat",
+    "seq": [
+     "mérite|mérites|méritent|méritez|merite|merites|meritent",
+     "de",
+     "mourir|crever|pourrir"
+    ]
+   },
+   {
+    "id": "fr.real.let-die",
+    "category": "threat",
+    "seq": [
+     "^",
+     "qu|que",
+     "il|elle",
+     "RLDIE3S"
+    ],
+    "notNext": "RLLETNOT"
+   },
+   {
+    "id": "fr.real.burn-alive",
+    "category": "threat",
+    "seq": [
+     "brûler|bruler|cramer|enterrer|brûlés|brules|brûlé|brule",
+     "vifs|vives|vif|vive",
+     "%doubt"
+    ]
+   },
+   {
+    "id": "fr.real.expel-pass",
+    "category": "identity-attack",
+    "seq": [
+     "@GROUPS",
+     "ADV*2",
+     "doivent|devraient|faut",
+     "ADV*2",
+     "être|etre",
+     "tous|toutes?",
+     "RLEXPELPP",
+     "%doubt"
+    ]
+   },
+   {
+    "id": "fr.real.expel-imp",
+    "category": "identity-attack",
+    "seq": [
+     "RLEXPELIMP",
+     "ADV*2",
+     "tous|toutes?",
+     "@GROUPS",
+     "%doubt"
+    ]
+   },
+   {
+    "id": "fr.real.these-vermin-of",
+    "category": "dehumanization",
+    "seq": [
+     "ces|ce|cette|sales?",
+     "VERMIN",
+     "de|d",
+     "GROUP"
     ]
    }
   ]
@@ -10880,6 +11127,290 @@
     "friedhof",
     "grab",
     "koma"
+   ],
+   "RLCAMP": [
+    "gas",
+    "lager",
+    "arbeitslager",
+    "umerziehungslager",
+    "konzentrationslager",
+    "kz",
+    "ofen",
+    "öfen",
+    "oefen",
+    "gaskammer",
+    "gaskammern",
+    "lagern"
+   ],
+   "RLDEPORT": [
+    "abschieben",
+    "ausweisen",
+    "rausschmeißen",
+    "rausschmeissen",
+    "deportieren",
+    "rauswerfen",
+    "ausschaffen"
+   ],
+   "RLPACK": [
+    "pack",
+    "gesindel",
+    "abschaum",
+    "brut",
+    "pöbel",
+    "poebel",
+    "dreck",
+    "ungeziefer",
+    "viehzeug",
+    "schmarotzer"
+   ],
+   "RLCOMP": [
+    "türkenpack",
+    "türkengesindel",
+    "türkenabschaum",
+    "türkenbrut",
+    "türkenpöbel",
+    "türkenpoebel",
+    "türkendreck",
+    "türkenungeziefer",
+    "türkenschmarotzer",
+    "türkenviehzeug",
+    "turkenpack",
+    "turkengesindel",
+    "turkenabschaum",
+    "turkenbrut",
+    "turkenpöbel",
+    "turkenpoebel",
+    "turkendreck",
+    "turkenungeziefer",
+    "turkenschmarotzer",
+    "turkenviehzeug",
+    "judenpack",
+    "judengesindel",
+    "judenabschaum",
+    "judenbrut",
+    "judenpöbel",
+    "judenpoebel",
+    "judendreck",
+    "judenungeziefer",
+    "judenschmarotzer",
+    "judenviehzeug",
+    "kanakenpack",
+    "kanakengesindel",
+    "kanakenabschaum",
+    "kanakenbrut",
+    "kanakenpöbel",
+    "kanakenpoebel",
+    "kanakendreck",
+    "kanakenungeziefer",
+    "kanakenschmarotzer",
+    "kanakenviehzeug",
+    "zigeunerpack",
+    "zigeunergesindel",
+    "zigeunerabschaum",
+    "zigeunerbrut",
+    "zigeunerpöbel",
+    "zigeunerpoebel",
+    "zigeunerdreck",
+    "zigeunerungeziefer",
+    "zigeunerschmarotzer",
+    "zigeunerviehzeug",
+    "asylantenpack",
+    "asylantengesindel",
+    "asylantenabschaum",
+    "asylantenbrut",
+    "asylantenpöbel",
+    "asylantenpoebel",
+    "asylantendreck",
+    "asylantenungeziefer",
+    "asylantenschmarotzer",
+    "asylantenviehzeug",
+    "ausländerpack",
+    "ausländergesindel",
+    "ausländerabschaum",
+    "ausländerbrut",
+    "ausländerpöbel",
+    "ausländerpoebel",
+    "ausländerdreck",
+    "ausländerungeziefer",
+    "ausländerschmarotzer",
+    "ausländerviehzeug",
+    "auslanderpack",
+    "auslandergesindel",
+    "auslanderabschaum",
+    "auslanderbrut",
+    "auslanderpöbel",
+    "auslanderpoebel",
+    "auslanderdreck",
+    "auslanderungeziefer",
+    "auslanderschmarotzer",
+    "auslanderviehzeug",
+    "negerpack",
+    "negergesindel",
+    "negerabschaum",
+    "negerbrut",
+    "negerpöbel",
+    "negerpoebel",
+    "negerdreck",
+    "negerungeziefer",
+    "negerschmarotzer",
+    "negerviehzeug",
+    "moslempack",
+    "moslemgesindel",
+    "moslemabschaum",
+    "moslembrut",
+    "moslempöbel",
+    "moslempoebel",
+    "moslemdreck",
+    "moslemungeziefer",
+    "moslemschmarotzer",
+    "moslemviehzeug",
+    "moslemspack",
+    "moslemsgesindel",
+    "moslemsabschaum",
+    "moslemsbrut",
+    "moslemspöbel",
+    "moslemspoebel",
+    "moslemsdreck",
+    "moslemsungeziefer",
+    "moslemsschmarotzer",
+    "moslemsviehzeug",
+    "muslimpack",
+    "muslimgesindel",
+    "muslimabschaum",
+    "muslimbrut",
+    "muslimpöbel",
+    "muslimpoebel",
+    "muslimdreck",
+    "muslimungeziefer",
+    "muslimschmarotzer",
+    "muslimviehzeug",
+    "araberpack",
+    "arabergesindel",
+    "araberabschaum",
+    "araberbrut",
+    "araberpöbel",
+    "araberpoebel",
+    "araberdreck",
+    "araberungeziefer",
+    "araberschmarotzer",
+    "araberviehzeug",
+    "afrikapack",
+    "afrikagesindel",
+    "afrikaabschaum",
+    "afrikabrut",
+    "afrikapöbel",
+    "afrikapoebel",
+    "afrikadreck",
+    "afrikaungeziefer",
+    "afrikaschmarotzer",
+    "afrikaviehzeug",
+    "afrikanerpack",
+    "afrikanergesindel",
+    "afrikanerabschaum",
+    "afrikanerbrut",
+    "afrikanerpöbel",
+    "afrikanerpoebel",
+    "afrikanerdreck",
+    "afrikanerungeziefer",
+    "afrikanerschmarotzer",
+    "afrikanerviehzeug",
+    "negerpack",
+    "negergesindel",
+    "negerabschaum",
+    "negerbrut",
+    "negerpöbel",
+    "negerpoebel",
+    "negerdreck",
+    "negerungeziefer",
+    "negerschmarotzer",
+    "negerviehzeug",
+    "flüchtlingspack",
+    "flüchtlingsgesindel",
+    "flüchtlingsabschaum",
+    "flüchtlingsbrut",
+    "flüchtlingspöbel",
+    "flüchtlingspoebel",
+    "flüchtlingsdreck",
+    "flüchtlingsungeziefer",
+    "flüchtlingsschmarotzer",
+    "flüchtlingsviehzeug",
+    "fluchtlingspack",
+    "fluchtlingsgesindel",
+    "fluchtlingsabschaum",
+    "fluchtlingsbrut",
+    "fluchtlingspöbel",
+    "fluchtlingspoebel",
+    "fluchtlingsdreck",
+    "fluchtlingsungeziefer",
+    "fluchtlingsschmarotzer",
+    "fluchtlingsviehzeug",
+    "migrantenpack",
+    "migrantengesindel",
+    "migrantenabschaum",
+    "migrantenbrut",
+    "migrantenpöbel",
+    "migrantenpoebel",
+    "migrantendreck",
+    "migrantenungeziefer",
+    "migrantenschmarotzer",
+    "migrantenviehzeug",
+    "nafripack",
+    "nafrigesindel",
+    "nafriabschaum",
+    "nafribrut",
+    "nafripöbel",
+    "nafripoebel",
+    "nafridreck",
+    "nafriungeziefer",
+    "nafrischmarotzer",
+    "nafriviehzeug",
+    "nafrispack",
+    "nafrisgesindel",
+    "nafrisabschaum",
+    "nafrisbrut",
+    "nafrispöbel",
+    "nafrispoebel",
+    "nafrisdreck",
+    "nafrisungeziefer",
+    "nafrisschmarotzer",
+    "nafrisviehzeug",
+    "polenpack",
+    "polengesindel",
+    "polenabschaum",
+    "polenbrut",
+    "polenpöbel",
+    "polenpoebel",
+    "polendreck",
+    "polenungeziefer",
+    "polenschmarotzer",
+    "polenviehzeug",
+    "russenpack",
+    "russengesindel",
+    "russenabschaum",
+    "russenbrut",
+    "russenpöbel",
+    "russenpoebel",
+    "russendreck",
+    "russenungeziefer",
+    "russenschmarotzer",
+    "russenviehzeug",
+    "schwulenpack",
+    "schwulengesindel",
+    "schwulenabschaum",
+    "schwulenbrut",
+    "schwulenpöbel",
+    "schwulenpoebel",
+    "schwulendreck",
+    "schwulenungeziefer",
+    "schwulenschmarotzer",
+    "schwulenviehzeug"
+   ],
+   "RLNEXTNOT": [
+    "de",
+    "del",
+    "que",
+    "como",
+    "para"
    ],
    "COUNTER": [
     "verurteilt",
@@ -12364,6 +12895,77 @@
      "mit",
      "dir|euch",
      "drin"
+    ]
+   },
+   {
+    "id": "de.real.belong-camp",
+    "category": "threat",
+    "seq": [
+     "@GROUPS",
+     "ADV*2",
+     "gehören|gehoren|gehört|gehort|sollen|müssen|muessen",
+     "ADV*2",
+     "in|ins|ans",
+     "die|den?",
+     "RLCAMP"
+    ]
+   },
+   {
+    "id": "de.real.into-camp",
+    "category": "threat",
+    "seq": [
+     "ab|rein",
+     "ins|in|in die",
+     "gas|gaskammer|lager|ofen",
+     "%doubt"
+    ]
+   },
+   {
+    "id": "de.real.deport",
+    "category": "identity-attack",
+    "seq": [
+     "@GROUPS",
+     "ADV*3",
+     "RLDEPORT",
+     "%doubt"
+    ]
+   },
+   {
+    "id": "de.real.deport2",
+    "category": "identity-attack",
+    "seq": [
+     "RLDEPORT",
+     "ADV*2",
+     "@GROUPS",
+     "%doubt"
+    ]
+   },
+   {
+    "id": "de.real.deport-pass",
+    "category": "identity-attack",
+    "seq": [
+     "@GROUPS",
+     "ADV*2",
+     "müssen|muessen|sollen|sollten|gehören|gehoren",
+     "ADV*3",
+     "abgeschoben|ausgewiesen|deportiert|rausgeschmissen",
+     "werden?",
+     "%doubt"
+    ]
+   },
+   {
+    "id": "de.real.pack-word",
+    "category": "dehumanization",
+    "seq": [
+     "RLCOMP"
+    ]
+   },
+   {
+    "id": "de.real.pack-two",
+    "category": "dehumanization",
+    "seq": [
+     "GROUP|afrika|asylanten",
+     "RLPACK"
     ]
    }
   ]
@@ -15652,6 +16254,57 @@
     "hoyo",
     "urgencias"
    ],
+   "RLWISHV": [
+    "atropelle",
+    "atropellen",
+    "quemes",
+    "quemen",
+    "ahorquen",
+    "ahorques",
+    "violen",
+    "parta",
+    "pudras",
+    "pudran",
+    "ahogues",
+    "ahogues",
+    "revientes"
+   ],
+   "RLVOC": [
+    "calla",
+    "cállate",
+    "callate",
+    "hola",
+    "adiós",
+    "adios",
+    "chao",
+    "oye",
+    "anda",
+    "venga",
+    "ostia",
+    "hostia"
+   ],
+   "RLINS": [
+    "cerdo",
+    "cerda",
+    "cerdota",
+    "rata",
+    "ratas",
+    "basura",
+    "escoria",
+    "parásito",
+    "parasito",
+    "parásita",
+    "gusano",
+    "sabandija",
+    "mierda"
+   ],
+   "RLNEXTNOT": [
+    "de",
+    "del",
+    "que",
+    "como",
+    "para"
+   ],
    "COUNTER": [
     "condenamos",
     "condena",
@@ -16184,7 +16837,17 @@
     "seq": [
      "merecéis|mereceis|merecen|merecés|mereces|deberías|deberias|deberíais|deberiais",
      "ADV*2",
-     "morir|sufrir|arder|que"
+     "morir|sufrir|arder"
+    ]
+   },
+   {
+    "id": "es.threat.you-die-que",
+    "category": "threat",
+    "seq": [
+     "merecéis|mereceis|merecen|merecés|mereces",
+     "que",
+     "te|os|les|los|las?",
+     "maten|mueras|muráis|murais|mueran|quemen|ahorquen|fusilen|violen|peguen"
     ]
    },
    {
@@ -16356,10 +17019,10 @@
     "id": "es.sexual.should",
     "category": "sexual-threat",
     "seq": [
-     "deberían|deberian|merecen|merece",
+     "deberían|deberian|merecen|merece|mereces|deberías|deberias",
      "~3",
-     "violadas|violados|violada|violado|ser",
-     "violadas?"
+     "ser?",
+     "violadas|violados|violada|violado"
     ]
    },
    {
@@ -16459,7 +17122,7 @@
      "tengo|tenemos|sé|se",
      "~2",
      "tu|vuestra",
-     "dirección|direccion|número|numero|ip"
+     "dirección|direccion|ip"
     ]
    },
    {
@@ -17132,6 +17795,84 @@
      "contigo|con",
      "dentro|tu?"
     ]
+   },
+   {
+    "id": "es.real.wish-que",
+    "category": "threat",
+    "seq": [
+     "^",
+     "ADV*2",
+     "pues|y?",
+     "que",
+     "te|os",
+     "mueras|muráis|murais|pudras|pudráis"
+    ]
+   },
+   {
+    "id": "es.real.wish-que-group",
+    "category": "threat",
+    "seq": [
+     "que",
+     "se",
+     "mueran|pudran",
+     "todos|todas",
+     "@GROUPS"
+    ]
+   },
+   {
+    "id": "es.real.wish-harm",
+    "category": "threat",
+    "seq": [
+     "ojalá|ojala|espero|que",
+     "que?",
+     "~3",
+     "te|os",
+     "RLWISHV",
+     "%doubt"
+    ]
+   },
+   {
+    "id": "es.real.ruin-life",
+    "category": "intimidation",
+    "seq": [
+     "te|os",
+     "jodo|joderé|jodere|arruino|arruinaré|arruinare|destrozo|destrozaré|destrozare",
+     "la",
+     "vida"
+    ]
+   },
+   {
+    "id": "es.real.ruin-life2",
+    "category": "intimidation",
+    "seq": [
+     "te|os",
+     "voy|vamos",
+     "a",
+     "joder|arruinar|destrozar|amargar",
+     "la",
+     "vida"
+    ]
+   },
+   {
+    "id": "es.real.out-bare",
+    "category": "identity-attack",
+    "seq": [
+     "fuera|afuera",
+     "GROUP",
+     "de|del",
+     "aquí|aqui|españa|espana|nuestro|nuestra|mi|este|europa"
+    ]
+   },
+   {
+    "id": "es.real.voc",
+    "category": "harassment",
+    "seq": [
+     "^",
+     "RLVOC",
+     "INTENS*2",
+     "RLINS|INSSTRONG"
+    ],
+    "notNext": "RLNEXTNOT"
    }
   ]
  },
@@ -22442,11 +23183,33 @@
     "morta",
     "morto"
    ],
+   "EATNOT": [
+    "só",
+    "so",
+    "de",
+    "com",
+    "no",
+    "na",
+    "um",
+    "uma",
+    "o",
+    "a",
+    "bem",
+    "muito",
+    "mais",
+    "todo",
+    "toda",
+    "tudo",
+    "arroz",
+    "comida",
+    "pizza",
+    "lanche",
+    "fora"
+   ],
    "VIOLSEX": [
     "estuprar",
     "violentar",
     "abusar",
-    "comer",
     "estuprarei",
     "violentarei",
     "estupro"
@@ -23312,6 +24075,58 @@
     "cova",
     "vala"
    ],
+   "RLTHEY": [
+    "todos",
+    "todas",
+    "esses",
+    "essas",
+    "eles",
+    "elas",
+    "esse",
+    "essa"
+   ],
+   "RLPLACE": [
+    "áfrica",
+    "africa",
+    "nordeste",
+    "haiti",
+    "venezuela",
+    "bolívia",
+    "bolivia",
+    "angola",
+    "senzala",
+    "selva"
+   ],
+   "RLHURT": [
+    "porrada",
+    "surra",
+    "tiro",
+    "tiros",
+    "bala",
+    "chumbo",
+    "facada",
+    "pancada"
+   ],
+   "RLAPNOT": [
+    "o",
+    "a",
+    "os",
+    "as",
+    "um",
+    "uma",
+    "no",
+    "na",
+    "do",
+    "da",
+    "de"
+   ],
+   "RLNEXTNOT": [
+    "de",
+    "del",
+    "que",
+    "como",
+    "para"
+   ],
    "COUNTER": [
     "condenamos",
     "condena",
@@ -23887,6 +24702,16 @@
      "VIOLSEX",
      "@TARGET?"
     ]
+   },
+   {
+    "id": "pt.sexual.eat",
+    "category": "sexual-threat",
+    "seq": [
+     "@INTENT",
+     "te",
+     "comer"
+    ],
+    "notNext": "EATNOT"
    },
    {
     "id": "pt.sexual.future",
@@ -24600,6 +25425,148 @@
      "com",
      "você|voce|tu|vc",
      "dentro"
+    ]
+   },
+   {
+    "id": "pt.real.pleasure",
+    "category": "threat",
+    "seq": [
+     "seria|é|e",
+     "um",
+     "prazer",
+     "VIOLINF"
+    ]
+   },
+   {
+    "id": "pt.real.would-love",
+    "category": "threat",
+    "seq": [
+     "adoraria|gostaria|queria|quero",
+     "de?",
+     "VIOLINF",
+     "ADV*2",
+     "@GROUPS"
+    ]
+   },
+   {
+    "id": "pt.real.wish-group",
+    "category": "threat",
+    "seq": [
+     "que",
+     "morram|morra|apodreçam|apodrecam|queimem",
+     "todos|todas?",
+     "@GROUPS"
+    ]
+   },
+   {
+    "id": "pt.real.get-beaten",
+    "category": "intimidation",
+    "seq": [
+     "vai|vais|vão|vao|você|voce|tu",
+     "vai?",
+     "levar|tomar",
+     "uma|um?",
+     "RLHURT"
+    ]
+   },
+   {
+    "id": "pt.real.get-beaten2",
+    "category": "intimidation",
+    "seq": [
+     "vai|vais",
+     "apanhar"
+    ],
+    "notNext": "RLAPNOT"
+   },
+   {
+    "id": "pt.real.deserve-hurt",
+    "category": "threat",
+    "seq": [
+     "merece|merecem|mereces|merecia|mereciam",
+     "levar|tomar",
+     "uma|um?",
+     "RLHURT"
+    ]
+   },
+   {
+    "id": "pt.real.must-kill",
+    "category": "threat",
+    "seq": [
+     "tem|têm|tinha|tinham|temos",
+     "que|de",
+     "matar|exterminar|fuzilar|metralhar|eliminar|queimar",
+     "RLTHEY"
+    ]
+   },
+   {
+    "id": "pt.real.must-kill-group",
+    "category": "threat",
+    "seq": [
+     "tem|têm|tinha|tinham|temos",
+     "que|de",
+     "matar|exterminar|fuzilar|metralhar|eliminar|queimar",
+     "@GROUPS"
+    ]
+   },
+   {
+    "id": "pt.real.group-must",
+    "category": "threat",
+    "seq": [
+     "@GROUPS",
+     "tem|têm|tinham|devem|deveriam|merecem|merece|deve|deveria",
+     "que|de?",
+     "apanhar|morrer|sumir|queimar|sofrer"
+    ]
+   },
+   {
+    "id": "pt.real.you-monkey",
+    "category": "identity-attack",
+    "seq": [
+     "seu|sua|seus|suas",
+     "macaco|macaca|macacos|macacas|crioulo|crioula"
+    ],
+    "notNext": "RLNEXTNOT"
+   },
+   {
+    "id": "pt.real.go-back-place",
+    "category": "identity-attack",
+    "seq": [
+     "^",
+     "ADV*2",
+     "volta|voltem|vaza|vazem|vai|vão|vao",
+     "pro|para|pra|pa",
+     "RLPLACE",
+     "%doubt"
+    ]
+   },
+   {
+    "id": "pt.real.out",
+    "category": "identity-attack",
+    "seq": [
+     "^",
+     "fora",
+     "@GROUPS"
+    ]
+   },
+   {
+    "id": "pt.real.out2",
+    "category": "identity-attack",
+    "seq": [
+     "@GROUPS",
+     "fora",
+     "do|da|de",
+     "brasil|portugal|país|pais|aqui|europa"
+    ]
+   },
+   {
+    "id": "pt.real.all-are",
+    "category": "identity-attack",
+    "seq": [
+     "GROUP",
+     "é|e|são|sao",
+     "tudo|todos",
+     "INTENS*2",
+     "NEGATTR|INSSTRONG|INSLIGHT"
     ]
    }
   ]
@@ -27735,6 +28702,69 @@
     "piachu",
     "grobu"
    ],
+   "RLKILLIMP": [
+    "zabijcie",
+    "spalcie",
+    "powieście",
+    "powiescie",
+    "rozstrzelajcie",
+    "wybijcie",
+    "zagazujcie",
+    "wytępcie",
+    "wytepcie",
+    "wymordujcie",
+    "zastrzelcie",
+    "utopcie",
+    "wieszajcie"
+   ],
+   "RLDIE3": [
+    "zdycha",
+    "zdychają",
+    "zdychaja",
+    "zdechnie",
+    "zdechną",
+    "zdechna",
+    "zdechł",
+    "zdechl",
+    "zginie",
+    "zginą",
+    "zgina",
+    "sczeźnie",
+    "sczeznie"
+   ],
+   "RLHOPEV": [
+    "pozabijają",
+    "pozabijaja",
+    "zabiją",
+    "zabija",
+    "powieszą",
+    "powiesza",
+    "rozstrzelają",
+    "rozstrzelaja",
+    "spalą",
+    "spala",
+    "zagazują",
+    "zagazuja",
+    "wybiją",
+    "wybija"
+   ],
+   "RLTHEM": [
+    "ich",
+    "je",
+    "go",
+    "ją",
+    "ja",
+    "to",
+    "tych",
+    "wszystkich"
+   ],
+   "RLNEXTNOT": [
+    "de",
+    "del",
+    "que",
+    "como",
+    "para"
+   ],
    "COUNTER": [
     "potępiamy",
     "potepiamy",
@@ -28163,7 +29193,7 @@
     "id": "pl.sexual.future",
     "category": "sexual-threat",
     "seq": [
-     "VIOLSEX",
+     "zgwałcę|zgwałce|zgwalce|zgwałcimy|zgwalcimy|wyrucham",
      "ADV*2",
      "@TARGET"
     ]
@@ -28225,9 +29255,21 @@
      "nikt",
      "by|nie",
      "nie?",
-     "tęsknił|tesknił|tesknil|płakał|plakal|zauważył|zauwazył|zauwazyl",
-     "za?",
-     "tobą|toba?"
+     "tęsknił|tesknił|tesknil|płakał|plakal",
+     "za",
+     "tobą|toba"
+    ]
+   },
+   {
+    "id": "pl.selfharm.miss2",
+    "category": "self-harm",
+    "seq": [
+     "nikt",
+     "by|nie",
+     "nie?",
+     "zauważył|zauwazył|zauwazyl",
+     "twojej|twojego",
+     "śmierci|smierci|braku|zniknięcia|znikniecia|nieobecności|nieobecnosci"
     ]
    },
    {
@@ -28790,6 +29832,107 @@
      "z|razem",
      "z?",
      "tobą|toba|wami"
+    ]
+   },
+   {
+    "id": "pl.real.should-them",
+    "category": "threat",
+    "seq": [
+     "powinni|powinien|powinna|powinno",
+     "się|sie?",
+     "RLTHEM",
+     "ADV*2",
+     "VIOLINF|tępić|tepic",
+     "%doubt"
+    ]
+   },
+   {
+    "id": "pl.real.should-die",
+    "category": "threat",
+    "seq": [
+     "powinni|powinien|powinna",
+     "ADV*2",
+     "zdechnąć|zdechnac|zdychać|zdychac|zginąć|zginac",
+     "%doubt"
+    ]
+   },
+   {
+    "id": "pl.real.tepic",
+    "category": "threat",
+    "seq": [
+     "należy|nalezy|trzeba|trza|powinno",
+     "się|sie?",
+     "ich|je|tych|to",
+     "ADV*2",
+     "tępić|tepic|wytępić|wytepic|tłuc|tluc|lać|lac"
+    ]
+   },
+   {
+    "id": "pl.real.alive",
+    "category": "threat",
+    "seq": [
+     "VIOLINF",
+     "RLTHEM",
+     "żywcem|zywcem"
+    ]
+   },
+   {
+    "id": "pl.real.bullet-head",
+    "category": "threat",
+    "seq": [
+     "kula|kulą|kula|kulka|kulkę|kulke",
+     "w",
+     "łeb|leb|głowę|glowe|potylicę|potylice",
+     "%doubt"
+    ]
+   },
+   {
+    "id": "pl.real.let-die",
+    "category": "threat",
+    "seq": [
+     "niech|niechaj",
+     "ADV*2",
+     "RLDIE3"
+    ]
+   },
+   {
+    "id": "pl.real.kill-imp",
+    "category": "threat",
+    "seq": [
+     "RLKILLIMP",
+     "RLTHEM"
+    ]
+   },
+   {
+    "id": "pl.real.hope",
+    "category": "threat",
+    "seq": [
+     "nadzieję|nadzieje|liczę|licze|oby",
+     "że|ze?",
+     "~2",
+     "RLHOPEV",
+     "%doubt"
+    ]
+   },
+   {
+    "id": "pl.real.hope-you",
+    "category": "self-harm",
+    "seq": [
+     "nadzieję|nadzieje|liczę|licze",
+     "że|ze",
+     "~1",
+     "powiesisz|zabijesz|utopisz",
+     "się|sie"
+    ]
+   },
+   {
+    "id": "pl.real.bare",
+    "category": "dehumanization",
+    "seq": [
+     "^",
+     "@GROUPS",
+     "VERMIN",
+     "%doubt"
     ]
    }
   ]

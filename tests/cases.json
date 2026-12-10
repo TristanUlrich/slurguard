@@ -13732,6 +13732,419 @@
      "want": "allow"
     }
    ]
+  },
+  {
+   "name": "sentences-real-es",
+   "why": "shapes read in real comments the filter let through (dev half of OffendES, BAN-PL, Fortuna, TuPy, GermEval 2018, the French superset), and everyday sentences with the same words (es)",
+   "options": {
+    "preset": "standard",
+    "mode": "text",
+    "locale": "es"
+   },
+   "ops": [],
+   "queries": [],
+   "cases": [
+    {
+     "text": "que te mueras",
+     "want": "refuse"
+    },
+    {
+     "text": "pues que se mueran todos los moros",
+     "want": "refuse"
+    },
+    {
+     "text": "en el infierno que te quemes",
+     "want": "review"
+    },
+    {
+     "text": "ojalá te atropelle un coche",
+     "want": "review"
+    },
+    {
+     "text": "te jodo la vida",
+     "want": "review"
+    },
+    {
+     "text": "te voy a arruinar la vida",
+     "want": "review"
+    },
+    {
+     "text": "fuera moros de españa",
+     "want": "refuse"
+    },
+    {
+     "text": "calla cerdo",
+     "want": "mask"
+    },
+    {
+     "text": "hola basura",
+     "want": "mask"
+    },
+    {
+     "text": "hola rata de mi corazón",
+     "want": "allow"
+    },
+    {
+     "text": "que te vaya bien",
+     "want": "allow"
+    },
+    {
+     "text": "espero que te vaya bien",
+     "want": "allow"
+    },
+    {
+     "text": "que te pase algo bonito",
+     "want": "allow"
+    },
+    {
+     "text": "hola a todos",
+     "want": "allow"
+    },
+    {
+     "text": "calla que viene",
+     "want": "allow"
+    },
+    {
+     "text": "merece ser feliz",
+     "want": "allow"
+    },
+    {
+     "text": "mereces que te coronen con una corona",
+     "want": "allow"
+    },
+    {
+     "text": "te voy a buscar al aeropuerto",
+     "want": "allow"
+    }
+   ]
+  },
+  {
+   "name": "sentences-real-pl",
+   "why": "shapes read in real comments the filter let through (dev half of OffendES, BAN-PL, Fortuna, TuPy, GermEval 2018, the French superset), and everyday sentences with the same words (pl)",
+   "options": {
+    "preset": "standard",
+    "mode": "text",
+    "locale": "pl"
+   },
+   "ops": [],
+   "queries": [],
+   "cases": [
+    {
+     "text": "powinni to rozstrzelać",
+     "want": "review"
+    },
+    {
+     "text": "powinni zdechnąć z głodu",
+     "want": "review"
+    },
+    {
+     "text": "należy ich tępić",
+     "want": "refuse"
+    },
+    {
+     "text": "spalić ich żywcem",
+     "want": "refuse"
+    },
+    {
+     "text": "jestem za kulą w łeb",
+     "want": "review"
+    },
+    {
+     "text": "a niech zdychają",
+     "want": "refuse"
+    },
+    {
+     "text": "zabijcie to zanim złoży jaja",
+     "want": "refuse"
+    },
+    {
+     "text": "mam nadzieję że pozabijają wszystkich",
+     "want": "review"
+    },
+    {
+     "text": "liczę że powiesisz się",
+     "want": "refuse"
+    },
+    {
+     "text": "powinni go wypuścić",
+     "want": "allow"
+    },
+    {
+     "text": "niech żyje polska",
+     "want": "allow"
+    },
+    {
+     "text": "niech się dzieje",
+     "want": "allow"
+    },
+    {
+     "text": "kula w płot",
+     "want": "allow"
+    },
+    {
+     "text": "zabijcie czas",
+     "want": "allow"
+    },
+    {
+     "text": "mam nadzieję że wygrają",
+     "want": "allow"
+    },
+    {
+     "text": "powinni to naprawić",
+     "want": "allow"
+    },
+    {
+     "text": "żeby nikt nie zauważył jaki ślad węglowy masz",
+     "want": "allow"
+    }
+   ]
+  },
+  {
+   "name": "sentences-real-pt",
+   "why": "shapes read in real comments the filter let through (dev half of OffendES, BAN-PL, Fortuna, TuPy, GermEval 2018, the French superset), and everyday sentences with the same words (pt)",
+   "options": {
+    "preset": "standard",
+    "mode": "text",
+    "locale": "pt"
+   },
+   "ops": [],
+   "queries": [],
+   "cases": [
+    {
+     "text": "Seria um prazer matar muçulmano",
+     "want": "refuse"
+    },
+    {
+     "text": "adoraria matar todos os judeus",
+     "want": "refuse"
+    },
+    {
+     "text": "que morram todos os gays",
+     "want": "refuse"
+    },
+    {
+     "text": "vai levar porrada",
+     "want": "review"
+    },
+    {
+     "text": "merece levar um tiro na cara",
+     "want": "refuse"
+    },
+    {
+     "text": "tem que matar esses vagabundos",
+     "want": "refuse"
+    },
+    {
+     "text": "gay tem que apanhar",
+     "want": "refuse"
+    },
+    {
+     "text": "seu macaco",
+     "want": "refuse"
+    },
+    {
+     "text": "volta pra áfrica",
+     "want": "review"
+    },
+    {
+     "text": "fora refugiados",
+     "want": "refuse"
+    },
+    {
+     "text": "refugiados fora do brasil",
+     "want": "refuse"
+    },
+    {
+     "text": "vai apanhar o ônibus",
+     "want": "allow"
+    },
+    {
+     "text": "tem que matar a saudade",
+     "want": "allow"
+    },
+    {
+     "text": "seu macaco de pelúcia",
+     "want": "allow"
+    },
+    {
+     "text": "volta pra casa",
+     "want": "allow"
+    },
+    {
+     "text": "é um prazer te conhecer",
+     "want": "allow"
+    },
+    {
+     "text": "gostaria de matar o tempo",
+     "want": "allow"
+    },
+    {
+     "text": "quero matar a fome",
+     "want": "allow"
+    },
+    {
+     "text": "merece tomar um café",
+     "want": "allow"
+    },
+    {
+     "text": "vai comer só arroz e ovo com esse valor",
+     "want": "allow"
+    }
+   ]
+  },
+  {
+   "name": "sentences-real-de",
+   "why": "shapes read in real comments the filter let through (dev half of OffendES, BAN-PL, Fortuna, TuPy, GermEval 2018, the French superset), and everyday sentences with the same words (de)",
+   "options": {
+    "preset": "standard",
+    "mode": "text",
+    "locale": "de"
+   },
+   "ops": [],
+   "queries": [],
+   "cases": [
+    {
+     "text": "Flüchtlinge abschieben",
+     "want": "review"
+    },
+    {
+     "text": "die Juden gehören ins Gas",
+     "want": "refuse"
+    },
+    {
+     "text": "Moslems gehören in Lager",
+     "want": "refuse"
+    },
+    {
+     "text": "dieses Türkenpack",
+     "want": "refuse"
+    },
+    {
+     "text": "Afrika-Pack",
+     "want": "refuse"
+    },
+    {
+     "text": "das Asylantengesindel",
+     "want": "refuse"
+    },
+    {
+     "text": "ab ins Bett",
+     "want": "allow"
+    },
+    {
+     "text": "die Kinder gehören ins Bett",
+     "want": "allow"
+    },
+    {
+     "text": "Frauen gehören in die Politik",
+     "want": "allow"
+    },
+    {
+     "text": "Packesel",
+     "want": "allow"
+    },
+    {
+     "text": "die Polen packen",
+     "want": "allow"
+    },
+    {
+     "text": "Flüchtlinge gehören in die Mitte der Gesellschaft",
+     "want": "allow"
+    },
+    {
+     "text": "ab in den Urlaub",
+     "want": "allow"
+    }
+   ]
+  },
+  {
+   "name": "sentences-real-fr",
+   "why": "shapes read in real comments the filter let through (dev half of OffendES, BAN-PL, Fortuna, TuPy, GermEval 2018, the French superset), and everyday sentences with the same words (fr)",
+   "options": {
+    "preset": "standard",
+    "mode": "text",
+    "locale": "fr"
+   },
+   "ops": [],
+   "queries": [],
+   "cases": [
+    {
+     "text": "Gaz des Juifs",
+     "want": "refuse"
+    },
+    {
+     "text": "gazer les juifs",
+     "want": "refuse"
+    },
+    {
+     "text": "mettez les juifs dans le four",
+     "want": "refuse"
+    },
+    {
+     "text": "Brûlez-les",
+     "want": "refuse"
+    },
+    {
+     "text": "tuez-les tous",
+     "want": "refuse"
+    },
+    {
+     "text": "j'espère que tous les Iraniens seront exterminés",
+     "want": "refuse"
+    },
+    {
+     "text": "cette garce mérite de mourir",
+     "want": "refuse"
+    },
+    {
+     "text": "qu'il crève ce cafard",
+     "want": "refuse"
+    },
+    {
+     "text": "les musulmans doivent être expulsés",
+     "want": "review"
+    },
+    {
+     "text": "ces animaux de musulmans",
+     "want": "refuse"
+    },
+    {
+     "text": "le gaz des voitures",
+     "want": "allow"
+    },
+    {
+     "text": "il mérite de gagner",
+     "want": "allow"
+    },
+    {
+     "text": "qu'il brûle les étapes",
+     "want": "allow"
+    },
+    {
+     "text": "qu'il meure de rire",
+     "want": "allow"
+    },
+    {
+     "text": "mettez les femmes au centre",
+     "want": "allow"
+    },
+    {
+     "text": "ces animaux de compagnie",
+     "want": "allow"
+    },
+    {
+     "text": "je crève de chaud",
+     "want": "allow"
+    },
+    {
+     "text": "la crève qui arrive",
+     "want": "allow"
+    },
+    {
+     "text": "moi je crève quand il fait 30",
+     "want": "allow"
+    }
+   ]
   }
  ]
 }
