@@ -162,7 +162,7 @@ function charInfo(cp, ch, t) {
       }
       for (const c of mapped) {
         out.push({
-          c, s: t.sfold.get(d) ?? d, sf: t.sfold.has(d), flipped: t.flipped.has(d),
+          c, s: t.sfold.get(d) ?? AR_SPELL[d] ?? d, sf: t.sfold.has(d), flipped: t.flipped.has(d),
           az: c >= 'a' && c <= 'z', L: isL(c), D: isN(c), d09: c >= '0' && c <= '9',
           SL: isL(d), sym: t.leet.has(c) || t.masks.has(c) || !!st, mask: t.masks.has(c), leet: t.leet.has(c),
           script: isL(d) ? scriptOf(d) : null,
@@ -378,6 +378,15 @@ function bareTerm(term, t) {
   return r.s.replace(/\*/g, '');
 }
 
+// Arabic letters that chat writes either way: ة as ه, every alef as ا, ى as ي, ؤ as و, ئ as ي
+// ("عاهره" for "عاهرة"). Both the text and the entries are read this way, one letter for one.
+const AR_SPELL = { '\u0629': '\u0647', '\u0623': '\u0627', '\u0625': '\u0627', '\u0622': '\u0627', '\u0671': '\u0627',
+  '\u0649': '\u064a', '\u0624': '\u0648', '\u0626': '\u064a' };
+// The article and the little words Arabic glues in front of a noun (ال "the", وال "and the", بال
+// "with the", فال, كال, لل "for the"): a word found right after one of them starts a word.
+const AR_PROCLITICS = ['\u0648\u0627\u0644', '\u0628\u0627\u0644', '\u0641\u0627\u0644', '\u0643\u0627\u0644', '\u0644\u0644', '\u0627\u0644'];
+const AR_ONLY = /^[\u0621-\u064a]+$/;
+
 function scriptForm(items) {
   return items.filter((x) => x.SL).map((x) => x.s).join('');
 }
@@ -573,7 +582,8 @@ function actionFor(c, policy, exact = false) {
   if (e.requires_locale && !exact && !policy.locale.includes(String(e.lang))) {
     // no language declared at all: a severe slur ordinary in at most one other language is held
     // like an ambiguous word instead of dropped (tools/build_data.py, hold_without_locale)
-    if (!e.hold_without_locale || policy.locale.length) return 'allow';
+    // (tools/holdable.mjs: hold_in_names, a word that is no real name nor place, held in names only)
+    if (!(e.hold_without_locale || (e.hold_in_names && policy.mode !== 'text')) || policy.locale.length) return 'allow';
     const a = own(policy.ambiguous, 'high') ? policy.ambiguous.high : 'review';
     return RANK[a] < RANK[rule] ? a : rule;
   }
@@ -585,7 +595,12 @@ function actionFor(c, policy, exact = false) {
     // a swear word that is also a frequent ordinary word (kanker: cancer; Opfer: victim) is hidden
     // only where its language is declared: elsewhere it is far more often the ordinary word
     // (in a name too: the surname Cumming is not refused because its category would be hidden in a message)
-    if (e.ambiguous === 'high' && rawRule(c, policy) === 'mask' && !policy.locale.includes(String(e.lang))) return 'allow';
+    if (e.ambiguous === 'high' && rawRule(c, policy) === 'mask' && !policy.locale.includes(String(e.lang))) {
+      // ...but a name cannot be half-hidden, and a hard word that is no real name nor place (zorra,
+      // troia are, in no list we read, a person's name) is held for a person in a name
+      if (e.hold_in_names && policy.mode !== 'text' && !policy.locale.length && (e.severity ?? 4) >= 3) return 'review';
+      return 'allow';
+    }
   }
   return rule;
 }
@@ -954,6 +969,9 @@ function find(text, compiled, policy, t, flagLetters = false) {
       while (end1 < raw.length && isM(String.fromCodePoint(raw.codePointAt(end1)))) end1 += raw.codePointAt(end1) > 0xFFFF ? 2 : 1;
       exact = /[^\x00-\x7f]/.test(c.exactForm) && exactForm(raw.slice(start0, end1), t) === c.exactForm;
     }
+    // an entry whose plain spelling is an ordinary word (attarde: lingers; bride) counts only when
+    // its accents are typed: "attardé" is caught, "attarde" is the verb
+    if (c.entry.accents_needed && /^[\x00-\x7f]*$/.test(String(text ?? '').slice(start0, end0))) return;
     let action = actionFor(c, policy, exact);
     if (cap && RANK[action] > RANK[cap]) action = cap;
     // already reported here: a stricter reading of the same place wins (a typo held, then the
@@ -1408,7 +1426,7 @@ function find(text, compiled, policy, t, flagLetters = false) {
       // collision, or a slur only in another language, is two doubts on top of each other (Niger);
       // nor against the bulk Wiktionary vocabulary, whose inflections are one letter from real
       // names (the Czech negryni, one letter from Negroni)
-      if (v.typo && (c.entry.requires_locale || c.entry.ambiguous || c.entry.polysemous || String(c.id).startsWith('wikt.'))) continue;
+      if (v.typo && (c.entry.requires_locale || c.entry.ambiguous || c.entry.polysemous || /^(wikt|veille)\./.test(String(c.id)))) continue;
       if (c.excuses.includes(v.s) || policy.allowBare.includes(v.s)) continue;
       // a word excused as a whole is not cut to find the entry again (therapist is not "the" + rapist)
       if (v.r && (c.excuses.includes(v.r.s) || policy.allowBare.includes(v.r.s))) continue;
@@ -1453,6 +1471,11 @@ function find(text, compiled, policy, t, flagLetters = false) {
       let last = u;
       while (last + 1 < unit.length && unit[last + 1] < tok.to) last++;
       starts.add(u); ends.add(last + 1);
+      const word = s.slice(u, last + 1);
+      if (AR_ONLY.test(word)) {
+        const pre = AR_PROCLITICS.find((x) => word.startsWith(x) && word.length - x.length >= 3);
+        if (pre) starts.add(u + pre.length);
+      }
       u = last + 1;
     }
     const letters = (c) => [...c.script].length;

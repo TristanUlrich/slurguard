@@ -274,7 +274,7 @@ def _char_info(ch, t):
             for c in mapped:
                 sl = _is_letter(d)
                 out.append({
-                    'c': c, 's': t.sfold.get(d, d), 'sf': d in t.sfold, 'flipped': d in t.flipped,
+                    'c': c, 's': t.sfold.get(d, _AR_SPELL.get(d, d)), 'sf': d in t.sfold, 'flipped': d in t.flipped,
                     'az': 'a' <= c <= 'z', 'L': _is_letter(c), 'D': _is_digit(c), 'd09': '0' <= c <= '9',
                     'SL': sl, 'sym': c in t.leet or c in t.masks or bool(st), 'mask': c in t.masks, 'leet': c in t.leet,
                     'script': _script_of(d) if sl else None,
@@ -540,6 +540,16 @@ def _bare_term(term, t):
     return _readings(items, 0, len(items), t)[0]['s'].replace('*', '')
 
 
+# Arabic letters that chat writes either way: ة as ه, every alef as ا, ى as ي, ؤ as و, ئ as ي
+# ("عاهره" for "عاهرة"). Both the text and the entries are read this way, one letter for one.
+_AR_SPELL = {'\u0629': '\u0647', '\u0623': '\u0627', '\u0625': '\u0627', '\u0622': '\u0627', '\u0671': '\u0627',
+             '\u0649': '\u064a', '\u0624': '\u0648', '\u0626': '\u064a'}
+# The article and the little words Arabic glues in front of a noun (ال "the", وال "and the", بال
+# "with the", فال, كال, لل "for the"): a word found right after one of them starts a word.
+_AR_PROCLITICS = ['\u0648\u0627\u0644', '\u0628\u0627\u0644', '\u0641\u0627\u0644', '\u0643\u0627\u0644', '\u0644\u0644', '\u0627\u0644']
+_AR_ONLY = re.compile('^[\u0621-\u064a]+$')
+
+
 def _compile_entry(e, t):
     term = str(e.get('term') or '')
     match = e.get('match') or ('phrase' if any(ch.isspace() for ch in term) else 'anywhere')
@@ -764,7 +774,8 @@ def _action_for(c, policy, exact=False):
     if e.get('requires_locale') and not exact and str(e.get('lang')) not in policy['locale']:
         # no language declared at all: a severe slur ordinary in at most one other language is held
         # like an ambiguous word instead of dropped (tools/build_data.py, hold_without_locale)
-        if not e.get('hold_without_locale') or policy['locale']:
+        # (tools/holdable.mjs: hold_in_names, a word that is no real name nor place, held in names only)
+        if not (e.get('hold_without_locale') or (e.get('hold_in_names') and policy['mode'] != 'text')) or policy['locale']:
             return 'allow'
         a = policy['ambiguous'].get('high', 'review')
         return a if RANK[a] < RANK[rule] else rule
@@ -779,6 +790,11 @@ def _action_for(c, policy, exact=False):
         # only where its language is declared: elsewhere it is far more often the ordinary word
         # (in a name too: the surname Cumming is not refused because its category would be hidden in a message)
         if e['ambiguous'] == 'high' and _raw_rule(c, policy) == 'mask' and str(e.get('lang')) not in policy['locale']:
+            # ...but a name cannot be half-hidden, and a hard word that is no real name nor place (zorra,
+            # troia are, in no list we read, a person's name) is held for a person in a name
+            if (e.get('hold_in_names') and policy['mode'] != 'text' and not policy['locale']
+                    and e.get('severity', 4) >= 3):
+                return 'review'
             return 'allow'
     return rule
 
@@ -1206,6 +1222,10 @@ def _find(text, compiled, policy, t, flag_letters=False):
             while end1 < len(raw) and _is_mark(raw[end1]):
                 end1 += 1
             exact = not c['exact_form'].isascii() and _exact_form(raw[start0:end1], t) == c['exact_form']
+        # an entry whose plain spelling is an ordinary word (attarde: lingers; bride) counts only when
+        # its accents are typed: "attardé" is caught, "attarde" is the verb
+        if c['entry'].get('accents_needed') and raw[start0:end0].isascii():
+            return
         action = _action_for(c, policy, exact)
         if cap and RANK[action] > RANK[cap]:
             action = cap
@@ -1722,7 +1742,7 @@ def _find(text, compiled, policy, t, flag_letters=False):
             # names (the Czech negryni, one letter from Negroni)
             e = c['entry']
             if v.get('typo') and (e.get('requires_locale') or e.get('ambiguous') or e.get('polysemous')
-                                  or str(c['id']).startswith('wikt.')):
+                                  or str(c['id']).startswith(('wikt.', 'veille.'))):
                 continue
             if v['s'] in c['excuses'] or v['s'] in policy['allowBare']:
                 continue
@@ -1777,6 +1797,11 @@ def _find(text, compiled, policy, t, flag_letters=False):
             if inside:
                 starts.add(pos[inside[0]])
                 ends.add(pos[inside[-1]] + 1)
+                word = s[pos[inside[0]]:pos[inside[-1]] + 1]
+                if _AR_ONLY.match(word):
+                    pre = next((x for x in _AR_PROCLITICS if word.startswith(x) and len(word) - len(x) >= 3), None)
+                    if pre:
+                        starts.add(pos[inside[0]] + len(pre))
         sc = {}
         for ch in s:
             for c in compiled['scriptIndex'].get(ch, ()):

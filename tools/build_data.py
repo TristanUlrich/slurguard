@@ -252,13 +252,52 @@ for name in ('dsojevic.json', 'wiktionary.json', 'romanized.json'):
 # language, whose severity and flags came from a dictionary label (audit of 9 December 2026: "salope"
 # switched off as polysemous, "Hurensohn" as mild as "Scheiße", "傻逼" missing).
 CHAT = json.load(open(os.path.join(SRC, 'chat.json'), encoding='utf-8'))
+for e in CHAT['entries']:
+    e['source'] = CHAT['source']
+# words read in free sources by the research of 9 December 2026 (docs/veille-insultes-*.md), only those
+# nothing caught before; the ones that are also ordinary words or names are contextual
+VEILLE = json.load(open(os.path.join(SRC, 'veille.json'), encoding='utf-8'))
+for e in VEILLE['entries']:
+    e = {k: v for k, v in e.items() if k != 'from'}
+    e['source'] = VEILLE['source']
+    CHAT['entries'].append(e)
 _key = lambda e: (e.get('lang') or '', unicodedata.normalize('NFC', e['term']).lower())
 _chat_keys = {_key(e) for e in CHAT['entries']}
-_replaced = {e['id'] for e in entries if str(e['id']).split('.')[0] in ('wikt', 'dsojevic') and _key(e) in _chat_keys}
+_replaced = {e['id']: e for e in entries if str(e['id']).split('.')[0] in ('wikt', 'dsojevic') and _key(e) in _chat_keys}
+_chat_by_key = {_key(e): e for e in CHAT['entries']}
 entries = [e for e in entries if e['id'] not in _replaced]
+# the inflected forms of a replaced word (kurew, troie, puttane, zorras) follow the hand-written entry:
+# they had kept the dictionary's flags (misogyny, off as polysemous) after their lemma was rewritten.
+# A form with collisions of its own (the Dutch verb potten) keeps them; only what it had inherited
+# from the lemma is replaced.
+_FLAGS = ('ambiguous', 'polysemous', 'held', 'collides_with', 'ordinary_in', 'requires_locale', 'hold_without_locale')
+for i, e in enumerate(entries):
+    lemma = _replaced.get(e.get('form_of'))
+    if not lemma:
+        continue
+    chat = _chat_by_key[_key(lemma)]
+    f = {k: v for k, v in e.items() if k not in _FLAGS and k != 'form_of'}
+    f.update(id='%s.f.%s' % (chat['id'], e['id'].split('.', 2)[2]), category=chat['category'], severity=chat['severity'],
+             source=chat['source'])
+    # a doubt of the form's own: its spelling is another word or a name (zorras: foxes); the senses of
+    # its lemma ("also has an ordinary sense") were the dictionary's reading, which the hand-written
+    # entry replaces
+    seg = lambda x: {t.strip() for t in (x.get('collides_with') or '').split(';') if t.strip()}
+    own = [t for t in seg(e) - seg(lemma) if re.search(r'ordinary in|real name|proper name', t)]
+    for k in _FLAGS:
+        if chat.get(k) is not None:
+            f[k] = chat[k]
+    if own:
+        f['ambiguous'] = 'high'
+        f['requires_locale'] = True
+        f['collides_with'] = '; '.join(filter(None, [chat.get('collides_with'), *own]))
+        if e.get('ordinary_in'):
+            f['ordinary_in'] = e['ordinary_in']
+    if f.get('match') == 'anywhere' and f.get('ambiguous'):
+        f['match'] = 'word'
+    entries[i] = f
 for e in CHAT['entries']:
     e = {k: v for k, v in e.items() if k != 'meaning'}
-    e['source'] = CHAT['source']
     entries.append(e)
 
 # Chinese is typed in two scripts: every Chinese entry is also sought in the other one, and with the
@@ -343,6 +382,13 @@ for e in entries:
             and e.get('severity', 4) >= 4 and len(e.get('ordinary_in') or []) <= 1
             and not re.search(r'real name|proper name', e.get('collides_with', ''))):
         e['hold_without_locale'] = True
+# ...and in a name, so is any severe contextual entry whose spelling is no word of a real name, a place or the
+# English dictionary in the learning sources (tools/holdable.mjs, data/holdable.json): measured on
+# 9 December 2026 (README, benchmark).
+_holdable = set(json.load(open(os.path.join(ROOT, 'data', 'holdable.json'), encoding='utf-8')))
+for e in entries:
+    if opaque(e) in _holdable or e['id'] in _holdable:
+        e['hold_in_names'] = True
 
 # An ambiguous slur becomes active when written exactly, accents included (pédé, pedał)...
 # unless the same exact spelling is a non-hate word in another language
@@ -357,11 +403,19 @@ for group in by_spelling.values():
             if e['category'] not in OPTIONAL and e.get('requires_locale'):
                 e['no_exact'] = True
 
+# Entries whose plain spelling is an ordinary word of their language: counted only with their accents
+# typed (attarde, the verb "to linger"; bride, a bridle and the English bride). Reported on real
+# French comments, 10 December 2026.
+ACCENTS_NEEDED = {'chat.fr.41', 'wikt.fr.1d827d8504'}
+for e in entries:
+    if e['id'] in ACCENTS_NEEDED or opaque(e) in ACCENTS_NEEDED:
+        e['accents_needed'] = True
+
 # Exceptions: real words that contain an entry. Each excuses only that word, written out.
 EXCEPTIONS = {'nigger': list(dict.fromkeys(sixfingers['allowed']))}
 accepted = json.load(open(os.path.join(ROOT, 'data', 'exceptions.json'), encoding='utf-8'))['accepted']
 for e in entries:
-    exc = list(EXCEPTIONS.get(e['term'], [])) + list(e.get('exceptions', [])) + list(accepted.get(e['id'], []))
+    exc = list(EXCEPTIONS.get(e['term'], [])) + list(e.get('exceptions', [])) + list(accepted.get(e['id'], [])) + list(accepted.get(opaque(e), []))   # a source id or the built one
     if exc:
         e['exceptions'] = list(dict.fromkeys(exc))
 

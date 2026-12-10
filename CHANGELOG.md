@@ -2,6 +2,19 @@
 
 ## Unreleased
 
+- **More slurs caught in names when no language is declared.** A contextual slur (one that is also
+  an ordinary word somewhere) was switched off unless its language was declared, so a username like
+  `zorra` or `Tunten` passed. In a name, a severe one is now held for a person when its spelling is
+  no word of a real name, a place or the English dictionary in the learning sources
+  (`tools/holdable.mjs`, `data/holdable.json`); messages are unchanged.
+- **Research vocabulary** (`data/sources/veille.json`, 374 entries in 10 languages: ar, de, es, fr, hi, it, nl, pl, pt, zh): slurs
+  and insults read in free sources (Wiktionary, LDNOOBW, cuss, SexHateLex) that nothing caught,
+  for groups the lists missed (origin, disability, caste, religion, LGBT people, women).
+- **Arabic written as chat writes it:** ة and ه, the forms of alef, ى and ي are read as one, and a
+  slur glued to the article or to "and the", "with the", "for the" (العاهرة, والزنجي, للقحبة) is found.
+- **Inflected forms follow the hand-written entry:** `kurew`, `troie`, `puttane` had kept the
+  dictionary's flags after their lemma was rewritten.
+
 - **Insults and swearing are handled by default, and a new verdict, `mask`.** `standard` let "shut
   up bitch", "nique ta mère", "du Hurensohn" and "motherfucker" through, as names and as messages.
   It now hides insults and swearing of severity 2 and up in a message (verdict `mask`, with the

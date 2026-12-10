@@ -13732,6 +13732,41 @@
      "want": "allow"
     }
    ]
+  },
+  {
+   "name": "fr-ordinary-spellings",
+   "why": "real French comments (10 December 2026): \"lui\" is no Dutch \"lul\", the verb s'attarder and \"bride\" are no slurs without their accents",
+   "options": {
+    "preset": "standard",
+    "mode": "text",
+    "locale": [
+     "fr"
+    ]
+   },
+   "ops": [],
+   "queries": [],
+   "cases": [
+    {
+     "text": "je lui ai dit non",
+     "want": "allow"
+    },
+    {
+     "text": "lorsqu'on ne s'attarde pas sur les détails",
+     "want": "allow"
+    },
+    {
+     "text": "il est parti à bride abattue",
+     "want": "allow"
+    },
+    {
+     "text": "espèce d'attardé",
+     "want": "review"
+    },
+    {
+     "text": "les bridés",
+     "want": "review"
+    }
+   ]
   }
  ]
 }
