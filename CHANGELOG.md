@@ -32,10 +32,13 @@
 - **The core is hand-made again:** the words read from dictionaries in their own language and all
   inflected forms moved from the core to the language packs: `slurguard/lite` weighs 1.4 MB
   (280 kB compressed); the words of the nine Wiktionaries had made it weigh megabytes.
-- **Research vocabulary** (`data/sources/veille.json`, 400 entries in 10 languages: ar, de, es, fr, hi, it, nl, pl, pt, zh): slurs
+- **Research vocabulary** (`data/sources/veille.json`, 787 entries in 28 languages): slurs
   and insults read in free sources (Wiktionary, LDNOOBW, cuss, SexHateLex) that nothing caught,
   for groups the lists missed (origin, disability, caste, religion, LGBT people, women), and the
-  vulgar Hindi of LDNOOBW typed in Latin letters (gandfattu, chudaap).
+  vulgar Hindi of LDNOOBW typed in Latin letters (gandfattu, chudaap), and 387 ethnic and religious
+  slurs of the English Wikipedia lists that nothing caught (bougnoule, chernozhopy, pindos, katwe), the
+  language read from where the list says the word is used. A demonym, a dish, a first name or a word
+  among the 50,000 most frequent of its language (Chilango, momos, Osama) is contextual.
 - **Arabic written as chat writes it:** ة and ه, the forms of alef, ى and ي are read as one, and a
   slur glued to the article or to "and the", "with the", "for the" (العاهرة, والزنجي, للقحبة) is found.
 - **Inflected forms follow the hand-written entry:** `kurew`, `troie`, `puttane` had kept the
