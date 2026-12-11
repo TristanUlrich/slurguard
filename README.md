@@ -14,14 +14,14 @@ verdicts, no dependencies, and a vocabulary of 50,568 entries in 325 languages.
 ![data: CC BY-SA 4.0](https://img.shields.io/badge/data-CC%20BY--SA%204.0-blue)
 ![dependencies: 0](https://img.shields.io/badge/dependencies-0-brightgreen)
 
-On a public benchmark of 233,614 real names and places, slurguard refuses 11 and holds 71 for a
+On a public benchmark of 233,614 real names and places, slurguard refuses 11 and holds 84 for a
 person, while the most used filters on npm and PyPI refuse between 62 and 1,440 at their widest
-setting. Of 6,956 disguised slurs from HateCheck, it stops 44 %, and the next best filter 21 %.
+setting. Of 6,956 disguised slurs from HateCheck, it stops 51 %, and the next best filter 21 %.
 Each line below is one filter, with both numbers side by side:
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/figures/benchmark-dark.svg">
-  <img alt="Mirrored bar chart, one row per filter. On the left, real names and places refused or held out of 233,614; on the right, the share of 6,956 disguised HateCheck slurs stopped. slurguard: 11 refused and 71 held for a person, 44 %. namespace-guard: 371, 21 %. @2toad/profanity: 1,440, 18 %. allprofanity: 427, 14 %. glin-profanity: 930, 13 %. better_profanity: 206, 8 %. LDNOOBW list: 423, 5 %. obscenity: 595, 4 %. alt-profanity-check: 176, 1 %. bad-words: 113, 1 %. leo-profanity: 62, under 1 %." src="docs/figures/benchmark-light.svg" width="100%">
+  <img alt="Mirrored bar chart, one row per filter. On the left, real names and places refused or held out of 233,614; on the right, the share of 6,956 disguised HateCheck slurs stopped. slurguard: 11 refused and 84 held for a person, 51 %. namespace-guard: 371, 21 %. @2toad/profanity: 1,440, 18 %. allprofanity: 427, 14 %. glin-profanity: 930, 13 %. better_profanity: 206, 8 %. LDNOOBW list: 423, 5 %. obscenity: 595, 4 %. alt-profanity-check: 176, 1 %. bad-words: 113, 1 %. leo-profanity: 62, under 1 %." src="docs/figures/benchmark-light.svg" width="100%">
 </picture>
 
 Every column counts the same way for every filter: a text is stopped when it is refused or held
@@ -382,8 +382,8 @@ it, and its held slurs for it.
 
 | | real names and places stopped (of 233,614) | identity usernames stopped (of 720) | neutral phrases stopped (of 3,847) | unseen slurs stopped (of 215) | disguised slurs stopped (of 6,956) |
 |---|---|---|---|---|---|
-| **slurguard** (standard) | **82** (11 refused, 71 held) | **0** | 182 | **46.5 %** (23.3 % refused) | **43.9 %** |
-| slurguard (strict) | 143 | 0 | 182 | 47.9 % (30.2 % refused) | 45.9 % |
+| **slurguard** (standard) | **95** (11 refused, 84 held) | **0** | 182 | **55.3 %** (27.0 % refused) | **51.4 %** |
+| slurguard (strict) | 165 | 0 | 182 | 55.3 % (34.4 % refused) | 52.6 % |
 | namespace-guard | 371 | 60 | 427 | 16.3 % | 21.3 % |
 | obscenity | 595 | 5 | 185 | 7.9 % | 3.7 % |
 | glin-profanity (24 languages) | 930 | 8 | 388 | 14.0 % | 13.2 % |
@@ -434,10 +434,10 @@ The four presets trade these failures differently:
 
 | preset | names and places refused | held for a person | unseen slurs stopped | disguised slurs stopped | swear words refused |
 |---|---|---|---|---|---|
-| relaxed | 3 | 0 | 18.6 % | 18.4 % | 0.0 % |
-| **standard** | **11** | **71** | **46.5 %** | **43.9 %** | 27.7 % |
-| strict | 35 | 108 | 47.9 % | 45.9 % | 27.7 % |
-| kids | 61 | 110 | 47.9 % | 59.5 % | 43.9 % |
+| relaxed | 3 | 0 | 20.5 % | 19.8 % | 0.5 % |
+| **standard** | **11** | **84** | **55.3 %** | **51.4 %** | 29.3 % |
+| strict | 35 | 130 | 55.3 % | 52.6 % | 29.3 % |
+| kids | 62 | 131 | 55.3 % | 63.9 % | 45.5 % |
 
 Two more sets push the disguises further. The **attack bench** (`node bench/attacks.mjs`) applies
 61 techniques gathered from research papers, Unicode security reports and the tricks people use
@@ -782,7 +782,7 @@ and what it cannot do: [docs/threat-model.md](docs/threat-model.md).
   like a sentence that uses it, and hate written without a listed word (a new code, a euphemism, an
   emoji standing for a word, a slur implied by context) passes.
 - **Most slurs it has never seen still get through.** On the half of HateCheck the vocabulary never
-  reads, it stops 46.5 % in the standard preset and refuses 23.3 % outright, which is more than any
+  reads, it stops 55.3 % in the standard preset and refuses 27.0 % outright, which is more than any
   filter we compared and still low.
 - **No native speaker has reviewed the vocabulary yet.** Most of it comes from Wiktionary; when only
   a definition suggests which group a word targets, the word is held rather than refused, and slurs

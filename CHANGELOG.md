@@ -4,8 +4,11 @@
 
 - **More slurs caught in names when no language is declared.** A contextual slur (one that is also
   an ordinary word somewhere) was switched off unless its language was declared, so a username like
-  `zorra` or `Tunten` passed. In a name, a severe one is now held for a person when its spelling is
-  no word of a real name, a place or the English dictionary in the learning sources
+  `zorra` or `teef` passed. In a name, a severe one is now held for a person when its spelling is
+  no word of a real name, a place or the English dictionary in the learning sources, and when it is
+  not ordinary in its own language: a word for a person (`zorra`, a vixen; `teef`, a dog) unless it
+  is among the 500 commonest words of its language, a word for a group (`Behinderte`, `homos`) only
+  when the dictionary knows no neutral use of it, since people use those of themselves
   (`tools/holdable.mjs`, `data/holdable.json`); messages are unchanged.
 - **Research vocabulary** (`data/sources/veille.json`, 374 entries in 10 languages: ar, de, es, fr, hi, it, nl, pl, pt, zh): slurs
   and insults read in free sources (Wiktionary, LDNOOBW, cuss, SexHateLex) that nothing caught,
