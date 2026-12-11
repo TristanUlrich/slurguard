@@ -21,8 +21,17 @@
 - **Accents no longer activate a real name:** a contextual word written with its accents counted
   in any project (pédé, pedał), so the first name Benoît, pejorative in one sense of the French
   Wiktionary, was held. A contextual word that is a real name or a place no longer counts so.
-- **Polish in all its cases:** 7,802 inflected forms of 1,137 Polish words, read in SGJP (2-clause BSD),
-  follow their word (pedała, bezmózgowcy). A form the pedal or another word shares (pedałach) is left out.
+- **Polish in all its cases:** 19,991 inflected forms of 1,462 Polish words, read in SGJP (2-clause BSD),
+  follow their word (pedała, bezmózgowcy, przypierdolił). A form the pedal or another word shares
+  (pedałach) is left out. 126 words SGJP marks vulgar, or contemptuous of a person, are added;
+  a contemptuous one is active only where Polish is declared, one with an ordinary sense (flet,
+  wał) only on request.
+- **Inflected forms for the hand-written words:** 2,098 forms of 497 words in 12 languages from the
+  English Wiktionary (Arschlöcher, ibnesi, الخنازير). A form that is a word of its own, frequent, or
+  that stops a real name of the learning sources (piçini: Piccini) is contextual or left out.
+- **The core is hand-made again:** the words read from dictionaries in their own language and all
+  inflected forms moved from the core to the language packs: `slurguard/lite` weighs 1.4 MB
+  (280 kB compressed); the words of the nine Wiktionaries had made it weigh megabytes.
 - **Research vocabulary** (`data/sources/veille.json`, 400 entries in 10 languages: ar, de, es, fr, hi, it, nl, pl, pt, zh): slurs
   and insults read in free sources (Wiktionary, LDNOOBW, cuss, SexHateLex) that nothing caught,
   for groups the lists missed (origin, disability, caste, religion, LGBT people, women), and the

@@ -266,7 +266,7 @@ for e in VEILLE['entries']:
 NATIVE = json.load(open(os.path.join(SRC, 'native.json'), encoding='utf-8'))
 for e in NATIVE['entries']:
     e = {k: v for k, v in e.items() if k != 'from'}
-    e['source'] = NATIVE['source']
+    e['source'] = e.get('source') or NATIVE['source']      # the Polish words of SGJP name their own
     CHAT['entries'].append(e)
 _key = lambda e: (e.get('lang') or '', unicodedata.normalize('NFC', e['term']).lower())
 _chat_keys = {_key(e) for e in CHAT['entries']}
@@ -338,31 +338,39 @@ for e in entries:
         _zh_new.append(v)
 entries += _zh_new
 
-# Polish is inflected in seven cases: the forms SGJP gives for a Polish word of the vocabulary
-# (data/sources/pl-forms.json, 11 December 2026) follow that word, its flags and doubts included.
-# A form that is a word of a real name, a place or English is contextual.
-_pl = json.load(open(os.path.join(SRC, 'pl-forms.json'), encoding='utf-8'))
-_pl_named = set(_pl['named'])
-_pl_lemma = {}
-for e in entries:
-    if e.get('lang') == 'pl' and not e.get('form_of'):
-        _pl_lemma.setdefault(unicodedata.normalize('NFC', e['term']).lower(), e)
-_pl_have = {unicodedata.normalize('NFC', e['term']).lower() for e in entries if e.get('lang') == 'pl'}
-for lemma, forms in _pl['forms'].items():
-    e = _pl_lemma.get(lemma)
-    if e is None:
-        continue
-    for f in forms:
-        if f in _pl_have:
+# Inflected forms follow their word, its flags and doubts included: Polish, inflected in seven cases,
+# from SGJP (data/sources/pl-forms.json), and the forms the English Wiktionary gives for words that came
+# without them (data/sources/wikt-forms.json), both read on 11 December 2026. A form that is a word of a
+# real name, a place or English is contextual.
+def add_forms(lang, forms, named, note):
+    lemma_of = {}
+    for e in entries:
+        if e.get('lang') == lang and not e.get('form_of'):
+            lemma_of.setdefault(unicodedata.normalize('NFC', e['term']).lower(), e)
+    have = {unicodedata.normalize('NFC', e['term']).lower() for e in entries if e.get('lang') == lang}
+    for lemma, fs in forms.items():
+        e = lemma_of.get(lemma)
+        if e is None:
             continue
-        _pl_have.add(f)
-        v = dict(e, id='%s.f%s' % (e['id'], hashlib.sha1(f.encode('utf-8')).hexdigest()[:6]), term=f,
-                 form_of=e['id'], source=e.get('source', '') + '; form from SGJP (2-clause BSD)')
-        if f in _pl_named and not v.get('requires_locale'):
-            v['ambiguous'] = 'high'
-            v['requires_locale'] = True
-            v['collides_with'] = (v.get('collides_with', '') + '; a word of a real name, a place or English').strip('; ')
-        entries.append(v)
+        for f in fs:
+            if f in have:
+                continue
+            have.add(f)
+            v = dict(e, id='%s.f%s' % (e['id'], hashlib.sha1(f.encode('utf-8')).hexdigest()[:6]), term=f,
+                     form_of=e['id'], source=e.get('source', '') + '; ' + note)
+            if f in named:      # even when its word is contextual already: never held in a name then
+                v['ambiguous'] = 'high'
+                v['requires_locale'] = True
+                v.pop('hold_in_names', None)
+                v['collides_with'] = (v.get('collides_with', '') + '; a word of a real name, a place or English').strip('; ')
+            entries.append(v)
+
+
+_pl = json.load(open(os.path.join(SRC, 'pl-forms.json'), encoding='utf-8'))
+add_forms('pl', _pl['forms'], set(_pl['named']), 'form from SGJP (2-clause BSD)')
+_wf = json.load(open(os.path.join(SRC, 'wikt-forms.json'), encoding='utf-8'))
+for _lang, _forms in _wf['forms'].items():
+    add_forms(_lang, _forms, set(_wf['named'].get(_lang, [])), 'form from the English Wiktionary (CC BY-SA 4.0)')
 
 # Opaque identifiers: an id must never spell the word, because check() returns ids, never terms
 # (the promise that a verdict can be logged or shown without repeating the slur). Decisions in
@@ -812,10 +820,14 @@ for e in entries:
 # Python, so that a verdict in a log can be traced to the list that gave it (guard.dataVersion)
 tables['data_version'] = hashlib.sha256(json.dumps(dict(tables, entries=sorted(entries, key=lambda e: str(e['id']))),
                                                    sort_keys=True, ensure_ascii=False).encode('utf-8')).hexdigest()[:12]
-core = [e for e in entries if not str(e['id']).startswith('wikt.')]
+# The core is what people wrote or read by hand; the bulk read from dictionaries (the English
+# Wiktionary, the Wiktionaries in their own language, the forms SGJP inflects: ids ending .f and six
+# hex digits) goes to the packs of its language, or the core would weigh megabytes (11 December 2026)
+bulk = lambda e: str(e['id']).split('.')[0] in ('wikt', 'native') or re.search(r'\.f[0-9a-f]{6}$', str(e['id']))
+core = [e for e in entries if not bulk(e)]
 packs = {}
 for e in entries:
-    if str(e['id']).startswith('wikt.'):
+    if bulk(e):
         packs.setdefault(e['lang'] or 'mul', []).append(e)
 
 

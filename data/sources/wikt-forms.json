@@ -1,0 +1,3202 @@
+{
+"what": "Inflected forms, read in the English Wiktionary, of words of the vocabulary that came without them (11 December 2026); a form follows its word",
+"license": "CC BY-SA 4.0",
+"source": "English Wiktionary through kaikki.org (wiktextract, Tatu Ylonen)",
+"forms": {
+"ar": {
+"بهيم": [
+"البهم",
+"البهيم",
+"البهيمان",
+"البهيمة",
+"البهيمتان",
+"البهيمتين",
+"البهيمين",
+"بهيما",
+"بهيمان",
+"بهيمة",
+"بهيمتان",
+"بهيمتين",
+"بهيمين"
+],
+"حيوان": [
+"الحيوانان",
+"الحيوانين",
+"حيوانا",
+"حيوانان",
+"حيواني",
+"حيوانين"
+],
+"خنزير": [
+"الخنزيران",
+"الخنزيرين",
+"خنازير",
+"خنزيرا",
+"خنزيران",
+"خنزيرة",
+"خنزيري",
+"خنزيرين"
+],
+"خول": [
+"خولا",
+"خولت",
+"خولتا",
+"خولتم",
+"خولتما",
+"خولتن",
+"خولن",
+"خولنا",
+"خولوا",
+"خولي"
+],
+"داعر": [
+"الداعران",
+"الداعرون",
+"الداعرين",
+"داعرا",
+"داعران",
+"داعرة",
+"داعرو",
+"داعرون",
+"داعري",
+"داعرين"
+],
+"زب": [
+"الزب",
+"الزبان",
+"الزبين",
+"زبا",
+"زبان",
+"زبب",
+"زببت",
+"زببتم",
+"زببتما",
+"زببتن",
+"زببن",
+"زببنا",
+"زبت",
+"زبتا",
+"زبوا",
+"زبين"
+],
+"عاهر": [
+"العاهر",
+"العاهران",
+"العاهرون",
+"العاهرين",
+"عاهرا",
+"عاهران",
+"عاهرو",
+"عاهرون",
+"عاهري",
+"عاهرين"
+],
+"عاهرة": [
+"العاهرتان",
+"العاهرتين",
+"العواهر",
+"عاهرات",
+"عاهرتا",
+"عاهرتان",
+"عاهرتي",
+"عاهرتين"
+],
+"عبد": [
+"عبادة",
+"عبدت",
+"عبدتا",
+"عبدتم",
+"عبدتما",
+"عبدتن",
+"عبدن",
+"عبدنا",
+"عبدوا",
+"عبودة",
+"عبودية"
+],
+"عكروت": [
+"العكاريت",
+"العكروت",
+"العكروتان",
+"العكروتين",
+"عكاريت",
+"عكروتا",
+"عكروتان",
+"عكروتي",
+"عكروتين"
+],
+"كس": [
+"الكس",
+"كسا"
+],
+"معتوه": [
+"معاتيه",
+"معتوهة"
+],
+"نغل": [
+"نغول"
+],
+"نيك": [
+"النيك",
+"نيكا"
+]
+},
+"de": {
+"aasen": [
+"aasend",
+"aasens",
+"aasest",
+"aaset",
+"aaste",
+"aasten",
+"aastest",
+"aastet"
+],
+"abglanz": [
+"abglanze"
+],
+"arschloch": [
+"arschloche",
+"arschloches",
+"arschlochs",
+"arschlöchern"
+],
+"austauschbar": [
+"austauschbarere",
+"austauschbarerem",
+"austauschbareren",
+"austauschbarerer",
+"austauschbareres",
+"austauschbarste",
+"austauschbarstem",
+"austauschbarsten",
+"austauschbarster",
+"austauschbarstes"
+],
+"autoritätsgläubig": [
+"autoritätsgläubigste",
+"autoritätsgläubigstem",
+"autoritätsgläubigsten",
+"autoritätsgläubigster",
+"autoritätsgläubigstes"
+],
+"barbarin": [
+"barbarinnen"
+],
+"bastard": [
+"bastardes"
+],
+"beissreflex": [
+"beissreflexe",
+"beissreflexes"
+],
+"bläschen": [
+"bläschens"
+],
+"bäuerchen": [
+"bäuerchens"
+],
+"bäuerin": [
+"bäuerinnen"
+],
+"bäuerlein": [
+"bäuerleins"
+],
+"cougar": [
+"cougare",
+"cougaren"
+],
+"deppin": [
+"deppinnen"
+],
+"domestik": [
+"domestiken"
+],
+"domestike": [
+"domestiken"
+],
+"doppelzüngig": [
+"doppelzüngigste",
+"doppelzüngigstem",
+"doppelzüngigsten",
+"doppelzüngigster",
+"doppelzüngigstes"
+],
+"drachin": [
+"drachinnen"
+],
+"dreckloch": [
+"dreckloche",
+"dreckloches",
+"drecklochs",
+"drecklöcher",
+"drecklöchern"
+],
+"drecksack": [
+"drecksacke",
+"drecksackes"
+],
+"eigenbrötlerin": [
+"eigenbrötlerinnen"
+],
+"einfältig": [
+"einfältigste",
+"einfältigstem",
+"einfältigsten",
+"einfältigster",
+"einfältigstes"
+],
+"eingebildet": [
+"eingebildetste",
+"eingebildetstem",
+"eingebildetsten",
+"eingebildetster",
+"eingebildetstes"
+],
+"eselchen": [
+"eselchens"
+],
+"eselein": [
+"eseleins"
+],
+"eselin": [
+"eselinnen"
+],
+"feministisch": [
+"feministischste",
+"feministischstem",
+"feministischsten",
+"feministischster",
+"feministischstes"
+],
+"filzen": [
+"filzend",
+"filzest",
+"filzet",
+"filzt",
+"filzte",
+"filzten",
+"filztest",
+"filztet"
+],
+"firmen": [
+"firme",
+"firmend",
+"firmest",
+"firmet",
+"firmst",
+"firmt",
+"firmte",
+"firmten",
+"firmtest",
+"firmtet"
+],
+"fläzen": [
+"fläzend",
+"fläzest",
+"fläzet",
+"fläzt",
+"fläzte",
+"fläzten",
+"fläztest",
+"fläztet"
+],
+"fotzen": [
+"fotzend",
+"fotzest",
+"fotzet",
+"fotzt",
+"fotzte",
+"fotzten",
+"fotztest",
+"fotztet"
+],
+"frass": [
+"frasse",
+"frasses"
+],
+"funzen": [
+"funz",
+"funze",
+"funzend",
+"funzest",
+"funzet",
+"funzt",
+"funzte",
+"funzten",
+"funztest",
+"funztet"
+],
+"ganovin": [
+"ganovinnen"
+],
+"ganser": [
+"gansern",
+"gansers"
+],
+"ganter": [
+"gantern",
+"ganters"
+],
+"gecken": [
+"gecke",
+"geckend",
+"geckest",
+"gecket",
+"geckst",
+"geckt",
+"geckte",
+"geckten",
+"gecktest",
+"gecktet",
+"gegeckt"
+],
+"geldsack": [
+"geldsacke"
+],
+"gesellen": [
+"gesellend",
+"gesellest",
+"gesellet",
+"gesellst",
+"gesellt",
+"gesellte",
+"gesellten",
+"geselltest",
+"geselltet"
+],
+"gestalten": [
+"gestalte",
+"gestaltend",
+"gestaltens",
+"gestaltest",
+"gestaltete",
+"gestalteten",
+"gestaltetest",
+"gestaltetet"
+],
+"grüssaugust": [
+"grüssauguste",
+"grüssaugusten",
+"grüssaugusts"
+],
+"gschert": [
+"gscherte",
+"gschertem",
+"gscherten",
+"gscherter",
+"gschertere",
+"gscherterem",
+"gscherteren",
+"gscherterer",
+"gscherteres",
+"gschertes",
+"gschertste",
+"gschertstem",
+"gschertsten",
+"gschertster",
+"gschertstes"
+],
+"gänschen": [
+"gänschens"
+],
+"gänserich": [
+"gänseriche",
+"gänserichen",
+"gänserichs"
+],
+"gänslein": [
+"gänsleins"
+],
+"gössel": [
+"gösseln",
+"gössels"
+],
+"halunke": [
+"halunken"
+],
+"hammel": [
+"hämmel",
+"hämmeln"
+],
+"handlangerin": [
+"handlangerinnen"
+],
+"haufe": [
+"häufe"
+],
+"heiopei": [
+"heiopeie"
+],
+"hexen": [
+"hex",
+"hexend",
+"hexene",
+"hexenen",
+"hexens",
+"hexest",
+"hexet",
+"hext",
+"hexte",
+"hexten",
+"hextest",
+"hextet"
+],
+"hexer": [
+"hexern",
+"hexers"
+],
+"hofrat": [
+"hofrate"
+],
+"hofrath": [
+"hofrathe",
+"hofrathes",
+"hofraths",
+"hofräthe",
+"hofräthen"
+],
+"hudeln": [
+"hudele",
+"hudelest",
+"hudelet",
+"hudelnd",
+"hudelst",
+"hudelt",
+"hudelte",
+"hudelten",
+"hudeltest",
+"hudeltet",
+"hudle",
+"hudlest",
+"hudlet"
+],
+"hunne": [
+"hunnen"
+],
+"huren": [
+"hur",
+"hurend",
+"hurest",
+"huret",
+"hurst",
+"hurt",
+"hurte",
+"hurten",
+"hurtest",
+"hurtet"
+],
+"hurenhaus": [
+"hurenhause"
+],
+"hurensohn": [
+"hurensohne"
+],
+"hündchen": [
+"hündchens"
+],
+"hündin": [
+"hündinnen"
+],
+"hündlein": [
+"hündleins"
+],
+"jüngling": [
+"jünglinges"
+],
+"kanacke": [
+"kanackin"
+],
+"kanake": [
+"kanakin"
+],
+"kater": [
+"katern",
+"katers"
+],
+"katze": [
+"katerin"
+],
+"kebse": [
+"kebsen"
+],
+"kebsweib": [
+"kebsweibe",
+"kebsweiber",
+"kebsweibern",
+"kebsweibes",
+"kebsweibs"
+],
+"kinderglaube": [
+"kinderglaubes"
+],
+"klüngeln": [
+"klüngele",
+"klüngelest",
+"klüngelet",
+"klüngelnd",
+"klüngelst",
+"klüngelt",
+"klüngelte",
+"klüngelten",
+"klüngeltest",
+"klüngeltet",
+"klüngle",
+"klünglest",
+"klünglet"
+],
+"komikerin": [
+"komikerinnen"
+],
+"kommandeur": [
+"kommandeure",
+"kommandeuren",
+"kommandeurin",
+"kommandeurs"
+],
+"kriegstreiberin": [
+"kriegstreiberinnen"
+],
+"kätzchen": [
+"kätzchens"
+],
+"kätzlein": [
+"kätzleins"
+],
+"kümmeltürke": [
+"kümmeltürkin"
+],
+"langweiler": [
+"langweilerin"
+],
+"lumpen": [
+"lumpens"
+],
+"mafiös": [
+"mafiöseste",
+"mafiösestem",
+"mafiösesten",
+"mafiösester",
+"mafiösestes"
+],
+"mannsperson": [
+"mannspersonen"
+],
+"marktschreier": [
+"marktschreiern",
+"marktschreiers"
+],
+"maulheldin": [
+"maulheldinnen"
+],
+"mischling": [
+"mischlingen",
+"mischlingin",
+"mischlings"
+],
+"missgeburt": [
+"missgeburten"
+],
+"mohrenkopf": [
+"mohrenkopfe",
+"mohrenkopfes",
+"mohrenkopfs",
+"mohrenköpfen"
+],
+"mops": [
+"mopse"
+],
+"mäulchen": [
+"mäulchens"
+],
+"narren": [
+"narrend",
+"narrest",
+"narret",
+"narrst",
+"narrt",
+"narrte",
+"narrten",
+"narrtest",
+"narrtet"
+],
+"negerlein": [
+"negerleins"
+],
+"neudeutsch": [
+"neudeutsche",
+"neudeutschem",
+"neudeutschen",
+"neudeutscher",
+"neudeutsches"
+],
+"nieten": [
+"nietend",
+"nietest",
+"nietet",
+"nietete",
+"nieteten",
+"nietetest",
+"nietetet"
+],
+"nigger": [
+"niggerin"
+],
+"nocken": [
+"nockens"
+],
+"nüsschen": [
+"nüsschens"
+],
+"ochsen": [
+"ochsend",
+"ochsest",
+"ochset",
+"ochst",
+"ochste",
+"ochsten",
+"ochstest",
+"ochstet"
+],
+"pappen": [
+"pappend",
+"pappest",
+"pappet",
+"pappst",
+"pappt",
+"pappte",
+"pappten",
+"papptest",
+"papptet"
+],
+"proletin": [
+"proletinnen"
+],
+"puff": [
+"puffe",
+"püffe",
+"püffen"
+],
+"pupen": [
+"pup",
+"pupend",
+"pupest",
+"pupet",
+"pupst",
+"pupt",
+"pupte",
+"pupten",
+"puptest",
+"puptet"
+],
+"putin-versteher": [
+"putin-versteherin"
+],
+"querkopf": [
+"querkopfe"
+],
+"quetschen": [
+"quetsch",
+"quetschend",
+"quetschest",
+"quetschet",
+"quetschst",
+"quetscht",
+"quetschte",
+"quetschten",
+"quetschtest",
+"quetschtet"
+],
+"raffeln": [
+"raffelt",
+"raffelte"
+],
+"ratschen": [
+"ratsch",
+"ratschend",
+"ratschest",
+"ratschet",
+"ratschst",
+"ratscht",
+"ratschte",
+"ratschten",
+"ratschtest",
+"ratschtet"
+],
+"reffen": [
+"reffend",
+"reffest",
+"reffet",
+"reffst",
+"refft",
+"reffte",
+"refften",
+"refftest",
+"refftet"
+],
+"rhinozeros": [
+"rhinozerösser",
+"rhinozerössern"
+],
+"rindvieh": [
+"rindviehe"
+],
+"rotfuchs": [
+"rotfuchse",
+"rotfüchsin"
+],
+"rotten": [
+"rott",
+"rottend",
+"rottens",
+"rottest",
+"rottet",
+"rottete",
+"rotteten",
+"rottetest",
+"rottetet"
+],
+"rädelsführer": [
+"rädelsführern",
+"rädelsführers"
+],
+"sackerl": [
+"sackerln",
+"sackerls"
+],
+"sandler": [
+"sandlerin"
+],
+"satanas": [
+"satanasse",
+"satanassen"
+],
+"scharfmacherin": [
+"scharfmacherinnen"
+],
+"schieberin": [
+"schieberinnen"
+],
+"schlangen": [
+"schlangens"
+],
+"schlot": [
+"schlöte",
+"schlöten"
+],
+"schofel": [
+"schofele",
+"schofelem",
+"schofelen",
+"schofeler",
+"schofeles",
+"schofelste",
+"schofelstem",
+"schofelsten",
+"schofelster",
+"schofelstes",
+"schofler",
+"schoflere",
+"schoflerem",
+"schofleren",
+"schoflerer",
+"schofleres"
+],
+"schuften": [
+"schuftend",
+"schuftens",
+"schuftest",
+"schuftet",
+"schuftete",
+"schufteten",
+"schuftetest",
+"schuftetet"
+],
+"schäfchen": [
+"schäfchens"
+],
+"schäflein": [
+"schäfleins"
+],
+"sitzpinklerin": [
+"sitzpinklerinnen"
+],
+"spast": [
+"spasten"
+],
+"spiessbürger": [
+"spiessbürgern",
+"spiessbürgers"
+],
+"spiessbürgerin": [
+"spiessbürgerinnen"
+],
+"spiesser": [
+"spiessern",
+"spiessers"
+],
+"spiesserin": [
+"spiesserinnen"
+],
+"stiefmutter": [
+"stiefmütter"
+],
+"stiefvater": [
+"stiefvaters",
+"stiefväter",
+"stiefvätern"
+],
+"strebern": [
+"strebere",
+"streberest",
+"streberet",
+"strebernd",
+"streberst",
+"strebert",
+"streberte",
+"streberten",
+"strebertest",
+"strebertet",
+"strebre",
+"strebrest",
+"strebret"
+],
+"stromerin": [
+"stromerinnen"
+],
+"stromern": [
+"stromere",
+"stromerest",
+"stromeret",
+"stromernd",
+"stromerst",
+"stromert",
+"stromerte",
+"stromerten",
+"stromertest",
+"stromertet",
+"stromre",
+"stromrest",
+"stromret"
+],
+"stutenbissig": [
+"stutenbissigste",
+"stutenbissigstem",
+"stutenbissigsten",
+"stutenbissigster",
+"stutenbissigstes"
+],
+"stutzer": [
+"stutzerin"
+],
+"stückchen": [
+"stückchens"
+],
+"stücklein": [
+"stückleins"
+],
+"säckchen": [
+"säckchens"
+],
+"säuferin": [
+"säuferinnen"
+],
+"tepp": [
+"teppen"
+],
+"teufel": [
+"teufeln"
+],
+"vasall": [
+"vasalls"
+],
+"vasallin": [
+"vasallinnen"
+],
+"vereinen": [
+"vereinend",
+"vereinens",
+"vereinest",
+"vereinet",
+"vereinst",
+"vereinte",
+"vereinten",
+"vereintest",
+"vereintet"
+],
+"verknöchert": [
+"verknöchertste",
+"verknöchertstem",
+"verknöchertsten",
+"verknöchertster",
+"verknöchertstes"
+],
+"vettel": [
+"vettels"
+],
+"vulgär": [
+"vulgärste",
+"vulgärstem",
+"vulgärsten",
+"vulgärster",
+"vulgärstes"
+],
+"wasserkopf": [
+"wasserkopfe"
+],
+"welscher": [
+"welschem"
+],
+"wichser": [
+"wichserin"
+],
+"wichtel": [
+"wichtels"
+],
+"wichtigtuerisch": [
+"wichtigtuerischste",
+"wichtigtuerischstem",
+"wichtigtuerischsten",
+"wichtigtuerischster",
+"wichtigtuerischstes"
+],
+"wurzen": [
+"wurzens"
+],
+"wutz": [
+"wutzen"
+],
+"zecken": [
+"zeckend",
+"zeckens",
+"zeckest",
+"zecket",
+"zeckst",
+"zeckt",
+"zeckte",
+"zeckten",
+"zecktest",
+"zecktet"
+],
+"zicklein": [
+"zickleins"
+],
+"zigeunerin": [
+"zigeunerinnen"
+],
+"äffchen": [
+"äffchens"
+],
+"äffin": [
+"äffinnen"
+],
+"äser": [
+"äsers"
+]
+},
+"en": {
+"autist": [
+"autists"
+],
+"dickhead": [
+"dickheads"
+],
+"dumbfuck": [
+"dumbfucks"
+],
+"mf": [
+"mfs"
+],
+"slut": [
+"slutted",
+"slutting"
+],
+"trash": [
+"trashes"
+],
+"uninstall": [
+"uninstalling",
+"uninstalls"
+],
+"whore": [
+"whored"
+]
+},
+"es": {
+"antipatria": [
+"antipatrias"
+],
+"bebe": [
+"bebas"
+],
+"bruja": [
+"brujos"
+],
+"canario": [
+"canaria"
+],
+"conchatumadre": [
+"conchatumadres"
+],
+"cualquiera": [
+"cualesquiera"
+],
+"culiao": [
+"culia",
+"culias"
+],
+"culicagado": [
+"culicagada",
+"culicagadas",
+"culicagados"
+],
+"cuma": [
+"cumas"
+],
+"cunumi": [
+"cunumis"
+],
+"demagogo": [
+"demagoga",
+"demagogas"
+],
+"dominguero": [
+"dominguera",
+"domingueras"
+],
+"flaite": [
+"flaites"
+],
+"gordi": [
+"gordis"
+],
+"hebreo": [
+"hebrea",
+"hebreas"
+],
+"intenso": [
+"intensisimo"
+],
+"macabeo": [
+"macabea",
+"macabeas"
+],
+"macaca": [
+"macacas",
+"macacos"
+],
+"mamador": [
+"mamadora",
+"mamadoras"
+],
+"mamón": [
+"mamona",
+"mamonas",
+"mamones"
+],
+"maqueta": [
+"maquetas"
+],
+"maracucho": [
+"maracucha",
+"maracuchas"
+],
+"mongola": [
+"mongolas"
+],
+"mono": [
+"monisimo"
+],
+"morro": [
+"morras"
+],
+"negrada": [
+"negradas"
+],
+"panchito": [
+"panchita"
+],
+"petardo": [
+"petarda",
+"petardas"
+],
+"polaca": [
+"polacas"
+],
+"polaco": [
+"polacas"
+],
+"puto": [
+"putisimo"
+],
+"totalizador": [
+"totalizadora",
+"totalizadoras"
+],
+"truhan": [
+"truhana",
+"truhanas",
+"truhanes"
+],
+"virgo": [
+"virga",
+"virgas"
+],
+"zaguate": [
+"zaguates"
+]
+},
+"fr": {
+"abruti": [
+"abruties"
+],
+"abrutie": [
+"abruties"
+],
+"allumeur": [
+"allumeurs"
+],
+"ambianceur": [
+"ambianceurs"
+],
+"arpenteur": [
+"arpenteurs"
+],
+"babi": [
+"babies"
+],
+"barboteur": [
+"barboteurs"
+],
+"beur": [
+"beurs"
+],
+"bigot": [
+"bigots"
+],
+"bitte": [
+"bittes"
+],
+"bouc": [
+"boucs"
+],
+"bouffi": [
+"bouffie",
+"bouffies"
+],
+"bâtard": [
+"bâtardes"
+],
+"bâtarde": [
+"bâtardes"
+],
+"camionneur": [
+"camionneurs"
+],
+"chabine": [
+"chabines"
+],
+"chatouille": [
+"chatouilles"
+],
+"chinois": [
+"chinoises"
+],
+"chinoise": [
+"chinoises"
+],
+"conard": [
+"conards"
+],
+"conasse": [
+"conasses"
+],
+"corbelle": [
+"corbelles"
+],
+"crétine": [
+"cretines"
+],
+"demeure": [
+"demeures"
+],
+"drôle": [
+"drôliere"
+],
+"enculer": [
+"encula",
+"enculai",
+"enculaient",
+"enculais",
+"enculait",
+"enculant",
+"enculas",
+"enculasse",
+"enculassent",
+"enculasses",
+"enculassiez",
+"enculassions",
+"enculent",
+"enculera",
+"enculerai",
+"enculeraient",
+"enculerais",
+"enculerait",
+"enculeras",
+"enculerent",
+"enculerez",
+"enculeriez",
+"enculerions",
+"enculerons",
+"enculeront",
+"enculez",
+"enculiez",
+"enculions",
+"enculons",
+"enculâmes",
+"enculât",
+"enculâtes"
+],
+"enculé": [
+"enculees"
+],
+"fiote": [
+"fiotes"
+],
+"gagneur": [
+"gagneurs"
+],
+"gonze": [
+"gonzes"
+],
+"gonzesse": [
+"gonzier"
+],
+"goyot": [
+"goyots"
+],
+"gris": [
+"grises"
+],
+"invariable": [
+"invariables"
+],
+"kahba": [
+"kahbas"
+],
+"manant": [
+"manants"
+],
+"marsien": [
+"marsienne",
+"marsiennes",
+"marsiens"
+],
+"masseur": [
+"masseurs"
+],
+"mouflet": [
+"mouflets"
+],
+"nase": [
+"nases"
+],
+"niqueur": [
+"niqueurs"
+],
+"nono": [
+"nounoune"
+],
+"oncle": [
+"oncles"
+],
+"orque": [
+"orques"
+],
+"païen": [
+"païens"
+],
+"pisseur": [
+"pisseurs"
+],
+"pochtronne": [
+"pochtron",
+"pochtronnes"
+],
+"poissonnier": [
+"poissonniers"
+],
+"pondeur": [
+"pondeurs"
+],
+"ratonne": [
+"ratonnes"
+],
+"rufian": [
+"rufians"
+],
+"schneck": [
+"schnecks"
+],
+"singesse": [
+"singesses"
+],
+"sorcier": [
+"sorciers"
+],
+"sœurette": [
+"sœurettes"
+],
+"tarlouse": [
+"tarlouses"
+],
+"verrat": [
+"verrats"
+],
+"zgeg": [
+"zgegs"
+],
+"zgueg": [
+"zguegs"
+]
+},
+"hi": {
+"आतंकवादी": [
+"आतंकवादियाँ",
+"आतंकवादियो",
+"आतंकवादियों"
+],
+"कमीना": [
+"कमीनी",
+"कमीने",
+"कमीनो",
+"कमीनों"
+],
+"काफ़िर": [
+"काफ़िरो",
+"काफ़िरों"
+],
+"कुतिया": [
+"कुतियाएँ",
+"कुतियाओ",
+"कुतियाओं"
+],
+"गांडू": [
+"गांडुओं"
+],
+"चूतिया": [
+"चूतिए",
+"चूतिये",
+"चूतियो",
+"चूतियों"
+],
+"छक्का": [
+"छक्के",
+"छक्को",
+"छक्कों"
+],
+"बहनचोद": [
+"बहनचोदो",
+"बहनचोदों"
+],
+"बिहारी": [
+"बिहारियाँ",
+"बिहारियो",
+"बिहारियों"
+],
+"भड़ुआ": [
+"भड़ुए",
+"भड़ुओ",
+"भड़ुओं"
+],
+"मादरचोद": [
+"मादरचोदो",
+"मादरचोदों"
+],
+"मुल्ला": [
+"मुल्ले",
+"मुल्लो",
+"मुल्लों"
+],
+"रंडी": [
+"रंडियो",
+"रंडियों"
+],
+"लौड़ा": [
+"लौड़े",
+"लौड़ो",
+"लौड़ों"
+],
+"हरामज़ादा": [
+"हरामज़ादी",
+"हरामज़ादे",
+"हरामज़ादो",
+"हरामज़ादों"
+],
+"हरामी": [
+"हरामियाँ",
+"हरामियो",
+"हरामियों"
+]
+},
+"it": {
+"bastardo": [
+"bastarda",
+"bastarde"
+],
+"cazzo": [
+"cazzaccio"
+],
+"fariseo": [
+"farisea"
+],
+"frocia": [
+"froce"
+],
+"handicappato": [
+"handicappate",
+"handicappati"
+],
+"inverso": [
+"inversa",
+"inverse"
+],
+"mocciosa": [
+"mocciose"
+],
+"moderno": [
+"modernissimo"
+],
+"mongola": [
+"mongole"
+],
+"nana": [
+"nane"
+],
+"nano": [
+"nane"
+],
+"sardegnolo": [
+"sardegnola",
+"sardegnole"
+],
+"stronza": [
+"stronzaccia"
+],
+"stronzo": [
+"stronzaccio"
+]
+},
+"nl": {
+"aardappel": [
+"aardappels"
+],
+"achterlijk": [
+"achterlijker",
+"achterlijkere",
+"achterlijkers",
+"achterlijks",
+"achterlijkst",
+"achterlijkste"
+],
+"adder": [
+"adderen"
+],
+"boeren": [
+"boerde",
+"boerden",
+"boere",
+"boerend"
+],
+"bruut": [
+"brute",
+"bruter",
+"brutere",
+"bruters",
+"bruuts",
+"bruutst",
+"bruutste"
+],
+"debiel": [
+"debiele",
+"debieler",
+"debielere",
+"debielers",
+"debiels",
+"debielst",
+"debielste"
+],
+"dwaas": [
+"dwaast",
+"dwaaste",
+"dwazer",
+"dwazere",
+"dwazers",
+"dwazin"
+],
+"geiten": [
+"geite",
+"geitend",
+"geitte",
+"geitten"
+],
+"haai": [
+"haaier",
+"haaist"
+],
+"heksen": [
+"hekse",
+"heksend",
+"hekst",
+"hekste",
+"heksten"
+],
+"horken": [
+"horke",
+"horkend",
+"horkt",
+"horkte",
+"horkten"
+],
+"huilebalken": [
+"huilebalke",
+"huilebalkend",
+"huilebalkt",
+"huilebalkte",
+"huilebalkten"
+],
+"idioot": [
+"idioots",
+"idiootst",
+"idiootste",
+"idioter",
+"idiotere",
+"idioters"
+],
+"kanker": [
+"kankers"
+],
+"klieren": [
+"klierde",
+"klierden",
+"kliere",
+"klierend",
+"kliert"
+],
+"klunzen": [
+"klunsde",
+"klunsden",
+"klunst",
+"klunze",
+"klunzend"
+],
+"koekwaus": [
+"koekwause",
+"koekwauser",
+"koekwausere",
+"koekwausers",
+"koekwaust",
+"koekwauste"
+],
+"koekwous": [
+"koekwouse",
+"koekwouser",
+"koekwousere",
+"koekwousers",
+"koekwoust",
+"koekwouste"
+],
+"krukken": [
+"krukke",
+"krukkend",
+"krukt",
+"krukte",
+"krukten"
+],
+"kut": [
+"kuts",
+"kutst",
+"kutste",
+"kutte",
+"kutter",
+"kuttere",
+"kutters"
+],
+"malloot": [
+"malloots",
+"mallootst",
+"mallootste",
+"mallote",
+"malloter",
+"mallotere",
+"malloters"
+],
+"mensch": [
+"menschen"
+],
+"mongool": [
+"mongolische",
+"mongoolse"
+],
+"tyfuslijer": [
+"tyfuslijers"
+],
+"waus": [
+"wause",
+"wauser",
+"wausere",
+"wausers",
+"waust",
+"wauste"
+],
+"zwijnen": [
+"zwijnde",
+"zwijnden",
+"zwijne",
+"zwijnend",
+"zwijnt"
+]
+},
+"pl": {
+"adolf": [
+"adolfina",
+"adolfowie"
+],
+"ameba": [
+"ameb",
+"amebach",
+"amebami",
+"amebie",
+"amebo",
+"amebom",
+"amebą",
+"amebę"
+],
+"analfabetka": [
+"analfabetką"
+],
+"bezbożniejszy": [
+"bezbożniejszą"
+],
+"bezmózgi": [
+"bezmozgich",
+"bezmozgie",
+"bezmozgiego",
+"bezmozgiej",
+"bezmozgiemu",
+"bezmozgim",
+"bezmozgimi",
+"bezmozgą"
+],
+"bezmózgowiec": [
+"bezmozgowca",
+"bezmozgowcach",
+"bezmozgowcami",
+"bezmozgowce",
+"bezmozgowcem",
+"bezmozgowcom",
+"bezmozgowcow",
+"bezmozgowcowi",
+"bezmozgowcu",
+"bezmozgowcy",
+"bezmozgowcze"
+],
+"blondynek": [
+"blondynkiem",
+"blondynkow",
+"blondynkowi",
+"blondynku"
+],
+"brzydula": [
+"brzydul",
+"brzydulach",
+"brzydulami",
+"brzydule",
+"brzyduli",
+"brzydulo",
+"brzydulom",
+"brzydulą",
+"brzydulę"
+],
+"choinka": [
+"choinkowy",
+"choinką"
+],
+"chuj": [
+"chujach",
+"chujami",
+"chuje",
+"chujem",
+"chujom",
+"chujow",
+"chujowi",
+"chuju"
+],
+"cichodajka": [
+"cichodajką"
+],
+"ciota": [
+"ciotą"
+],
+"czop": [
+"czopa",
+"czopach",
+"czopami",
+"czopem",
+"czopie",
+"czopom",
+"czopow",
+"czopowi",
+"czopowie",
+"czopski",
+"czopu",
+"czopy"
+],
+"dyrygentka": [
+"dyrygentką"
+],
+"dzidzia-piernik": [
+"dzidzi-piernika",
+"dzidzi-piernikow",
+"dzidzi-piernikowi",
+"dzidzi-pierniku",
+"dzidziach-piernikach",
+"dzidziami-piernikami",
+"dzidzie-piernik",
+"dzidzie-pierniki",
+"dzidziom-piernikom",
+"dzidziu-pierniku",
+"dzidzią-piernik",
+"dzidzią-piernikiem"
+],
+"dziunia": [
+"dziunie",
+"dziunią"
+],
+"frajer": [
+"frajera",
+"frajerach",
+"frajerami",
+"frajerem",
+"frajerom",
+"frajerow",
+"frajerowi",
+"frajery",
+"frajerze",
+"frajerzy"
+],
+"gestapowiec": [
+"gestapowce",
+"gestapowcze",
+"gestapowka"
+],
+"hipokrytka": [
+"hipokrytką"
+],
+"huj": [
+"hui",
+"huja",
+"hujach",
+"hujami",
+"huje",
+"hujem",
+"hujom",
+"hujow",
+"hujowi",
+"huju"
+],
+"jebany": [
+"jebanego",
+"jebanej",
+"jebanemu",
+"jebanych",
+"jebanym",
+"jebanymi",
+"jebaną"
+],
+"jebać": [
+"jebali",
+"jebaliby",
+"jebalibyscie",
+"jebalibysmy",
+"jebaliscie",
+"jebalismy",
+"jebani",
+"jebanie",
+"jebano",
+"jebał",
+"jebała",
+"jebałaby",
+"jebałabym",
+"jebałabys",
+"jebałam",
+"jebałas",
+"jebałby",
+"jebałbym",
+"jebałbys",
+"jebałem",
+"jebałes",
+"jebało",
+"jebałoby",
+"jebałobym",
+"jebałobys",
+"jebałom",
+"jebałos",
+"jebały",
+"jebałyby",
+"jebałybyscie",
+"jebałybysmy",
+"jebałyscie",
+"jebałysmy",
+"jebcie",
+"jebie",
+"jebiecie",
+"jebiemy",
+"jebiesz",
+"jebią",
+"jebiąc",
+"jebiąca",
+"jebiące",
+"jebiący",
+"jebię",
+"jebmy"
+],
+"kadłubek": [
+"kadłubkowie"
+],
+"kaszana": [
+"kaszaną"
+],
+"kaszany": [
+"kaszane",
+"kaszanego",
+"kaszanej",
+"kaszanemu",
+"kaszanych",
+"kaszanym",
+"kaszanymi",
+"kaszaną"
+],
+"klusek": [
+"kluskiem",
+"kluskow",
+"kluskowi",
+"kluskowie",
+"klusku"
+],
+"kluska": [
+"kluskowy",
+"kluską"
+],
+"kmiotka": [
+"kmiotce",
+"kmiotko",
+"kmiotką",
+"kmiotkę"
+],
+"kobyła": [
+"kobyłą"
+],
+"krowa": [
+"krową"
+],
+"kurwa": [
+"kurwą"
+],
+"lufa": [
+"luf",
+"lufą"
+],
+"małolat": [
+"małolaci",
+"małolatem",
+"małolatow",
+"małolatowi",
+"małolatowie"
+],
+"małolata": [
+"małolatą"
+],
+"mieszaniec": [
+"mieszanca",
+"mieszancach",
+"mieszancami",
+"mieszance",
+"mieszancem",
+"mieszancom",
+"mieszancow",
+"mieszancowi",
+"mieszancowie",
+"mieszancu",
+"mieszancze"
+],
+"mongoł": [
+"mongołka"
+],
+"mord": [
+"mordem",
+"mordow",
+"mordowi",
+"mordu"
+],
+"najbezbożniejszy": [
+"najbezbożniejsze",
+"najbezbożniejszego",
+"najbezbożniejszej",
+"najbezbożniejszemu",
+"najbezbożniejszych",
+"najbezbożniejszym",
+"najbezbożniejszymi",
+"najbezbożniejszą"
+],
+"niewierny": [
+"niewierna",
+"niewierne",
+"niewiernej",
+"niewiernie",
+"niewierną"
+],
+"niunia": [
+"niun",
+"niuni",
+"niuniach",
+"niuniami",
+"niunie",
+"niuniom",
+"niuniu",
+"niunią",
+"niunię"
+],
+"pastucha": [
+"pastucho",
+"pastuchą",
+"pastuchę",
+"pastusze"
+],
+"pastusi": [
+"pastusich",
+"pastusie",
+"pastusiego",
+"pastusiej",
+"pastusiemu",
+"pastusim",
+"pastusimi",
+"pastusią"
+],
+"pijaczek": [
+"pijaczkiem",
+"pijaczkow",
+"pijaczkowi",
+"pijaczkowie",
+"pijaczku"
+],
+"pijaczka": [
+"pijaczką"
+],
+"pizda": [
+"pizdą"
+],
+"pleban": [
+"plebanowy"
+],
+"podrywaczka": [
+"podrywaczką"
+],
+"płaz": [
+"płazu"
+],
+"rzygacz": [
+"rzygaczka",
+"rzygaczow"
+],
+"skurwiel": [
+"skurwiela",
+"skurwielach",
+"skurwielami",
+"skurwiele",
+"skurwielem",
+"skurwieli",
+"skurwielom",
+"skurwielow",
+"skurwielowi"
+],
+"skurwysyn": [
+"skurwysyna",
+"skurwysynach",
+"skurwysynami",
+"skurwysynem",
+"skurwysynie",
+"skurwysynom",
+"skurwysynow",
+"skurwysynowi",
+"skurwysyny"
+],
+"steryd": [
+"sterydowy",
+"sterydu"
+],
+"suczka": [
+"suczką"
+],
+"szantrapa": [
+"szantrapą"
+],
+"szmata": [
+"szmatą"
+],
+"słoni": [
+"słonich",
+"słoniego",
+"słoniej",
+"słoniemu",
+"słonim",
+"słonimi",
+"słonią"
+],
+"utrzymanek": [
+"utrzymankiem",
+"utrzymankow",
+"utrzymankowi",
+"utrzymankowie",
+"utrzymanku"
+],
+"utrzymanka": [
+"utrzymanką"
+],
+"wałach": [
+"wałacha",
+"wałachach",
+"wałachami",
+"wałachem",
+"wałachom",
+"wałachow",
+"wałachowi",
+"wałachowie",
+"wałachu",
+"wałachy",
+"wałaszka"
+],
+"wieprza": [
+"wieprzo",
+"wieprzą",
+"wieprzę"
+],
+"wredota": [
+"wredocie",
+"wredot",
+"wredotach",
+"wredotami",
+"wredoto",
+"wredotom",
+"wredoty",
+"wredotą",
+"wredotę"
+],
+"wydmuszka": [
+"wydmuszką"
+],
+"wydra": [
+"wydrow",
+"wydrowie",
+"wydrowy",
+"wydrą"
+],
+"wypasiony": [
+"wypasion",
+"wypasioną"
+],
+"łosi": [
+"łosich",
+"łosiego",
+"łosiej",
+"łosiemu",
+"łosim",
+"łosimi",
+"łosią"
+]
+},
+"pt": {
+"aidética": [
+"aideticas"
+],
+"amarelo": [
+"amarelas",
+"amarelissimo",
+"amarelos"
+],
+"anã": [
+"anãs"
+],
+"arrombado": [
+"arrombada",
+"arrombadas",
+"arrombados"
+],
+"azeiteiro": [
+"azeiteira",
+"azeiteiras",
+"azeiteiros"
+],
+"bicha": [
+"bicherrimo",
+"bichissimo"
+],
+"bruxa": [
+"bruxos"
+],
+"cachorra": [
+"cachorras"
+],
+"caminhoneira": [
+"caminhoneiras"
+],
+"capitão-do-mato": [
+"capitães-do-mato"
+],
+"caralho": [
+"caralhos"
+],
+"carroceiro": [
+"carroceira",
+"carroceiras",
+"carroceiros"
+],
+"centopeia": [
+"centopeias"
+],
+"chulo": [
+"chula",
+"chulas",
+"chulos"
+],
+"cigana": [
+"ciganas"
+],
+"cigano": [
+"ciganas"
+],
+"corno": [
+"cornos"
+],
+"cornudo": [
+"cornuda",
+"cornudas",
+"cornudos"
+],
+"cromo": [
+"cromas",
+"cromos"
+],
+"cuzão": [
+"cuzona",
+"cuzonas",
+"cuzões"
+],
+"desgraçado": [
+"desgraçada",
+"desgraçadas",
+"desgraçados"
+],
+"equilibrista": [
+"equilibristas"
+],
+"estefana": [
+"estefanas"
+],
+"fdp": [
+"fdps"
+],
+"fominha": [
+"fominhas"
+],
+"guariba": [
+"guaribas"
+],
+"judeu": [
+"judia",
+"judias"
+],
+"macaca": [
+"macacas"
+],
+"maria-chuteira": [
+"marias-chuteira",
+"marias-chuteiras"
+],
+"maria-gasolina": [
+"marias-gasolina",
+"marias-gasolinas"
+],
+"mona": [
+"monas"
+],
+"mouco": [
+"mouca",
+"moucas",
+"moucos"
+],
+"mulher-objeto": [
+"mulher-objetos"
+],
+"otário": [
+"otarias",
+"otarios"
+],
+"penduricalho": [
+"penduricalhos"
+],
+"pila": [
+"pilas"
+],
+"polaca": [
+"polacas"
+],
+"polaco": [
+"polacas"
+],
+"porra": [
+"porras"
+],
+"retardado": [
+"retardada",
+"retardadissimo"
+],
+"sapatona": [
+"sapatonas"
+],
+"sedutor": [
+"sedutora",
+"sedutoras",
+"sedutores",
+"sedutorissimo"
+],
+"solteirona": [
+"solteironas"
+],
+"tapuio": [
+"tapuias",
+"tapuios"
+],
+"tubarão": [
+"tubaroa",
+"tubaroas"
+],
+"vampiro": [
+"vampira",
+"vampiras",
+"vampiresa",
+"vampiresas"
+]
+},
+"ru": {
+"баран": [
+"бараний"
+],
+"безбожник": [
+"безбожница",
+"безбожнический"
+],
+"бездельник": [
+"бездельница"
+],
+"блять": [
+"блятей",
+"бляти",
+"блятьми",
+"блятью",
+"блятям",
+"блятями",
+"блятях"
+],
+"гадина": [
+"гадинѣ"
+],
+"гадюка": [
+"гадюковый",
+"гадюкѣ",
+"гадючий",
+"гадючный"
+],
+"гнида": [
+"гнидѣ"
+],
+"дебил": [
+"дебилка"
+],
+"дебилоид": [
+"дебилоидка"
+],
+"долбоёб": [
+"долбоёба",
+"долбоёбам",
+"долбоёбами",
+"долбоёбах",
+"долбоёбе",
+"долбоёбка",
+"долбоёбов",
+"долбоёбом",
+"долбоёбский",
+"долбоёбу",
+"долбоёбы"
+],
+"ебать": [
+"ебав",
+"ебавши",
+"ебавший",
+"еби",
+"ебите",
+"ебомый",
+"ебу",
+"ебут",
+"ебущий",
+"ебя",
+"ебём",
+"ебёт",
+"ебёте",
+"ебёшь",
+"ёбанный"
+],
+"злодей": [
+"злодеи",
+"злодейка",
+"злодейский"
+],
+"змей": [
+"змеи"
+],
+"змея": [
+"змеи",
+"змеюка",
+"змеёй",
+"змеёю"
+],
+"индюк": [
+"индейка",
+"индюшачий",
+"индюшка"
+],
+"ишак": [
+"ишачий",
+"ишачиха",
+"ишачка",
+"ишачьё"
+],
+"курица": [
+"кур",
+"курам",
+"курами",
+"курах",
+"курей",
+"курей^*",
+"курий",
+"куриный",
+"куриц",
+"курицам",
+"курицами",
+"курицах",
+"курицѣ",
+"куры",
+"курям",
+"курями",
+"курях"
+],
+"мудак": [
+"мудачка",
+"мудачьё"
+],
+"мужик": [
+"мужицкий",
+"мужичий",
+"мужичишка"
+],
+"негодяй": [
+"негодяи"
+],
+"обезьяна": [
+"обезьяний",
+"обезьянѣ"
+],
+"пархатый": [
+"пархатаго",
+"пархатыя"
+],
+"паршивец": [
+"паршивка"
+],
+"пердун": [
+"пердунья",
+"пердушка"
+],
+"пидор": [
+"пидорьё"
+],
+"пидорас": [
+"пидораска"
+],
+"пизда": [
+"пизд",
+"пиздам",
+"пиздами",
+"пиздах",
+"пизде",
+"пиздой",
+"пиздою",
+"пизду",
+"пизды",
+"пиздѣ"
+],
+"пиздец": [
+"пиздеца",
+"пиздецам",
+"пиздецами",
+"пиздецах",
+"пиздеце",
+"пиздецов",
+"пиздецовый",
+"пиздецом",
+"пиздецу",
+"пиздецы"
+],
+"попадья": [
+"попадейка",
+"попадьѣ"
+],
+"свинья": [
+"свиной",
+"свиньѣ",
+"свинячий"
+],
+"скот": [
+"скотский"
+],
+"сука": [
+"сукѣ",
+"сучий",
+"сучня",
+"сучьё"
+],
+"сучка": [
+"сучек",
+"сучкой",
+"сучкою"
+],
+"уёбок": [
+"уёбка",
+"уёбкам",
+"уёбками",
+"уёбках",
+"уёбке",
+"уёбки",
+"уёбков",
+"уёбком",
+"уёбку"
+],
+"халява": [
+"халявный"
+],
+"харей": [
+"харее",
+"хареев",
+"хареем",
+"хареи",
+"харея",
+"хареям",
+"хареями",
+"хареях"
+],
+"хохол": [
+"хохлячка"
+],
+"хуй": [
+"хуе",
+"хуем",
+"хуи",
+"хуишко",
+"хую",
+"хуя^*",
+"хуям",
+"хуями",
+"хуях",
+"хуёв",
+"хуём",
+"хуѣ"
+],
+"чурка": [
+"чуркота"
+],
+"чучело": [
+"чучельный"
+],
+"шантрапа": [
+"шантрап",
+"шантрапам",
+"шантрапами",
+"шантрапах"
+],
+"шлюха": [
+"шлюшня",
+"шлюшьё"
+]
+},
+"tr": {
+"götveren": [
+"götverendir",
+"götverenim",
+"götverenimde",
+"götverenimden",
+"götverenime",
+"götverenimi",
+"götverenimin",
+"götverenimiz",
+"götverenimizde",
+"götverenimizden",
+"götverenimize",
+"götverenimizi",
+"götverenimizin",
+"götvereninde",
+"götvereninden",
+"götverenine",
+"götverenini",
+"götvereninin",
+"götvereniniz",
+"götvereninizde",
+"götvereninizden",
+"götvereninize",
+"götvereninizi",
+"götvereninizin",
+"götvereniz",
+"götverenlerdir",
+"götverenlerim",
+"götverenlerimde",
+"götverenlerimden",
+"götverenlerime",
+"götverenlerimi",
+"götverenlerimin",
+"götverenlerimiz",
+"götverenlerimizde",
+"götverenlerimizden",
+"götverenlerimize",
+"götverenlerimizi",
+"götverenlerimizin",
+"götverenlerinde",
+"götverenlerinden",
+"götverenlerine",
+"götverenlerini",
+"götverenlerinin",
+"götverenleriniz",
+"götverenlerinizde",
+"götverenlerinizden",
+"götverenlerinize",
+"götverenlerinizi",
+"götverenlerinizin",
+"götverenleriz",
+"götverenlersin",
+"götverenlersiniz",
+"götverensin",
+"götverensiniz"
+],
+"ibne": [
+"ibnedir",
+"ibnelerdir",
+"ibnelerim",
+"ibnelerimde",
+"ibnelerimden",
+"ibnelerime",
+"ibnelerimi",
+"ibnelerimin",
+"ibnelerimiz",
+"ibnelerimizde",
+"ibnelerimizden",
+"ibnelerimize",
+"ibnelerimizi",
+"ibnelerimizin",
+"ibnelerinde",
+"ibnelerinden",
+"ibnelerine",
+"ibnelerini",
+"ibnelerinin",
+"ibneleriniz",
+"ibnelerinizde",
+"ibnelerinizden",
+"ibnelerinize",
+"ibnelerinizi",
+"ibnelerinizin",
+"ibneleriz",
+"ibnelersin",
+"ibnelersiniz",
+"ibnem",
+"ibnemde",
+"ibnemden",
+"ibneme",
+"ibnemi",
+"ibnemin",
+"ibnemiz",
+"ibnemizde",
+"ibnemizden",
+"ibnemize",
+"ibnemizi",
+"ibnemizin",
+"ibnen",
+"ibnende",
+"ibnenden",
+"ibnene",
+"ibneni",
+"ibneniz",
+"ibnenizde",
+"ibnenizden",
+"ibnenize",
+"ibnenizi",
+"ibnenizin",
+"ibnesi",
+"ibnesin",
+"ibnesinde",
+"ibnesinden",
+"ibnesine",
+"ibnesini",
+"ibnesinin",
+"ibnesiniz",
+"ibneyim",
+"ibneyiz"
+],
+"kahpe": [
+"kahpedir",
+"kahpelerdir",
+"kahpelerim",
+"kahpelerimde",
+"kahpelerimden",
+"kahpelerime",
+"kahpelerimi",
+"kahpelerimin",
+"kahpelerimiz",
+"kahpelerimizde",
+"kahpelerimizden",
+"kahpelerimize",
+"kahpelerimizi",
+"kahpelerimizin",
+"kahpelerinde",
+"kahpelerinden",
+"kahpelerine",
+"kahpelerini",
+"kahpelerinin",
+"kahpeleriniz",
+"kahpelerinizde",
+"kahpelerinizden",
+"kahpelerinize",
+"kahpelerinizi",
+"kahpelerinizin",
+"kahpeleriz",
+"kahpelersin",
+"kahpelersiniz",
+"kahpem",
+"kahpemde",
+"kahpemden",
+"kahpeme",
+"kahpemi",
+"kahpemin",
+"kahpemiz",
+"kahpemizde",
+"kahpemizden",
+"kahpemize",
+"kahpemizi",
+"kahpemizin",
+"kahpen",
+"kahpende",
+"kahpenden",
+"kahpene",
+"kahpeni",
+"kahpeniz",
+"kahpenizde",
+"kahpenizden",
+"kahpenize",
+"kahpenizi",
+"kahpenizin",
+"kahpesi",
+"kahpesin",
+"kahpesinde",
+"kahpesinden",
+"kahpesine",
+"kahpesini",
+"kahpesinin",
+"kahpesiniz",
+"kahpeyim",
+"kahpeyiz"
+],
+"orospu": [
+"orospudur",
+"orospulardır",
+"orospularsın",
+"orospularsınız",
+"orospularım",
+"orospularıma",
+"orospularımda",
+"orospularımdan",
+"orospularımı",
+"orospularımın",
+"orospularımız",
+"orospularımıza",
+"orospularımızda",
+"orospularımızdan",
+"orospularımızı",
+"orospularımızın",
+"orospularına",
+"orospularında",
+"orospularından",
+"orospularını",
+"orospularının",
+"orospularınız",
+"orospularınıza",
+"orospularınızda",
+"orospularınızdan",
+"orospularınızı",
+"orospularınızın",
+"orospularız",
+"orospum",
+"orospuma",
+"orospumda",
+"orospumdan",
+"orospumu",
+"orospumun",
+"orospumuz",
+"orospumuza",
+"orospumuzda",
+"orospumuzdan",
+"orospumuzu",
+"orospumuzun",
+"orospun",
+"orospuna",
+"orospunda",
+"orospundan",
+"orospunu",
+"orospunuz",
+"orospunuza",
+"orospunuzda",
+"orospunuzdan",
+"orospunuzu",
+"orospunuzun",
+"orospusu",
+"orospusun",
+"orospusuna",
+"orospusunda",
+"orospusundan",
+"orospusunu",
+"orospusunun",
+"orospusunuz",
+"orospuyum",
+"orospuyuz"
+],
+"oç": [
+"oça",
+"oçlar",
+"oçlara",
+"oçlarda",
+"oçlardan",
+"oçlardır",
+"oçlarsın",
+"oçlarsınız",
+"oçları",
+"oçlarım",
+"oçlarıma",
+"oçlarımda",
+"oçlarımdan",
+"oçlarımı",
+"oçlarımın",
+"oçlarımız",
+"oçlarımıza",
+"oçlarımızda",
+"oçlarımızdan",
+"oçlarımızı",
+"oçlarımızın",
+"oçların",
+"oçlarına",
+"oçlarında",
+"oçlarından",
+"oçlarını",
+"oçlarının",
+"oçlarınız",
+"oçlarınıza",
+"oçlarınızda",
+"oçlarınızdan",
+"oçlarınızı",
+"oçlarınızın",
+"oçlarız",
+"oçna",
+"oçnda",
+"oçndan",
+"oçnu",
+"oçnun",
+"oçsun",
+"oçsunuz",
+"oçta",
+"oçtan",
+"oçtur",
+"oçu",
+"oçum",
+"oçuma",
+"oçumda",
+"oçumdan",
+"oçumu",
+"oçumun",
+"oçumuz",
+"oçumuza",
+"oçumuzda",
+"oçumuzdan",
+"oçumuzu",
+"oçumuzun",
+"oçun",
+"oçuna",
+"oçunda",
+"oçundan",
+"oçunu",
+"oçunun",
+"oçunuz",
+"oçunuza",
+"oçunuzda",
+"oçunuzdan",
+"oçunuzu",
+"oçunuzun",
+"oçuz"
+],
+"pezevenk": [
+"pezevenge",
+"pezevengi",
+"pezevengim",
+"pezevengimde",
+"pezevengimden",
+"pezevengime",
+"pezevengimi",
+"pezevengimin",
+"pezevengimiz",
+"pezevengimizde",
+"pezevengimizden",
+"pezevengimize",
+"pezevengimizi",
+"pezevengimizin",
+"pezevengin",
+"pezevenginde",
+"pezevenginden",
+"pezevengine",
+"pezevengini",
+"pezevenginin",
+"pezevenginiz",
+"pezevenginizde",
+"pezevenginizden",
+"pezevenginize",
+"pezevenginizi",
+"pezevenginizin",
+"pezevengiz",
+"pezevenkler",
+"pezevenklerde",
+"pezevenklerden",
+"pezevenklerdir",
+"pezevenklere",
+"pezevenkleri",
+"pezevenklerim",
+"pezevenklerimde",
+"pezevenklerimden",
+"pezevenklerime",
+"pezevenklerimi",
+"pezevenklerimin",
+"pezevenklerimiz",
+"pezevenklerimizde",
+"pezevenklerimizden",
+"pezevenklerimize",
+"pezevenklerimizi",
+"pezevenklerimizin",
+"pezevenklerin",
+"pezevenklerinde",
+"pezevenklerinden",
+"pezevenklerine",
+"pezevenklerini",
+"pezevenklerinin",
+"pezevenkleriniz",
+"pezevenklerinizde",
+"pezevenklerinizden",
+"pezevenklerinize",
+"pezevenklerinizi",
+"pezevenklerinizin",
+"pezevenkleriz",
+"pezevenklersin",
+"pezevenklersiniz",
+"pezevenksin",
+"pezevenksiniz",
+"pezevenkte",
+"pezevenkten",
+"pezevenktir"
+],
+"piç": [
+"piçe",
+"piçi",
+"piçim",
+"piçimde",
+"piçimden",
+"piçime",
+"piçimi",
+"piçimin",
+"piçimiz",
+"piçimizde",
+"piçimizden",
+"piçimize",
+"piçimizi",
+"piçimizin",
+"piçin",
+"piçinde",
+"piçinden",
+"piçine",
+"piçini",
+"piçinin",
+"piçiniz",
+"piçinizde",
+"piçinizden",
+"piçinize",
+"piçinizi",
+"piçinizin",
+"piçiz",
+"piçler",
+"piçlerde",
+"piçlerden",
+"piçlerdir",
+"piçlere",
+"piçleri",
+"piçlerim",
+"piçlerimde",
+"piçlerimden",
+"piçlerime",
+"piçlerimi",
+"piçlerimin",
+"piçlerimiz",
+"piçlerimizde",
+"piçlerimizden",
+"piçlerimize",
+"piçlerimizi",
+"piçlerimizin",
+"piçlerin",
+"piçlerinde",
+"piçlerinden",
+"piçlerine",
+"piçlerini",
+"piçlerinin",
+"piçleriniz",
+"piçlerinizde",
+"piçlerinizden",
+"piçlerinize",
+"piçlerinizi",
+"piçlerinizin",
+"piçleriz",
+"piçlersin",
+"piçlersiniz",
+"piçsin",
+"piçsiniz",
+"piçte",
+"piçten",
+"piçtir"
+],
+"puşt": [
+"puştlardır",
+"puştlarsın",
+"puştlarsınız",
+"puştlarım",
+"puştlarız",
+"puştsun",
+"puştsunuz",
+"puşttur",
+"puştum",
+"puştuz"
+],
+"salak": [
+"salaklar",
+"salaklara",
+"salaklarda",
+"salaklardan",
+"salaklarıma",
+"salaklarımda",
+"salaklarımdan",
+"salaklarımı",
+"salaklarımın",
+"salaklarımız",
+"salaklarımıza",
+"salaklarımızda",
+"salaklarımızdan",
+"salaklarımızı",
+"salaklarımızın",
+"salaklarından",
+"salaklarının",
+"salaklarınıza",
+"salaklarınızda",
+"salaklarınızdan",
+"salaklarınızı",
+"salaklarınızın",
+"salakta",
+"salaktan",
+"salağa",
+"salağıma",
+"salağımda",
+"salağımdan",
+"salağımı",
+"salağımın",
+"salağımıza",
+"salağımızda",
+"salağımızdan",
+"salağımızı",
+"salağımızın",
+"salağında",
+"salağından",
+"salağının",
+"salağınıza",
+"salağınızda",
+"salağınızdan",
+"salağınızı",
+"salağınızın"
+],
+"yavşak": [
+"yavşaklar",
+"yavşaklara",
+"yavşaklarda",
+"yavşaklardan",
+"yavşaklardır",
+"yavşaklarsın",
+"yavşaklarsınız",
+"yavşakları",
+"yavşaklarım",
+"yavşaklarıma",
+"yavşaklarımda",
+"yavşaklarımdan",
+"yavşaklarımı",
+"yavşaklarımın",
+"yavşaklarımız",
+"yavşaklarımıza",
+"yavşaklarımızda",
+"yavşaklarımızdan",
+"yavşaklarımızı",
+"yavşaklarımızın",
+"yavşakların",
+"yavşaklarına",
+"yavşaklarında",
+"yavşaklarından",
+"yavşaklarını",
+"yavşaklarının",
+"yavşaklarınız",
+"yavşaklarınıza",
+"yavşaklarınızda",
+"yavşaklarınızdan",
+"yavşaklarınızı",
+"yavşaklarınızın",
+"yavşaklarız",
+"yavşaksın",
+"yavşaksınız",
+"yavşakta",
+"yavşaktan",
+"yavşaktır",
+"yavşağa",
+"yavşağı",
+"yavşağım",
+"yavşağıma",
+"yavşağımda",
+"yavşağımdan",
+"yavşağımı",
+"yavşağımın",
+"yavşağımız",
+"yavşağımıza",
+"yavşağımızda",
+"yavşağımızdan",
+"yavşağımızı",
+"yavşağımızın",
+"yavşağın",
+"yavşağına",
+"yavşağında",
+"yavşağından",
+"yavşağını",
+"yavşağının",
+"yavşağınız",
+"yavşağınıza",
+"yavşağınızda",
+"yavşağınızdan",
+"yavşağınızı",
+"yavşağınızın",
+"yavşağız"
+],
+"şerefsiz": [
+"şerefsizi",
+"şerefsizler"
+]
+}
+},
+"named": {
+"de": [
+"aaset",
+"firme",
+"frasse",
+"frasses",
+"hex",
+"hexene",
+"hext",
+"hur",
+"hurst",
+"hurt",
+"hurte",
+"hämmel",
+"häufe",
+"kanakin",
+"katers",
+"pup",
+"ratsch",
+"rott",
+"rottet",
+"schlöte",
+"stiefväter"
+],
+"es": [
+"canaria",
+"mamonas",
+"virga"
+],
+"it": [
+"inverse",
+"nane"
+],
+"nl": [
+"boere",
+"brute",
+"kuts",
+"kutter"
+],
+"pl": [
+"adolfina",
+"chuje",
+"ciotą",
+"hui",
+"huje",
+"huju",
+"jebali",
+"kluską",
+"kobyłą",
+"kurwą",
+"wydrą"
+],
+"pt": [
+"anãs",
+"chula",
+"cornuda",
+"guaribas",
+"monas",
+"pilas",
+"porras"
+],
+"tr": [
+"ibnene",
+"ibnesi",
+"oça",
+"oçna",
+"oçsun",
+"oçtan",
+"oçu",
+"oçum",
+"oçuma",
+"piçe",
+"piçi",
+"piçin",
+"piçine",
+"piçini",
+"salakta"
+]
+}
+}
