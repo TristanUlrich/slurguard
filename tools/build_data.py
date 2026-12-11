@@ -338,6 +338,32 @@ for e in entries:
         _zh_new.append(v)
 entries += _zh_new
 
+# Polish is inflected in seven cases: the forms SGJP gives for a Polish word of the vocabulary
+# (data/sources/pl-forms.json, 11 December 2026) follow that word, its flags and doubts included.
+# A form that is a word of a real name, a place or English is contextual.
+_pl = json.load(open(os.path.join(SRC, 'pl-forms.json'), encoding='utf-8'))
+_pl_named = set(_pl['named'])
+_pl_lemma = {}
+for e in entries:
+    if e.get('lang') == 'pl' and not e.get('form_of'):
+        _pl_lemma.setdefault(unicodedata.normalize('NFC', e['term']).lower(), e)
+_pl_have = {unicodedata.normalize('NFC', e['term']).lower() for e in entries if e.get('lang') == 'pl'}
+for lemma, forms in _pl['forms'].items():
+    e = _pl_lemma.get(lemma)
+    if e is None:
+        continue
+    for f in forms:
+        if f in _pl_have:
+            continue
+        _pl_have.add(f)
+        v = dict(e, id='%s.f%s' % (e['id'], hashlib.sha1(f.encode('utf-8')).hexdigest()[:6]), term=f,
+                 form_of=e['id'], source=e.get('source', '') + '; form from SGJP (2-clause BSD)')
+        if f in _pl_named and not v.get('requires_locale'):
+            v['ambiguous'] = 'high'
+            v['requires_locale'] = True
+            v['collides_with'] = (v.get('collides_with', '') + '; a word of a real name, a place or English').strip('; ')
+        entries.append(v)
+
 # Opaque identifiers: an id must never spell the word, because check() returns ids, never terms
 # (the promise that a verdict can be logged or shown without repeating the slur). Decisions in
 # data/exceptions.json use the source ids; data/collisions-names.json may use either (the finder

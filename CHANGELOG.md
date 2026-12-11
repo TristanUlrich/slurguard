@@ -21,6 +21,8 @@
 - **Accents no longer activate a real name:** a contextual word written with its accents counted
   in any project (pédé, pedał), so the first name Benoît, pejorative in one sense of the French
   Wiktionary, was held. A contextual word that is a real name or a place no longer counts so.
+- **Polish in all its cases:** 7,802 inflected forms of 1,137 Polish words, read in SGJP (2-clause BSD),
+  follow their word (pedała, bezmózgowcy). A form the pedal or another word shares (pedałach) is left out.
 - **Research vocabulary** (`data/sources/veille.json`, 400 entries in 10 languages: ar, de, es, fr, hi, it, nl, pl, pt, zh): slurs
   and insults read in free sources (Wiktionary, LDNOOBW, cuss, SexHateLex) that nothing caught,
   for groups the lists missed (origin, disability, caste, religion, LGBT people, women), and the
