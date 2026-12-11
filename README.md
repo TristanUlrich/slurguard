@@ -382,8 +382,8 @@ it, and its held slurs for it.
 
 | | real names and places stopped (of 233,614) | identity usernames stopped (of 720) | neutral phrases stopped (of 3,847) | unseen slurs stopped (of 215) | disguised slurs stopped (of 6,956) |
 |---|---|---|---|---|---|
-| **slurguard** (standard) | **100** (13 refused, 87 held) | **0** | 182 | **55.8 %** (27.9 % refused) | **52.1 %** |
-| slurguard (strict) | 170 | 0 | 182 | 55.8 % (35.3 % refused) | 53.3 % |
+| **slurguard** (standard) | **100** (13 refused, 87 held) | **0** | 182 | **56.3 %** (27.9 % refused) | **52.1 %** |
+| slurguard (strict) | 170 | 0 | 182 | 56.3 % (35.3 % refused) | 53.3 % |
 | namespace-guard | 371 | 60 | 427 | 16.3 % | 21.3 % |
 | obscenity | 595 | 5 | 185 | 7.9 % | 3.7 % |
 | glin-profanity (24 languages) | 930 | 8 | 388 | 14.0 % | 13.2 % |
@@ -435,9 +435,9 @@ The four presets trade these failures differently:
 | preset | names and places refused | held for a person | unseen slurs stopped | disguised slurs stopped | swear words refused |
 |---|---|---|---|---|---|
 | relaxed | 5 | 0 | 21.4 % | 20.4 % | 0.5 % |
-| **standard** | **13** | **87** | **55.8 %** | **52.1 %** | 30.4 % |
-| strict | 37 | 133 | 55.8 % | 53.3 % | 30.4 % |
-| kids | 69 | 129 | 55.8 % | 64.5 % | 45.6 % |
+| **standard** | **13** | **87** | **56.3 %** | **52.1 %** | 30.9 % |
+| strict | 37 | 133 | 56.3 % | 53.3 % | 30.9 % |
+| kids | 70 | 129 | 56.3 % | 64.5 % | 48.2 % |
 
 Two more sets push the disguises further. The **attack bench** (`node bench/attacks.mjs`) applies
 61 techniques gathered from research papers, Unicode security reports and the tricks people use
@@ -782,7 +782,7 @@ and what it cannot do: [docs/threat-model.md](docs/threat-model.md).
   like a sentence that uses it, and hate written without a listed word (a new code, a euphemism, an
   emoji standing for a word, a slur implied by context) passes.
 - **Most slurs it has never seen still get through.** On the half of HateCheck the vocabulary never
-  reads, it stops 55.8 % in the standard preset and refuses 27.9 % outright, which is more than any
+  reads, it stops 56.3 % in the standard preset and refuses 27.9 % outright, which is more than any
   filter we compared and still low.
 - **No native speaker has reviewed the vocabulary yet.** Most of it comes from Wiktionary; when only
   a definition suggests which group a word targets, the word is held rather than refused, and slurs
