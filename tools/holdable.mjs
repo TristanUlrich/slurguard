@@ -30,12 +30,15 @@ for (const l of fs.readFileSync(path.join(LEARN, 'cities500.txt'), 'utf8').split
 for (const w of fs.readFileSync('/usr/share/dict/web2', 'utf8').split('\n')) if (w) words.add(plain(w));
 const FREQ = path.join(LEARN, 'freq');
 const FREQUENT = 500;
+// Wiktionary codes whose frequency lists go by other names: Serbo-Croatian is Croatian, Serbian
+// and Bosnian; Bokmål and Nynorsk are Norwegian.
+const ALIAS = { sh: ['hr', 'sr', 'bs'], nb: ['no'], nn: ['no'] };
 const PERSON = new Set(['misogyny', 'insult', 'profanity', 'sexual']);
 const rank = {};
 if (fs.existsSync(FREQ)) for (const f of fs.readdirSync(FREQ)) {
   const m = new Map();
   fs.readFileSync(path.join(FREQ, f), 'utf8').split('\n').forEach((l, i) => { const w = plain(l.split(' ')[0] || ''); if (w && !m.has(w)) m.set(w, i + 1); });
-  rank[f.slice(0, 2)] = m;
+  rank[f.split('_')[0]] = m;
 }
 
 const out = [];
@@ -52,8 +55,10 @@ for (const e of createGuard({}).list({ withTerms: true })) {
   // its language. Frequent: among the 500 commonest words of the OpenSubtitles frequency lists
   // (FrequencyWords, hermitdave, CC BY-SA 4.0), where a list exists.
   const doubts = (e.collides_with || '').split(';').map((x) => x.trim()).filter(Boolean);
-  const r = rank[e.lang];
-  if (r && plain(e.term).split(/\s+/).some((w) => (r.get(w) ?? Infinity) <= FREQUENT)) continue;
+  const lists = (ALIAS[e.lang] ?? [e.lang]).map((l) => rank[l]).filter(Boolean);
+  // a single word only: an expression (đĩ ngựa) is no ordinary text because one of its words is
+  const one = plain(e.term);
+  if (!/\s/.test(one) && lists.some((r) => (r.get(one) ?? Infinity) <= FREQUENT)) continue;
   // either kind: a word the dictionary knows as a real name or a proper name is never held
   if (doubts.some((x) => /real name|proper name/.test(x))) continue;
   const group = !PERSON.has(e.category);

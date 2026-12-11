@@ -30,7 +30,8 @@ done
 # Word frequency lists from OpenSubtitles (FrequencyWords by Hermit Dave, CC BY-SA 4.0): read by
 # tools/holdable.mjs only, as a learning source, never as a measure.
 mkdir -p learning/freq
-for l in en fr de es pt it nl pl ru ar; do
+for l in en fr de es pt it nl pl ru ar fi hu et sv hr sr bs ro uk cs tr ka mk is da el lt sq bg no \
+    fa he ko ms id ca sl lv gl eu sk vi th zh_cn; do
   curl -sSL -o "learning/freq/${l}_50k.txt" \
     "https://raw.githubusercontent.com/hermitdave/FrequencyWords/master/content/2018/$l/${l}_50k.txt"
 done
