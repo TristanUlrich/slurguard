@@ -1426,7 +1426,7 @@ function find(text, compiled, policy, t, flagLetters = false) {
       // collision, or a slur only in another language, is two doubts on top of each other (Niger);
       // nor against the bulk Wiktionary vocabulary, whose inflections are one letter from real
       // names (the Czech negryni, one letter from Negroni)
-      if (v.typo && (c.entry.requires_locale || c.entry.ambiguous || c.entry.polysemous || /^(wikt|veille)\./.test(String(c.id)))) continue;
+      if (v.typo && (c.entry.requires_locale || c.entry.ambiguous || c.entry.polysemous || /^(wikt|veille|native)\./.test(String(c.id)))) continue;
       if (c.excuses.includes(v.s) || policy.allowBare.includes(v.s)) continue;
       // a word excused as a whole is not cut to find the entry again (therapist is not "the" + rapist)
       if (v.r && (c.excuses.includes(v.r.s) || policy.allowBare.includes(v.r.s))) continue;

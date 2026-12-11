@@ -1742,7 +1742,7 @@ def _find(text, compiled, policy, t, flag_letters=False):
             # names (the Czech negryni, one letter from Negroni)
             e = c['entry']
             if v.get('typo') and (e.get('requires_locale') or e.get('ambiguous') or e.get('polysemous')
-                                  or str(c['id']).startswith(('wikt.', 'veille.'))):
+                                  or str(c['id']).startswith(('wikt.', 'veille.', 'native.'))):
                 continue
             if v['s'] in c['excuses'] or v['s'] in policy['allowBare']:
                 continue

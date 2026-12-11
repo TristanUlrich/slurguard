@@ -10,6 +10,17 @@
   is among the 500 commonest words of its language, a word for a group (`Behinderte`, `homos`) only
   when the dictionary knows no neutral use of it, since people use those of themselves
   (`tools/holdable.mjs`, `data/holdable.json`); messages are unchanged.
+- **Nine Wiktionaries read in their own language** (`data/sources/native.json`, 10,612 entries in
+  fr, de, es, it, nl, pl, pt, ru, zh): the English Wiktionary describes other languages' slurs
+  badly; each language's own dictionary marks them (péjoratif, abwertend, pogardliwy, despectivo)
+  and gives their inflected forms. A group word it calls offensive is a slur (severity 3), one it
+  only calls pejorative is milder and active where its language is declared; an insult to a person
+  it calls offensive has severity 2. A word with an ordinary sense or a frequent one is active only
+  on request, a word that stops a name or a place of the learning sources only where its language
+  is declared. Unseen HateCheck slurs with their language declared: 61.9 % to 64.7 %.
+- **Accents no longer activate a real name:** a contextual word written with its accents counted
+  in any project (pédé, pedał), so the first name Benoît, pejorative in one sense of the French
+  Wiktionary, was held. A contextual word that is a real name or a place no longer counts so.
 - **Research vocabulary** (`data/sources/veille.json`, 374 entries in 10 languages: ar, de, es, fr, hi, it, nl, pl, pt, zh): slurs
   and insults read in free sources (Wiktionary, LDNOOBW, cuss, SexHateLex) that nothing caught,
   for groups the lists missed (origin, disability, caste, religion, LGBT people, women).

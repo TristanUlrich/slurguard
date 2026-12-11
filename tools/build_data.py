@@ -261,6 +261,13 @@ for e in VEILLE['entries']:
     e = {k: v for k, v in e.items() if k != 'from'}
     e['source'] = VEILLE['source']
     CHAT['entries'].append(e)
+# the Wiktionaries of nine languages read in their own language (11 December 2026): only words the
+# vocabulary did not have; a word with an ordinary sense, a name or a frequent word is contextual
+NATIVE = json.load(open(os.path.join(SRC, 'native.json'), encoding='utf-8'))
+for e in NATIVE['entries']:
+    e = {k: v for k, v in e.items() if k != 'from'}
+    e['source'] = NATIVE['source']
+    CHAT['entries'].append(e)
 _key = lambda e: (e.get('lang') or '', unicodedata.normalize('NFC', e['term']).lower())
 _chat_keys = {_key(e) for e in CHAT['entries']}
 _replaced = {e['id']: e for e in entries if str(e['id']).split('.')[0] in ('wikt', 'dsojevic') and _key(e) in _chat_keys}
@@ -402,6 +409,11 @@ for group in by_spelling.values():
         for e in group:
             if e['category'] not in OPTIONAL and e.get('requires_locale'):
                 e['no_exact'] = True
+# ...or unless it is a real name or place itself: accents prove a language, not a slur (Benoît,
+# a pejorative sense in the French Wiktionary, is first a first name)
+for e in entries:
+    if e.get('requires_locale') and re.search(r'real name|proper name', e.get('collides_with') or ''):
+        e['no_exact'] = True
 
 # Entries whose plain spelling is an ordinary word of their language: counted only with their accents
 # typed (attarde, the verb "to linger"; bride, a bridle and the English bride). Reported on real
