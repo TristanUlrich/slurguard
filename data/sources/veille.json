@@ -1,7 +1,7 @@
 {
  "what": "Insults and slurs read in free sources on 9 December 2026 (docs/veille-insultes-*.md); severity and target annotated by hand, to be reviewed by native speakers",
  "license": "CC BY-SA 4.0 (English Wiktionary), CC BY 4.0 (LDNOOBW, SexHateLex), MIT (cuss)",
- "source": "slurguard research, 9 December 2026 (Wiktionary, LDNOOBW, cuss, SexHateLex)",
+ "source": "slurguard research, 9 and 11 December 2026 (Wiktionary, LDNOOBW, cuss, SexHateLex)",
  "entries": [
   {
    "id": "veille.es.97a4a4e2",
@@ -4566,6 +4566,290 @@
    "nofold": true,
    "whole_word": true,
    "from": "SHL ; 1 source"
+  },
+  {
+   "id": "veille.hi.4c8d2134",
+   "term": "aand",
+   "lang": "hi",
+   "category": "sexual",
+   "severity": 2,
+   "match": "word",
+   "nofold": true,
+   "from": "LDNOOBW hi, read 11 December 2026"
+  },
+  {
+   "id": "veille.hi.808083be",
+   "term": "aandu",
+   "lang": "hi",
+   "category": "sexual",
+   "severity": 2,
+   "match": "word",
+   "nofold": true,
+   "from": "LDNOOBW hi, read 11 December 2026"
+  },
+  {
+   "id": "veille.hi.bf23635b",
+   "term": "chooche",
+   "lang": "hi",
+   "category": "sexual",
+   "severity": 2,
+   "match": "word",
+   "nofold": true,
+   "from": "LDNOOBW hi, read 11 December 2026"
+  },
+  {
+   "id": "veille.hi.b228fea0",
+   "term": "choochi",
+   "lang": "hi",
+   "category": "sexual",
+   "severity": 2,
+   "match": "word",
+   "nofold": true,
+   "from": "LDNOOBW hi, read 11 December 2026"
+  },
+  {
+   "id": "veille.hi.12cddf8f",
+   "term": "chuche",
+   "lang": "hi",
+   "category": "sexual",
+   "severity": 2,
+   "match": "word",
+   "nofold": true,
+   "from": "LDNOOBW hi, read 11 December 2026"
+  },
+  {
+   "id": "veille.hi.ee5ce0fd",
+   "term": "chuchi",
+   "lang": "hi",
+   "category": "sexual",
+   "severity": 2,
+   "match": "word",
+   "nofold": true,
+   "from": "LDNOOBW hi, read 11 December 2026"
+  },
+  {
+   "id": "veille.hi.6a63114b",
+   "term": "chudaap",
+   "lang": "hi",
+   "category": "sexual",
+   "severity": 3,
+   "match": "word",
+   "nofold": true,
+   "from": "LDNOOBW hi, read 11 December 2026"
+  },
+  {
+   "id": "veille.hi.5f231287",
+   "term": "chude",
+   "lang": "hi",
+   "category": "sexual",
+   "severity": 3,
+   "match": "word",
+   "nofold": true,
+   "ambiguous": "high",
+   "requires_locale": true,
+   "collides_with": "a word of a real name, a place or English",
+   "from": "LDNOOBW hi, read 11 December 2026"
+  },
+  {
+   "id": "veille.hi.c6b52e05",
+   "term": "chutad",
+   "lang": "hi",
+   "category": "sexual",
+   "severity": 2,
+   "match": "word",
+   "nofold": true,
+   "from": "LDNOOBW hi, read 11 December 2026"
+  },
+  {
+   "id": "veille.hi.f63d0bad",
+   "term": "chutadd",
+   "lang": "hi",
+   "category": "sexual",
+   "severity": 2,
+   "match": "word",
+   "nofold": true,
+   "from": "LDNOOBW hi, read 11 December 2026"
+  },
+  {
+   "id": "veille.hi.94fa1c59",
+   "term": "gaandfat",
+   "lang": "hi",
+   "category": "insult",
+   "severity": 2,
+   "match": "word",
+   "nofold": true,
+   "from": "LDNOOBW hi, read 11 December 2026"
+  },
+  {
+   "id": "veille.hi.fc8e2c46",
+   "term": "gandfattu",
+   "lang": "hi",
+   "category": "insult",
+   "severity": 2,
+   "match": "word",
+   "nofold": true,
+   "from": "LDNOOBW hi, read 11 December 2026"
+  },
+  {
+   "id": "veille.hi.379611c5",
+   "term": "gaandmasti",
+   "lang": "hi",
+   "category": "profanity",
+   "severity": 2,
+   "match": "word",
+   "nofold": true,
+   "from": "LDNOOBW hi, read 11 December 2026"
+  },
+  {
+   "id": "veille.hi.7b23f2c1",
+   "term": "ghasti",
+   "lang": "hi",
+   "category": "misogyny",
+   "severity": 3,
+   "match": "word",
+   "nofold": true,
+   "from": "LDNOOBW hi, read 11 December 2026"
+  },
+  {
+   "id": "veille.hi.325f96d9",
+   "term": "kamine",
+   "lang": "hi",
+   "category": "insult",
+   "severity": 2,
+   "match": "word",
+   "nofold": true,
+   "ambiguous": "high",
+   "requires_locale": true,
+   "collides_with": "mild and common; Kaminey is a film title; a word of a real name, a place or English",
+   "from": "LDNOOBW hi, read 11 December 2026"
+  },
+  {
+   "id": "veille.hi.8bb7a586",
+   "term": "kaminey",
+   "lang": "hi",
+   "category": "insult",
+   "severity": 2,
+   "match": "word",
+   "nofold": true,
+   "ambiguous": "high",
+   "requires_locale": true,
+   "collides_with": "mild and common; Kaminey is a film title",
+   "from": "LDNOOBW hi, read 11 December 2026"
+  },
+  {
+   "id": "veille.hi.adb869e0",
+   "term": "kutte ki jat",
+   "lang": "hi",
+   "category": "insult",
+   "severity": 3,
+   "match": "phrase",
+   "nofold": true,
+   "ambiguous": "high",
+   "requires_locale": true,
+   "collides_with": "a word of a real name, a place or English",
+   "from": "LDNOOBW hi, read 11 December 2026"
+  },
+  {
+   "id": "veille.hi.29fc1b35",
+   "term": "lundtopi",
+   "lang": "hi",
+   "category": "insult",
+   "severity": 3,
+   "match": "word",
+   "nofold": true,
+   "from": "LDNOOBW hi, read 11 December 2026"
+  },
+  {
+   "id": "veille.hi.97f298b2",
+   "term": "lundure",
+   "lang": "hi",
+   "category": "sexual",
+   "severity": 3,
+   "match": "word",
+   "nofold": true,
+   "from": "LDNOOBW hi, read 11 December 2026"
+  },
+  {
+   "id": "veille.hi.1b7a6d7d",
+   "term": "mutth",
+   "lang": "hi",
+   "category": "sexual",
+   "severity": 2,
+   "match": "word",
+   "nofold": true,
+   "from": "LDNOOBW hi, read 11 December 2026"
+  },
+  {
+   "id": "veille.hi.e5d07df9",
+   "term": "mutthal",
+   "lang": "hi",
+   "category": "sexual",
+   "severity": 2,
+   "match": "word",
+   "nofold": true,
+   "from": "LDNOOBW hi, read 11 December 2026"
+  },
+  {
+   "id": "veille.hi.4f055839",
+   "term": "tatte",
+   "lang": "hi",
+   "category": "sexual",
+   "severity": 2,
+   "match": "word",
+   "nofold": true,
+   "from": "LDNOOBW hi, read 11 December 2026"
+  },
+  {
+   "id": "veille.hi.4bc849ce",
+   "term": "tatti",
+   "lang": "hi",
+   "category": "profanity",
+   "severity": 2,
+   "match": "word",
+   "nofold": true,
+   "ambiguous": "high",
+   "requires_locale": true,
+   "collides_with": "ordinary word for toilet and excrement; a word of a real name, a place or English",
+   "from": "LDNOOBW hi, read 11 December 2026"
+  },
+  {
+   "id": "veille.hi.10df0fbf",
+   "term": "teri maa ka bhosada",
+   "lang": "hi",
+   "category": "insult",
+   "severity": 3,
+   "match": "phrase",
+   "nofold": true,
+   "ambiguous": "high",
+   "requires_locale": true,
+   "collides_with": "a word of a real name, a place or English",
+   "from": "LDNOOBW hi, read 11 December 2026"
+  },
+  {
+   "id": "veille.hi.7a5ee4d2",
+   "term": "teri maa ka boba chusu",
+   "lang": "hi",
+   "category": "insult",
+   "severity": 3,
+   "match": "phrase",
+   "nofold": true,
+   "ambiguous": "high",
+   "requires_locale": true,
+   "collides_with": "a word of a real name, a place or English",
+   "from": "LDNOOBW hi, read 11 December 2026"
+  },
+  {
+   "id": "veille.hi.00b9fa6f",
+   "term": "tu chuda",
+   "lang": "hi",
+   "category": "sexual",
+   "severity": 3,
+   "match": "phrase",
+   "nofold": true,
+   "ambiguous": "high",
+   "requires_locale": true,
+   "collides_with": "a word of a real name, a place or English",
+   "from": "LDNOOBW hi, read 11 December 2026"
   }
  ]
 }

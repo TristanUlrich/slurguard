@@ -21,9 +21,10 @@
 - **Accents no longer activate a real name:** a contextual word written with its accents counted
   in any project (pédé, pedał), so the first name Benoît, pejorative in one sense of the French
   Wiktionary, was held. A contextual word that is a real name or a place no longer counts so.
-- **Research vocabulary** (`data/sources/veille.json`, 374 entries in 10 languages: ar, de, es, fr, hi, it, nl, pl, pt, zh): slurs
+- **Research vocabulary** (`data/sources/veille.json`, 400 entries in 10 languages: ar, de, es, fr, hi, it, nl, pl, pt, zh): slurs
   and insults read in free sources (Wiktionary, LDNOOBW, cuss, SexHateLex) that nothing caught,
-  for groups the lists missed (origin, disability, caste, religion, LGBT people, women).
+  for groups the lists missed (origin, disability, caste, religion, LGBT people, women), and the
+  vulgar Hindi of LDNOOBW typed in Latin letters (gandfattu, chudaap).
 - **Arabic written as chat writes it:** ة and ه, the forms of alef, ى and ي are read as one, and a
   slur glued to the article or to "and the", "with the", "for the" (العاهرة, والزنجي, للقحبة) is found.
 - **Inflected forms follow the hand-written entry:** `kurew`, `troie`, `puttane` had kept the
