@@ -756,6 +756,9 @@ tables = {
     'whole_script': WHOLE_SCRIPT, 'sequences': SEQUENCES, 'glue': GLUE, 'glue_end': GLUE_END,
     # what to tell the person who typed it: never the word, never which word
     'messages': MESSAGES,
+    # the commonest words of each language: a message whose project declares no language is read in
+    # the language they point to (engine: guessLocale)
+    'guess': json.load(open(os.path.join(SRC, 'guess.json'), encoding='utf-8'))['words'],
     # never inside a machine-made code (the default alphabet has no vowels: these forms are the ones it makes)
     'code_blocklist': ['kkk', 'fck', 'fgt', 'fgg', 'nggr', 'ngr', 'cnt', 'sht', 'fvck', 'fuk', 'fkn', 'dck', 'kys', 'zzz88'],
     'unicode': {k: v for k, v in UNICODE.items() if k != 'what'},
@@ -824,6 +827,24 @@ tables['data_version'] = hashlib.sha256(json.dumps(dict(tables, entries=sorted(e
 # Wiktionary, the Wiktionaries in their own language, the forms SGJP inflects: ids ending .f and six
 # hex digits) goes to the packs of its language, or the core would weigh megabytes (11 December 2026)
 bulk = lambda e: str(e['id']).split('.')[0] in ('wikt', 'native') or re.search(r'\.f[0-9a-f]{6}$', str(e['id']))
+# everyday words that a dictionary also gives a slur sense, rarer by far (mulher: woman; bóng:
+# shadow): read on 13 December 2026 among the hate words of the 3,000 commonest of their language;
+# active only on request (polysemous)
+EVERYDAY = {('pt', 'mulher'), ('pt', 'mulheres'), ('it', 'culo'), ('es', 'loca'), ('es', 'india'),
+            ('vi', 'bóng'), ('vi', 'ngựa'), ('vi', 'tộc'), ('vi', 'thổ'), ('en', 'san'), ('en', 'jerry'),
+            ('en', 'mac'), ('nl', 'pot'),
+            # the name a group gives itself, before any insult (Behinderte: disabled people, the insult
+            # is the adjective behindert; hijra: the Indian third-gender community)
+            ('de', 'behinderte'), ('de', 'behinderten'), ('hi', 'hijra')}
+for e in entries:
+    if (e.get('lang'), unicodedata.normalize('NFC', str(e.get('term', ''))).lower()) in EVERYDAY:
+        e['polysemous'] = True
+# a contextual word that is also a person's name or a place (Tran) wakes only where the project
+# declares its language, never on a guess from the words of a message (engine: guessLocale)
+NAME_DOUBT = re.compile(r'real name|proper name|surname|first name|given name|place|a word of a real name', re.I)
+for e in entries:
+    if e.get('requires_locale') and NAME_DOUBT.search(str(e.get('collides_with', ''))):
+        e['name_word'] = True
 core = [e for e in entries if not bulk(e)]
 packs = {}
 for e in entries:

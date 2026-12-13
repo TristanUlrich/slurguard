@@ -13767,6 +13767,55 @@
      "want": "review"
     }
    ]
+  },
+  {
+   "name": "guess-locale",
+   "why": "no language declared: a message wakes the contextual words of its own language, never a name, and silences nothing",
+   "options": {
+    "preset": "standard",
+    "mode": "text"
+   },
+   "ops": [],
+   "cases": [
+    {
+     "text": "Du bist so behindert.",
+     "want": "review"
+    },
+    {
+     "text": "Behinderte haben Rechte.",
+     "want": "allow"
+    },
+    {
+     "text": "Ela é uma mulher muito inteligente.",
+     "want": "allow"
+    },
+    {
+     "text": "hello Tran, how are you?",
+     "want": "allow"
+    },
+    {
+     "text": "ur dumb",
+     "want": "allow"
+    }
+   ],
+   "queries": []
+  },
+  {
+   "name": "guess-locale-off",
+   "why": "guessLocale: false keeps the earlier reading",
+   "options": {
+    "preset": "standard",
+    "mode": "text",
+    "guessLocale": false
+   },
+   "ops": [],
+   "cases": [
+    {
+     "text": "Du bist so behindert.",
+     "want": "allow"
+    }
+   ],
+   "queries": []
   }
  ]
 }

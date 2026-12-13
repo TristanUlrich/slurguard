@@ -2,6 +2,19 @@
 
 ## Unreleased
 
+- **The language of a message is guessed when none is declared** (`guessLocale`, on by default, text
+  mode only). Most projects never set `locale`, and lost the contextual slurs of every language. The
+  300 commonest words of 44 languages (FrequencyWords, `data/sources/guess.json`) and the script now
+  name the language of a message, which wakes that language's contextual words for that message.
+  A guess silences nothing (words ordinary in that language, the sentence rules of other languages
+  and the holds of a project without a language stay as they are), and never wakes a word that is
+  also a person's name or a place (`name_word`, from the collisions of each entry). Benchmark, no
+  language declared: slur sentences caught 835 to 1,041 of 1,545, swearing 332 to 572 of 1,100,
+  neutral sentences held 175 to 176 of 3,847; names unchanged.
+- **Everyday words and group names off unless requested.** Words a dictionary gives a rare slur sense
+  (`mulher`, woman; `bóng`, shadow; `culo`; `loca`) and names a group gives itself (`Behinderte`,
+  `hijra`: the insult is the adjective `behindert`) are now polysemous: active only with
+  `polysemous: true`.
 - **More slurs caught in names when no language is declared.** A contextual slur (one that is also
   an ordinary word somewhere) was switched off unless its language was declared, so a username like
   `zorra` or `teef` passed. In a name, a severe one is now held for a person when its spelling is

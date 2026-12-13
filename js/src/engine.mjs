@@ -93,6 +93,7 @@ function compileData(data) {
     breaks: new Set([...(data.edge_breaks ?? '')]),
     // sentence rules (threats...), read in text mode only: see phrases.mjs
     phrases: compilePhrases(data.phrases),
+    guess: compileGuess(data.guess),
     memo: new Map(),
   };
 }
@@ -425,8 +426,58 @@ export class SlurguardError extends Error {
   }
 }
 
+// ------------------------------------------------------------------ the language of a message
+
+// Each common word, with the languages it belongs to and its weight in each (one over the number
+// of languages that share it: "de" says little, "nicht" says German).
+function compileGuess(words) {
+  const df = new Map();
+  for (const ws of Object.values(words ?? {})) for (const w of new Set(ws)) df.set(w, (df.get(w) ?? 0) + 1);
+  const m = new Map();
+  for (const [lang, ws] of Object.entries(words ?? {})) for (const w of new Set(ws)) {
+    if (!m.has(w)) m.set(w, []);
+    m.get(w).push([lang, 1 / df.get(w)]);
+  }
+  return m;
+}
+
+// A script that is one language here (code point ranges, the same in the Python engine)
+const GUESS_SCRIPTS = [[[0x3040, 0x30FF]], null,
+  [[0x3400, 0x4DBF], [0x4E00, 0x9FFF], [0xF900, 0xFAFF], [0x20000, 0x2A6DF]], 'zh',
+  [[0x1100, 0x11FF], [0x3130, 0x318F], [0xAC00, 0xD7AF]], 'ko',
+  [[0x0900, 0x097F]], 'hi', [[0x0590, 0x05FF]], 'he', [[0x0370, 0x03FF], [0x1F00, 0x1FFF]], 'el',
+  [[0x0E00, 0x0E7F]], 'th', [[0x10A0, 0x10FF]], 'ka'];
+const GUESS_ARABIC = [[0x0600, 0x06FF], [0x0750, 0x077F], [0xFB50, 0xFDFF], [0xFE70, 0xFEFF]];
+const GUESS_CYRILLIC = [[0x0400, 0x04FF]];
+const guessIn = (cp, rs) => rs.some(([a, b]) => cp >= a && cp <= b);
+
+// The language a message is written in, or null when its words do not say so clearly: a script of
+// one language decides alone; otherwise the common words vote, and the first language must have at
+// least one whole word's weight and half as much again as the second.
+function guessLanguage(text, t) {
+  const s = text.normalize('NFC').toLowerCase();
+  let arabic = false, cyrillic = false;
+  for (const ch of s) {
+    const cp = ch.codePointAt(0);
+    if (cp < 0x0370) continue;
+    for (let i = 0; i < GUESS_SCRIPTS.length; i += 2) if (guessIn(cp, GUESS_SCRIPTS[i])) return GUESS_SCRIPTS[i + 1];
+    if (guessIn(cp, GUESS_ARABIC)) arabic = true;
+    else if (guessIn(cp, GUESS_CYRILLIC)) cyrillic = true;
+  }
+  const score = new Map();
+  for (const w of s.match(/\p{L}+/gu) ?? []) for (const [lang, v] of t.guess.get(w) ?? []) score.set(lang, (score.get(lang) ?? 0) + v);
+  let r = [...score].sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1));
+  const clear = (q) => q.length > 0 && (q.length < 2 || q[0][1] >= 1.5 * q[1][1]);
+  if (arabic || cyrillic) {
+    const ok = arabic ? ['ar', 'fa'] : ['ru', 'uk', 'bg', 'sr', 'mk'];
+    r = r.filter(([l]) => ok.includes(l));
+    return clear(r) ? r[0][0] : ok[0];
+  }
+  return clear(r) && r[0][1] >= 1 ? r[0][0] : null;
+}
+
 const OPTION_KEYS = ['preset', 'mode', 'categories', 'ambiguous', 'evasive', 'locale', 'languages', 'packs',
-  'polysemous', 'typos', 'wide', 'maxLength', 'allow', 'remove', 'add', 'reserved', 'protect', 'data', 'phraseDoubt'];
+  'polysemous', 'typos', 'wide', 'maxLength', 'allow', 'remove', 'add', 'reserved', 'protect', 'data', 'phraseDoubt', 'guessLocale'];
 
 // The closest known name, for "did you mean": two edits at most, case ignored.
 function closest(word, names) {
@@ -519,7 +570,7 @@ function mergePolicy(raw, data) {
   const phraseDoubt = options.phraseDoubt ?? preset.phrase_doubt ?? 'review';
   if (!isStr(phraseDoubt) || !isAction3(phraseDoubt)) throw new SlurguardError('BAD_VALUE', 'phraseDoubt must be "allow", "review" or "refuse"', 'phraseDoubt');
   if (!isStr(evasive) || !isAction3(evasive)) throw new SlurguardError('BAD_VALUE', 'evasive must be "allow", "review" or "refuse"', 'evasive');
-  for (const k of ['polysemous', 'typos', 'wide']) if (options[k] != null && typeof options[k] !== 'boolean') throw new SlurguardError('BAD_VALUE', `${k} must be true or false`, k);
+  for (const k of ['polysemous', 'typos', 'wide', 'guessLocale']) if (options[k] != null && typeof options[k] !== 'boolean') throw new SlurguardError('BAD_VALUE', `${k} must be true or false`, k);
   const maxLength = options.maxLength ?? MAX_INPUT;
   if (!Number.isInteger(maxLength) || maxLength < 1 || maxLength > MAX_INPUT)
     throw new SlurguardError('BAD_VALUE', `maxLength must be a whole number from 1 to ${MAX_INPUT}`, 'maxLength');
@@ -536,11 +587,16 @@ function mergePolicy(raw, data) {
     ambiguous,
     evasive,
     locale: strings(options.locale, 'locale').map((x) => x.toLowerCase().split(/[-_]/)[0]),
+    // the languages whose contextual words are awake: the declared ones, or the one a message's words
+    // point to (guessLocale)
+    wake: strings(options.locale, 'locale').map((x) => x.toLowerCase().split(/[-_]/)[0]),
     allow: strings(options.allow, 'allow'),
     reservedOption: r === true || r === 'extended' ? r : null,
     reserved: r === true ? [...data.reserved] : r === 'extended' ? [...data.reserved_extended] : (Array.isArray(r) ? [...r] : []),
     protect: strings(options.protect, 'protect'),
     polysemous: options.polysemous === true,
+    // a message whose project declares no language is read in the language its words point to
+    guessLocale: options.guessLocale !== false,
     typos: options.typos === true,
     // wide reading (strict and kids): a letter off on purpose, shorter words backwards; held at most
     wide: options.wide != null ? options.wide === true : preset.wide === true,
@@ -568,6 +624,13 @@ function categoryRule(c, policy) {
   return a;
 }
 
+// Is a contextual word's language awake: declared by the project, or guessed from the words of the
+// message, unless the word is also a name or a place, or ordinary in that very language
+function wordAwake(e, policy) {
+  const l = String(e.lang);
+  return policy.locale.includes(l) || (policy.wake.includes(l) && !e.name_word && !(e.ordinary_in ?? []).includes(l));
+}
+
 function actionFor(c, policy, exact = false) {
   const e = c.entry;
   // a word that reads as a slur only when someone picks it as a name (therapist: "the rapist")
@@ -576,10 +639,10 @@ function actionFor(c, policy, exact = false) {
   if (rule === 'allow') return 'allow';
   // a swear word known only from the dictionary is hidden only where its language is declared (an
   // Estonian swear word has no business hiding a word in an English comment)
-  if (String(c.id).startsWith('wikt.') && rawRule(c, policy) === 'mask' && !policy.locale.includes(String(e.lang))) return 'allow';
+  if (String(c.id).startsWith('wikt.') && rawRule(c, policy) === 'mask' && !wordAwake(e, policy)) return 'allow';
   if (e.ordinary_in && e.ordinary_in.some((l) => policy.locale.includes(l))) return 'allow';
   // ambiguous outside its language, unless written exactly, accents included (pédé, pedał)
-  if (e.requires_locale && !exact && !policy.locale.includes(String(e.lang))) {
+  if (e.requires_locale && !exact && !wordAwake(e, policy)) {
     // no language declared at all: a severe slur ordinary in at most one other language is held
     // like an ambiguous word instead of dropped (tools/build_data.py, hold_without_locale)
     // (tools/holdable.mjs: hold_in_names, a word that is no real name nor place, held in names only)
@@ -595,7 +658,7 @@ function actionFor(c, policy, exact = false) {
     // a swear word that is also a frequent ordinary word (kanker: cancer; Opfer: victim) is hidden
     // only where its language is declared: elsewhere it is far more often the ordinary word
     // (in a name too: the surname Cumming is not refused because its category would be hidden in a message)
-    if (e.ambiguous === 'high' && rawRule(c, policy) === 'mask' && !policy.locale.includes(String(e.lang))) {
+    if (e.ambiguous === 'high' && rawRule(c, policy) === 'mask' && !wordAwake(e, policy)) {
       // ...but a name cannot be half-hidden, and a hard word that is no real name nor place (zorra,
       // troia are, in no list we read, a person's name) is held for a person in a name
       if (e.hold_in_names && policy.mode !== 'text' && !policy.locale.length && (e.severity ?? 4) >= 3) return 'review';
@@ -1939,7 +2002,13 @@ function createGuardWith(BASE, options = {}) {
   const run = (text, opts = {}) => {
     // a missing or non-string value is an error, never a silent allow (a JSON body without the field)
     if (typeof text !== 'string') throw new SlurguardError('BAD_VALUE', `the text must be a string, not ${text === null ? 'null' : typeof text}`, 'text');
-    const p = opts.mode ? { ...policy, mode: opts.mode } : policy;
+    let p = opts.mode ? { ...policy, mode: opts.mode } : policy;
+    if (p.mode === 'text' && p.guessLocale && !p.locale.length) {
+      const lang = guessLanguage(text, t);
+      // the guess only wakes the words of that language: it silences nothing (ordinary_in, the sentence
+      // rules of other languages and the holds of a project without a language stay as they are)
+      if (lang) p = { ...p, wake: [lang] };
+    }
     const { matches, reasons } = find(text, compiled, p, t);
     let verdict = 'allow';
     for (const m of matches) if (RANK[m.action] > RANK[verdict]) verdict = m.action;
@@ -2115,7 +2184,7 @@ function createGuardWith(BASE, options = {}) {
     },
     /** The entries a word would trigger, disguised or not, whatever the current settings. */
     find(word, opts = {}) {
-      const all = { ...policy, categories: {}, ambiguous: { low: 'refuse', high: 'refuse' }, locale: [], allowBare: [] };
+      const all = { ...policy, categories: {}, ambiguous: { low: 'refuse', high: 'refuse' }, locale: [], wake: [], allowBare: [] };
       const ids = new Set(find(word, compiled, all, t).matches.map((m) => m.id));
       return compiled.list.filter((c) => ids.has(c.id)).map((c) => publicEntry(c.entry, opts.withTerms));
     },
@@ -2149,7 +2218,7 @@ function createGuardWith(BASE, options = {}) {
     export() {
       // the language packs given to slurguard/lite are named, not copied: pass them again with
       // the saved settings (createGuard({ ...saved, packs: [fr] }))
-      const { allowBare, allowSet, reservedBare, protectBare, reservedOption, packLangs, ...rest } = policy;
+      const { allowBare, allowSet, reservedBare, protectBare, reservedOption, packLangs, wake, ...rest } = policy;
       const out = JSON.parse(JSON.stringify(rest));
       if (reservedOption) out.reserved = reservedOption;
       if (!out.add.length) delete out.add;

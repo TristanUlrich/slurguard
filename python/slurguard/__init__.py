@@ -110,6 +110,74 @@ def _is_mark(c):
     return _in_ranges(ord(c), _U['M'])
 
 
+# ------------------------------------------------------------------ the language of a message
+
+def _compile_guess(words):
+    """Each common word, with the languages it belongs to and its weight in each (one over the number
+    of languages that share it: "de" says little, "nicht" says German)."""
+    df = {}
+    for ws in (words or {}).values():
+        for w in dict.fromkeys(ws):
+            df[w] = df.get(w, 0) + 1
+    m = {}
+    for lang, ws in (words or {}).items():
+        for w in dict.fromkeys(ws):
+            m.setdefault(w, []).append((lang, 1 / df[w]))
+    return m
+
+
+# A script that is one language here (code point ranges, the same in the JavaScript engine)
+_GUESS_SCRIPTS = [([(0x3040, 0x30FF)], None),
+                  ([(0x3400, 0x4DBF), (0x4E00, 0x9FFF), (0xF900, 0xFAFF), (0x20000, 0x2A6DF)], 'zh'),
+                  ([(0x1100, 0x11FF), (0x3130, 0x318F), (0xAC00, 0xD7AF)], 'ko'),
+                  ([(0x0900, 0x097F)], 'hi'), ([(0x0590, 0x05FF)], 'he'), ([(0x0370, 0x03FF), (0x1F00, 0x1FFF)], 'el'),
+                  ([(0x0E00, 0x0E7F)], 'th'), ([(0x10A0, 0x10FF)], 'ka')]
+_GUESS_ARABIC = [(0x0600, 0x06FF), (0x0750, 0x077F), (0xFB50, 0xFDFF), (0xFE70, 0xFEFF)]
+_GUESS_CYRILLIC = [(0x0400, 0x04FF)]
+
+
+def _guess_in(cp, rs):
+    return any(a <= cp <= b for a, b in rs)
+
+
+def _guess_language(text, t):
+    """The language a message is written in, or None when its words do not say so clearly: a script of
+    one language decides alone; otherwise the common words vote, and the first language must have at
+    least one whole word's weight and half as much again as the second."""
+    s = unicodedata.normalize('NFC', text).lower()
+    arabic = cyrillic = False
+    for ch in s:
+        cp = ord(ch)
+        if cp < 0x0370:
+            continue
+        for rs, lang in _GUESS_SCRIPTS:
+            if _guess_in(cp, rs):
+                return lang
+        if _guess_in(cp, _GUESS_ARABIC):
+            arabic = True
+        elif _guess_in(cp, _GUESS_CYRILLIC):
+            cyrillic = True
+    score = {}
+    word = []
+    for ch in s + ' ':
+        if _is_letter(ch):
+            word.append(ch)
+            continue
+        if word:
+            for lang, v in t.guess.get(''.join(word), ()):
+                score[lang] = score.get(lang, 0) + v
+            word = []
+    r = sorted(score.items(), key=lambda x: (-x[1], x[0]))
+
+    def clear(q):
+        return len(q) > 0 and (len(q) < 2 or q[0][1] >= 1.5 * q[1][1])
+    if arabic or cyrillic:
+        ok = ['ar', 'fa'] if arabic else ['ru', 'uk', 'bg', 'sr', 'mk']
+        r = [x for x in r if x[0] in ok]
+        return r[0][0] if clear(r) else ok[0]
+    return r[0][0] if clear(r) and r[0][1] >= 1 else None
+
+
 def _fold1(ch):
     """NFKC, lowercase, NFD of one character, as frozen in the data."""
     return _U['map'].get(ch, ch)
@@ -188,6 +256,7 @@ class _Tables:
         self.breaks = set(data.get('edge_breaks') or '')
         # sentence rules (threats...), read in text mode only: see _phrases.py
         self.phrases = compile_phrases(data.get('phrases'))
+        self.guess = _compile_guess(data.get('guess'))
         self.memo = {}
 
 
@@ -591,7 +660,7 @@ class SlurguardError(ValueError):
 
 _OPTION_KEYS = ['preset', 'mode', 'categories', 'ambiguous', 'evasive', 'locale', 'languages', 'packs',
                 'polysemous', 'typos', 'wide', 'maxLength', 'allow', 'remove', 'add', 'reserved', 'protect', 'data',
-                'phraseDoubt']
+                'phraseDoubt', 'guessLocale']
 _SNAKE = {'max_length': 'maxLength', 'phrase_doubt': 'phraseDoubt'}
 
 
@@ -714,7 +783,7 @@ def _merge_policy(raw, data):
         raise SlurguardError('BAD_VALUE', 'phraseDoubt must be "allow", "review" or "refuse"', 'phraseDoubt')
     if not isinstance(evasive, str) or evasive not in _ACTION3:
         raise SlurguardError('BAD_VALUE', 'evasive must be "allow", "review" or "refuse"', 'evasive')
-    for k in ('polysemous', 'typos', 'wide'):
+    for k in ('polysemous', 'typos', 'wide', 'guessLocale'):
         if options.get(k) is not None and not isinstance(options[k], bool):
             raise SlurguardError('BAD_VALUE', '%s must be true or false' % k, k)
     max_length = options.get('maxLength') if options.get('maxLength') is not None else MAX_INPUT
@@ -735,12 +804,16 @@ def _merge_policy(raw, data):
         'ambiguous': ambiguous,
         'evasive': evasive,
         'locale': [x.lower().replace('_', '-').split('-')[0] for x in _strings(options.get('locale'), 'locale')],
+        # the languages whose contextual words are awake: the declared ones, or the one a message's words point to
+        'wake': [x.lower().replace('_', '-').split('-')[0] for x in _strings(options.get('locale'), 'locale')],
         'allow': _strings(options.get('allow'), 'allow'),
         'reservedOption': r if r is True or r == 'extended' else None,
         'reserved': (list(data['reserved']) if r is True else list(data['reserved_extended']) if r == 'extended'
                      else list(r) if isinstance(r, list) else []),
         'protect': _strings(options.get('protect'), 'protect'),
         'polysemous': options.get('polysemous') is True,
+        # a message whose project declares no language is read in the language its words point to
+        'guessLocale': options.get('guessLocale') is not False,
         'typos': options.get('typos') is True,
         # wide reading (strict and kids): a letter off on purpose, shorter words backwards; held at most
         'wide': options.get('wide') is True if options.get('wide') is not None else preset.get('wide') is True,
@@ -755,6 +828,14 @@ def _merge_policy(raw, data):
     }
 
 
+def _word_awake(e, policy):
+    """Is a contextual word's language awake: declared by the project, or guessed from the words of the
+    message, unless the word is also a name or a place, or ordinary in that very language."""
+    lang = str(e.get('lang'))
+    return lang in policy['locale'] or (lang in policy['wake'] and not e.get('name_word')
+                                        and lang not in (e.get('ordinary_in') or ()))
+
+
 def _action_for(c, policy, exact=False):
     e = c['entry']
     # a word that reads as a slur only when someone picks it as a name (therapist: "the rapist")
@@ -766,12 +847,12 @@ def _action_for(c, policy, exact=False):
     if rule == 'allow':
         return 'allow'
     # a swear word known only from the dictionary is hidden only where its language is declared
-    if str(c['id']).startswith('wikt.') and _raw_rule(c, policy) == 'mask' and str(e.get('lang')) not in policy['locale']:
+    if str(c['id']).startswith('wikt.') and _raw_rule(c, policy) == 'mask' and not _word_awake(e, policy):
         return 'allow'
     if e.get('ordinary_in') and any(l in policy['locale'] for l in e['ordinary_in']):
         return 'allow'
     # ambiguous outside its language, unless written exactly, accents included (pédé, pedał)
-    if e.get('requires_locale') and not exact and str(e.get('lang')) not in policy['locale']:
+    if e.get('requires_locale') and not exact and not _word_awake(e, policy):
         # no language declared at all: a severe slur ordinary in at most one other language is held
         # like an ambiguous word instead of dropped (tools/build_data.py, hold_without_locale)
         # (tools/holdable.mjs: hold_in_names, a word that is no real name nor place, held in names only)
@@ -789,7 +870,7 @@ def _action_for(c, policy, exact=False):
         # a swear word that is also a frequent ordinary word (kanker: cancer; Opfer: victim) is hidden
         # only where its language is declared: elsewhere it is far more often the ordinary word
         # (in a name too: the surname Cumming is not refused because its category would be hidden in a message)
-        if e['ambiguous'] == 'high' and _raw_rule(c, policy) == 'mask' and str(e.get('lang')) not in policy['locale']:
+        if e['ambiguous'] == 'high' and _raw_rule(c, policy) == 'mask' and not _word_awake(e, policy):
             # ...but a name cannot be half-hidden, and a hard word that is no real name nor place (zorra,
             # troia are, in no list we read, a person's name) is held for a person in a name
             if (e.get('hold_in_names') and policy['mode'] != 'text' and not policy['locale']
@@ -2375,6 +2456,11 @@ class Guard:
         if not isinstance(text, str):
             raise SlurguardError('BAD_VALUE', 'the text must be a string, not %s' % ('None' if text is None else type(text).__name__), 'text')
         policy = self._policy if not mode else dict(self._policy, mode=mode)
+        if policy['mode'] == 'text' and policy['guessLocale'] and not policy['locale']:
+            lang = _guess_language(text, self._t)
+            if lang:
+                # the guess only wakes the words of that language: it silences nothing
+                policy = dict(policy, wake=[lang])
         matches, reasons = _find(text, self._compiled, policy, self._t)
         verdict = 'allow'
         for m in matches:
@@ -2550,7 +2636,7 @@ class Guard:
 
     def find(self, word, with_terms=False):
         """The entries a word would trigger, disguised or not, whatever the current settings."""
-        everything = dict(self._policy, categories={}, ambiguous={'low': 'refuse', 'high': 'refuse'}, locale=[])
+        everything = dict(self._policy, categories={}, ambiguous={'low': 'refuse', 'high': 'refuse'}, locale=[], wake=[])
         ids = set(m['id'] for m in _find(word, self._compiled, everything, self._t)[0])
         return [_public_entry(c['entry'], with_terms) for c in self._compiled['all'] if c['id'] in ids]
 
@@ -2593,7 +2679,7 @@ class Guard:
         """The settings, as JSON-ready data you can save and pass back to create_guard."""
         # the language packs given to the guard are named, not copied: pass them again
         p = copy.deepcopy(self._policy)
-        for k in ('allowBare', 'allowSet', 'reservedBare', 'protectBare', 'packLangs'):
+        for k in ('allowBare', 'allowSet', 'reservedBare', 'protectBare', 'packLangs', 'wake'):
             p.pop(k, None)
         opt = p.pop('reservedOption', None)
         if opt:

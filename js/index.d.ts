@@ -76,6 +76,9 @@ export interface Options {
   packs?: Array<{ lang: string; entries: readonly object[] }>;
   /** Judge at most this many code points (default and maximum 4096). Set 64 for usernames. */
   maxLength?: number;
+  /** Text mode, no locale set: wake the contextual words of the language a message's common words
+   *  point to (never a word that is also a name or a place). On unless false. */
+  guessLocale?: boolean;
   /** Words whose own language mostly uses them innocently (apple, banana): off unless true. */
   polysemous?: boolean;
   /** Forgive a typo made on purpose (one letter off, on the certain hate slurs of six letters or more

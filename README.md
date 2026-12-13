@@ -366,6 +366,12 @@ severity threshold or per word, as the [Recipes](#recipes) show; the full grid i
 [docs/severity.md](docs/severity.md), and the reasons for a third verdict in
 [Three verdicts](docs/articles/three-verdicts.md).
 
+When a project declares no language, a message is read in the language its common words point to
+(`guessLocale`, on by default, text mode only): "Du bist so behindert" wakes the German words, a
+name in an English sentence wakes nothing. On the benchmark's slur sentences, with no language
+declared, this takes slurguard from 835 to 1,041 of 1,545 caught (1,102 with the language
+declared), for one more neutral sentence held of 3,847.
+
 ---
 
 ## Benchmark
@@ -665,19 +671,19 @@ because many of their slurs are ordinary words in a neighbouring language. Both 
 [roadmap](ROADMAP.md).
 
 You can load only what you need. All the data together is about 25 MB (2.4 MB compressed), but
-the core (the hand-checked entries of every language, codes and symbols) is about 1.4 MB, and each
+the core (the hand-checked entries of every language, codes and symbols) is about 1.7 MB, and each
 language is a separate pack, which matters in browsers, workers and edge functions. The core alone
 is not enough for English: of 3,426 plainly written English slurs and insults of severity 3 and 4,
 it stops 454, the core with the English pack 1,914, and the full package 1,917.
 
 | what you load | data | compressed (gzip) |
 |---|---|---|
-| `slurguard/lite`, the core only | 1.4 MB | 280 kB |
-| the core and the English pack | 4.5 MB | 625 kB |
-| the core and the French pack | 2.5 MB | 355 kB |
-| `slurguard`, every language | 25 MB | 2.4 MB |
+| `slurguard/lite`, the core only | 1.7 MB | 335 kB |
+| the core and the English pack | 4.7 MB | 670 kB |
+| the core and the French pack | 2.7 MB | 410 kB |
+| `slurguard`, every language | 26 MB | 2.4 MB |
 
-The engine's code adds about 145 kB (46 kB compressed) to each line, before minifying.
+The engine's code adds about 140 kB (45 kB compressed) to each line, before minifying.
 
 
 ```js

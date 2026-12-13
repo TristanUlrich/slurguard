@@ -30,6 +30,7 @@ See [severity.md](severity.md) for exactly what each preset does with each kind 
 | `evasive` | action | from the preset | what to do when a disguise is attempted but no known word is found |
 | `phraseDoubt` | action | `allow` in `relaxed`, `review` in `standard` and `strict`, `refuse` in `kids` | text mode: the most a threat gets when it may be innocent (a question, quotation marks, reported speech, game or joke talk, a third person). See [sentences.md](sentences.md) |
 | `locale` | string or list | none | your project's language(s): words ordinary there pass, ambiguous words of that language wake up |
+| `guessLocale` | boolean | `true` | text mode, when no `locale` is set: the language a message's common words point to wakes its contextual words for that message. A word that is also a name or a place, or ordinary in that language, stays asleep, and the guess silences nothing. `false` keeps the behaviour of earlier versions |
 | `languages` | list | all | load only these languages' entries (nazi slogans always stay) |
 | `packs` | list | none | (`slurguard/lite`) language packs to add: `import fr from 'slurguard/packs/fr.json'` |
 | `polysemous` | boolean | `false` | also use words their own language mostly uses innocently (apple, banana) |
