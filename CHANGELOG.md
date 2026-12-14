@@ -8,9 +8,23 @@
   name the language of a message, which wakes that language's contextual words for that message.
   A guess silences nothing (words ordinary in that language, the sentence rules of other languages
   and the holds of a project without a language stay as they are), and never wakes a word that is
-  also a person's name or a place (`name_word`, from the collisions of each entry). Benchmark, no
-  language declared: slur sentences caught 835 to 1,041 of 1,545, swearing 332 to 572 of 1,100,
-  neutral sentences held 175 to 176 of 3,847; names unchanged.
+  also a person's name or a place written as one (`name_word`). Benchmark, no
+  language declared, with the swear words and the name rule below: slur sentences caught 835 to
+  1,076 of 1,545 (1,102 with the language declared), swearing 333 to 604 of 1,100, neutral
+  sentences held 175 to 178 of 3,847; names unchanged; of 291,202 polite sentences around a real
+  name of the learning sources, 134 held instead of 106.
+- **Swear words of nine Wiktionaries** (`data/sources/native-vulgar.json`, 6,216 words and forms in
+  fr, de, es, it, nl, pl, pt, ru, zh): words whose every sense the dictionary marks vulgar
+  (`se contrefoutre`, `Scheißaktion`, `wyjebisty`), read only in a message of their language,
+  declared or guessed. Words with an ordinary sense too, frequent or very short words and censored
+  spellings are left out.
+- **A name word stays asleep only when written as a name.** On a guessed language, a contextual word
+  that is also a person's name or a place (`data/name-words.json`, `tools/name_words.py`: Wikidata
+  names and places of 15,000 people or more) stays asleep when it starts with a capital, the start
+  of a hyphenated name included (`Robert`, `Sang-bong`); in small letters it is the word (`ficken`).
+- **Two words are no longer glued back together for a contextual word.** "comment ça va" read as the
+  French `cava`, held in every project that declared French; the glued reading (`fu ck`) now looks
+  only for certain words, as the one-letter-off reading already did.
 - **Everyday words and group names off unless requested.** Words a dictionary gives a rare slur sense
   (`mulher`, woman; `bóng`, shadow; `culo`; `loca`) and names a group gives itself (`Behinderte`,
   `hijra`: the insult is the adjective `behindert`) are now polysemous: active only with

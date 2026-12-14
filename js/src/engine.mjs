@@ -625,13 +625,14 @@ function categoryRule(c, policy) {
 }
 
 // Is a contextual word's language awake: declared by the project, or guessed from the words of the
-// message, unless the word is also a name or a place, or ordinary in that very language
-function wordAwake(e, policy) {
+// message, unless the word is ordinary in that very language, or is also a name or a place and is
+// written as one, with a capital (Robert asleep, ficken awake)
+function wordAwake(e, policy, capital) {
   const l = String(e.lang);
-  return policy.locale.includes(l) || (policy.wake.includes(l) && !e.name_word && !(e.ordinary_in ?? []).includes(l));
+  return policy.locale.includes(l) || (policy.wake.includes(l) && !(e.name_word && capital) && !(e.ordinary_in ?? []).includes(l));
 }
 
-function actionFor(c, policy, exact = false) {
+function actionFor(c, policy, exact = false, capital = false) {
   const e = c.entry;
   // a word that reads as a slur only when someone picks it as a name (therapist: "the rapist")
   if (e.names_only && policy.mode === 'text') return 'allow';
@@ -639,10 +640,10 @@ function actionFor(c, policy, exact = false) {
   if (rule === 'allow') return 'allow';
   // a swear word known only from the dictionary is hidden only where its language is declared (an
   // Estonian swear word has no business hiding a word in an English comment)
-  if (String(c.id).startsWith('wikt.') && rawRule(c, policy) === 'mask' && !wordAwake(e, policy)) return 'allow';
+  if (String(c.id).startsWith('wikt.') && rawRule(c, policy) === 'mask' && !wordAwake(e, policy, capital)) return 'allow';
   if (e.ordinary_in && e.ordinary_in.some((l) => policy.locale.includes(l))) return 'allow';
   // ambiguous outside its language, unless written exactly, accents included (pédé, pedał)
-  if (e.requires_locale && !exact && !wordAwake(e, policy)) {
+  if (e.requires_locale && !exact && !wordAwake(e, policy, capital)) {
     // no language declared at all: a severe slur ordinary in at most one other language is held
     // like an ambiguous word instead of dropped (tools/build_data.py, hold_without_locale)
     // (tools/holdable.mjs: hold_in_names, a word that is no real name nor place, held in names only)
@@ -658,7 +659,7 @@ function actionFor(c, policy, exact = false) {
     // a swear word that is also a frequent ordinary word (kanker: cancer; Opfer: victim) is hidden
     // only where its language is declared: elsewhere it is far more often the ordinary word
     // (in a name too: the surname Cumming is not refused because its category would be hidden in a message)
-    if (e.ambiguous === 'high' && rawRule(c, policy) === 'mask' && !wordAwake(e, policy)) {
+    if (e.ambiguous === 'high' && rawRule(c, policy) === 'mask' && !wordAwake(e, policy, capital)) {
       // ...but a name cannot be half-hidden, and a hard word that is no real name nor place (zorra,
       // troia are, in no list we read, a person's name) is held for a person in a name
       if (e.hold_in_names && policy.mode !== 'text' && !policy.locale.length && (e.severity ?? 4) >= 3) return 'review';
@@ -1035,7 +1036,12 @@ function find(text, compiled, policy, t, flagLetters = false) {
     // an entry whose plain spelling is an ordinary word (attarde: lingers; bride) counts only when
     // its accents are typed: "attardé" is caught, "attarde" is the verb
     if (c.entry.accents_needed && /^[\x00-\x7f]*$/.test(String(text ?? '').slice(start0, end0))) return;
-    let action = actionFor(c, policy, exact);
+    // a word written with a capital, as a name is (guessLocale: a name word stays asleep then)
+    // (the start of a hyphenated name counts: Sang-bong is written as a name)
+    const before = String(text ?? '').slice(0, start0).match(/[\p{L}-]*$/u)[0].replace(/^-+/, '');
+    const first = before || String(text ?? '').slice(start0, start0 + 2);
+    const ch0 = first ? String.fromCodePoint(first.codePointAt(0)) : '';
+    let action = actionFor(c, policy, exact, ch0 !== '' && ch0.toLowerCase() !== ch0);
     if (cap && RANK[action] > RANK[cap]) action = cap;
     // already reported here: a stricter reading of the same place wins (a typo held, then the
     // lookalikes refused: refused)
@@ -1489,7 +1495,9 @@ function find(text, compiled, policy, t, flagLetters = false) {
       // collision, or a slur only in another language, is two doubts on top of each other (Niger);
       // nor against the bulk Wiktionary vocabulary, whose inflections are one letter from real
       // names (the Czech negryni, one letter from Negroni)
-      if (v.typo && (c.entry.requires_locale || c.entry.ambiguous || c.entry.polysemous || /^(wikt|veille|native)\./.test(String(c.id)))) continue;
+      // ...and two words are glued back together only for those words too: "ça va" is two words of
+      // French, not the contextual cava
+      if ((v.typo || v.tag === 'split-word') && (c.entry.requires_locale || c.entry.ambiguous || c.entry.polysemous || /^(wikt|veille|native)\./.test(String(c.id)))) continue;
       if (c.excuses.includes(v.s) || policy.allowBare.includes(v.s)) continue;
       // a word excused as a whole is not cut to find the entry again (therapist is not "the" + rapist)
       if (v.r && (c.excuses.includes(v.r.s) || policy.allowBare.includes(v.r.s))) continue;

@@ -268,6 +268,13 @@ for e in NATIVE['entries']:
     e = {k: v for k, v in e.items() if k != 'from'}
     e['source'] = e.get('source') or NATIVE['source']      # the Polish words of SGJP name their own
     CHAT['entries'].append(e)
+# the swear words of the same nine Wiktionaries (14 December 2026): every sense marked vulgar; read only
+# in a message of their language, declared or guessed
+VULGAR = json.load(open(os.path.join(SRC, 'native-vulgar.json'), encoding='utf-8'))
+for e in VULGAR['entries']:
+    e = {k: v for k, v in e.items() if k != 'from'}
+    e['source'] = VULGAR['source']
+    CHAT['entries'].append(e)
 _key = lambda e: (e.get('lang') or '', unicodedata.normalize('NFC', e['term']).lower())
 _chat_keys = {_key(e) for e in CHAT['entries']}
 _replaced = {e['id']: e for e in entries if str(e['id']).split('.')[0] in ('wikt', 'dsojevic') and _key(e) in _chat_keys}
@@ -841,9 +848,13 @@ for e in entries:
         e['polysemous'] = True
 # a contextual word that is also a person's name or a place (Tran) wakes only where the project
 # declares its language, never on a guess from the words of a message (engine: guessLocale)
-NAME_DOUBT = re.compile(r'real name|proper name|surname|first name|given name|place|a word of a real name', re.I)
+# (data/name-words.json, from tools/name_words.py: the word itself, as written, is a name or a place of
+# the learning sources; or its dictionary calls it a proper name). A phrase is never one.
+_nw = os.path.join(SRC, '..', 'name-words.json')
+NAME_WORDS = set(json.load(open(_nw, encoding='utf-8'))['words']) if os.path.exists(_nw) else set()
 for e in entries:
-    if e.get('requires_locale') and NAME_DOUBT.search(str(e.get('collides_with', ''))):
+    t = unicodedata.normalize('NFC', str(e.get('term', ''))).strip().lower()
+    if (e.get('requires_locale') or e.get('ambiguous')) and ' ' not in t and (t in NAME_WORDS or 'proper name' in str(e.get('collides_with', ''))):
         e['name_word'] = True
 core = [e for e in entries if not bulk(e)]
 packs = {}

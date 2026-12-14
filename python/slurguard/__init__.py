@@ -828,15 +828,16 @@ def _merge_policy(raw, data):
     }
 
 
-def _word_awake(e, policy):
+def _word_awake(e, policy, capital):
     """Is a contextual word's language awake: declared by the project, or guessed from the words of the
-    message, unless the word is also a name or a place, or ordinary in that very language."""
+    message, unless the word is ordinary in that very language, or is also a name or a place and is
+    written as one, with a capital (Robert asleep, ficken awake)."""
     lang = str(e.get('lang'))
-    return lang in policy['locale'] or (lang in policy['wake'] and not e.get('name_word')
+    return lang in policy['locale'] or (lang in policy['wake'] and not (e.get('name_word') and capital)
                                         and lang not in (e.get('ordinary_in') or ()))
 
 
-def _action_for(c, policy, exact=False):
+def _action_for(c, policy, exact=False, capital=False):
     e = c['entry']
     # a word that reads as a slur only when someone picks it as a name (therapist: "the rapist")
     if e.get('names_only') and policy.get('mode') == 'text':
@@ -847,12 +848,12 @@ def _action_for(c, policy, exact=False):
     if rule == 'allow':
         return 'allow'
     # a swear word known only from the dictionary is hidden only where its language is declared
-    if str(c['id']).startswith('wikt.') and _raw_rule(c, policy) == 'mask' and not _word_awake(e, policy):
+    if str(c['id']).startswith('wikt.') and _raw_rule(c, policy) == 'mask' and not _word_awake(e, policy, capital):
         return 'allow'
     if e.get('ordinary_in') and any(l in policy['locale'] for l in e['ordinary_in']):
         return 'allow'
     # ambiguous outside its language, unless written exactly, accents included (pédé, pedał)
-    if e.get('requires_locale') and not exact and not _word_awake(e, policy):
+    if e.get('requires_locale') and not exact and not _word_awake(e, policy, capital):
         # no language declared at all: a severe slur ordinary in at most one other language is held
         # like an ambiguous word instead of dropped (tools/build_data.py, hold_without_locale)
         # (tools/holdable.mjs: hold_in_names, a word that is no real name nor place, held in names only)
@@ -870,7 +871,7 @@ def _action_for(c, policy, exact=False):
         # a swear word that is also a frequent ordinary word (kanker: cancer; Opfer: victim) is hidden
         # only where its language is declared: elsewhere it is far more often the ordinary word
         # (in a name too: the surname Cumming is not refused because its category would be hidden in a message)
-        if e['ambiguous'] == 'high' and _raw_rule(c, policy) == 'mask' and not _word_awake(e, policy):
+        if e['ambiguous'] == 'high' and _raw_rule(c, policy) == 'mask' and not _word_awake(e, policy, capital):
             # ...but a name cannot be half-hidden, and a hard word that is no real name nor place (zorra,
             # troia are, in no list we read, a person's name) is held for a person in a name
             if (e.get('hold_in_names') and policy['mode'] != 'text' and not policy['locale']
@@ -1307,7 +1308,15 @@ def _find(text, compiled, policy, t, flag_letters=False):
         # its accents are typed: "attardé" is caught, "attarde" is the verb
         if c['entry'].get('accents_needed') and raw[start0:end0].isascii():
             return
-        action = _action_for(c, policy, exact)
+        # a word written with a capital, as a name is (guessLocale: a name word stays asleep then)
+        # (the start of a hyphenated name counts: Sang-bong is written as a name)
+        k = start0
+        while k > 0 and (_is_letter(raw[k - 1]) or raw[k - 1] == '-'):
+            k -= 1
+        while k < start0 and raw[k] == '-':
+            k += 1
+        ch0 = raw[k:k + 1]
+        action = _action_for(c, policy, exact, ch0 != '' and ch0.lower() != ch0)
         if cap and RANK[action] > RANK[cap]:
             action = cap
         # already reported here: a stricter reading of the same place wins (a typo held, then the
@@ -1822,7 +1831,9 @@ def _find(text, compiled, policy, t, flag_letters=False):
             # nor against the bulk Wiktionary vocabulary, whose inflections are one letter from real
             # names (the Czech negryni, one letter from Negroni)
             e = c['entry']
-            if v.get('typo') and (e.get('requires_locale') or e.get('ambiguous') or e.get('polysemous')
+            # ...and two words are glued back together only for those words too: "ca va" is two words of
+            # French, not the contextual cava
+            if (v.get('typo') or v.get('tag') == 'split-word') and (e.get('requires_locale') or e.get('ambiguous') or e.get('polysemous')
                                   or str(c['id']).startswith(('wikt.', 'veille.', 'native.'))):
                 continue
             if v['s'] in c['excuses'] or v['s'] in policy['allowBare']:
