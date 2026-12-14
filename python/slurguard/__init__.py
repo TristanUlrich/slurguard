@@ -617,6 +617,18 @@ _AR_SPELL = {'\u0629': '\u0647', '\u0623': '\u0627', '\u0625': '\u0627', '\u0622
 # "with the", فال, كال, لل "for the"): a word found right after one of them starts a word.
 _AR_PROCLITICS = ['\u0648\u0627\u0644', '\u0628\u0627\u0644', '\u0641\u0627\u0644', '\u0643\u0627\u0644', '\u0644\u0644', '\u0627\u0644']
 _AR_ONLY = re.compile('^[\u0621-\u064a]+$')
+# Hebrew glues "and", "the", "in", "to", "from", "that", "as" (ו ה ב ל מ ש כ) in front of a word: the word
+# starts after them. Two only after "and" or "that"; before a word of three letters only "the".
+_HE_PREFIX = re.compile('^(?:[\u05d5\u05e9][\u05d4\u05d1\u05dc\u05de\u05db]|[\u05d5\u05d4\u05d1\u05dc\u05de\u05e9\u05db])')
+_HE_THE = re.compile('^[\u05d5\u05e9]?\u05d4$')
+_HE_ONLY = re.compile('^[\u05d0-\u05ea]+$')
+# Korean glues its particles after a noun (바보야, 병신들): the word ends before them. Longest first;
+# the text is read in jamo, the letters of a syllable.
+_KO_PARTICLES = [unicodedata.normalize('NFD', x) for x in [
+    '\ub4e4\uc544', '\ub4e4\uc774', '\ub4e4\uc740', '\ub4e4\uc744', '\uc5d0\uac8c', '\ud55c\ud14c', '\uc774\uc57c', '\uc774\ub2e4', '\uc774\ub124', '\uc774\ub791',
+    '\ub4e4', '\uc774', '\uac00', '\uc740', '\ub294', '\uc744', '\ub97c', '\uc758', '\uc5d0', '\ub3c4', '\ub9cc', '\uc57c', '\uc544', '\ub791']]
+_KO_ONLY = re.compile('^[\u1100-\u11ff]+$')
+_KO_JI = unicodedata.normalize('NFD', '\uc9c0')
 
 
 def _own_script(term):
@@ -1908,6 +1920,18 @@ def _find(text, compiled, policy, t, flag_letters=False):
                     pre = next((x for x in _AR_PROCLITICS if word.startswith(x) and len(word) - len(x) >= 3), None)
                     if pre:
                         starts.add(pos[inside[0]] + len(pre))
+                elif _HE_ONLY.match(word):
+                    m = _HE_PREFIX.match(word)
+                    pre = m.group(0) if m else ''
+                    for q in range(1, len(pre) + 1):
+                        rest = len(word) - q
+                        if rest >= 4 or (rest == 3 and _HE_THE.match(pre[:q])):
+                            starts.add(pos[inside[0]] + q)
+                elif _KO_ONLY.match(word):
+                    suf = next((x for x in _KO_PARTICLES if word.endswith(x) and len(word) - len(x) >= 4), None)
+                    # a verb ending in -지 takes the same particles (보지도 "without even seeing"): left alone
+                    if suf and not word[:len(word) - len(suf)].endswith(_KO_JI):
+                        ends.add(pos[inside[-1]] + 1 - len(suf))
         sc = {}
         for ch in s:
             for c in compiled['scriptIndex'].get(ch, ()):

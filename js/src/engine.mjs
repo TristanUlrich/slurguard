@@ -387,6 +387,19 @@ const AR_SPELL = { '\u0629': '\u0647', '\u0623': '\u0627', '\u0625': '\u0627', '
 // "with the", فال, كال, لل "for the"): a word found right after one of them starts a word.
 const AR_PROCLITICS = ['\u0648\u0627\u0644', '\u0628\u0627\u0644', '\u0641\u0627\u0644', '\u0643\u0627\u0644', '\u0644\u0644', '\u0627\u0644'];
 const AR_ONLY = /^[\u0621-\u064a]+$/;
+// Hebrew glues "and", "the", "in", "to", "from", "that", "as" (ו ה ב ל מ ש כ) in front of a word
+// ("והזונה", "and the whore"): the word starts after them. Two only after "and" or "that"; before a word
+// of three letters only "the" (מזין is "nourishing", not מ + זין).
+const HE_PREFIX = /^(?:[\u05d5\u05e9][\u05d4\u05d1\u05dc\u05de\u05db]|[\u05d5\u05d4\u05d1\u05dc\u05de\u05e9\u05db])/;
+const HE_THE = /^[\u05d5\u05e9]?\u05d4$/;
+const HE_ONLY = /^[\u05d0-\u05ea]+$/;
+// Korean glues its particles after a noun (바보야 "you idiot", 병신들 "the cripples", 개새끼가): the word
+// ends before them. Longest first.
+const KO_PARTICLES = ['\ub4e4\uc544', '\ub4e4\uc774', '\ub4e4\uc740', '\ub4e4\uc744', '\uc5d0\uac8c', '\ud55c\ud14c', '\uc774\uc57c', '\uc774\ub2e4', '\uc774\ub124', '\uc774\ub791',
+  '\ub4e4', '\uc774', '\uac00', '\uc740', '\ub294', '\uc744', '\ub97c', '\uc758', '\uc5d0', '\ub3c4', '\ub9cc', '\uc57c', '\uc544', '\ub791']
+  .map((x) => x.normalize('NFD'));   // the text is read in jamo, the letters of a syllable
+const KO_ONLY = /^[\u1100-\u11ff]+$/;
+const KO_JI = '\uc9c0'.normalize('NFD');
 
 function scriptForm(items) {
   return items.filter((x) => x.SL).map((x) => x.s).join('');
@@ -1560,6 +1573,16 @@ function find(text, compiled, policy, t, flagLetters = false) {
       if (AR_ONLY.test(word)) {
         const pre = AR_PROCLITICS.find((x) => word.startsWith(x) && word.length - x.length >= 3);
         if (pre) starts.add(u + pre.length);
+      } else if (HE_ONLY.test(word)) {
+        const pre = word.match(HE_PREFIX)?.[0] ?? '';
+        for (let q = 1; q <= pre.length; q++) {
+          const rest = word.length - q;
+          if (rest >= 4 || (rest === 3 && HE_THE.test(pre.slice(0, q)))) starts.add(u + q);
+        }
+      } else if (KO_ONLY.test(word)) {
+        const suf = KO_PARTICLES.find((x) => word.endsWith(x) && word.length - x.length >= 4);   // two syllables at least
+        // a verb ending in -지 takes the same particles (보지도 "without even seeing", 자지도): left alone
+        if (suf && !word.slice(0, word.length - suf.length).endsWith(KO_JI)) ends.add(last + 1 - suf.length);
       }
       u = last + 1;
     }

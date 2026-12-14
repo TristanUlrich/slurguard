@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- **Korean particles and Hebrew prefixes are read as part of the word.** Korean glues its particles
+  after a noun (`병신아`, `개새끼들`) and Hebrew glues "and", "the", "to" in front (`והשרמוטה`): of 136
+  Korean words caught alone, none was caught with a particle, and 0 to 2 of 35 Hebrew words with a
+  prefix; now 131 to 136 and 35. A Korean verb in -지 (`보지도`, "without even seeing") is left alone,
+  and a Hebrew word of three letters takes only "the" (`מזין` is "nourishing"). Of the 50,000
+  commonest words of each language, 64 Korean and 24 Hebrew ones are newly held, all forms of words
+  already held; of 14,618 real names and places in these scripts, one changes.
 - **Fixed: a word added in a script not read as Latin was ignored, or matched everything.** A word
   given to `add` in Hebrew, Hindi, Japanese, Thai, Korean or Armenian never matched, not even
   alone, without any error; an Arabic phrase was read as the letter `o` (ه looks like it) and

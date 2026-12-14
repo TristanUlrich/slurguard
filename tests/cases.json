@@ -13904,6 +13904,66 @@
      "want": "allow"
     }
    ]
+  },
+  {
+   "name": "glued-little-words",
+   "why": "Korean particles after a word and Hebrew prefixes before it are read as part of the word: 136 Korean words were caught alone and none with a particle",
+   "options": {
+    "preset": "standard",
+    "mode": "text",
+    "locale": [
+     "ko",
+     "he"
+    ]
+   },
+   "ops": [],
+   "queries": [],
+   "cases": [
+    {
+     "text": "이 병신아",
+     "want": "review"
+    },
+    {
+     "text": "개새끼들",
+     "want": "mask"
+    },
+    {
+     "text": "개새끼가 왔다",
+     "want": "mask"
+    },
+    {
+     "text": "보지도 않고 갔다",
+     "want": "allow"
+    },
+    {
+     "text": "자지도 않았어",
+     "want": "allow"
+    },
+    {
+     "text": "안녕하세요 친구들",
+     "want": "allow"
+    },
+    {
+     "text": "והשרמוטה הזאת",
+     "want": "review"
+    },
+    {
+     "text": "השרמוטה",
+     "want": "review"
+    },
+    {
+     "text": "מלכותי",
+     "want": "allow"
+    },
+    {
+     "text": "מזון מזין",
+     "want": "allow"
+    },
+    {
+     "text": "שלום לכולם",
+     "want": "allow"
+    }
+   ]
   }
  ]
 }
