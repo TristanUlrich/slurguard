@@ -392,12 +392,26 @@ function scriptForm(items) {
   return items.filter((x) => x.SL).map((x) => x.s).join('');
 }
 
+// A letter of a script that is not read as Latin (Arabic, Hebrew, Indic, Thai, Korean, Japanese,
+// Chinese...): its lookalike reading is empty or wrong (Arabic ه reads "o"), so a word added in it at
+// run time is sought in its own script, as the build does for the dictionaries' words.
+function ownScript(term) {
+  for (const ch of term) {
+    const cp = ch.codePointAt(0);
+    if (cp >= 0x530 && /\p{L}/u.test(ch) && !(cp >= 0x1c80 && cp <= 0x1cbf) && !(cp >= 0x1d00 && cp <= 0x1fff)
+      && !(cp >= 0x2c00 && cp <= 0x2dff) && !(cp >= 0xa640 && cp <= 0xa7ff) && !(cp >= 0xab30 && cp <= 0xab6f)
+      && !(cp >= 0xfb00 && cp <= 0xfb06) && !(cp >= 0xff21 && cp <= 0xff5a)) return true;
+  }
+  return false;
+}
+
 function compileEntry(e, t) {
   const term = String(e.term ?? '');
-  const match = e.match ?? (/\s/.test(term) ? 'phrase' : 'anywhere');
   // _k: forms precomputed by tools/build_data.py (bare, folded, script, exceptions),
   // so that 30 000 entries start in milliseconds; entries added at run time are computed here
   const k = e._k ?? null;
+  let match = e.match ?? (/\s/.test(term) ? 'phrase' : 'anywhere');
+  if (!k && ['anywhere', 'word', 'phrase'].includes(match) && ownScript(term)) match = 'script';
   const bare = k ? k[0] : bareTerm(term, t);
   const folded = k ? k[1] : foldRuns({ s: bare, at: [] }).s;
   const exc = k ? k[3] : (e.exceptions ?? []).map((x) => bareTerm(x, t));

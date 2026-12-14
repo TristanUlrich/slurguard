@@ -13816,6 +13816,94 @@
     }
    ],
    "queries": []
+  },
+  {
+   "name": "added-words-own-script",
+   "why": "a word added in a script not read as Latin is sought in that script: it was silently ignored (Hebrew, Hindi, Japanese, Thai, Korean), and an Arabic phrase read as the letter o matched every text",
+   "options": {
+    "preset": "standard",
+    "mode": "text",
+    "add": [
+     {
+      "term": "זונה",
+      "category": "insult",
+      "severity": 3
+     },
+     {
+      "term": "बेवकूफ",
+      "category": "insult",
+      "severity": 3
+     },
+     {
+      "term": "ハゲ",
+      "category": "insult",
+      "severity": 3
+     },
+     {
+      "term": "โง่",
+      "category": "insult",
+      "severity": 3
+     },
+     {
+      "term": "바보",
+      "category": "insult",
+      "severity": 3
+     },
+     {
+      "term": "زبالة قذرة",
+      "category": "insult",
+      "severity": 3
+     }
+    ]
+   },
+   "ops": [],
+   "queries": [],
+   "cases": [
+    {
+     "text": "אתה זונה",
+     "want": "mask"
+    },
+    {
+     "text": "שלום עולם",
+     "want": "allow"
+    },
+    {
+     "text": "तुम बेवकूफ हो",
+     "want": "mask"
+    },
+    {
+     "text": "नमस्ते दोस्त",
+     "want": "allow"
+    },
+    {
+     "text": "あのハゲ",
+     "want": "mask"
+    },
+    {
+     "text": "こんにちは",
+     "want": "allow"
+    },
+    {
+     "text": "มันโง่",
+     "want": "mask"
+    },
+    {
+     "text": "넌 바보",
+     "want": "mask"
+    },
+    {
+     "text": "انت زبالة قذرة",
+     "want": "mask"
+    },
+    {
+     "text": "هذا كتاب جميل جدا",
+     "want": "allow"
+    },
+    {
+     "text": "hello world",
+     "want": "allow"
+    }
+   ]
   }
  ]
 }

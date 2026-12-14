@@ -619,11 +619,25 @@ _AR_PROCLITICS = ['\u0648\u0627\u0644', '\u0628\u0627\u0644', '\u0641\u0627\u064
 _AR_ONLY = re.compile('^[\u0621-\u064a]+$')
 
 
+def _own_script(term):
+    # a letter of a script that is not read as Latin (Arabic, Hebrew, Indic, Thai, Korean, Japanese,
+    # Chinese...): a word added in it at run time is sought in its own script, as the build does
+    for ch in term:
+        cp = ord(ch)
+        if (cp >= 0x530 and ch.isalpha() and not 0x1c80 <= cp <= 0x1cbf and not 0x1d00 <= cp <= 0x1fff
+                and not 0x2c00 <= cp <= 0x2dff and not 0xa640 <= cp <= 0xa7ff and not 0xab30 <= cp <= 0xab6f
+                and not 0xfb00 <= cp <= 0xfb06 and not 0xff21 <= cp <= 0xff5a):
+            return True
+    return False
+
+
 def _compile_entry(e, t):
     term = str(e.get('term') or '')
     match = e.get('match') or ('phrase' if any(ch.isspace() for ch in term) else 'anywhere')
     k = e.get('_k')
     if k is None:
+        if match in ('anywhere', 'word', 'phrase') and _own_script(term):
+            match = 'script'
         k = precompute(e, t)
     return {
         'entry': e, 'id': str(e.get('id') or term), 'term': term, 'match': match, 'bare': k[0],

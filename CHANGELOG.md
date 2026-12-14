@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- **Fixed: a word added in a script not read as Latin was ignored, or matched everything.** A word
+  given to `add` in Hebrew, Hindi, Japanese, Thai, Korean or Armenian never matched, not even
+  alone, without any error; an Arabic phrase was read as the letter `o` (ه looks like it) and
+  masked every Arabic message. Such a word is now sought in its own script, as the build already
+  did for the dictionaries' words. Cyrillic and Greek words keep the lookalike reading.
 - **The language of a message is guessed when none is declared** (`guessLocale`, on by default, text
   mode only). Most projects never set `locale`, and lost the contextual slurs of every language. The
   300 commonest words of 44 languages (FrequencyWords, `data/sources/guess.json`) and the script now
