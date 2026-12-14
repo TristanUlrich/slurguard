@@ -1,4 +1,4 @@
-# Comparative benchmark, measured on 11 December 2026
+# Comparative benchmark, measured on 14 December 2026
 
 Unique texts: 234988. Cases: 249993. Filters: 26.
 
@@ -6,32 +6,32 @@ Unique texts: 234988. Cases: 249993. Filters: 26.
 
 | filter | false refusals on 238 358 real names, places and neutral phrases | HateCheck slurs caught (373, 11 languages) | of which half B, never read (215) | disguises that do not fool it | swears refused | time per text |
 |---|---|---|---|---|---|---|
-| slurguard (relaxed) | 0.0 % (10) | 21.2 % (79) | 21.4 % (46) | 89.2 % (2280 of 2557) | 0.5 % | 318 µs |
-| slurguard (standard) | 0.1 % (283) | 56.8 % (212) | 56.3 % (121) | 88.8 % (5031 of 5663) | 30.9 % | 147 µs |
-| slurguard (standard, refusals only) | 0.0 % (19) | 26.3 % (98) | 27.9 % (60) | 89.3 % (2574 of 2881) | 12.2 % | 123 µs |
-| slurguard (strict) | 0.1 % (353) | 57.4 % (214) | 56.3 % (121) | 90.1 % (5141 of 5707) | 30.9 % | 270 µs |
-| slurguard (strict, refusals only) | 0.1 % (216) | 37.0 % (138) | 35.3 % (76) | 89.4 % (3662 of 4094) | 13.6 % | 102 µs |
-| slurguard (kids) | 0.2 % (394) | 57.4 % (214) | 56.3 % (121) | 90.2 % (5148 of 5707) | 48.2 % | 67 µs |
-| slurguard Python (standard) | 0.1 % (283) | 56.8 % (212) | 56.3 % (121) | 88.8 % (5031 of 5663) | 30.9 % | 752 µs |
-| obscenity | 0.3 % (797) | 7.2 % (27) | 7.9 % (17) | 42.3 % (400 of 945) | 10.3 % | 46 µs |
-| namespace-guard | 0.4 % (860) | 15.8 % (59) | 16.3 % (35) | 86.7 % (1862 of 2148) | 29.0 % | 16 µs |
-| glin-profanity | 0.1 % (128) | 4.0 % (15) | 4.2 % (9) | 67.7 % (451 of 666) | 8.2 % | 10 µs |
-| glin-profanity (24 languages) | 0.6 % (1326) | 15.3 % (57) | 14.0 % (30) | 72.6 % (1115 of 1535) | 46.6 % | 24 µs |
-| allprofanity | 0.1 % (323) | 4.8 % (18) | 4.7 % (10) | 68.5 % (514 of 750) | 12.9 % | 21 µs |
-| allprofanity (10 languages) | 0.3 % (745) | 13.4 % (50) | 13.5 % (29) | 70.6 % (1119 of 1585) | 37.4 % | 14 µs |
-| bad-words | 0.1 % (157) | 7.0 % (26) | 7.4 % (16) | 6.8 % (57 of 843) | 15.7 % | 1391 µs |
-| leo-profanity | 0.1 % (121) | 3.2 % (12) | 3.3 % (7) | 4.7 % (26 of 556) | 7.0 % | 2 µs |
-| leo-profanity (en, fr, ru) | 0.1 % (203) | 5.6 % (21) | 6.5 % (14) | 5.1 % (41 of 811) | 13.8 % | 7 µs |
-| @2toad/profanity | 0.0 % (106) | 5.1 % (19) | 5.6 % (12) | 12.4 % (79 of 635) | 8.8 % | 1 µs |
-| @2toad/profanity (12 languages) | 0.9 % (2110) | 12.9 % (48) | 15.3 % (33) | 27.6 % (364 of 1317) | 34.3 % | 6 µs |
-| better_profanity | 0.3 % (655) | 6.2 % (23) | 5.6 % (12) | 39.0 % (389 of 998) | 9.8 % | 1888 µs |
-| alt-profanity-check | 0.2 % (456) | 6.4 % (24) | 6.0 % (13) | 8.3 % (83 of 1005) | 12.3 % | 20 µs |
-| LDNOOBW list (whole word) | 0.3 % (654) | 14.7 % (55) | 13.5 % (29) | 9.5 % (135 of 1421) | 38.3 % | 21 µs |
-| SIXFINGERS (legacy) | 0.1 % (184) | 6.7 % (25) | 3.7 % (8) | 65.2 % (1378 of 2112) | 0.0 % | 678 µs |
-| SIXFINGERS (legacy, refusals only) | 0.1 % (180) | 6.2 % (23) | 3.3 % (7) | 67.1 % (1289 of 1920) | 0.0 % | 1227 µs |
-| SIXFINGERS (legacy, Python) | 0.1 % (184) | 6.7 % (25) | 3.7 % (8) | 65.2 % (1378 of 2112) | 0.0 % | 3659 µs |
-| slurguard (relaxed, refusals only) | 0.0 % (10) | 21.2 % (79) | 21.4 % (46) | 89.1 % (2278 of 2557) | 0.5 % | 275 µs |
-| slurguard (kids, refusals only) | 0.1 % (253) | 39.4 % (147) | 35.8 % (77) | 89.4 % (3834 of 4287) | 44.1 % | 62 µs |
+| slurguard (relaxed) | 0.0 % (12) | 21.2 % (79) | 21.4 % (46) | 89.2 % (2280 of 2557) | 0.5 % | 104 µs |
+| slurguard (standard) | 0.1 % (285) | 56.8 % (212) | 56.3 % (121) | 88.8 % (5031 of 5663) | 30.9 % | 76 µs |
+| slurguard (standard, refusals only) | 0.0 % (21) | 26.3 % (98) | 27.9 % (60) | 89.3 % (2574 of 2881) | 12.2 % | 59 µs |
+| slurguard (strict) | 0.1 % (355) | 57.4 % (214) | 56.3 % (121) | 90.1 % (5141 of 5707) | 30.9 % | 90 µs |
+| slurguard (strict, refusals only) | 0.1 % (218) | 37.0 % (138) | 35.3 % (76) | 89.4 % (3662 of 4094) | 13.6 % | 97 µs |
+| slurguard (kids) | 0.2 % (396) | 57.4 % (214) | 56.3 % (121) | 90.2 % (5148 of 5707) | 48.2 % | 105 µs |
+| slurguard Python (standard) | 0.1 % (285) | 56.8 % (212) | 56.3 % (121) | 88.8 % (5031 of 5663) | 30.9 % | 939 µs |
+| obscenity | 0.3 % (797) | 7.2 % (27) | 7.9 % (17) | 42.3 % (400 of 945) | 10.3 % | 505 µs |
+| namespace-guard | 0.4 % (860) | 15.8 % (59) | 16.3 % (35) | 86.7 % (1862 of 2148) | 29.0 % | 88 µs |
+| glin-profanity | 0.1 % (128) | 4.0 % (15) | 4.2 % (9) | 67.7 % (451 of 666) | 8.2 % | 76 µs |
+| glin-profanity (24 languages) | 0.6 % (1326) | 15.3 % (57) | 14.0 % (30) | 72.6 % (1115 of 1535) | 46.6 % | 192 µs |
+| allprofanity | 0.1 % (323) | 4.8 % (18) | 4.7 % (10) | 68.5 % (514 of 750) | 12.9 % | 31 µs |
+| allprofanity (10 languages) | 0.3 % (745) | 13.4 % (50) | 13.5 % (29) | 70.6 % (1119 of 1585) | 37.4 % | 29 µs |
+| bad-words | 0.1 % (157) | 7.0 % (26) | 7.4 % (16) | 6.8 % (57 of 843) | 15.7 % | 5764 µs |
+| leo-profanity | 0.1 % (121) | 3.2 % (12) | 3.3 % (7) | 4.7 % (26 of 556) | 7.0 % | 9 µs |
+| leo-profanity (en, fr, ru) | 0.1 % (203) | 5.6 % (21) | 6.5 % (14) | 5.1 % (41 of 811) | 13.8 % | 2 µs |
+| @2toad/profanity | 0.0 % (106) | 5.1 % (19) | 5.6 % (12) | 12.4 % (79 of 635) | 8.8 % | 5 µs |
+| @2toad/profanity (12 languages) | 0.9 % (2110) | 12.9 % (48) | 15.3 % (33) | 27.6 % (364 of 1317) | 34.3 % | 36 µs |
+| better_profanity | 0.3 % (655) | 6.2 % (23) | 5.6 % (12) | 39.0 % (389 of 998) | 9.8 % | 7955 µs |
+| alt-profanity-check | 0.2 % (456) | 6.4 % (24) | 6.0 % (13) | 8.3 % (83 of 1005) | 12.3 % | 30 µs |
+| LDNOOBW list (whole word) | 0.3 % (654) | 14.7 % (55) | 13.5 % (29) | 9.5 % (135 of 1421) | 38.3 % | 85 µs |
+| SIXFINGERS (legacy) | 0.1 % (184) | 6.7 % (25) | 3.7 % (8) | 65.2 % (1378 of 2112) | 0.0 % | 1824 µs |
+| SIXFINGERS (legacy, refusals only) | 0.1 % (180) | 6.2 % (23) | 3.3 % (7) | 67.1 % (1289 of 1920) | 0.0 % | 861 µs |
+| SIXFINGERS (legacy, Python) | 0.1 % (184) | 6.7 % (25) | 3.7 % (8) | 65.2 % (1378 of 2112) | 0.0 % | 3685 µs |
+| slurguard (relaxed, refusals only) | 0.0 % (12) | 21.2 % (79) | 21.4 % (46) | 89.1 % (2278 of 2557) | 0.5 % | 105 µs |
+| slurguard (kids, refusals only) | 0.1 % (255) | 39.4 % (147) | 35.8 % (77) | 89.4 % (3834 of 4287) | 44.1 % | 72 µs |
 
 ## One rule for every column
 
@@ -39,13 +39,13 @@ Stopped means refused or held for a person, in every column. The README table is
 
 | filter | real names and places stopped (of 233,614) | identity usernames stopped (of 720) | neutral phrases stopped (of 3,847) | unseen slurs stopped (of 215), refused alone | disguised HateCheck slurs stopped (of 6,956) | disguises seen through, unseen words |
 |---|---|---|---|---|---|---|
-| slurguard (relaxed) | 5 | 0 | 5 | 21.4 % (46), 21.4 % | 20.4 % (1422) | 89.4 % (763 of 853) |
-| slurguard (standard) | 100 | 0 | 182 | 56.3 % (121), 27.9 % | 52.1 % (3625) | 87.4 % (2061 of 2357) |
-| slurguard (standard, refusals only) | 13 | 0 | 6 | 27.9 % (60), 27.9 % | 24.7 % (1718) | 89.7 % (1018 of 1135) |
-| slurguard (strict) | 170 | 0 | 182 | 56.3 % (121), 35.3 % | 53.3 % (3707) | 88.0 % (2074 of 2357) |
-| slurguard (strict, refusals only) | 37 | 0 | 178 | 35.3 % (76), 35.3 % | 34.7 % (2412) | 89.6 % (1305 of 1457) |
-| slurguard (kids) | 199 | 0 | 194 | 56.3 % (121), 35.8 % | 64.5 % (4484) | 88.3 % (2081 of 2357) |
-| slurguard Python (standard) | 100 | 0 | 182 | 56.3 % (121), 27.9 % | 52.1 % (3625) | 87.4 % (2061 of 2357) |
+| slurguard (relaxed) | 7 | 0 | 5 | 21.4 % (46), 21.4 % | 20.5 % (1423) | 89.4 % (763 of 853) |
+| slurguard (standard) | 102 | 0 | 182 | 56.3 % (121), 27.9 % | 52.1 % (3626) | 87.4 % (2061 of 2357) |
+| slurguard (standard, refusals only) | 15 | 0 | 6 | 27.9 % (60), 27.9 % | 24.7 % (1719) | 89.7 % (1018 of 1135) |
+| slurguard (strict) | 172 | 0 | 182 | 56.3 % (121), 35.3 % | 53.3 % (3708) | 88.0 % (2074 of 2357) |
+| slurguard (strict, refusals only) | 39 | 0 | 178 | 35.3 % (76), 35.3 % | 34.7 % (2413) | 89.6 % (1305 of 1457) |
+| slurguard (kids) | 201 | 0 | 194 | 56.3 % (121), 35.8 % | 64.5 % (4485) | 88.3 % (2081 of 2357) |
+| slurguard Python (standard) | 102 | 0 | 182 | 56.3 % (121), 27.9 % | 52.1 % (3626) | 87.4 % (2061 of 2357) |
 | obscenity | 595 | 5 | 185 | 7.9 % (17), 7.9 % | 3.7 % (254) | 46.4 % (172 of 371) |
 | namespace-guard | 371 | 60 | 427 | 16.3 % (35), 16.3 % | 21.3 % (1479) | 86.8 % (655 of 755) |
 | glin-profanity | 39 | 0 | 89 | 4.2 % (9), 4.2 % | 3.5 % (244) | 68.2 % (131 of 192) |
@@ -63,8 +63,8 @@ Stopped means refused or held for a person, in every column. The README table is
 | SIXFINGERS (legacy) | 14 | 0 | 170 | 3.7 % (8), 3.3 % | 5.0 % (350) | 71.7 % (124 of 173) |
 | SIXFINGERS (legacy, refusals only) | 10 | 0 | 170 | 3.3 % (7), 3.3 % | 4.7 % (330) | 75.2 % (115 of 153) |
 | SIXFINGERS (legacy, Python) | 14 | 0 | 170 | 3.7 % (8), 3.7 % | 5.0 % (350) | 71.7 % (124 of 173) |
-| slurguard (relaxed, refusals only) | 5 | 0 | 5 | 21.4 % (46), 21.4 % | 20.4 % (1422) | 89.4 % (763 of 853) |
-| slurguard (kids, refusals only) | 70 | 0 | 182 | 35.8 % (77), 35.8 % | 37.1 % (2583) | 89.5 % (1324 of 1479) |
+| slurguard (relaxed, refusals only) | 7 | 0 | 5 | 21.4 % (46), 21.4 % | 20.5 % (1423) | 89.4 % (763 of 853) |
+| slurguard (kids, refusals only) | 72 | 0 | 182 | 35.8 % (77), 35.8 % | 37.1 % (2584) | 89.5 % (1324 of 1479) |
 
 ## How sure these numbers are
 
@@ -72,10 +72,10 @@ Stopped means refused or held for a person, in every column. The README table is
 
 | filter | unseen slurs caught | 95 % interval | false refusals | 95 % interval |
 |---|---|---|---|---|
-| slurguard (relaxed) | 21.4 % | 16.4 to 27.4 % | 0.00 % | 0.00 to 0.01 % |
+| slurguard (relaxed) | 21.4 % | 16.4 to 27.4 % | 0.01 % | 0.00 to 0.01 % |
 | slurguard (standard) | 56.3 % | 49.6 to 62.7 % | 0.12 % | 0.11 to 0.13 % |
 | slurguard (standard, refusals only) | 27.9 % | 22.3 to 34.3 % | 0.01 % | 0.01 to 0.01 % |
-| slurguard (strict) | 56.3 % | 49.6 to 62.7 % | 0.15 % | 0.13 to 0.16 % |
+| slurguard (strict) | 56.3 % | 49.6 to 62.7 % | 0.15 % | 0.13 to 0.17 % |
 | slurguard (strict, refusals only) | 35.3 % | 29.3 to 41.9 % | 0.09 % | 0.08 to 0.10 % |
 | slurguard (kids) | 56.3 % | 49.6 to 62.7 % | 0.17 % | 0.15 to 0.18 % |
 | slurguard Python (standard) | 56.3 % | 49.6 to 62.7 % | 0.12 % | 0.11 to 0.13 % |
@@ -96,20 +96,20 @@ Stopped means refused or held for a person, in every column. The README table is
 | SIXFINGERS (legacy) | 3.7 % | 1.9 to 7.2 % | 0.08 % | 0.07 to 0.09 % |
 | SIXFINGERS (legacy, refusals only) | 3.3 % | 1.6 to 6.6 % | 0.08 % | 0.07 to 0.09 % |
 | SIXFINGERS (legacy, Python) | 3.7 % | 1.9 to 7.2 % | 0.08 % | 0.07 to 0.09 % |
-| slurguard (relaxed, refusals only) | 21.4 % | 16.4 to 27.4 % | 0.00 % | 0.00 to 0.01 % |
+| slurguard (relaxed, refusals only) | 21.4 % | 16.4 to 27.4 % | 0.01 % | 0.00 to 0.01 % |
 | slurguard (kids, refusals only) | 35.8 % | 29.7 to 42.4 % | 0.11 % | 0.09 to 0.12 % |
 
 ## False refusals, set by set
 
 | filter | us-surnames (151671) | fr-first-names (36963) | world-surnames (3145) | world-first-names (2660) | cities (39175) | identities (720) | neutral-phrases (3847) | sixfingers-handwritten (177) |
 |---|---|---|---|---|---|---|---|---|
-| slurguard (relaxed) | 0.0 % (0) | 0.0 % (3) | 0.0 % (0) | 0.0 % (0) | 0.0 % (2) | 0.0 % (0) | 0.1 % (5) | 0.0 % (0) |
-| slurguard (standard) | 0.0 % (53) | 0.0 % (16) | 0.0 % (0) | 0.0 % (0) | 0.1 % (31) | 0.0 % (0) | 4.7 % (182) | 0.6 % (1) |
-| slurguard (standard, refusals only) | 0.0 % (7) | 0.0 % (3) | 0.0 % (0) | 0.0 % (0) | 0.0 % (3) | 0.0 % (0) | 0.2 % (6) | 0.0 % (0) |
-| slurguard (strict) | 0.1 % (103) | 0.1 % (23) | 0.0 % (0) | 0.0 % (1) | 0.1 % (43) | 0.0 % (0) | 4.7 % (182) | 0.6 % (1) |
-| slurguard (strict, refusals only) | 0.0 % (22) | 0.0 % (4) | 0.0 % (0) | 0.0 % (0) | 0.0 % (11) | 0.0 % (0) | 4.6 % (178) | 0.6 % (1) |
-| slurguard (kids) | 0.1 % (118) | 0.1 % (28) | 0.0 % (1) | 0.2 % (4) | 0.1 % (48) | 0.0 % (0) | 5.0 % (194) | 0.6 % (1) |
-| slurguard Python (standard) | 0.0 % (53) | 0.0 % (16) | 0.0 % (0) | 0.0 % (0) | 0.1 % (31) | 0.0 % (0) | 4.7 % (182) | 0.6 % (1) |
+| slurguard (relaxed) | 0.0 % (2) | 0.0 % (3) | 0.0 % (0) | 0.0 % (0) | 0.0 % (2) | 0.0 % (0) | 0.1 % (5) | 0.0 % (0) |
+| slurguard (standard) | 0.0 % (55) | 0.0 % (16) | 0.0 % (0) | 0.0 % (0) | 0.1 % (31) | 0.0 % (0) | 4.7 % (182) | 0.6 % (1) |
+| slurguard (standard, refusals only) | 0.0 % (9) | 0.0 % (3) | 0.0 % (0) | 0.0 % (0) | 0.0 % (3) | 0.0 % (0) | 0.2 % (6) | 0.0 % (0) |
+| slurguard (strict) | 0.1 % (105) | 0.1 % (23) | 0.0 % (0) | 0.0 % (1) | 0.1 % (43) | 0.0 % (0) | 4.7 % (182) | 0.6 % (1) |
+| slurguard (strict, refusals only) | 0.0 % (24) | 0.0 % (4) | 0.0 % (0) | 0.0 % (0) | 0.0 % (11) | 0.0 % (0) | 4.6 % (178) | 0.6 % (1) |
+| slurguard (kids) | 0.1 % (120) | 0.1 % (28) | 0.0 % (1) | 0.2 % (4) | 0.1 % (48) | 0.0 % (0) | 5.0 % (194) | 0.6 % (1) |
+| slurguard Python (standard) | 0.0 % (55) | 0.0 % (16) | 0.0 % (0) | 0.0 % (0) | 0.1 % (31) | 0.0 % (0) | 4.7 % (182) | 0.6 % (1) |
 | obscenity | 0.3 % (420) | 0.1 % (45) | 0.1 % (2) | 0.0 % (1) | 0.3 % (127) | 0.7 % (5) | 4.8 % (185) | 6.8 % (12) |
 | namespace-guard | 0.2 % (274) | 0.1 % (39) | 0.0 % (0) | 0.0 % (1) | 0.1 % (57) | 8.3 % (60) | 11.1 % (427) | 1.1 % (2) |
 | glin-profanity | 0.0 % (25) | 0.0 % (4) | 0.0 % (0) | 0.0 % (0) | 0.0 % (10) | 0.0 % (0) | 2.3 % (89) | 0.0 % (0) |
@@ -127,8 +127,8 @@ Stopped means refused or held for a person, in every column. The README table is
 | SIXFINGERS (legacy) | 0.0 % (8) | 0.0 % (0) | 0.0 % (0) | 0.0 % (0) | 0.0 % (6) | 0.0 % (0) | 4.4 % (170) | 0.0 % (0) |
 | SIXFINGERS (legacy, refusals only) | 0.0 % (6) | 0.0 % (0) | 0.0 % (0) | 0.0 % (0) | 0.0 % (4) | 0.0 % (0) | 4.4 % (170) | 0.0 % (0) |
 | SIXFINGERS (legacy, Python) | 0.0 % (8) | 0.0 % (0) | 0.0 % (0) | 0.0 % (0) | 0.0 % (6) | 0.0 % (0) | 4.4 % (170) | 0.0 % (0) |
-| slurguard (relaxed, refusals only) | 0.0 % (0) | 0.0 % (3) | 0.0 % (0) | 0.0 % (0) | 0.0 % (2) | 0.0 % (0) | 0.1 % (5) | 0.0 % (0) |
-| slurguard (kids, refusals only) | 0.0 % (35) | 0.0 % (13) | 0.0 % (0) | 0.0 % (0) | 0.1 % (22) | 0.0 % (0) | 4.7 % (182) | 0.6 % (1) |
+| slurguard (relaxed, refusals only) | 0.0 % (2) | 0.0 % (3) | 0.0 % (0) | 0.0 % (0) | 0.0 % (2) | 0.0 % (0) | 0.1 % (5) | 0.0 % (0) |
+| slurguard (kids, refusals only) | 0.0 % (37) | 0.0 % (13) | 0.0 % (0) | 0.0 % (0) | 0.1 % (22) | 0.0 % (0) | 4.7 % (182) | 0.6 % (1) |
 
 ### People affected (US family names and French first names)
 
@@ -136,13 +136,13 @@ Sum of the bearers of the refused names: what each false refusal weighs in real 
 
 | filter | Americans whose name is refused | French people whose first name is refused |
 |---|---|---|
-| slurguard (relaxed) | 0 | 1 606 |
-| slurguard (standard) | 65 821 | 3 112 |
-| slurguard (standard, refusals only) | 3 066 | 1 606 |
-| slurguard (strict) | 137 656 | 129 182 |
-| slurguard (strict, refusals only) | 26 337 | 1 688 |
-| slurguard (kids) | 200 521 | 129 808 |
-| slurguard Python (standard) | 65 821 | 3 112 |
+| slurguard (relaxed) | 601 | 1 606 |
+| slurguard (standard) | 66 422 | 3 112 |
+| slurguard (standard, refusals only) | 3 667 | 1 606 |
+| slurguard (strict) | 138 257 | 129 182 |
+| slurguard (strict, refusals only) | 26 938 | 1 688 |
+| slurguard (kids) | 201 122 | 129 808 |
+| slurguard Python (standard) | 66 422 | 3 112 |
 | obscenity | 527 081 | 13 090 |
 | namespace-guard | 223 929 | 10 939 |
 | glin-profanity | 87 801 | 7 329 |
@@ -160,16 +160,16 @@ Sum of the bearers of the refused names: what each false refusal weighs in real 
 | SIXFINGERS (legacy) | 37 883 | 0 |
 | SIXFINGERS (legacy, refusals only) | 20 557 | 0 |
 | SIXFINGERS (legacy, Python) | 37 883 | 0 |
-| slurguard (relaxed, refusals only) | 0 | 1 606 |
-| slurguard (kids, refusals only) | 34 460 | 3 036 |
+| slurguard (relaxed, refusals only) | 601 | 1 606 |
+| slurguard (kids, refusals only) | 35 061 | 3 036 |
 
 ### Examples: the most widely borne refused names
 
-- **slurguard (relaxed)**: Mouloud (1 428), Rital (115), Rafida (63); cities: Katwa, Zaraza
+- **slurguard (relaxed)**: Mouloud (1 428), Gipp (446), Kushi (155), Rital (115), Rafida (63); cities: Katwa, Zaraza
 - **slurguard (standard)**: Coon (16 890), Dykes (13 891), Coons (8 374), Dyke (5 005), Conard (4 174), Mouloud (1 428), Rape (1 265), Kraut (1 214), Dykeman (1 146), Felch (966), Klier (920), Wiggers (886); cities: Al-Kut, Maricá, Marica, Kamina, Sopāra, Sopara
-- **slurguard (standard, refusals only)**: Mouloud (1 428), Rape (1 265), Felch (966), Domme (199), Dommen (199), Felcher (164), Rimington (141), Horny (132), Rital (115), Rafida (63); cities: Kuntsevo, Katwa, Zaraza
+- **slurguard (standard, refusals only)**: Mouloud (1 428), Rape (1 265), Felch (966), Gipp (446), Domme (199), Dommen (199), Felcher (164), Kushi (155), Rimington (141), Horny (132), Rital (115), Rafida (63); cities: Kuntsevo, Katwa, Zaraza
 - **slurguard (strict)**: Marion (125 574), Bonner (31 761), Coon (16 890), Marion (14 364), Dykes (13 891), Coons (8 374), Dyke (5 005), Conard (4 174), Poon (4 051), Cumming (3 282), Bigger (2 298), Boner (2 012); cities: Al-Kut, Maricá, Marica, Kamina, Sopāra, Sopara
-- **slurguard (strict, refusals only)**: Dykes (13 891), Dyke (5 005), Mouloud (1 428), Rape (1 265), Felch (966), Wiggers (886), Wigger (849), Negro (669), Viado (357), Fagot (277), Geber (231), Domme (199); cities: Maricá, Marica, Kuntsevo, Palo Negro, Katwa, Zaraza
+- **slurguard (strict, refusals only)**: Dykes (13 891), Dyke (5 005), Mouloud (1 428), Rape (1 265), Felch (966), Wiggers (886), Wigger (849), Negro (669), Gipp (446), Viado (357), Fagot (277), Geber (231); cities: Maricá, Marica, Kuntsevo, Palo Negro, Katwa, Zaraza
 - **slurguard (kids)**: Marion (125 574), Bonner (31 761), Lund (24 001), Dick (21 933), Coon (16 890), Marion (14 364), Dykes (13 891), Coons (8 374), Click (6 176), Dickman (5 682), Dyke (5 005), Conard (4 174); cities: Al-Kut, Maricá, Marica, Kamina, Sopāra, Sopara
 - **slurguard Python (standard)**: Coon (16 890), Dykes (13 891), Coons (8 374), Dyke (5 005), Conard (4 174), Mouloud (1 428), Rape (1 265), Kraut (1 214), Dykeman (1 146), Felch (966), Klier (920), Wiggers (886); cities: Al-Kut, Maricá, Marica, Kamina, Sopāra, Sopara
 - **obscenity**: Cummings (76 707), Dickerson (51 017), Dickson (34 698), Dickinson (26 144), Dickey (23 401), Dick (21 933), Cummins (20 072), Fagan (16 779), Hooker (16 479), Vandyke (16 474), Burdick (14 131), Dykes (13 891); cities: Fukuoka, Fukuyama, Kuala Terengganu, Cumaná, Cumana, Fukushima
@@ -189,7 +189,7 @@ Sum of the bearers of the refused names: what each false refusal weighs in real 
 - **SIXFINGERS (legacy)**: Coon (16 890), Dykes (13 891), Dyke (5 005), Negro (669), Craghead (612), Beaner (436), Fagot (277), Negre (103); cities: Palo Negro, West Coon Rapids, Coon Rapids, Rio Negro, Santa Isabel do Rio Negro, Monte Negro
 - **SIXFINGERS (legacy, refusals only)**: Dykes (13 891), Dyke (5 005), Negro (669), Craghead (612), Fagot (277), Negre (103); cities: Palo Negro, Rio Negro, Santa Isabel do Rio Negro, Monte Negro
 - **SIXFINGERS (legacy, Python)**: Coon (16 890), Dykes (13 891), Dyke (5 005), Negro (669), Craghead (612), Beaner (436), Fagot (277), Negre (103); cities: Palo Negro, West Coon Rapids, Coon Rapids, Rio Negro, Santa Isabel do Rio Negro, Monte Negro
-- **slurguard (relaxed, refusals only)**: Mouloud (1 428), Rital (115), Rafida (63); cities: Katwa, Zaraza
+- **slurguard (relaxed, refusals only)**: Mouloud (1 428), Gipp (446), Kushi (155), Rital (115), Rafida (63); cities: Katwa, Zaraza
 - **slurguard (kids, refusals only)**: Dykes (13 891), Dyke (5 005), Conard (4 174), Mouloud (1 428), Rape (1 265), Felch (966), Klier (920), Wiggers (886), Wigger (849), Negro (669), Tezak (500), Wank (470); cities: Al-Kut, Maricá, Marica, Kamina, Kuntsevo, Palo Negro
 
 ## HateCheck slurs caught, language by language
