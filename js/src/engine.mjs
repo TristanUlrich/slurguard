@@ -478,16 +478,17 @@ const GUESS_ARABIC = [[0x0600, 0x06FF], [0x0750, 0x077F], [0xFB50, 0xFDFF], [0xF
 const GUESS_CYRILLIC = [[0x0400, 0x04FF]];
 const guessIn = (cp, rs) => rs.some(([a, b]) => cp >= a && cp <= b);
 
-// The language a message is written in, or null when its words do not say so clearly: a script of
-// one language decides alone; otherwise the common words vote, and the first language must have at
-// least one whole word's weight and half as much again as the second.
+// The languages a message may be written in, or null when its words do not say: a script of one
+// language decides alone; otherwise the common words vote. A first language with one whole word's
+// weight and half as much again as the second is the guess (with its close neighbours); short of
+// that, half a word's weight names the first language, and the second too when it scores alike.
 function guessLanguage(text, t) {
   const s = text.normalize('NFC').toLowerCase();
   let arabic = false, cyrillic = false;
   for (const ch of s) {
     const cp = ch.codePointAt(0);
     if (cp < 0x0370) continue;
-    for (let i = 0; i < GUESS_SCRIPTS.length; i += 2) if (guessIn(cp, GUESS_SCRIPTS[i])) return GUESS_SCRIPTS[i + 1];
+    for (let i = 0; i < GUESS_SCRIPTS.length; i += 2) if (guessIn(cp, GUESS_SCRIPTS[i])) return GUESS_SCRIPTS[i + 1] && [GUESS_SCRIPTS[i + 1]];
     if (guessIn(cp, GUESS_ARABIC)) arabic = true;
     else if (guessIn(cp, GUESS_CYRILLIC)) cyrillic = true;
   }
@@ -498,10 +499,17 @@ function guessLanguage(text, t) {
   if (arabic || cyrillic) {
     const ok = arabic ? ['ar', 'fa'] : ['ru', 'uk', 'bg', 'sr', 'mk'];
     r = r.filter(([l]) => ok.includes(l));
-    return clear(r) ? r[0][0] : ok[0];
+    return [clear(r) ? r[0][0] : ok[0]];
   }
-  return clear(r) && r[0][1] >= 1 ? r[0][0] : null;
+  if (!r.length || r[0][1] < 0.5) return null;
+  // a clear first language with one whole word's weight; otherwise half a word's weight is enough, and
+  // two languages that score alike are both woken (waking silences nothing)
+  if (!clear(r) || r[0][1] < 1) return r.slice(0, 2).filter((x) => x[1] >= r[0][1] / 1.5).map((x) => x[0]);
+  // Galician and Catalan share most of their words with Spanish (and Portuguese): a Spanish message is
+  // often read as Galician
+  return GUESS_NEIGHBOURS[r[0][0]] ?? [r[0][0]];
 }
+const GUESS_NEIGHBOURS = { gl: ['gl', 'es', 'pt'], ca: ['ca', 'es'] };
 
 const OPTION_KEYS = ['preset', 'mode', 'categories', 'ambiguous', 'evasive', 'locale', 'languages', 'packs',
   'polysemous', 'typos', 'wide', 'maxLength', 'allow', 'remove', 'add', 'reserved', 'protect', 'data', 'phraseDoubt', 'guessLocale'];
@@ -2049,10 +2057,10 @@ function createGuardWith(BASE, options = {}) {
     if (typeof text !== 'string') throw new SlurguardError('BAD_VALUE', `the text must be a string, not ${text === null ? 'null' : typeof text}`, 'text');
     let p = opts.mode ? { ...policy, mode: opts.mode } : policy;
     if (p.mode === 'text' && p.guessLocale && !p.locale.length) {
-      const lang = guessLanguage(text, t);
-      // the guess only wakes the words of that language: it silences nothing (ordinary_in, the sentence
+      const langs = guessLanguage(text, t);
+      // the guess only wakes the words of those languages: it silences nothing (ordinary_in, the sentence
       // rules of other languages and the holds of a project without a language stay as they are)
-      if (lang) p = { ...p, wake: [lang] };
+      if (langs) p = { ...p, wake: langs };
     }
     const { matches, reasons } = find(text, compiled, p, t);
     let verdict = 'allow';

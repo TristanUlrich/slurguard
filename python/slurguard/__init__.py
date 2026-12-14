@@ -141,9 +141,10 @@ def _guess_in(cp, rs):
 
 
 def _guess_language(text, t):
-    """The language a message is written in, or None when its words do not say so clearly: a script of
-    one language decides alone; otherwise the common words vote, and the first language must have at
-    least one whole word's weight and half as much again as the second."""
+    """The languages a message may be written in, or None when its words do not say: a script of one
+    language decides alone; otherwise the common words vote. A first language with one whole word's
+    weight and half as much again as the second is the guess (with its close neighbours); short of
+    that, half a word's weight names the first language, and the second too when it scores alike."""
     s = unicodedata.normalize('NFC', text).lower()
     arabic = cyrillic = False
     for ch in s:
@@ -152,7 +153,7 @@ def _guess_language(text, t):
             continue
         for rs, lang in _GUESS_SCRIPTS:
             if _guess_in(cp, rs):
-                return lang
+                return [lang] if lang else None
         if _guess_in(cp, _GUESS_ARABIC):
             arabic = True
         elif _guess_in(cp, _GUESS_CYRILLIC):
@@ -174,8 +175,18 @@ def _guess_language(text, t):
     if arabic or cyrillic:
         ok = ['ar', 'fa'] if arabic else ['ru', 'uk', 'bg', 'sr', 'mk']
         r = [x for x in r if x[0] in ok]
-        return r[0][0] if clear(r) else ok[0]
-    return r[0][0] if clear(r) and r[0][1] >= 1 else None
+        return [r[0][0] if clear(r) else ok[0]]
+    if not r or r[0][1] < 0.5:
+        return None
+    # a clear first language with one whole word's weight; otherwise half a word's weight is enough, and
+    # two languages that score alike are both woken (waking silences nothing)
+    if not clear(r) or r[0][1] < 1:
+        return [x[0] for x in r[:2] if x[1] >= r[0][1] / 1.5]
+    # Galician and Catalan share most of their words with Spanish (and Portuguese)
+    return _GUESS_NEIGHBOURS.get(r[0][0], [r[0][0]])
+
+
+_GUESS_NEIGHBOURS = {'gl': ['gl', 'es', 'pt'], 'ca': ['ca', 'es']}
 
 
 def _fold1(ch):
@@ -2506,10 +2517,10 @@ class Guard:
             raise SlurguardError('BAD_VALUE', 'the text must be a string, not %s' % ('None' if text is None else type(text).__name__), 'text')
         policy = self._policy if not mode else dict(self._policy, mode=mode)
         if policy['mode'] == 'text' and policy['guessLocale'] and not policy['locale']:
-            lang = _guess_language(text, self._t)
-            if lang:
-                # the guess only wakes the words of that language: it silences nothing
-                policy = dict(policy, wake=[lang])
+            langs = _guess_language(text, self._t)
+            if langs:
+                # the guess only wakes the words of those languages: it silences nothing
+                policy = dict(policy, wake=langs)
         matches, reasons = _find(text, self._compiled, policy, self._t)
         verdict = 'allow'
         for m in matches:

@@ -13796,6 +13796,14 @@
     {
      "text": "ur dumb",
      "want": "allow"
+    },
+    {
+     "text": "tu madre es una zorra",
+     "want": "mask"
+    },
+    {
+     "text": "hola Paco, ¿qué tal?",
+     "want": "allow"
     }
    ],
    "queries": []

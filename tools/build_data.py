@@ -349,6 +349,9 @@ entries += _zh_new
 # from SGJP (data/sources/pl-forms.json), and the forms the English Wiktionary gives for words that came
 # without them (data/sources/wikt-forms.json), both read on 11 December 2026. A form that is a word of a
 # real name, a place or English is contextual.
+_form_ids = set()
+
+
 def add_forms(lang, forms, named, note):
     lemma_of = {}
     for e in entries:
@@ -363,7 +366,12 @@ def add_forms(lang, forms, named, note):
             if f in have:
                 continue
             have.add(f)
-            v = dict(e, id='%s.f%s' % (e['id'], hashlib.sha1(f.encode('utf-8')).hexdigest()[:6]), term=f,
+            h = hashlib.sha1(f.encode('utf-8')).hexdigest()
+            fid = '%s.f%s' % (e['id'], h[:6])
+            if fid in _form_ids:     # two forms of one word with the same 6 digits (kaymak, 26,000 forms)
+                fid = '%s.f%s' % (e['id'], h[:12])
+            _form_ids.add(fid)
+            v = dict(e, id=fid, term=f,
                      form_of=e['id'], source=e.get('source', '') + '; ' + note)
             if f in named:      # even when its word is contextual already: never held in a name then
                 v['ambiguous'] = 'high'

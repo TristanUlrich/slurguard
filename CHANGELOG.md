@@ -20,11 +20,13 @@
   name the language of a message, which wakes that language's contextual words for that message.
   A guess silences nothing (words ordinary in that language, the sentence rules of other languages
   and the holds of a project without a language stay as they are), and never wakes a word that is
-  also a person's name or a place written as one (`name_word`). Benchmark, no
+  also a person's name or a place written as one (`name_word`). When two languages score alike,
+  or the words give only half a word's weight, the first two are woken; a message read as Galician
+  or Catalan also wakes Spanish (and Portuguese), whose words they share. Benchmark, no
   language declared, with the swear words and the name rule below: slur sentences caught 835 to
-  1,076 of 1,545 (1,102 with the language declared), swearing 333 to 604 of 1,100, neutral
-  sentences held 175 to 178 of 3,847; names unchanged; of 291,202 polite sentences around a real
-  name of the learning sources, 134 held instead of 106.
+  1,104 of 1,545 (1,102 with the language declared), swearing 333 to 621 of 1,100, neutral
+  sentences held 175 to 179 of 3,847; names unchanged; of 291,202 polite sentences around a real
+  name of the learning sources, 146 held instead of 106.
 - **Swear words of nine Wiktionaries** (`data/sources/native-vulgar.json`, 6,216 words and forms in
   fr, de, es, it, nl, pl, pt, ru, zh): words whose every sense the dictionary marks vulgar
   (`se contrefoutre`, `Scheißaktion`, `wyjebisty`), read only in a message of their language,

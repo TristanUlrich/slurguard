@@ -369,8 +369,9 @@ severity threshold or per word, as the [Recipes](#recipes) show; the full grid i
 When a project declares no language, a message is read in the language its common words point to
 (`guessLocale`, on by default, text mode only): "Du bist so behindert" wakes the German words, a
 name in an English sentence wakes nothing. On the benchmark's slur sentences, with no language
-declared, this takes slurguard from 835 to 1,076 of 1,545 caught (1,102 with the language
-declared), for three more neutral sentences held of 3,847.
+declared, this takes slurguard from 835 to 1,104 of 1,545 caught, for four more neutral sentences
+held of 3,847. That is slightly more than with the language declared (1,102): when two languages
+score alike, the words of both are woken.
 
 ---
 
