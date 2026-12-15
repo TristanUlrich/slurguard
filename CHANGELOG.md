@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- **Three swear words held like their English equivalents.** `混蛋` was a mild insult here; Wiktionary
+  gives "bastard; asshole", vulgar and offensive, and is now as strong as bastard. `भाड़ में जाओ`
+  ("go to hell!") and `卧槽` (`我操` in a homophone spelling) are new. Swear sentences caught without
+  a declared language: 621 to 626 of 1,100; no neutral sentence more.
+
 - **A declared or guessed language reads the words its dictionary files under another code.** Wiktionary
   files Croatian, Serbian and Bosnian words under Serbo-Croatian (`sh`, 786 entries), Norwegian under
   Bokmal and Nynorsk (`nb`, `nn`) and Arabic dialects under their own codes (`arz`, `ary`...): a project

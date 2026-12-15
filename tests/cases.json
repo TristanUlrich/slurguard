@@ -14061,6 +14061,38 @@
      "want": "mask"
     }
    ]
+  },
+  {
+   "name": "swears-as-strong-as-english",
+   "why": "混蛋 is \"bastard\" and भाड़ में जाओ \"go to hell!\" in Wiktionary: held like the English words; 卧槽 is 我操 in a homophone spelling",
+   "options": {
+    "preset": "standard",
+    "mode": "text"
+   },
+   "ops": [],
+   "queries": [],
+   "cases": [
+    {
+     "text": "你这个混蛋",
+     "want": "mask"
+    },
+    {
+     "text": "卧槽太好了",
+     "want": "mask"
+    },
+    {
+     "text": "我躺在卧室",
+     "want": "allow"
+    },
+    {
+     "text": "तुम भाड़ में जाओ",
+     "want": "mask"
+    },
+    {
+     "text": "भाड़ा कितना है",
+     "want": "allow"
+    }
+   ]
   }
  ]
 }

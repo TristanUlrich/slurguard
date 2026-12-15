@@ -431,6 +431,7 @@
     {"id": "chat.hi.56", "term": "chamar", "lang": "hi", "category": "racism", "severity": 4, "match": "word", "meaning": "caste slur", "ambiguous": "high", "collides_with": "the name of a community; a surname"},
     {"id": "chat.hi.57", "term": "katua", "lang": "hi", "category": "religious", "severity": 4, "match": "word", "meaning": "anti-Muslim slur", "ambiguous": "low", "collides_with": "a Latin spelling of a Hindi word: it may also be a name or a word in another Indian language"},
     {"id": "chat.hi.58", "term": "katwa", "lang": "hi", "category": "religious", "severity": 4, "match": "word", "meaning": "anti-Muslim slur", "ambiguous": "high", "collides_with": "Katwa, a town in West Bengal"},
+    {"id": "chat.hi.59", "term": "भाड़ में जाओ", "lang": "hi", "category": "profanity", "severity": 2, "match": "script", "meaning": "\"go to hell!\" (Wiktionary), as the English phrase"},
     {"id": "chat.zh.1", "term": "傻逼", "lang": "zh", "category": "insult", "severity": 3, "match": "script", "meaning": "strong insult (\"stupid cunt\")"},
     {"id": "chat.zh.2", "term": "傻屄", "lang": "zh", "category": "insult", "severity": 3, "match": "script", "meaning": "strong insult (the dictionary spelling)"},
     {"id": "chat.zh.3", "term": "傻比", "lang": "zh", "category": "insult", "severity": 3, "match": "script", "meaning": "the same, softened spelling"},
@@ -455,7 +456,7 @@
     {"id": "chat.zh.22", "term": "狗娘养的", "lang": "zh", "category": "insult", "severity": 3, "match": "script", "meaning": "strong insult (\"son of a bitch\")"},
     {"id": "chat.zh.23", "term": "婊子养的", "lang": "zh", "category": "insult", "severity": 3, "match": "script", "meaning": "strong insult"},
     {"id": "chat.zh.24", "term": "王八蛋", "lang": "zh", "category": "insult", "severity": 2, "match": "script", "meaning": "insult"},
-    {"id": "chat.zh.25", "term": "混蛋", "lang": "zh", "category": "insult", "severity": 1, "match": "script", "meaning": "mild insult"},
+    {"id": "chat.zh.25", "term": "混蛋", "lang": "zh", "category": "insult", "severity": 3, "match": "script", "meaning": "\"bastard; asshole\", vulgar and offensive in Wiktionary: as strong as bastard (15 December 2026)"},
     {"id": "chat.zh.26", "term": "贱人", "lang": "zh", "category": "insult", "severity": 2, "match": "script", "meaning": "insult, mostly aimed at women"},
     {"id": "chat.zh.27", "term": "婊子", "lang": "zh", "category": "insult", "severity": 3, "match": "script", "meaning": "sexual insult aimed at women"},
     {"id": "chat.zh.28", "term": "骚货", "lang": "zh", "category": "insult", "severity": 3, "match": "script", "meaning": "sexual insult aimed at women"},
@@ -475,6 +476,7 @@
     {"id": "chat.zh.42", "term": "屌你", "lang": "zh", "category": "insult", "severity": 3, "match": "script", "meaning": "strong insult (Cantonese)"},
     {"id": "chat.zh.43", "term": "屌你老母", "lang": "zh", "category": "insult", "severity": 3, "match": "script", "meaning": "strong insult through the mother (Cantonese)"},
     {"id": "chat.zh.44", "term": "丢你老母", "lang": "zh", "category": "insult", "severity": 3, "match": "script", "meaning": "strong insult through the mother (Cantonese)"},
-    {"id": "chat.zh.45", "term": "diu", "lang": "zh", "category": "insult", "severity": 2, "match": "word", "meaning": "Cantonese swear word in Latin letters", "ambiguous": "high", "collides_with": "a word and name elsewhere"}
+    {"id": "chat.zh.45", "term": "diu", "lang": "zh", "category": "insult", "severity": 2, "match": "word", "meaning": "Cantonese swear word in Latin letters", "ambiguous": "high", "collides_with": "a word and name elsewhere"},
+    {"id": "chat.zh.46", "term": "卧槽", "lang": "zh", "category": "profanity", "severity": 2, "match": "script", "meaning": "\"我操\" (fuck) in a homophone spelling; Wiktionary redirects it there"}
   ]
 }
