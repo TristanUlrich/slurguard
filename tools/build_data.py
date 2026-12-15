@@ -869,6 +869,10 @@ bulk = lambda e: str(e['id']).split('.')[0] in ('wikt', 'native') or re.search(r
 EVERYDAY = {('pt', 'mulher'), ('pt', 'mulheres'), ('it', 'culo'), ('es', 'loca'), ('es', 'india'),
             ('vi', 'bóng'), ('vi', 'ngựa'), ('vi', 'tộc'), ('vi', 'thổ'), ('en', 'san'), ('en', 'jerry'),
             ('en', 'mac'), ('nl', 'pot'),
+            # read on 15 December 2026 among the Serbo-Croatian words common in Croatian and Serbian
+            # subtitles: pak (then, again), pica (pizza in Croatian); and among the dialect words that
+            # Arabic now wakes: ديال, "of" in Moroccan Arabic
+            ('sh', 'pak'), ('sh', 'pica'), ('ary', 'ديال'),
             # the name a group gives itself, before any insult (Behinderte: disabled people, the insult
             # is the adjective behindert; hijra: the Indian third-gender community)
             ('de', 'behinderte'), ('de', 'behinderten'), ('hi', 'hijra')}
@@ -879,6 +883,13 @@ for e in entries:
 # declares its language, never on a guess from the words of a message (engine: guessLocale)
 # (data/name-words.json, from tools/name_words.py: the word itself, as written, is a name or a place of
 # the learning sources; or its dictionary calls it a proper name). A phrase is never one.
+# a slur with an ordinary sense in its own language, among its 10,000 commonest words, is ordinary there
+# (data/own-common.json, from tools/own_common.py: Norwegian "fant", also "found")
+_oc = os.path.join(SRC, '..', 'own-common.json')
+OWN_COMMON = json.load(open(_oc, encoding='utf-8'))['entries'] if os.path.exists(_oc) else {}
+for e in entries:
+    if e['id'] in OWN_COMMON:
+        e['ordinary_in'] = sorted(set(e.get('ordinary_in') or []) | set(OWN_COMMON[e['id']]))
 _nw = os.path.join(SRC, '..', 'name-words.json')
 NAME_WORDS = set(json.load(open(_nw, encoding='utf-8'))['words']) if os.path.exists(_nw) else set()
 for e in entries:

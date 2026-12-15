@@ -188,6 +188,26 @@ def _guess_language(text, t):
 
 _GUESS_NEIGHBOURS = {'gl': ['gl', 'es', 'pt'], 'ca': ['ca', 'es']}
 
+# Codes that name one language for our words: the dictionary files words under Serbo-Croatian (sh),
+# Bokmal and Nynorsk (nb, nn) or an Arabic dialect (arz, ary...), a project declares hr, no or ar
+_LANG_FAMILIES = [
+    ['sh', 'hr', 'sr', 'bs', 'cnr'], ['no', 'nb', 'nn'], ['fa', 'pes', 'prs'], ['zh', 'cmn'], ['tl', 'fil'],
+    ['he', 'iw'], ['ms', 'zsm'],
+    ['ar', 'arb', 'arz', 'apc', 'ajp', 'ary', 'acm', 'afb', 'aeb', 'ayl', 'arq', 'acw', 'acx', 'acy', 'adf',
+     'aec', 'apd', 'ars', 'abv', 'acq', 'auz', 'avl', 'ayh', 'ayn', 'ayp', 'pga', 'shu', 'ssh', 'abh', 'aao'],
+]
+_LANG_FAMILY = {l: f for f in _LANG_FAMILIES for l in f}
+
+
+def _with_families(langs):
+    """A list of languages with the other codes of each one's family."""
+    out = []
+    for l in langs:
+        for x in _LANG_FAMILY.get(l, [l]):
+            if x not in out:
+                out.append(x)
+    return out
+
 
 def _fold1(ch):
     """NFKC, lowercase, NFD of one character, as frozen in the data."""
@@ -840,9 +860,9 @@ def _merge_policy(raw, data):
         'categories': categories,
         'ambiguous': ambiguous,
         'evasive': evasive,
-        'locale': [x.lower().replace('_', '-').split('-')[0] for x in _strings(options.get('locale'), 'locale')],
+        'locale': _with_families([x.lower().replace('_', '-').split('-')[0] for x in _strings(options.get('locale'), 'locale')]),
         # the languages whose contextual words are awake: the declared ones, or the one a message's words point to
-        'wake': [x.lower().replace('_', '-').split('-')[0] for x in _strings(options.get('locale'), 'locale')],
+        'wake': _with_families([x.lower().replace('_', '-').split('-')[0] for x in _strings(options.get('locale'), 'locale')]),
         'allow': _strings(options.get('allow'), 'allow'),
         'reservedOption': r if r is True or r == 'extended' else None,
         'reserved': (list(data['reserved']) if r is True else list(data['reserved_extended']) if r == 'extended'
@@ -870,8 +890,9 @@ def _word_awake(e, policy, capital):
     message, unless the word is ordinary in that very language, or is also a name or a place and is
     written as one, with a capital (Robert asleep, ficken awake)."""
     lang = str(e.get('lang'))
+    family = _LANG_FAMILY.get(lang, [lang])     # مرة, "woman" in Egyptian, is "once" in Arabic: asleep
     return lang in policy['locale'] or (lang in policy['wake'] and not (e.get('name_word') and capital)
-                                        and lang not in (e.get('ordinary_in') or ()))
+                                        and not any(x in family for x in (e.get('ordinary_in') or ())))
 
 
 def _action_for(c, policy, exact=False, capital=False):
@@ -2520,7 +2541,7 @@ class Guard:
             langs = _guess_language(text, self._t)
             if langs:
                 # the guess only wakes the words of those languages: it silences nothing
-                policy = dict(policy, wake=langs)
+                policy = dict(policy, wake=_with_families(langs))
         matches, reasons = _find(text, self._compiled, policy, self._t)
         verdict = 'allow'
         for m in matches:

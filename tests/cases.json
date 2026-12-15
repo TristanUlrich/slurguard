@@ -13972,6 +13972,95 @@
      "want": "allow"
     }
    ]
+  },
+  {
+   "name": "language-families-hr",
+   "why": "The dictionary files Croatian, Serbian and Bosnian words under Serbo-Croatian (sh): a project that declares hr reads them; words ordinary in Croatian stay ordinary",
+   "options": {
+    "preset": "standard",
+    "mode": "text",
+    "locale": [
+     "hr"
+    ]
+   },
+   "ops": [],
+   "queries": [],
+   "cases": [
+    {
+     "text": "ti si kurac",
+     "want": "mask"
+    },
+    {
+     "text": "jebeno sranje",
+     "want": "mask"
+    },
+    {
+     "text": "ovo je pak dobro",
+     "want": "allow"
+    },
+    {
+     "text": "naručio sam pica",
+     "want": "allow"
+    },
+    {
+     "text": "zidove smo obojili",
+     "want": "allow"
+    }
+   ]
+  },
+  {
+   "name": "language-families-no",
+   "why": "Norwegian is filed under Bokmal (nb) and Nynorsk (nn): a project that declares no reads them; fant (found) stays ordinary",
+   "options": {
+    "preset": "standard",
+    "mode": "text",
+    "locale": [
+     "no"
+    ]
+   },
+   "ops": [],
+   "queries": [],
+   "cases": [
+    {
+     "text": "din jævla drittsekk",
+     "want": "mask"
+    },
+    {
+     "text": "jeg fant den",
+     "want": "allow"
+    },
+    {
+     "text": "skal vi spise poteter",
+     "want": "allow"
+    }
+   ]
+  },
+  {
+   "name": "language-families-ar",
+   "why": "A project that declares Arabic reads its dialects (Egyptian, Moroccan...); a dialect word ordinary in Arabic or in daily use stays ordinary",
+   "options": {
+    "preset": "standard",
+    "mode": "text",
+    "locale": [
+     "ar"
+    ]
+   },
+   "ops": [],
+   "queries": [],
+   "cases": [
+    {
+     "text": "كتاب ديال الدراري",
+     "want": "allow"
+    },
+    {
+     "text": "مرة واحدة فقط",
+     "want": "allow"
+    },
+    {
+     "text": "كس أمك",
+     "want": "mask"
+    }
+   ]
   }
  ]
 }

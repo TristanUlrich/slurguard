@@ -511,6 +511,20 @@ function guessLanguage(text, t) {
 }
 const GUESS_NEIGHBOURS = { gl: ['gl', 'es', 'pt'], ca: ['ca', 'es'] };
 
+// Codes that name one language for our words: the dictionary files words under Serbo-Croatian (sh),
+// Bokmal and Nynorsk (nb, nn) or an Arabic dialect (arz, ary...), a project declares hr, no or ar
+const LANG_FAMILIES = [
+  ['sh', 'hr', 'sr', 'bs', 'cnr'], ['no', 'nb', 'nn'], ['fa', 'pes', 'prs'], ['zh', 'cmn'], ['tl', 'fil'],
+  ['he', 'iw'], ['ms', 'zsm'],
+  ['ar', 'arb', 'arz', 'apc', 'ajp', 'ary', 'acm', 'afb', 'aeb', 'ayl', 'arq', 'acw', 'acx', 'acy', 'adf',
+    'aec', 'apd', 'ars', 'abv', 'acq', 'auz', 'avl', 'ayh', 'ayn', 'ayp', 'pga', 'shu', 'ssh', 'abh', 'aao'],
+];
+const LANG_FAMILY = Object.fromEntries(LANG_FAMILIES.flatMap((f) => f.map((l) => [l, f])));
+// a list of languages with the other codes of each one's family
+function withFamilies(langs) {
+  return [...new Set(langs.flatMap((l) => LANG_FAMILY[l] ?? [l]))];
+}
+
 const OPTION_KEYS = ['preset', 'mode', 'categories', 'ambiguous', 'evasive', 'locale', 'languages', 'packs',
   'polysemous', 'typos', 'wide', 'maxLength', 'allow', 'remove', 'add', 'reserved', 'protect', 'data', 'phraseDoubt', 'guessLocale'];
 
@@ -621,10 +635,10 @@ function mergePolicy(raw, data) {
     categories,
     ambiguous,
     evasive,
-    locale: strings(options.locale, 'locale').map((x) => x.toLowerCase().split(/[-_]/)[0]),
+    locale: withFamilies(strings(options.locale, 'locale').map((x) => x.toLowerCase().split(/[-_]/)[0])),
     // the languages whose contextual words are awake: the declared ones, or the one a message's words
     // point to (guessLocale)
-    wake: strings(options.locale, 'locale').map((x) => x.toLowerCase().split(/[-_]/)[0]),
+    wake: withFamilies(strings(options.locale, 'locale').map((x) => x.toLowerCase().split(/[-_]/)[0])),
     allow: strings(options.allow, 'allow'),
     reservedOption: r === true || r === 'extended' ? r : null,
     reserved: r === true ? [...data.reserved] : r === 'extended' ? [...data.reserved_extended] : (Array.isArray(r) ? [...r] : []),
@@ -664,7 +678,8 @@ function categoryRule(c, policy) {
 // written as one, with a capital (Robert asleep, ficken awake)
 function wordAwake(e, policy, capital) {
   const l = String(e.lang);
-  return policy.locale.includes(l) || (policy.wake.includes(l) && !(e.name_word && capital) && !(e.ordinary_in ?? []).includes(l));
+  const family = LANG_FAMILY[l] ?? [l];     // مرة, "woman" in Egyptian, is "once" in Arabic: asleep
+  return policy.locale.includes(l) || (policy.wake.includes(l) && !(e.name_word && capital) && !(e.ordinary_in ?? []).some((x) => family.includes(x)));
 }
 
 function actionFor(c, policy, exact = false, capital = false) {
@@ -2060,7 +2075,7 @@ function createGuardWith(BASE, options = {}) {
       const langs = guessLanguage(text, t);
       // the guess only wakes the words of those languages: it silences nothing (ordinary_in, the sentence
       // rules of other languages and the holds of a project without a language stay as they are)
-      if (langs) p = { ...p, wake: langs };
+      if (langs) p = { ...p, wake: withFamilies(langs) };
     }
     const { matches, reasons } = find(text, compiled, p, t);
     let verdict = 'allow';

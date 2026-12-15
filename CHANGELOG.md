@@ -2,6 +2,19 @@
 
 ## Unreleased
 
+- **A declared or guessed language reads the words its dictionary files under another code.** Wiktionary
+  files Croatian, Serbian and Bosnian words under Serbo-Croatian (`sh`, 786 entries), Norwegian under
+  Bokmal and Nynorsk (`nb`, `nn`) and Arabic dialects under their own codes (`arz`, `ary`...): a project
+  declaring `hr`, `no` or `ar` never read them, nor did a guess. Now `locale: 'hr'` reads them, and so
+  do `sr`, `bs`, `no` and `ar`. With Arabic declared, 65 of the 91 Arabic slur sentences of the
+  benchmark are caught instead of 60, and no neutral one. Of the 50,000 commonest words of each
+  language, 52 Croatian, 47 Serbian, 50 Bosnian and 39 Norwegian ones are newly held, nearly all swear
+  words (sranje, kurac, jævla, drittsekk); 2 Arabic ones (بومة, owl). A word ordinary in the language
+  under its own code stays ordinary: Norwegian `fant` (a slur, and "found") and Croatian `zidovi`
+  ("walls", read like `Židovi`) are among the 10,000 commonest words there (tools/own_common.py),
+  and `pak`, `pica` and Moroccan `ديال` ("of") were read by hand. Without a declared language the
+  benchmark does not change.
+
 - **Five more Wiktionaries read in their own language** (Czech, Greek, Turkish, Vietnamese, Malay for
   insults; Czech, Turkish, Vietnamese, Korean for swear words): 5,282 words and forms, read only in a
   message of their language, declared or guessed. Left out after measuring: Greek swear words (the
