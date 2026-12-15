@@ -273,7 +273,7 @@ for e in NATIVE['entries']:
 VULGAR = json.load(open(os.path.join(SRC, 'native-vulgar.json'), encoding='utf-8'))
 for e in VULGAR['entries']:
     e = {k: v for k, v in e.items() if k != 'from'}
-    e['source'] = VULGAR['source']
+    e['source'] = e.get('source') or VULGAR['source']      # the nine Wiktionaries added later name their own
     CHAT['entries'].append(e)
 _key = lambda e: (e.get('lang') or '', unicodedata.normalize('NFC', e['term']).lower())
 _chat_keys = {_key(e) for e in CHAT['entries']}
@@ -471,6 +471,27 @@ ACCENTS_NEEDED = {'chat.fr.41', 'wikt.fr.1d827d8504'}
 for e in entries:
     if e['id'] in ACCENTS_NEEDED or opaque(e) in ACCENTS_NEEDED:
         e['accents_needed'] = True
+
+# A word in a script not read as Latin (Korean, Arabic, Hebrew, Thai...) is sought in its own script,
+# whatever its source said: its lookalike reading is empty or wrong (니 애미 read as "i" and matched
+# every Korean text, 14 December 2026). Cyrillic and Greek keep the lookalike reading.
+def _own_script(term):
+    for ch in term:
+        cp = ord(ch)
+        if (cp >= 0x530 and ch.isalpha() and not 0x1c80 <= cp <= 0x1cbf and not 0x1d00 <= cp <= 0x1fff
+                and not 0x2c00 <= cp <= 0x2dff and not 0xa640 <= cp <= 0xa7ff and not 0xab30 <= cp <= 0xab6f
+                and not 0xfb00 <= cp <= 0xfb06 and not 0xff21 <= cp <= 0xff5a):
+            return True
+    return False
+
+
+_moved = 0
+for e in entries:
+    if e.get('match', 'phrase' if ' ' in e['term'] else 'anywhere') in ('phrase', 'word', 'anywhere') and _own_script(e['term']):
+        e['match'] = 'script'
+        e['whole_word'] = True
+        _moved += 1
+print(_moved, 'entries in a non-Latin script now sought in their script')
 
 # Exceptions: real words that contain an entry. Each excuses only that word, written out.
 EXCEPTIONS = {'nigger': list(dict.fromkeys(sixfingers['allowed']))}

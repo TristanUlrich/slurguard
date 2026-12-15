@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+- **Five more Wiktionaries read in their own language** (Czech, Greek, Turkish, Vietnamese, Malay for
+  insults; Czech, Turkish, Vietnamese, Korean for swear words): 5,282 words and forms, read only in a
+  message of their language, declared or guessed. Left out after measuring: Greek swear words (the
+  Greek Wiktionary's mark covers the popular register: "to rest", "to free"), Thai (short words found
+  inside others) and Japanese (no word list to check it against). Of the 50,000 commonest words of each
+  language, 146 Czech, 16 Greek and 5 Turkish ones are newly held where that language is read, nearly
+  all insults; none in French, German, Italian or Spanish.
+- **A word in a non-Latin script is always sought in its script**, whatever its source says: a Korean
+  phrase from a dictionary was read as the letter `i` and matched every Korean text before the build
+  caught it.
 - **Korean particles and Hebrew prefixes are read as part of the word.** Korean glues its particles
   after a noun (`병신아`, `개새끼들`) and Hebrew glues "and", "the", "to" in front (`והשרמוטה`): of 136
   Korean words caught alone, none was caught with a particle, and 0 to 2 of 35 Hebrew words with a
