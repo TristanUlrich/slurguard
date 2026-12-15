@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+- **A name stays a name where its language is declared too.** A contextual word that is also a person's
+  name or a place already stayed asleep on a guess when written with a capital; with a declared
+  language it was always read. It now stays asleep there too when written as a name in the middle of
+  a sentence: "Hei Fan" passes in a Norwegian project, "Fan!" opening a message and a shouted JÆVLA
+  do not. German writes every noun with a capital ("einen guten Fick"), so a declared German keeps
+  reading such words. Of 75,000 polite sentences around a first name, a declared Norwegian holds 45
+  instead of 65 and Croatian 45 instead of 50; German and the benchmark do not change.
+- **README figures brought up to date**: 95,504 entries, the language table, the data sizes, and the
+  HateCheck slurs caught per language (German 16 and 19 of 22 instead of 5 and 13).
+
 - **Three swear words held like their English equivalents.** `混蛋` was a mild insult here; Wiktionary
   gives "bastard; asshole", vulgar and offensive, and is now as strong as bastard. `भाड़ में जाओ`
   ("go to hell!") and `卧槽` (`我操` in a homophone spelling) are new. Swear sentences caught without

@@ -6,7 +6,7 @@ line. It reads letters the way a person sees them, so a slur written with lookal
 digits, invisible characters or a fancy-text font is still found, and it knows where those same
 letters are innocent, so the people of Scunthorpe, a woman called Laura and a user called
 `proud_gay` are not turned away. It is a library for JavaScript and Python with identical
-verdicts, no dependencies, and a vocabulary of 50,568 entries in 325 languages.
+verdicts, no dependencies, and a vocabulary of 95,504 entries in 325 languages.
 
 [![ci](https://github.com/TristanUlrich/slurguard/actions/workflows/ci.yml/badge.svg)](https://github.com/TristanUlrich/slurguard/actions/workflows/ci.yml)
 ![status: early](https://img.shields.io/badge/status-early%20%280.1%29-orange)
@@ -622,9 +622,10 @@ moderation queue.
 
 ## Languages
 
-50,568 entries in 325 languages: a core of 1,274 (written by hand, among them 473 chat words in
-thirteen languages, a curated English list, codes and symbols documented by the ADL, Bellingcat and
-the KAS) and 49,294 in language packs, most of them extracted from Wiktionary. Each
+95,504 entries in 325 languages: a core of 2,416 (written by hand, among them 475 chat words in
+thirteen languages and their forms, a curated English list, codes and symbols documented by the ADL,
+Bellingcat and the KAS) and 93,088 in language packs, extracted from the English Wiktionary, from
+Wiktionaries in their own language and, for Polish, from the forms the SGJP dictionary inflects. Each
 Wiktionary entry was checked against every ordinary word of every language in Wiktionary, then
 against 670,742 real names, places and words, to find where its letters are innocent.
 
@@ -632,15 +633,15 @@ Coverage is uneven: 49 languages have 100 entries or more; 203 have fewer than 1
 
 | language | entries | of which hate | | language | entries | of which hate |
 |---|---|---|---|---|---|---|
-| English | 12,807 | 3,046 | | Swedish | 1,097 | 557 |
-| Polish | 4,081 | 1,642 | | Italian | 996 | 113 |
-| Chinese | 3,300 | 298 | | Dutch | 981 | 215 |
-| Finnish | 2,671 | 1,885 | | Hungarian | 973 | 609 |
-| Russian | 2,591 | 1,391 | | Serbo-Croatian | 786 | 325 |
-| German | 1,597 | 313 | | Ukrainian | 768 | 378 |
-| Spanish | 1,497 | 278 | | Arabic | 710 | 619 |
-| Portuguese | 1,217 | 306 | | Romanian | 638 | 395 |
-| French | 1,209 | 218 | | Czech | 633 | 289 |
+| Polish | 27,032 | 3,102 | | Finnish | 2,672 | 1,886 |
+| English | 12,990 | 3,218 | | Greek | 1,781 | 650 |
+| German | 5,636 | 1,162 | | Portuguese | 1,762 | 445 |
+| Spanish | 5,095 | 608 | | Turkish | 1,555 | 504 |
+| Russian | 4,513 | 1,869 | | Italian | 1,550 | 265 |
+| Czech | 4,273 | 938 | | Swedish | 1,099 | 559 |
+| French | 4,119 | 1,434 | | Hungarian | 975 | 611 |
+| Chinese | 3,559 | 341 | | Arabic | 837 | 653 |
+| Dutch | 2,714 | 838 | | Serbo-Croatian | 791 | 330 |
 
 Counts include inflected forms (plurals, cases). "Hate" means aimed at a group: racism,
 antisemitism, religion, homophobia, transphobia, ableism, misogyny, extremism, incitement. How the
@@ -654,24 +655,25 @@ with its language declared:
 
 | language | slurs | caught, no language declared | caught, language declared |
 |---|---|---|---|
-| French | 32 | 20 (62 %) | 21 (66 %) |
-| English | 35 | 20 (57 %) | 21 (60 %) |
-| German | 22 | 5 (23 %) | 13 (59 %) |
-| Polish | 90 | 43 (48 %) | 46 (51 %) |
-| Portuguese | 28 | 10 (36 %) | 14 (50 %) |
-| Dutch | 34 | 9 (26 %) | 16 (47 %) |
-| Italian | 26 | 9 (35 %) | 11 (42 %) |
-| Chinese | 15 | 6 (40 %) | 6 (40 %) |
-| Spanish | 30 | 5 (17 %) | 11 (37 %) |
-| Arabic | 37 | 8 (22 %) | 9 (24 %) |
-| Hindi | 24 | 0 (0 %) | 0 (0 %) |
+| German | 22 | 16 (73 %) | 19 (86 %) |
+| French | 32 | 25 (78 %) | 26 (81 %) |
+| Dutch | 34 | 20 (59 %) | 27 (79 %) |
+| English | 35 | 25 (71 %) | 27 (77 %) |
+| Chinese | 15 | 7 (47 %) | 11 (73 %) |
+| Italian | 26 | 15 (58 %) | 19 (73 %) |
+| Spanish | 30 | 15 (50 %) | 21 (70 %) |
+| Portuguese | 28 | 20 (71 %) | 18 (64 %) |
+| Arabic | 37 | 16 (43 %) | 23 (62 %) |
+| Polish | 90 | 49 (54 %) | 55 (61 %) |
+| Hindi | 24 | 4 (17 %) | 7 (29 %) |
 
-Hindi is at zero because people type it in Latin letters while Wiktionary files it in Devanagari,
-and German, Spanish and Dutch lose the most when the language is not declared,
-because many of their slurs are ordinary words in a neighbouring language. Both are on the
-[roadmap](ROADMAP.md).
+Hindi stays the weakest: its slurs are mostly typed in Latin letters, in many spellings. Dutch,
+Arabic and Spanish lose the most when the language is not declared: many of their slurs are held
+only where their language is read, declared or guessed from a message (here each slur is checked
+alone, with nothing to guess from). Portuguese catches two fewer with its language declared, the
+only language to do so. Both weak spots are on the [roadmap](ROADMAP.md).
 
-You can load only what you need. All the data together is about 29 MB (2.5 MB compressed), but
+You can load only what you need. All the data together is about 31 MB (2.7 MB compressed), but
 the core (the hand-checked entries of every language, codes and symbols) is about 1.7 MB, and each
 language is a separate pack, which matters in browsers, workers and edge functions. The core alone
 is not enough for English: of 3,426 plainly written English slurs and insults of severity 3 and 4,
@@ -682,7 +684,7 @@ it stops 454, the core with the English pack 1,914, and the full package 1,917.
 | `slurguard/lite`, the core only | 1.7 MB | 335 kB |
 | the core and the English pack | 4.7 MB | 670 kB |
 | the core and the French pack | 3.3 MB | 445 kB |
-| `slurguard`, every language | 29 MB | 2.5 MB |
+| `slurguard`, every language | 31 MB | 2.7 MB |
 
 The engine's code adds about 140 kB (45 kB compressed) to each line, before minifying.
 

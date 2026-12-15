@@ -885,14 +885,22 @@ def _merge_policy(raw, data):
     }
 
 
+# languages that write every noun with a capital (einen guten Fick): where such a language is declared,
+# a capital says nothing of a name (on a guess the capital still keeps Stoffel asleep: measured)
+_NOUN_CAPS = {'de', 'lb', 'bar', 'gsw', 'nds', 'ksh', 'pfl', 'swg', 'vmf', 'sli'}
+
+
 def _word_awake(e, policy, capital):
     """Is a contextual word's language awake: declared by the project, or guessed from the words of the
     message, unless the word is ordinary in that very language, or is also a name or a place and is
-    written as one, with a capital (Robert asleep, ficken awake)."""
+    written as one, with a capital (Robert asleep, ficken awake); where the language is declared, only
+    when written as a name in the middle of a sentence (capital 2: Hei Fan)."""
     lang = str(e.get('lang'))
     family = _LANG_FAMILY.get(lang, [lang])     # مرة, "woman" in Egyptian, is "once" in Arabic: asleep
-    return lang in policy['locale'] or (lang in policy['wake'] and not (e.get('name_word') and capital)
-                                        and not any(x in family for x in (e.get('ordinary_in') or ())))
+    named = e.get('name_word') and capital == 2 and lang not in _NOUN_CAPS
+    return (lang in policy['locale'] and not named) or (
+        lang in policy['wake'] and not (e.get('name_word') and capital)
+        and not any(x in family for x in (e.get('ordinary_in') or ())))
 
 
 def _action_for(c, policy, exact=False, capital=False):
@@ -1374,7 +1382,13 @@ def _find(text, compiled, policy, t, flag_letters=False):
         while k < start0 and raw[k] == '-':
             k += 1
         ch0 = raw[k:k + 1]
-        action = _action_for(c, policy, exact, ch0 != '' and ch0.lower() != ch0)
+        # written as a name in the middle of a sentence (Hei Fan, not "Fan!" opening it nor JÆVLA shouted):
+        # then a name word stays asleep even where its language is declared
+        ch1 = raw[k + 1:k + 2]
+        capital = ch0 != '' and ch0.lower() != ch0
+        named = (capital and ch1.lower() == ch1 and ch1.upper() != ch1
+                 and not re.search(r'(^|[.!?¿¡:…"“«])$', raw[:k].rstrip()))
+        action = _action_for(c, policy, exact, 2 if named else 1 if capital else 0)
         if cap and RANK[action] > RANK[cap]:
             action = cap
         # already reported here: a stricter reading of the same place wins (a typo held, then the

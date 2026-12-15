@@ -14093,6 +14093,65 @@
      "want": "allow"
     }
    ]
+  },
+  {
+   "name": "names-asleep-where-declared",
+   "why": "Where the language is declared, a word that is also a name stays asleep when written as a name in the middle of a sentence; not at the start, not shouted, and never in German, which capitalizes every noun",
+   "options": {
+    "preset": "standard",
+    "mode": "text",
+    "locale": [
+     "no"
+    ]
+   },
+   "ops": [],
+   "queries": [],
+   "cases": [
+    {
+     "text": "Hei Fan, hvordan går det?",
+     "want": "allow"
+    },
+    {
+     "text": "Fan!",
+     "want": "mask"
+    },
+    {
+     "text": "JÆVLA idiot",
+     "want": "mask"
+    },
+    {
+     "text": "for fan da",
+     "want": "mask"
+    }
+   ]
+  },
+  {
+   "name": "names-asleep-where-declared-hr-de",
+   "why": "Where the language is declared, a word that is also a name stays asleep when written as a name in the middle of a sentence; not at the start, not shouted, and never in German, which capitalizes every noun",
+   "options": {
+    "preset": "standard",
+    "mode": "text",
+    "locale": [
+     "hr",
+     "de"
+    ]
+   },
+   "ops": [],
+   "queries": [],
+   "cases": [
+    {
+     "text": "Bok Rit, kako si?",
+     "want": "allow"
+    },
+    {
+     "text": "ti si Kurac",
+     "want": "mask"
+    },
+    {
+     "text": "ich gebe keinen Fick",
+     "want": "mask"
+    }
+   ]
   }
  ]
 }

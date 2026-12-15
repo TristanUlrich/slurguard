@@ -675,11 +675,17 @@ function categoryRule(c, policy) {
 
 // Is a contextual word's language awake: declared by the project, or guessed from the words of the
 // message, unless the word is ordinary in that very language, or is also a name or a place and is
-// written as one, with a capital (Robert asleep, ficken awake)
+// written as one, with a capital (Robert asleep, ficken awake); where the language is declared, only
+// when written as a name in the middle of a sentence (capital 2: Hei Fan)
+// languages that write every noun with a capital (einen guten Fick): where such a language is declared,
+// a capital says nothing of a name (on a guess the capital still keeps Stoffel asleep: measured)
+const NOUN_CAPS = new Set(['de', 'lb', 'bar', 'gsw', 'nds', 'ksh', 'pfl', 'swg', 'vmf', 'sli']);
+
 function wordAwake(e, policy, capital) {
   const l = String(e.lang);
   const family = LANG_FAMILY[l] ?? [l];     // مرة, "woman" in Egyptian, is "once" in Arabic: asleep
-  return policy.locale.includes(l) || (policy.wake.includes(l) && !(e.name_word && capital) && !(e.ordinary_in ?? []).some((x) => family.includes(x)));
+  return (policy.locale.includes(l) && !(e.name_word && capital === 2 && !NOUN_CAPS.has(l))) ||
+    (policy.wake.includes(l) && !(e.name_word && capital) && !(e.ordinary_in ?? []).some((x) => family.includes(x)));
 }
 
 function actionFor(c, policy, exact = false, capital = false) {
@@ -1091,7 +1097,14 @@ function find(text, compiled, policy, t, flagLetters = false) {
     const before = String(text ?? '').slice(0, start0).match(/[\p{L}-]*$/u)[0].replace(/^-+/, '');
     const first = before || String(text ?? '').slice(start0, start0 + 2);
     const ch0 = first ? String.fromCodePoint(first.codePointAt(0)) : '';
-    let action = actionFor(c, policy, exact, ch0 !== '' && ch0.toLowerCase() !== ch0);
+    // written as a name in the middle of a sentence (Hei Fan, not "Fan!" opening it nor JÆVLA shouted):
+    // then a name word stays asleep even where its language is declared
+    const at0 = start0 - before.length, src = String(text ?? '');
+    const ch1 = at0 + ch0.length < src.length ? String.fromCodePoint(src.codePointAt(at0 + ch0.length)) : '';
+    const capital = ch0 !== '' && ch0.toLowerCase() !== ch0;
+    const named = capital && ch1.toLowerCase() === ch1 && ch1.toUpperCase() !== ch1 &&
+      !/(^|[.!?¿¡:…"“«])$/u.test(src.slice(0, at0).trimEnd());
+    let action = actionFor(c, policy, exact, named ? 2 : capital ? 1 : 0);
     if (cap && RANK[action] > RANK[cap]) action = cap;
     // already reported here: a stricter reading of the same place wins (a typo held, then the
     // lookalikes refused: refused)
