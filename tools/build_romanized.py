@@ -161,6 +161,11 @@ def main():
     english = english_words()
     names = real_names()
     entries, seen, dropped = [], set(), {'polysemous': 0, 'mild': 0, 'short': 0, 'english': 0, 'skip': 0}
+    # a category or severity decided by a person (data/recategorised.json: kalu, a dark-skinned person)
+    recat = json.load(open(os.path.join(ROOT, 'data', 'recategorised.json'), encoding='utf-8'))['entries']
+    for e in wikt:
+        if e['id'] in recat:
+            e.update({k: recat[e['id']][k] for k in ('category', 'severity')})
     for e in sorted(wikt, key=lambda e: (-e['severity'], e['id'])):
         if e['lang'] not in LANGS:
             continue

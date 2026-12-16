@@ -198,12 +198,19 @@ _primary = os.path.join(ROOT, 'data', 'primary-senses.json')
 PRIMARY = set(json.load(open(_primary, encoding='utf-8'))) if os.path.exists(_primary) else set()
 
 
+# a category or severity decided by a person for a dictionary entry (data/recategorised.json: a word
+# that names a person by a dark skin is racism, whatever group the gloss guessed)
+RECATEGORISED = json.load(open(os.path.join(ROOT, 'data', 'recategorised.json'), encoding='utf-8'))['entries']
+
 for name in ('dsojevic.json', 'wiktionary.json', 'romanized.json'):
     path = os.path.join(SRC, name)
     if not os.path.exists(path):
         continue
     for e in json.load(open(path, encoding='utf-8'))['entries']:
         e.pop('_k', None)
+        for k in ('category', 'severity'):
+            if e['id'] in RECATEGORISED:
+                e[k] = RECATEGORISED[e['id']][k]
         if 'collides_with' in e:
             e['collides_with'] = english(e['collides_with'])
         if str(e['id']).startswith('wikt.'):

@@ -71,6 +71,151 @@
    "latin_of": "wikt.hi.कंगलू"
   },
   {
+   "id": "wikt.hi.latn.kaloota",
+   "term": "kaloota",
+   "lang": "hi",
+   "category": "racism",
+   "severity": 3,
+   "match": "word",
+   "source": "Wiktionary (Hindi, romanization)",
+   "held": true,
+   "latin_of": "wikt.hi.कलूटा"
+  },
+  {
+   "id": "wikt.hi.latn.kaloote",
+   "term": "kaloote",
+   "lang": "hi",
+   "category": "racism",
+   "severity": 3,
+   "match": "word",
+   "source": "Wiktionary (Hindi, romanization)",
+   "held": true,
+   "latin_of": "wikt.hi.कलूटा"
+  },
+  {
+   "id": "wikt.hi.latn.kalootee",
+   "term": "kalootee",
+   "lang": "hi",
+   "category": "racism",
+   "severity": 3,
+   "match": "word",
+   "source": "Wiktionary (Hindi, romanization)",
+   "held": true,
+   "latin_of": "wikt.hi.कलूटा"
+  },
+  {
+   "id": "wikt.hi.latn.kalooti",
+   "term": "kalooti",
+   "lang": "hi",
+   "category": "racism",
+   "severity": 3,
+   "match": "word",
+   "source": "Wiktionary (Hindi, romanization)",
+   "held": true,
+   "latin_of": "wikt.hi.कलूटा"
+  },
+  {
+   "id": "wikt.hi.latn.kaluta",
+   "term": "kaluta",
+   "lang": "hi",
+   "category": "racism",
+   "severity": 3,
+   "match": "word",
+   "source": "Wiktionary (Hindi, romanization)",
+   "held": true,
+   "latin_of": "wikt.hi.कलूटा"
+  },
+  {
+   "id": "wikt.hi.latn.kalute",
+   "term": "kalute",
+   "lang": "hi",
+   "category": "racism",
+   "severity": 3,
+   "match": "word",
+   "source": "Wiktionary (Hindi, romanization)",
+   "held": true,
+   "latin_of": "wikt.hi.कलूटा"
+  },
+  {
+   "id": "wikt.hi.latn.kalutee",
+   "term": "kalutee",
+   "lang": "hi",
+   "category": "racism",
+   "severity": 3,
+   "match": "word",
+   "source": "Wiktionary (Hindi, romanization)",
+   "held": true,
+   "latin_of": "wikt.hi.कलूटा"
+  },
+  {
+   "id": "wikt.hi.latn.kaluti",
+   "term": "kaluti",
+   "lang": "hi",
+   "category": "racism",
+   "severity": 3,
+   "match": "word",
+   "source": "Wiktionary (Hindi, romanization)",
+   "held": true,
+   "latin_of": "wikt.hi.कलूटा"
+  },
+  {
+   "id": "wikt.hi.latn.kaaloo",
+   "term": "kaaloo",
+   "lang": "hi",
+   "category": "racism",
+   "severity": 3,
+   "match": "word",
+   "source": "Wiktionary (Hindi, romanization)",
+   "held": true,
+   "latin_of": "wikt.hi.कालू"
+  },
+  {
+   "id": "wikt.hi.latn.kaalu",
+   "term": "kaalu",
+   "lang": "hi",
+   "category": "racism",
+   "severity": 3,
+   "match": "word",
+   "source": "Wiktionary (Hindi, romanization)",
+   "held": true,
+   "latin_of": "wikt.hi.कालू"
+  },
+  {
+   "id": "wikt.hi.latn.kaaluo",
+   "term": "kaaluo",
+   "lang": "hi",
+   "category": "racism",
+   "severity": 3,
+   "match": "word",
+   "source": "Wiktionary (Hindi, romanization)",
+   "held": true,
+   "latin_of": "wikt.hi.कालू"
+  },
+  {
+   "id": "wikt.hi.latn.kaloo",
+   "term": "kaloo",
+   "lang": "hi",
+   "category": "racism",
+   "severity": 3,
+   "match": "word",
+   "source": "Wiktionary (Hindi, romanization)",
+   "held": true,
+   "latin_of": "wikt.hi.कालू"
+  },
+  {
+   "id": "wikt.hi.latn.kalu",
+   "term": "kalu",
+   "lang": "hi",
+   "category": "racism",
+   "severity": 3,
+   "match": "word",
+   "source": "Wiktionary (Hindi, romanization)",
+   "held": true,
+   "latin_of": "wikt.hi.कालू",
+   "ambiguous": "high",
+   "collides_with": "real name (Wikidata surnames)"
+  },
+  {
    "id": "wikt.hi.latn.gaandoo",
    "term": "gaandoo",
    "lang": "hi",
@@ -396,6 +541,30 @@
    "source": "Wiktionary (Urdu, romanization)",
    "held": true,
    "latin_of": "wikt.ur.چپٹی"
+  },
+  {
+   "id": "wikt.ur.latn.kalloo",
+   "term": "kalloo",
+   "lang": "ur",
+   "category": "racism",
+   "severity": 3,
+   "match": "word",
+   "source": "Wiktionary (Urdu, romanization)",
+   "held": true,
+   "latin_of": "wikt.ur.کلو",
+   "ambiguous": "high",
+   "collides_with": "real name (Wikidata surnames)"
+  },
+  {
+   "id": "wikt.ur.latn.kallu",
+   "term": "kallu",
+   "lang": "ur",
+   "category": "racism",
+   "severity": 3,
+   "match": "word",
+   "source": "Wiktionary (Urdu, romanization)",
+   "held": true,
+   "latin_of": "wikt.ur.کلو"
   },
   {
    "id": "wikt.ur.latn.khusra",

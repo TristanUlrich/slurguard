@@ -14152,6 +14152,37 @@
      "want": "mask"
     }
    ]
+  },
+  {
+   "name": "colourism-is-racism",
+   "why": "A word that names a person by a dark skin is racism (decision of 15 December 2026): कलूटा, कालू and their Latin spellings, held for a person; Kalu written as a name passes",
+   "options": {
+    "preset": "standard",
+    "mode": "text",
+    "locale": [
+     "hi"
+    ]
+   },
+   "ops": [],
+   "queries": [],
+   "cases": [
+    {
+     "text": "तू कलूटा है",
+     "want": "review"
+    },
+    {
+     "text": "tu kalu hai",
+     "want": "review"
+    },
+    {
+     "text": "kaluta",
+     "want": "review"
+    },
+    {
+     "text": "hello Kalu, kaise ho",
+     "want": "allow"
+    }
+   ]
   }
  ]
 }

@@ -1,0 +1,13 @@
+{
+  "what": "dictionary entries whose category or severity was decided by a person: a word that names a person by a dark skin is racism (Tristan, 15 December 2026); Wiktionary glosses quoted",
+  "entries": {
+    "wikt.hi.कलूटा": {"category": "racism", "severity": 3, "why": "\"dark-complexioned\" (derogatory)"},
+    "wikt.hi.कालू": {"category": "racism", "severity": 3, "why": "\"a dark-skinned person\" (derogatory, offensive)"},
+    "wikt.ur.کلو": {"category": "racism", "severity": 3, "why": "\"a dark-skinned person\" (offensive)"},
+    "wikt.en.kalu": {"category": "racism", "severity": 3, "why": "\"a dark-skinned person\" (India, offensive)"},
+    "wikt.en.ditsoon": {"category": "racism", "severity": 3, "why": "\"a dark-skinned person, especially an African-American\" (derogatory)"},
+    "wikt.sv.svarting": {"category": "racism", "severity": 3, "why": "\"blacky, darkey\" (offensive)"},
+    "wikt.fi.värivammainen": {"category": "racism", "severity": 3, "why": "\"dark-skinned\" (derogatory)"},
+    "wikt.sq.zeshkël": {"category": "racism", "severity": 3, "why": "\"dark, swarthy girl or woman\" (derogatory)"}
+  }
+}

@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+- **A word that names a person by a dark skin is racism.** The dictionary filed Hindi `कलूटा` and
+  `कालू`, Urdu `کلو`, Indian English `kalu`, Swedish `svarting` and a few others as mild insults, which
+  pass; they are now racism (data/recategorised.json, each with its Wiktionary gloss), and the Latin
+  spellings of the Hindi and Urdu ones (kaluta, kaloota, kalu, kallu) are held for a person. A name
+  written as one (Kalu) still passes. The benchmark does not change: its Hindi forms (kalua) are in
+  no dictionary we read. Running the names pass again also put to sleep 34 words that are names too
+  (Beranek, Topinka, Salata), missed when five Wiktionaries were added.
+
 - **A name stays a name where its language is declared too.** A contextual word that is also a person's
   name or a place already stayed asleep on a guess when written with a capital; with a declared
   language it was always read. It now stays asleep there too when written as a name in the middle of
