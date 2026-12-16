@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+- **Six-letter slurs written backwards are held.** Words were read backwards from seven letters in
+  `standard`, so `reggin` and `toggaf` passed. Six-letter words are now read backwards against the
+  hate words written by hand and the words a project adds, when they have no ordinary sense
+  anywhere (`sorgen`, German for worries, is negros backwards and stays alone). Held for a person,
+  never refused. Independent set: 1,094 to 1,110 of 1,308 on its open half, 1,050 to 1,058 of 1,304
+  on its sealed half; the real-name sets of the benchmark do not change, nor do 47,586 six-letter
+  names of the learning sources; of 224,317 common six-letter words, one more is held (`göngin`).
+
 - **A word that names a person by a dark skin is racism.** The dictionary filed Hindi `कलूटा` and
   `कालू`, Urdu `کلو`, Indian English `kalu`, Swedish `svarting` and a few others as mild insults, which
   pass; they are now racism (data/recategorised.json, each with its Wiktionary gloss), and the Latin

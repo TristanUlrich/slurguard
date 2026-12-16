@@ -345,7 +345,7 @@ four kinds of community:
 word hits hard (severity 3) and held for a person otherwise.
 
 The **wide reading** of `strict` and `kids` also looks for a slur typed one letter off on purpose
-(six letters or more) and for words written backwards from five letters (seven otherwise). Each is
+(six letters or more) and for words written backwards from five letters (six or seven otherwise). Each is
 a guess, so it holds for a person and never refuses; it reads only the slurs that are certain, never
 a word that is already a collision or a slur only in another language. On the benchmark it holds 47
 more real names out of 233,614 in `strict`. `wide: false` turns it off, `wide: true` turns it on in
@@ -461,8 +461,8 @@ studied to improve the engine; the other half is sealed and only ever counted.
 
 | independent set | standard | strict (wide reading) |
 |---|---|---|
-| half A, open | 83.6 % (1,094 of 1,308) | 89.4 % (1,169 of 1,308) |
-| **half B, sealed** | **80.5 % (1,050 of 1,304)** | **84.1 % (1,097 of 1,304)** |
+| half A, open | 84.9 % (1,110 of 1,308) | 89.4 % (1,169 of 1,308) |
+| **half B, sealed** | **81.1 % (1,058 of 1,304)** | **84.1 % (1,097 of 1,304)** |
 | innocent controls passed | 149 of 150 | 141 of 150 |
 
 The nine controls `strict` holds are built one letter away from the stand-in words (*hurtle*,
@@ -799,7 +799,8 @@ and what it cannot do: [docs/threat-model.md](docs/threat-model.md).
   Hindi and Urdu in Latin letters are covered for the words Wiktionary lists, and held for a person
   in the standard preset, never refused.
 - **Some disguises still pass**, mainly the ones that change the word itself: short words written
-  backwards (shorter than five letters in `strict` and `kids`, seven elsewhere) or without their vowels, pig latin, `ri` drawn for `n` and `l` for `i`, phonetic
+  backwards (shorter than five letters in `strict` and `kids`; elsewhere six letters for hate words
+  written by hand and words you add, seven for the rest) or without their vowels, pig latin, `ri` drawn for `n` and `l` for `i`, phonetic
   respellings, about a quarter of advanced leetspeak, and transliteration into another script.
   `node bench/blind.mjs --techniques` lists them one technique at a time.
 - **Typos are not forgiven in `relaxed` and `standard`**, because a word one letter away from a

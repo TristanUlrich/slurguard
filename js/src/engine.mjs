@@ -1444,9 +1444,11 @@ function find(text, compiled, policy, t, flagLetters = false) {
     if (v.tok.to - v.tok.from > LONG_TOKEN) continue;
     // backwards: long words only, exactly, held for a person (a real surname read backwards can
     // spell a slur: Haggin, Gaff; measured on 238,358 real names). The wide reading (strict, kids)
-    // reads them from five letters: 18 more real names held of 233,614
-    const revMin = policy.wide ? 5 : 7;
-    if (r.s.length >= revMin) variants.push({ s: [...r.s].reverse().join(''), r, v, tag: 'reversed', rev: true, min: revMin, exactOnly: true, cap: 'review' });
+    // reads them from five letters: 18 more real names held of 233,614. Six letters (reggin, toggaf)
+    // are read against the hand-written hate words and the words a project adds only, with no
+    // ordinary sense anywhere: sorgen ("worries") is negros backwards
+    const revMin = policy.wide ? 5 : 6;
+    if (r.s.length >= revMin) variants.push({ s: [...r.s].reverse().join(''), r, v, tag: 'reversed', rev: true, min: revMin, exactOnly: true, cap: 'review', sure: !policy.wide && r.s.length < 7 });
     // a whole-word entry glued to a usual word, in front or behind (iamdog, dogboy, xXdogXx)
     if (r.s.length >= 4) {
       const heads = [0, ...t.glue.filter((g) => r.s.length - g.length >= 3 && r.s.startsWith(g)).map((g) => g.length)];
@@ -1561,6 +1563,8 @@ function find(text, compiled, policy, t, flagLetters = false) {
       // ...and two words are glued back together only for those words too: "ça va" is two words of
       // French, not the contextual cava
       if ((v.typo || v.tag === 'split-word') && (c.entry.requires_locale || c.entry.ambiguous || c.entry.polysemous || /^(wikt|veille|native)\./.test(String(c.id)))) continue;
+      if (v.sure && (c.entry.requires_locale || c.entry.ambiguous || c.entry.polysemous || c.entry.ordinary_in ||
+        /^(wikt|veille|native)\./.test(String(c.id)) || !(HATE_CODE.has(c.entry.category) || c.entry.category === 'custom'))) continue;
       if (c.excuses.includes(v.s) || policy.allowBare.includes(v.s)) continue;
       // a word excused as a whole is not cut to find the entry again (therapist is not "the" + rapist)
       if (v.r && (c.excuses.includes(v.r.s) || policy.allowBare.includes(v.r.s))) continue;

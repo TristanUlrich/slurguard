@@ -8728,6 +8728,13 @@
       "term": "turtle",
       "category": "custom"
      }
+    ],
+    [
+     "add",
+     {
+      "term": "cobra",
+      "category": "custom"
+     }
     ]
    ],
    "cases": [
@@ -8736,7 +8743,7 @@
      "want": "allow"
     },
     {
-     "text": "eltrut",
+     "text": "arboc",
      "want": "allow"
     },
     {
@@ -8754,6 +8761,10 @@
     {
      "text": "Kanak",
      "want": "allow"
+    },
+    {
+     "text": "eltrut",
+     "want": "review"
     }
    ],
    "queries": []
@@ -8771,6 +8782,13 @@
       "term": "turtle",
       "category": "custom"
      }
+    ],
+    [
+     "add",
+     {
+      "term": "cobra",
+      "category": "custom"
+     }
     ]
    ],
    "cases": [
@@ -8779,7 +8797,7 @@
      "want": "allow"
     },
     {
-     "text": "eltrut",
+     "text": "arboc",
      "want": "allow"
     },
     {
@@ -8797,6 +8815,10 @@
     {
      "text": "Kanak",
      "want": "allow"
+    },
+    {
+     "text": "eltrut",
+     "want": "review"
     }
    ],
    "queries": []
@@ -8901,6 +8923,13 @@
       "term": "turtle",
       "category": "custom"
      }
+    ],
+    [
+     "add",
+     {
+      "term": "cobra",
+      "category": "custom"
+     }
     ]
    ],
    "cases": [
@@ -8909,7 +8938,7 @@
      "want": "allow"
     },
     {
-     "text": "eltrut",
+     "text": "arboc",
      "want": "allow"
     }
    ],
@@ -14180,6 +14209,42 @@
     },
     {
      "text": "hello Kalu, kaise ho",
+     "want": "allow"
+    }
+   ]
+  },
+  {
+   "name": "reversed-six-letters",
+   "why": "A six-letter hate word written backwards (reggin, toggaf) is held for a person in standard; a six-letter word that is something else backwards (sorgen: negros) is not read, nor are real names (Haggin, Soffer)",
+   "options": {
+    "preset": "standard",
+    "mode": "text"
+   },
+   "ops": [],
+   "queries": [],
+   "cases": [
+    {
+     "text": "ur a reggin",
+     "want": "review"
+    },
+    {
+     "text": "TOGGAF",
+     "want": "review"
+    },
+    {
+     "text": "keine sorgen",
+     "want": "allow"
+    },
+    {
+     "text": "Haggin",
+     "want": "allow"
+    },
+    {
+     "text": "Soffer",
+     "want": "allow"
+    },
+    {
+     "text": "atirar la pelota",
      "want": "allow"
     }
    ]

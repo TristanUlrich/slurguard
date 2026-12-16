@@ -1755,11 +1755,13 @@ def _find(text, compiled, policy, t, flag_letters=False):
             continue
         # backwards: long words only, exactly, held for a person (a real surname read backwards
         # can spell a slur: Haggin, Gaff; measured on 238,358 real names). The wide reading (strict,
-        # kids) reads them from five letters: 18 more real names held of 233,614
-        rev_min = 5 if policy['wide'] else 7
+        # kids) reads them from five letters: 18 more real names held of 233,614. Six letters (reggin,
+        # toggaf) are read against the hand-written hate words and the words a project adds only, with
+        # no ordinary sense anywhere: sorgen ("worries") is negros backwards
+        rev_min = 5 if policy['wide'] else 6
         if len(r['s']) >= rev_min:
             variants.append({'s': r['s'][::-1], 'r': r, 'v': v, 'tag': 'reversed', 'rev': True, 'min': rev_min,
-                             'exactOnly': True, 'cap': 'review'})
+                             'exactOnly': True, 'cap': 'review', 'sure': not policy['wide'] and len(r['s']) < 7})
         # a whole-word entry glued to a usual word, in front or behind (iamdog, dogboy, xXdogXx)
         n_r = len(r['s'])
         if n_r >= 4:
@@ -1907,6 +1909,10 @@ def _find(text, compiled, policy, t, flag_letters=False):
             # French, not the contextual cava
             if (v.get('typo') or v.get('tag') == 'split-word') and (e.get('requires_locale') or e.get('ambiguous') or e.get('polysemous')
                                   or str(c['id']).startswith(('wikt.', 'veille.', 'native.'))):
+                continue
+            if v.get('sure') and (e.get('requires_locale') or e.get('ambiguous') or e.get('polysemous') or e.get('ordinary_in')
+                                  or str(c['id']).startswith(('wikt.', 'veille.', 'native.'))
+                                  or not (e.get('category') in _HATE_CODE or e.get('category') == 'custom')):
                 continue
             if v['s'] in c['excuses'] or v['s'] in policy['allowBare']:
                 continue
