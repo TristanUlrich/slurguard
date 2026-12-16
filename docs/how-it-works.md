@@ -77,14 +77,17 @@ even when no known word was found (`evasive`: mixed scripts or invisible charact
 
 ## 4. The vocabulary
 
-- **Core** (795 entries): written by hand for SIXFINGERS, a curated English list, codes and symbols.
-- **Bulk** (48,074 entries, 325 languages): every sense Wiktionary labels as a slur, offensive,
+- **Core** (2,416 entries): written by hand for SIXFINGERS, a curated English list, the chat
+  vocabulary in thirteen languages and its forms, codes and symbols.
+- **Language packs** (93,088 entries, 325 languages), first from the English Wiktionary: every sense Wiktionary labels as a slur, offensive,
   derogatory or vulgar, with the inflected forms of the slurs (plural, cases), compared against **every ordinary word of every language** in Wiktionary to
   find collisions, then against 670,742 real names, places and dictionary words that the
-  benchmark never uses, to find the words that must stay free.
+  benchmark never uses, to find the words that must stay free. Words from fourteen Wiktionaries
+  read in their own language, and Polish forms from SGJP, were added on the same checks
+  ([data.md](data.md)).
 
 ## 5. Two engines, one behaviour
 
 The JavaScript and Python engines read the same data and are checked against each other on the
-whole benchmark (234,989 texts) and on 20,000 random texts on every change, verdict, matched entry
+whole benchmark (234,988 texts) and on 20,000 random texts on every change, verdict, matched entry
 and matched span included.

@@ -879,7 +879,7 @@ and changes you make to the data itself must be shared under the same licence. D
 [NOTICE.md](NOTICE.md).
 
 **Is the Python engine a port of the JavaScript one?** The two are written separately and kept
-identical by tests: 2,828 shared cases, a parity check on about 46,000 texts after every change,
+identical by tests: 2,838 shared cases, a parity check on about 46,000 texts after every change,
 and the whole benchmark run through both, where they disagree on none of the 234,988 texts.
 
 **How do I cite it?** GitHub's "Cite this repository" button reads [CITATION.cff](CITATION.cff).
@@ -909,7 +909,7 @@ Reference: [how it works](docs/how-it-works.md) · [API](docs/api.md) · [moving
 | `data/sources/` | what both engines are built from: the Wiktionary vocabulary, hand-written lists, the frozen Unicode table, the fancy-text fonts |
 | `data/` | human decisions: exceptions, real-name collisions, words decided ordinary |
 | `tools/` | builders: the data, the Wiktionary vocabulary, the tests, the false-positive finder, the figures |
-| `tests/` | 2,828 shared cases, parity between the engines, precomputed forms |
+| `tests/` | 2,838 shared cases, parity between the engines, precomputed forms |
 | `bench/` | the benchmark, the attack bench, the independent set, their results |
 | `docs/` | reference pages, articles, figures |
 | `examples/` | Express, FastAPI, Django, Discord, browser |
@@ -922,7 +922,7 @@ From a clone of this repository; the data is built from `data/sources`, not stor
 git clone https://github.com/TristanUlrich/slurguard.git && cd slurguard
 python3 tools/build_data.py         # data for both engines
 python3 tools/build_tests.py        # the shared test table
-node tests/run.mjs                  # 2,828 cases, JavaScript
+node tests/run.mjs                  # 2,838 cases, JavaScript
 python3 tests/test_cases.py         # the same, Python
 node tests/forms.mjs                # precomputed forms agree with the engine
 node tests/readme.mjs               # every verdict printed in this README is real

@@ -5,7 +5,7 @@
 
 In 1996 AOL refused accounts to the people of Scunthorpe, a town in North Lincolnshire, because
 four letters inside the name spell a word its filter blocked. The story became the name of a whole
-class of bug. Thirty years on, the filters most downloaded from npm and PyPI still have it: on our
+class of bug. Thirty years on, widely used filters on npm and PyPI still have it: on our
 benchmark they refuse *Dickinson*, *Cummings*, *Cox*, *Wang* and *Laura*.
 
 This article is about that failure: how often it happens, why it keeps happening, and what

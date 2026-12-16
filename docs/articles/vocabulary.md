@@ -106,7 +106,9 @@ not the world's hate.
 
 The unseen half of HateCheck shows the result of all this: 33.5 % stopped in standard, 14.9 %
 refused outright. More than any filter we measured, probably optimistic (see
-[How the benchmark is built](benchmark.md)), and the number we most want to raise.
+[How the benchmark is built](benchmark.md)), and the number we most want to raise. By the run of
+14 December 2026 the vocabulary had grown to 95,504 entries, and the same half stood at 56.3 %
+stopped, 27.9 % refused.
 
 ## How it gets better
 

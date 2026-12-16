@@ -1,7 +1,8 @@
 # The data
 
 > Content warning: this data lists slurs and hate symbols in 325 languages. It is published to
-> detect them and keep them out of public spaces. Do not display it.
+> detect them and keep them out of public spaces, never to endorse or spread them. The purpose
+> is stated in the README and in [NOTICE.md](../NOTICE.md).
 
 A datasheet in the spirit of *Datasheets for Datasets* (Gebru et al.).
 
@@ -18,6 +19,13 @@ language, a surname, a place, the first letters of thousands of first names. Thi
 | `data/sources/sixfingers.json` | the hand-written core and the lookalike table (UTS #39) |
 | `data/sources/dsojevic.json` | the English list, curated form by form (`tools/import_dsojevic.py`, decisions in `docs/import-dsojevic.md`) |
 | `data/sources/wiktionary.json` | the bulk vocabulary, 48,074 entries in 325 languages: 35,375 words and 12,699 of their inflected forms and spellings (`tools/build_wiktionary.py`) |
+| `data/sources/chat.json` | the chat vocabulary written by hand: 475 words players actually type, in 13 languages |
+| `data/sources/veille.json` | the research vocabulary: 787 slurs and insults read in dictionaries and public lists that nothing caught before |
+| `data/sources/native.json`, `data/sources/native-vulgar.json` | slurs, insults (14,181 entries) and swear words (8,055) read in fourteen Wiktionaries in their own language, and Polish words from SGJP |
+| `data/sources/wikt-forms.json`, `data/sources/pl-forms.json` | inflected forms of words that came without them (English Wiktionary, SGJP) |
+| `data/sources/romanized.json` | Hindi and Urdu slurs typed in Latin letters (212 spellings) |
+| `data/sources/phrases.json` | the sentence rules of text mode, in ten languages ([sentences.md](sentences.md)) |
+| `data/sources/guess.json` | the common words used to guess the language of a message |
 | `data/sources/reserved-usernames.json` | the extended reserved names |
 | `data/exceptions.json` | human decisions: real words accepted as exceptions, words refused as exceptions, each with its reason |
 | `data/collisions-names.json` | bulk entries found identical to a real name (made ambiguous) |

@@ -31,7 +31,8 @@ language. If you do, you can help more than anyone:
 ## Principles that will not change
 
 - A real name refused is worse than a slur that gets through.
-- No fuzzy matching: one letter away from a slur is also one letter away from "bigger".
+- No fuzzy refusal: one letter away from a slur is also one letter away from "bigger". The wide
+  reading of `strict` and `kids` may hold such a word for a person, never refuse it.
 - Nothing secret: every refusal can be explained, every list entry has a source.
 
 ## Licence of contributions

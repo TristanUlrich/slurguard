@@ -74,7 +74,9 @@ a holdout), so 33.5 % is probably optimistic. An outside audit on 7 December 202
 out. From that day, changes are decided on half A and the names only, and half B is counted after
 the decision, for the record: the romanized Hindi added that day moved half A from 0 to 2 of 12
 Hindi slurs and half B not at all. A fresh sealed set, from another source and split by root
-across languages, is the next step.
+across languages, is the next step. On the run of 14 December 2026, after the chat vocabulary
+and the Wiktionaries read in their own language, half B stands at 56.3 % stopped and 27.9 %
+refused, with the same caveat.
 
 The same rule protects the real names. The tool that hunts false positives
 (`tools/find_false_positives.py`) works on 670,742 names, places and words that are **not** in the
