@@ -8,10 +8,14 @@ The most useful contributions are not code. They are **real names that get refus
 Most of the vocabulary comes from Wiktionary and has never been read by a person who speaks the
 language. If you do, you can help more than anyone:
 
-1. Look at your language's pack: `data/sources/wiktionary.json` (filter by `"lang"`), or
+1. Open your language's review sheet in [review/](review/): every word, numbered, with what
+   slurguard does with it today and a link to its Wiktionary page. Eleven languages have one so
+   far; for any other, ask in an issue and we will make it (`python3 tools/review_sheets.py xx`).
+   Without a sheet: `data/sources/wiktionary.json` (filter by `"lang"`), or
    `npx slurguard list --lang <code> --terms`.
-2. For each entry you disagree with, say why in an issue: it is not offensive, it is a common
-   name, it is offensive but in another sense, its category or severity is wrong.
+2. For each entry you disagree with, say why in your language's issue (label
+   `language review`), by number: it is not offensive, it is a common name, it is offensive but
+   in another sense, its category or severity is wrong. Missing words are just as welcome.
 3. Decisions are written down with their reason in `data/exceptions.json`, so they can be undone.
 
 ## Changing the code or the data
