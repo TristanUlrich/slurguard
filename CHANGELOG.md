@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- **Pig latin is read** (`iggernay`, `urtletay`): a word ending in `ay` is tried with its last one to
+  three consonants moved back to the front, against the hate words written by hand and the words a
+  project adds, with no ordinary sense anywhere. Held for a person, never refused. Independent set:
+  1,113 to 1,118 on its open half (pig latin 0 to 5 of 5), 1,059 to 1,062 on its sealed half; none
+  of 1,806 words ending in `ay` from the learning sources (holiday, Monday, display) is held, and
+  the benchmark's real names do not change.
+
 - **Two more letters drawn with symbols**: `|°` for p (like `|*`) and `12` for r (`spide12`).
   Independent set: 1,110 to 1,113 on its open half, 1,058 to 1,059 on its sealed half; nothing
   else changes on the benchmark.

@@ -1449,6 +1449,16 @@ function find(text, compiled, policy, t, flagLetters = false) {
     // ordinary sense anywhere: sorgen ("worries") is negros backwards
     const revMin = policy.wide ? 5 : 6;
     if (r.s.length >= revMin) variants.push({ s: [...r.s].reverse().join(''), r, v, tag: 'reversed', rev: true, min: revMin, exactOnly: true, cap: 'review', sure: !policy.wide && r.s.length < 7 });
+    // pig latin (urtletay, ananabay): the last one to three consonants before "ay" go back to the
+    // front. Read only as the reversed six-letter words are, against the sure hate words and the
+    // words a project adds, held for a person
+    if (r.s.length >= 6 && r.s.endsWith('ay')) {
+      const b = r.s.slice(0, -2);
+      for (let k = 1; k <= 3 && b.length - k >= 3; k++) {
+        if (/[aeiouy]/.test(b.slice(-k))) break;
+        variants.push({ s: b.slice(-k) + b.slice(0, -k), r, v, tag: 'pig-latin', pig: k, min: 4, exactOnly: true, cap: 'review', sure: true });
+      }
+    }
     // a whole-word entry glued to a usual word, in front or behind (iamdog, dogboy, xXdogXx)
     if (r.s.length >= 4) {
       const heads = [0, ...t.glue.filter((g) => r.s.length - g.length >= 3 && r.s.startsWith(g)).map((g) => g.length)];
@@ -1575,7 +1585,7 @@ function find(text, compiled, policy, t, flagLetters = false) {
         if (v.s === c.bare && (c.entry.split_ordinary ?? []).includes(v.pair[0].s.length)) continue;
         cap = 'review';
       }
-      const at = v.pair ? [...v.pair[0].at, ...v.pair[1].at] : v.rev ? [...v.r.at].reverse() : (v.cut || v.end) ? v.r.at.slice(v.cut ?? 0, v.end ?? v.r.at.length) : v.r.at;
+      const at = v.pair ? [...v.pair[0].at, ...v.pair[1].at] : v.rev ? [...v.r.at].reverse() : v.pig ? [...v.r.at.slice(-2 - v.pig, -2), ...v.r.at.slice(0, -2 - v.pig)] : (v.cut || v.end) ? v.r.at.slice(v.cut ?? 0, v.end ?? v.r.at.length) : v.r.at;
       const how = v.pair ? [v.tag] : [...v.v.how, v.tag];
       hit(c, at, how, 'variant', cap);
     }
@@ -1884,7 +1894,7 @@ const HATE_CODE = new Set(['racism', 'antisemitism', 'religious', 'homophobia', 
 const PHRASE_CODE = { threat: 'THREAT', 'sexual-threat': 'SEXUAL_THREAT', 'self-harm': 'SELF_HARM_INCITEMENT',
   intimidation: 'INTIMIDATION', dehumanization: 'DEHUMANIZATION', 'identity-attack': 'IDENTITY_ATTACK', harassment: 'INSULT', grooming: 'GROOMING' };
 const DISGUISES = new Set(['leetspeak', 'mixed-scripts', 'invisible-characters', 'styled-letters', 'letter-separators',
-  'masked-letters', 'upside-down', 'spelled-letters', 'right-to-left', 'symbols-for-letters', 'reversed', 'transliterated',
+  'masked-letters', 'upside-down', 'spelled-letters', 'right-to-left', 'symbols-for-letters', 'reversed', 'pig-latin', 'transliterated',
   'keyboard-layout', 'vowels-removed', 'letters-run-together', 'split-word', 'one-letter-off']);
 
 // One code per verdict, for logs, metrics and the message shown to the user: why, never which word.

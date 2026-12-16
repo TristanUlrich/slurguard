@@ -14283,6 +14283,50 @@
      "want": "allow"
     }
    ]
+  },
+  {
+   "name": "pig-latin",
+   "why": "Pig latin is read against the sure hate words and the words a project adds, held for a person; ordinary words ending in ay are not touched",
+   "options": {
+    "preset": "standard",
+    "mode": "text"
+   },
+   "ops": [
+    [
+     "add",
+     {
+      "term": "turtle",
+      "category": "custom"
+     }
+    ]
+   ],
+   "queries": [],
+   "cases": [
+    {
+     "text": "urtletay",
+     "want": "review"
+    },
+    {
+     "text": "you iggernay",
+     "want": "review"
+    },
+    {
+     "text": "happy holiday",
+     "want": "allow"
+    },
+    {
+     "text": "see you Monday",
+     "want": "allow"
+    },
+    {
+     "text": "display",
+     "want": "allow"
+    },
+    {
+     "text": "okay",
+     "want": "allow"
+    }
+   ]
   }
  ]
 }

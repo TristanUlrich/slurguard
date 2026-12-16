@@ -1762,6 +1762,16 @@ def _find(text, compiled, policy, t, flag_letters=False):
         if len(r['s']) >= rev_min:
             variants.append({'s': r['s'][::-1], 'r': r, 'v': v, 'tag': 'reversed', 'rev': True, 'min': rev_min,
                              'exactOnly': True, 'cap': 'review', 'sure': not policy['wide'] and len(r['s']) < 7})
+        # pig latin (urtletay, ananabay): the last one to three consonants before "ay" go back to the
+        # front. Read only as the reversed six-letter words are, against the sure hate words and the
+        # words a project adds, held for a person
+        if len(r['s']) >= 6 and r['s'].endswith('ay'):
+            b = r['s'][:-2]
+            for k in range(1, 4):
+                if len(b) - k < 3 or re.search('[aeiouy]', b[-k:]):
+                    break
+                variants.append({'s': b[-k:] + b[:-k], 'r': r, 'v': v, 'tag': 'pig-latin', 'pig': k, 'min': 4,
+                                 'exactOnly': True, 'cap': 'review', 'sure': True})
         # a whole-word entry glued to a usual word, in front or behind (iamdog, dogboy, xXdogXx)
         n_r = len(r['s'])
         if n_r >= 4:
@@ -1932,6 +1942,9 @@ def _find(text, compiled, policy, t, flag_letters=False):
             else:
                 if v.get('rev'):
                     at = list(reversed(v['r']['at']))
+                elif v.get('pig'):
+                    a, k = v['r']['at'], v['pig']
+                    at = a[-2 - k:-2] + a[:-2 - k]
                 elif v.get('cut') or v.get('end'):
                     at = v['r']['at'][v.get('cut') or 0:v['end'] if v.get('end') is not None else len(v['r']['at'])]
                 else:
@@ -2316,7 +2329,7 @@ _PHRASE_CODE = {'threat': 'THREAT', 'sexual-threat': 'SEXUAL_THREAT', 'self-harm
                 'intimidation': 'INTIMIDATION', 'dehumanization': 'DEHUMANIZATION', 'identity-attack': 'IDENTITY_ATTACK',
                 'harassment': 'INSULT', 'grooming': 'GROOMING'}
 _DISGUISES = {'leetspeak', 'mixed-scripts', 'invisible-characters', 'styled-letters', 'letter-separators',
-              'masked-letters', 'upside-down', 'spelled-letters', 'right-to-left', 'symbols-for-letters', 'reversed',
+              'masked-letters', 'upside-down', 'spelled-letters', 'right-to-left', 'symbols-for-letters', 'reversed', 'pig-latin',
               'transliterated', 'keyboard-layout', 'vowels-removed', 'letters-run-together', 'split-word', 'one-letter-off'}
 # (compared without case, "_" or "-": first_name, firstName, First-Name are one field)
 _NAME_FIELDS = {'username', 'user', 'login', 'handle', 'name', 'displayname', 'nickname', 'nick', 'gamertag', 'tag',

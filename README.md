@@ -491,8 +491,8 @@ studied to improve the engine; the other half is sealed and only ever counted.
 
 | independent set | standard | strict (wide reading) |
 |---|---|---|
-| half A, open | 85.1 % (1,113 of 1,308) | 89.6 % (1,172 of 1,308) |
-| **half B, sealed** | **81.2 % (1,059 of 1,304)** | **84.2 % (1,098 of 1,304)** |
+| half A, open | 85.5 % (1,118 of 1,308) | 90.0 % (1,177 of 1,308) |
+| **half B, sealed** | **81.4 % (1,062 of 1,304)** | **84.4 % (1,101 of 1,304)** |
 | innocent controls passed | 149 of 150 | 141 of 150 |
 
 The nine controls `strict` holds are built one letter away from the stand-in words (*hurtle*,
@@ -509,7 +509,7 @@ transliteration, letters drawn with several symbols), and those families come fi
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/figures/disguise-families-dark.svg">
-  <img alt="Open half of the independent set by family, standard preset: separators, invisible characters, stretched and masked words, fancy text and lookalikes 100 %; two techniques combined 81 %; leetspeak 71 %; phonetic spellings and typos 31 %; kerning 25 %; an emoji for the idea 13 %; reversed words, vowels removed and pig latin 12 %; transliteration 5 %." src="docs/figures/disguise-families-light.svg" width="100%">
+  <img alt="Open half of the independent set by family, standard preset: separators, invisible characters, stretched and masked words, fancy text and lookalikes 100 %; two techniques combined 85 %; reversed words, vowels removed and pig latin 80 %; leetspeak 76 %; phonetic spellings and typos 31 %; kerning 25 %; an emoji for the idea 13 %; transliteration 5 %." src="docs/figures/disguise-families-light.svg" width="100%">
 </picture>
 
 Before the independent set existed, our own attack bench said that slurguard saw through 87 to
@@ -832,7 +832,7 @@ and what it cannot do: [docs/threat-model.md](docs/threat-model.md).
   in the standard preset, never refused.
 - **Some disguises still pass**, mainly the ones that change the word itself: short words written
   backwards (shorter than five letters in `strict` and `kids`; elsewhere six letters for hate words
-  written by hand and words you add, seven for the rest) or without their vowels, pig latin, `ri` drawn for `n` and `l` for `i`, phonetic
+  written by hand and words you add, seven for the rest) or without their vowels, `ri` drawn for `n` and `l` for `i`, phonetic
   respellings, about a quarter of advanced leetspeak, and transliteration into another script.
   `node bench/blind.mjs --techniques` lists them one technique at a time.
 - **Typos are not forgiven in `relaxed` and `standard`**, because a word one letter away from a
