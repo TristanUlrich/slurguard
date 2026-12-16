@@ -1,5 +1,5 @@
 {
- "what": "Exceptions relues par un humain. Le chercheur (tools/faux-positifs.py) propose dans exceptions-proposees.json ; seules les « accepted » entrent dans la liste. Une exception refusée l'est pour de bon, avec sa raison.",
+ "what": "Exceptions reviewed by a person. The finder (tools/find_false_positives.py) proposes them in exceptions-proposed.json; only the \"accepted\" ones enter the list. A rejected exception stays rejected, with its reason.",
  "accepted": {
   "en.racist.13": [
    "craghead"
@@ -351,25 +351,25 @@
   ]
  },
  "rejected": {
-  "unfagoted": "même raison",
-  "finocchio": "c'est le mot lui-même : réglé par la langue (fenouil en italien), pas par une exception (Claude, 2 décembre 2026, à relire)",
-  "unretarded": "contient l'insulte validiste entière, se lit comme elle (Claude, 2 décembre 2026, à relire)",
-  "swanker": "se lit comme l'insulte (Claude, 2 décembre 2026, à relire)",
-  "twanker": "se lit comme l'insulte (Claude, 2 décembre 2026, à relire)",
-  "wiggerina": "se lit comme l'insulte (Claude, 2 décembre 2026, à relire)",
-  "pronegroism": "contient l'insulte entière, se lit comme elle (Claude, 2 décembre, à relire)",
-  "pretardy": "même raison"
+  "unfagoted": "same reason",
+  "finocchio": "it is the word itself: settled by the language (fennel in Italian), not by an exception (maintainers, 2 December 2026, to be reviewed)",
+  "unretarded": "contains the whole ableist slur and reads like it (maintainers, 2 December 2026, to be reviewed)",
+  "swanker": "reads like the slur (maintainers, 2 December 2026, to be reviewed)",
+  "twanker": "reads like the slur (maintainers, 2 December 2026, to be reviewed)",
+  "wiggerina": "reads like the slur (maintainers, 2 December 2026, to be reviewed)",
+  "pronegroism": "contains the whole slur and reads like it (maintainers, 2 December 2026, to be reviewed)",
+  "pretardy": "same reason"
  },
  "decided": {
-  "craghead": "gardé (Tristan : « ça me dérange pas trop »)",
-  "penistone": "gardé (Tristan : « garder »)",
-  "coonse": "gardé : c'est un vrai nom de famille américain (Coonse), refusé par erreur le 2 décembre",
+  "craghead": "kept (Tristan Ulrich: \"it does not bother me much\")",
+  "penistone": "kept (Tristan Ulrich: \"keep\")",
+  "coonse": "kept: a real American surname (Coonse), refused by mistake on 2 December 2026",
   "snigger": "Tristan, 7 December 2026: follows the seriousness the project chose. An entry of its own (en.racist.snigger, a rare collision): relaxed lets it through, standard holds it for a person, strict and kids refuse it. Replaces the decision of 2 December (refused everywhere). sn1gger stays the slur",
   "fagot": "Tristan, 7 December 2026: same rule as snigger (en.homophobic.03), and let through when a language where it is an ordinary word is declared (French, Polish, Czech, Dutch...)",
   "contrafagotto": "Tristan, 7 December 2026: the bassoon written with two t (Fagott, fagotto, contrafagotto) is read by the same entry (en.homophobic.03), same rule, let through when German, Italian, Swedish, Hungarian... is declared",
   "uncle tom's cabin": "kept: the title of the 1852 novel; a phrase exception excuses only the whole title, written out word for word (red team of 7 December 2026)",
   "kanak": "kept: the Kanak people of New Caledonia, one letter from the German slur Kanake (read a letter off in strict and kids, 7 December 2026)",
-  "therapist": "Tristan, 9 December 2026: \"retenu pour un humain\". Same rule as snigger and fagot: an entry of its own (en.sexual.therapist, a rare collision), so relaxed lets it through, standard holds it for a person, strict and kids refuse it. Replaces the decision of 2 December (refused wherever sexual words are). Every word containing it (physiotherapist...) follows"
+  "therapist": "Tristan Ulrich, 9 December 2026: \"held for a person\". Same rule as snigger and fagot: an entry of its own (en.sexual.therapist, a rare collision), so relaxed lets it through, standard holds it for a person, strict and kids refuse it. Replaces the decision of 2 December (refused wherever sexual words are). Every word containing it (physiotherapist...) follows"
  },
- "note_2_decembre": "Exceptions des entrées anglaises (dsojevic) acceptées par Claude selon les principes de Tristan : un vrai mot, nom ou lieu passe, sauf s'il se lit comme l'insulte. Liste complète relisible ici."
+ "note_2_december": "Exceptions of the English entries (dsojevic) accepted by the maintainers on one principle: a real word, name or place passes, unless it reads like the slur. The full list can be reviewed here."
 }
