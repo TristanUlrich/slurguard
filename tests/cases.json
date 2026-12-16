@@ -14248,6 +14248,41 @@
      "want": "allow"
     }
    ]
+  },
+  {
+   "name": "symbols-third-pass",
+   "why": "|° draws a p and 12 an r, as people type them (open half of the independent set, 16 December 2026)",
+   "options": {
+    "preset": "standard"
+   },
+   "ops": [
+    [
+     "add",
+     {
+      "term": "spider",
+      "category": "custom"
+     }
+    ]
+   ],
+   "queries": [],
+   "cases": [
+    {
+     "text": "s|°ider",
+     "want": "refuse"
+    },
+    {
+     "text": "spide12",
+     "want": "refuse"
+    },
+    {
+     "text": "player12",
+     "want": "allow"
+    },
+    {
+     "text": "room 12",
+     "want": "allow"
+    }
+   ]
   }
  ]
 }

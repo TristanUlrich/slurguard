@@ -685,6 +685,10 @@ SEQUENCES['^/'] = 'n'
 # was then refused instead of held, and a real Cyrillic word can read so.)
 LEET['^'] = ['a', '']
 LEET['¤'] = ['o']
+# Third pass on the open half (16 December 2026): |° draws a p like |*, and 12 an r (spide12)
+SEQUENCES['|°'] = 'p'
+SEQUENCES['|º'] = 'p'
+SEQUENCES['12'] = 'r'
 # No lookalike may read a letter other than the one it decomposes to (checked on every build).
 for k, v in lookalikes.items():
     base = ''.join(c for c in unicodedata.normalize('NFD', k) if not unicodedata.category(c).startswith('M')).lower()

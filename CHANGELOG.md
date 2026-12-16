@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- **Two more letters drawn with symbols**: `|°` for p (like `|*`) and `12` for r (`spide12`).
+  Independent set: 1,110 to 1,113 on its open half, 1,058 to 1,059 on its sealed half; nothing
+  else changes on the benchmark.
+
 - **Six-letter slurs written backwards are held.** Words were read backwards from seven letters in
   `standard`, so `reggin` and `toggaf` passed. Six-letter words are now read backwards against the
   hate words written by hand and the words a project adds, when they have no ordinary sense
