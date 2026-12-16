@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+- **Leetspeak that ends in digits is read** (`f49907` for faggot). Two digits or more at an end of a
+  word are read as a number, so that a birth year (`John1995`) stays a name; the word is now also
+  read with them as letters, compared as a whole against the hate words written by hand, with no
+  ordinary sense anywhere, and held for a person. Disguised HateCheck slurs: 1,552 to 1,557 on the
+  open half, 2,072 to 2,079 on the sealed half; SIXFINGERS disguises 1,420 to 1,426. None of
+  426,778 usernames built from real names and common words with a year or a number is held, and
+  the benchmark's real names do not change.
+
 - **Pig latin is read** (`iggernay`, `urtletay`): a word ending in `ay` is tried with its last one to
   three consonants moved back to the front, against the hate words written by hand and the words a
   project adds, with no ordinary sense anywhere. Held for a person, never refused. Independent set:

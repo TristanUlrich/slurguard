@@ -491,7 +491,7 @@ def _tokenize(items):
     return tokens
 
 
-def _readings(items, a, b, t, max_variants=MAX_VARIANTS, with_above=False):
+def _readings(items, a, b, t, max_variants=MAX_VARIANTS, with_above=False, numbers_too=False):
     acc = [['', []]]
     forced = False
     # two digits or more at the start or the end of a word are a number, read as digits, not as
@@ -501,9 +501,9 @@ def _readings(items, a, b, t, max_variants=MAX_VARIANTS, with_above=False):
         lead += 1
     while tail > a and items[tail - 1]['d09']:
         tail -= 1
-    if lead - a < 2:
+    if lead - a < 2 or numbers_too:
         lead = a
-    if b - tail < 2:
+    if b - tail < 2 or numbers_too:
         tail = b
     for k in range(a, b):
         x = items[k]
@@ -1185,8 +1185,16 @@ def _find(text, compiled, policy, t, flag_letters=False):
                 a_ch, b_ch = text[items[rs[0]['at'][q - 1]]['i']], text[items[rs[0]['at'][q]]['i']]
                 if 'a' <= a_ch <= 'z' and 'A' <= b_ch <= 'Z':
                     caps = (caps or []) + [q]
+        # two digits or more at an end of the word were read as a number (john1982): the word is
+        # also read with them as letters (f49907, tr4nn135), compared only as a whole, held for a person
+        f0, t0 = tok['from'], tok['to']
+        numeric = None
+        if not long_ and rs[0]['s'] != '' and t0 - f0 <= 24 and (
+                (items[f0]['d09'] and f0 + 1 < len(items) and items[f0 + 1]['d09']) or
+                (items[t0 - 1]['d09'] and t0 - 2 >= 0 and items[t0 - 2]['d09'])):
+            numeric = _readings(items, f0, t0, t, MAX_VARIANTS, False, True)
         views.append({'tok': tok, 'all': all_r, 'primary': rs[0], 'how': how, 'special': special,
-                      'styledExact': styled_exact, 'caps': caps})
+                      'styledExact': styled_exact, 'caps': caps, 'numeric': numeric})
 
     words = list(views)
     a = 0
@@ -1805,6 +1813,11 @@ def _find(text, compiled, policy, t, flag_letters=False):
                 else:
                     variants.append({'s': core, 'r': r, 'v': v, 'tag': 'one-letter-off', 'typo': True, 'cap': 'review',
                                      'cut': 0, 'end': len(core)})
+        # digits at an end read as letters too (f49907): whole word, the sure hate words only, held
+        for n in v['numeric'] or ():
+            if re.fullmatch('[a-z]{4,}', n['s']):
+                variants.append({'s': n['s'], 'r': n, 'v': v, 'tag': None if 'leetspeak' in v['how'] else 'leetspeak',
+                                 'min': 4, 'exactOnly': True, 'cap': 'review', 'sure': True})
         # a word of a real writing system read through fancy-text fonts: whole word, held at most
         if v['styledExact']:
             variants.append({'s': v['styledExact']['s'], 'r': v['styledExact'], 'v': v, 'tag': 'styled-letters',
@@ -1949,7 +1962,7 @@ def _find(text, compiled, policy, t, flag_letters=False):
                     at = v['r']['at'][v.get('cut') or 0:v['end'] if v.get('end') is not None else len(v['r']['at'])]
                 else:
                     at = v['r']['at']
-                how = v['v']['how'] + [v['tag']]
+                how = v['v']['how'] + ([v['tag']] if v['tag'] else [])
             hit(c, at, how, 'variant', cap)
 
     if compiled['script'] and any(x['SL'] and not x['az'] for x in items):

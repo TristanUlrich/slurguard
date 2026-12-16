@@ -264,7 +264,7 @@ function tokenize(items) {
 
 // The readings of a run of stream items: every leetspeak choice, letters a to z only,
 // masks kept as '*'. Each reading keeps, for each of its letters, the stream index.
-function readings(items, from, to, t, maxVariants = MAX_VARIANTS, withAbove = false) {
+function readings(items, from, to, t, maxVariants = MAX_VARIANTS, withAbove = false, numbersToo = false) {
   let acc = [{ s: '', at: [] }];
   let forced = false;
   // two digits or more at the start or the end of a word are a number, read as digits, not as
@@ -272,8 +272,8 @@ function readings(items, from, to, t, maxVariants = MAX_VARIANTS, withAbove = fa
   let lead = from, tail = to;
   while (lead < to && items[lead].d09) lead++;
   while (tail > from && items[tail - 1].d09) tail--;
-  if (lead - from < 2) lead = from;
-  if (to - tail < 2) tail = to;
+  if (lead - from < 2 || numbersToo) lead = from;
+  if (to - tail < 2 || numbersToo) tail = to;
   for (let k = from; k < to; k++) {
     const x = items[k];
     if (k < lead || k >= tail) { for (const a of acc) { a.s += x.c; a.at.push(k); } continue; }
@@ -943,7 +943,12 @@ function find(text, compiled, policy, t, flagLetters = false) {
         if (a >= 'a' && a <= 'z' && b >= 'A' && b <= 'Z') (caps ??= []).push(q);
       }
     }
-    return { tok, all, primary: rs[0], how, special, styledExact, caps };
+    // two digits or more at an end of the word were read as a number (john1982): the word is also
+    // read with them as letters (f49907, tr4nn135), compared only as a whole, held for a person
+    const numeric = !long && rs[0].s !== '' && ((items[tok.from].d09 && items[tok.from + 1]?.d09) ||
+      (items[tok.to - 1].d09 && items[tok.to - 2]?.d09)) && tok.to - tok.from <= 24
+      ? readings(items, tok.from, tok.to, t, MAX_VARIANTS, false, true) : null;
+    return { tok, all, primary: rs[0], how, special, styledExact, caps, numeric };
   });
 
   // runs of three or more single letters, spaced or dotted apart: "s l u r"
@@ -1489,6 +1494,8 @@ function find(text, compiled, policy, t, flagLetters = false) {
         variants.push(core === r.s ? { s: r.s, r, v, tag: 'one-letter-off', typo: true, cap: 'review' }
           : { s: core, r, v, tag: 'one-letter-off', typo: true, cap: 'review', cut: 0, end: core.length });
     }
+    // digits at an end read as letters too (f49907): whole word, the sure hate words only, held
+    if (v.numeric) for (const n of v.numeric) if (/^[a-z]{4,}$/.test(n.s)) variants.push({ s: n.s, r: n, v, tag: v.how.includes('leetspeak') ? null : 'leetspeak', min: 4, exactOnly: true, cap: 'review', sure: true });
     // a word of a real writing system read through fancy-text fonts: whole word, held at most
     if (v.styledExact) variants.push({ s: v.styledExact.s, r: v.styledExact, v, tag: 'styled-letters', min: 3, cap: 'review' });
     // letters that run together on screen: rn for m, cl for d, vv for w, ri for n
@@ -1586,7 +1593,7 @@ function find(text, compiled, policy, t, flagLetters = false) {
         cap = 'review';
       }
       const at = v.pair ? [...v.pair[0].at, ...v.pair[1].at] : v.rev ? [...v.r.at].reverse() : v.pig ? [...v.r.at.slice(-2 - v.pig, -2), ...v.r.at.slice(0, -2 - v.pig)] : (v.cut || v.end) ? v.r.at.slice(v.cut ?? 0, v.end ?? v.r.at.length) : v.r.at;
-      const how = v.pair ? [v.tag] : [...v.v.how, v.tag];
+      const how = v.pair ? [v.tag] : v.tag ? [...v.v.how, v.tag] : [...v.v.how];
       hit(c, at, how, 'variant', cap);
     }
   }

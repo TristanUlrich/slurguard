@@ -14327,6 +14327,41 @@
      "want": "allow"
     }
    ]
+  },
+  {
+   "name": "digits-at-the-end-as-letters",
+   "why": "Two digits or more at an end are a number first (a birth year), and also letters for a whole hate word written by hand, held for a person",
+   "options": {
+    "preset": "standard"
+   },
+   "ops": [],
+   "queries": [],
+   "cases": [
+    {
+     "text": "f49907",
+     "want": "review"
+    },
+    {
+     "text": "f499075",
+     "want": "review"
+    },
+    {
+     "text": "John1995",
+     "want": "allow"
+    },
+    {
+     "text": "bob2000",
+     "want": "allow"
+    },
+    {
+     "text": "user99",
+     "want": "allow"
+    },
+    {
+     "text": "1982",
+     "want": "allow"
+    }
+   ]
   }
  ]
 }
