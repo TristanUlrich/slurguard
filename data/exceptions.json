@@ -348,6 +348,35 @@
   ],
   "chat.nl.11": [
    "lui"
+  ],
+  "dsojevic.en.11a462a957": [
+   "drakey"
+  ],
+  "dsojevic.en.347828a5fd": [
+   "daryk",
+   "draky"
+  ],
+  "chat.nl.12": [
+   "debile",
+   "deibel"
+  ],
+  "en.racist.02": [
+   "inglet"
+  ],
+  "chat.it.43a94063f9": [
+   "forcie"
+  ],
+  "chat.it.ba959bb2c1": [
+   "forci"
+  ],
+  "chat.de.16": [
+   "spasit"
+  ],
+  "chat.nl.12.f8ffd15": [
+   "deibele"
+  ],
+  "chat.nl.12.fa04b9d": [
+   "debiles"
   ]
  },
  "rejected": {
@@ -371,5 +400,6 @@
   "kanak": "kept: the Kanak people of New Caledonia, one letter from the German slur Kanake (read a letter off in strict and kids, 7 December 2026)",
   "therapist": "Tristan Ulrich, 9 December 2026: \"held for a person\". Same rule as snigger and fagot: an entry of its own (en.sexual.therapist, a rare collision), so relaxed lets it through, standard holds it for a person, strict and kids refuse it. Replaces the decision of 2 December (refused wherever sexual words are). Every word containing it (physiotherapist...) follows"
  },
- "note_2_december": "Exceptions of the English entries (dsojevic) accepted by the maintainers on one principle: a real word, name or place passes, unless it reads like the slur. The full list can be reviewed here."
+ "note_2_december": "Exceptions of the English entries (dsojevic) accepted by the maintainers on one principle: a real word, name or place passes, unless it reads like the slur. The full list can be reviewed here.",
+ "note_16_december": "Two letters swapped (16 December 2026): real words that are a slur with two neighbouring letters swapped, found in the learning sources (Wikidata names, FrequencyWords, web2): debile (French), Deibel, drakey, draky, daryk, inglet, forcie, forci, Deibele, débiles, spasit."
 }

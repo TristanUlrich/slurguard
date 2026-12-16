@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+- **Two neighbouring letters swapped are read** (`ngiger`, `fagogt`), from six letters in a message
+  and seven in a name, against the hate words written by hand with no ordinary sense anywhere, held
+  for a person. Disguised HateCheck slurs in name mode: 1,557 to 1,571 on the open half, 2,079 to
+  2,089 on the sealed half (text mode 1,397 to 1,412 and 1,908 to 1,919); SIXFINGERS disguises 1,426
+  to 1,436 (text mode 1,432 to 1,446); independent set 1,062 to 1,065 on its sealed half. Real words
+  that are a slur with two letters swapped, found in the learning sources, are excused (debile,
+  Deibel, Deibele, drakey, inglet, forcie, spasit). Cost: no real name of the benchmark in name
+  mode; in text mode, 2 more of 233,614 held for a person. Six-letter names are not read this way,
+  as two of them would be held.
+
 - **Leetspeak that ends in digits is read** (`f49907` for faggot). Two digits or more at an end of a
   word are read as a number, so that a birth year (`John1995`) stays a name; the word is now also
   read with them as letters, compared as a whole against the hate words written by hand, with no

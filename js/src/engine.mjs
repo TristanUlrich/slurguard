@@ -1442,6 +1442,7 @@ function find(text, compiled, policy, t, flagLetters = false) {
   // Each variant keeps only its string; where it lies and how it was disguised are worked out
   // only when it matches something (most never do, and building them for every word cost time).
   const variants = [];
+  const swaps = [];   // kept apart, so that the many swaps of a long message never crowd out the rest
   const fold = (x) => x.replace(/(.)\1+/g, '$1');
   for (const v of views) {
     if (variants.length >= 256) break;
@@ -1462,6 +1463,15 @@ function find(text, compiled, policy, t, flagLetters = false) {
       for (let k = 1; k <= 3 && b.length - k >= 3; k++) {
         if (/[aeiouy]/.test(b.slice(-k))) break;
         variants.push({ s: b.slice(-k) + b.slice(0, -k), r, v, tag: 'pig-latin', pig: k, min: 4, exactOnly: true, cap: 'review', sure: true });
+      }
+    }
+    // two neighbouring letters swapped (ngiger), on a word of six letters or more in a message and
+    // seven in a name (where real names live): read only as the reversed six-letter words are, held
+    // for a person
+    if (r.s.length >= (policy.mode === 'text' ? 6 : 7) && r.s.length <= 24 && /^[a-z]+$/.test(r.s)) {
+      for (let i = 0; i + 1 < r.s.length; i++) {
+        if (r.s[i] === r.s[i + 1]) continue;
+        if (swaps.length < 256) swaps.push({ s: r.s.slice(0, i) + r.s[i + 1] + r.s[i] + r.s.slice(i + 2), r, v, tag: 'letters-swapped', swap: i, min: 6, exactOnly: true, cap: 'review', sure: true });
       }
     }
     // a whole-word entry glued to a usual word, in front or behind (iamdog, dogboy, xXdogXx)
@@ -1553,7 +1563,7 @@ function find(text, compiled, policy, t, flagLetters = false) {
     variants.push({ s: a.s + b.s, pair: [a, b], tag: 'split-word', min: 3, capShort: true });
   }
   const index = compiled.index;
-  for (const v of variants.slice(0, 256)) {
+  for (const v of [...variants.slice(0, 256), ...swaps]) {
     let found = null;
     const add = (list) => { if (list) for (const c of list) (found ??= new Set()).add(c); };
     if (v.skeleton) add(index.skeleton.get(v.s));
@@ -1592,7 +1602,7 @@ function find(text, compiled, policy, t, flagLetters = false) {
         if (v.s === c.bare && (c.entry.split_ordinary ?? []).includes(v.pair[0].s.length)) continue;
         cap = 'review';
       }
-      const at = v.pair ? [...v.pair[0].at, ...v.pair[1].at] : v.rev ? [...v.r.at].reverse() : v.pig ? [...v.r.at.slice(-2 - v.pig, -2), ...v.r.at.slice(0, -2 - v.pig)] : (v.cut || v.end) ? v.r.at.slice(v.cut ?? 0, v.end ?? v.r.at.length) : v.r.at;
+      const at = v.pair ? [...v.pair[0].at, ...v.pair[1].at] : v.rev ? [...v.r.at].reverse() : v.pig ? [...v.r.at.slice(-2 - v.pig, -2), ...v.r.at.slice(0, -2 - v.pig)] : v.swap != null ? [...v.r.at.slice(0, v.swap), v.r.at[v.swap + 1], v.r.at[v.swap], ...v.r.at.slice(v.swap + 2)] : (v.cut || v.end) ? v.r.at.slice(v.cut ?? 0, v.end ?? v.r.at.length) : v.r.at;
       const how = v.pair ? [v.tag] : v.tag ? [...v.v.how, v.tag] : [...v.v.how];
       hit(c, at, how, 'variant', cap);
     }
@@ -1901,7 +1911,7 @@ const HATE_CODE = new Set(['racism', 'antisemitism', 'religious', 'homophobia', 
 const PHRASE_CODE = { threat: 'THREAT', 'sexual-threat': 'SEXUAL_THREAT', 'self-harm': 'SELF_HARM_INCITEMENT',
   intimidation: 'INTIMIDATION', dehumanization: 'DEHUMANIZATION', 'identity-attack': 'IDENTITY_ATTACK', harassment: 'INSULT', grooming: 'GROOMING' };
 const DISGUISES = new Set(['leetspeak', 'mixed-scripts', 'invisible-characters', 'styled-letters', 'letter-separators',
-  'masked-letters', 'upside-down', 'spelled-letters', 'right-to-left', 'symbols-for-letters', 'reversed', 'pig-latin', 'transliterated',
+  'masked-letters', 'upside-down', 'spelled-letters', 'right-to-left', 'symbols-for-letters', 'reversed', 'pig-latin', 'letters-swapped', 'transliterated',
   'keyboard-layout', 'vowels-removed', 'letters-run-together', 'split-word', 'one-letter-off']);
 
 // One code per verdict, for logs, metrics and the message shown to the user: why, never which word.

@@ -8739,7 +8739,7 @@
    ],
    "cases": [
     {
-     "text": "raghaed",
+     "text": "raghezd",
      "want": "allow"
     },
     {
@@ -8793,7 +8793,7 @@
    ],
    "cases": [
     {
-     "text": "raghaed",
+     "text": "raghezd",
      "want": "allow"
     },
     {
@@ -8934,7 +8934,7 @@
    ],
    "cases": [
     {
-     "text": "raghaed",
+     "text": "raghezd",
      "want": "allow"
     },
     {
@@ -14359,6 +14359,65 @@
     },
     {
      "text": "1982",
+     "want": "allow"
+    }
+   ]
+  },
+  {
+   "name": "letters-swapped-text",
+   "why": "Two neighbouring letters swapped in a message, against the sure hate words, held; real words that are a slur swapped are excused",
+   "options": {
+    "preset": "standard",
+    "mode": "text"
+   },
+   "ops": [],
+   "queries": [],
+   "cases": [
+    {
+     "text": "you ngiger",
+     "want": "review"
+    },
+    {
+     "text": "fagogt",
+     "want": "review"
+    },
+    {
+     "text": "Deibel",
+     "want": "allow"
+    },
+    {
+     "text": "drakey",
+     "want": "allow"
+    },
+    {
+     "text": "inglet",
+     "want": "allow"
+    },
+    {
+     "text": "spasit",
+     "want": "allow"
+    },
+    {
+     "text": "forward",
+     "want": "allow"
+    }
+   ]
+  },
+  {
+   "name": "letters-swapped-name",
+   "why": "In a name, a swap is read from seven letters only: six-letter real names collide",
+   "options": {
+    "preset": "standard"
+   },
+   "ops": [],
+   "queries": [],
+   "cases": [
+    {
+     "text": "ngiger",
+     "want": "allow"
+    },
+    {
+     "text": "Deibele",
      "want": "allow"
     }
    ]

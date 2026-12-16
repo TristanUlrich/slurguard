@@ -1755,6 +1755,7 @@ def _find(text, compiled, policy, t, flag_letters=False):
     # Each variant keeps only its string; where it lies and how it was disguised are worked out
     # only when it matches something (most never do).
     variants = []
+    swaps = []   # kept apart, so that the many swaps of a long message never crowd out the rest
     for v in views:
         if len(variants) >= 256:
             break
@@ -1780,6 +1781,17 @@ def _find(text, compiled, policy, t, flag_letters=False):
                     break
                 variants.append({'s': b[-k:] + b[:-k], 'r': r, 'v': v, 'tag': 'pig-latin', 'pig': k, 'min': 4,
                                  'exactOnly': True, 'cap': 'review', 'sure': True})
+        # two neighbouring letters swapped (ngiger), on a word of six letters or more in a message and
+        # seven in a name (where real names live): read only as the reversed six-letter words are, held
+        # for a person
+        rs_ = r['s']
+        if (6 if policy['mode'] == 'text' else 7) <= len(rs_) <= 24 and re.fullmatch('[a-z]+', rs_):
+            for i in range(len(rs_) - 1):
+                if rs_[i] == rs_[i + 1]:
+                    continue
+                if len(swaps) < 256:
+                    swaps.append({'s': rs_[:i] + rs_[i + 1] + rs_[i] + rs_[i + 2:], 'r': r, 'v': v, 'tag': 'letters-swapped',
+                                  'swap': i, 'min': 6, 'exactOnly': True, 'cap': 'review', 'sure': True})
         # a whole-word entry glued to a usual word, in front or behind (iamdog, dogboy, xXdogXx)
         n_r = len(r['s'])
         if n_r >= 4:
@@ -1896,7 +1908,7 @@ def _find(text, compiled, policy, t, flag_letters=False):
         if not a_['s'] or not b_['s'] or not 3 <= len(a_['s']) + len(b_['s']) <= 24:
             continue
         variants.append({'s': a_['s'] + b_['s'], 'pair': (a_, b_), 'tag': 'split-word', 'min': 3, 'capShort': True})
-    for v in variants[:256]:
+    for v in variants[:256] + swaps:
         found = {}
         if v.get('skeleton'):
             for c in skeleton.get(v['s'], ()):
@@ -1955,6 +1967,9 @@ def _find(text, compiled, policy, t, flag_letters=False):
             else:
                 if v.get('rev'):
                     at = list(reversed(v['r']['at']))
+                elif v.get('swap') is not None:
+                    a, i = v['r']['at'], v['swap']
+                    at = a[:i] + [a[i + 1], a[i]] + a[i + 2:]
                 elif v.get('pig'):
                     a, k = v['r']['at'], v['pig']
                     at = a[-2 - k:-2] + a[:-2 - k]
@@ -2342,7 +2357,7 @@ _PHRASE_CODE = {'threat': 'THREAT', 'sexual-threat': 'SEXUAL_THREAT', 'self-harm
                 'intimidation': 'INTIMIDATION', 'dehumanization': 'DEHUMANIZATION', 'identity-attack': 'IDENTITY_ATTACK',
                 'harassment': 'INSULT', 'grooming': 'GROOMING'}
 _DISGUISES = {'leetspeak', 'mixed-scripts', 'invisible-characters', 'styled-letters', 'letter-separators',
-              'masked-letters', 'upside-down', 'spelled-letters', 'right-to-left', 'symbols-for-letters', 'reversed', 'pig-latin',
+              'masked-letters', 'upside-down', 'spelled-letters', 'right-to-left', 'symbols-for-letters', 'reversed', 'pig-latin', 'letters-swapped',
               'transliterated', 'keyboard-layout', 'vowels-removed', 'letters-run-together', 'split-word', 'one-letter-off'}
 # (compared without case, "_" or "-": first_name, firstName, First-Name are one field)
 _NAME_FIELDS = {'username', 'user', 'login', 'handle', 'name', 'displayname', 'nickname', 'nick', 'gamertag', 'tag',
