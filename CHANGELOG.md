@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+- **Two more real words that were read as disguises.** An entry searched inside words is also sought
+  with its doubled letters squeezed ("titties" as "tities"); the real words that hold the squeezed form
+  but not the entry (entities, quantities, identities, utilities, abdomen, domestic) are now its
+  exceptions, from the same lists as above (`tools/real_words.py`). And "dog's", a profanity in
+  Wiktionary, held every "dogs": an entry whose term without its apostrophe is another ordinary word
+  of its language is polysemous, whatever its own page says first ("dog's", "'skimo"). Innocent Civil
+  Comments held, English declared, text mode: 2.3 % to 2.0 % on the open half, 2.2 % to 1.9 % on the
+  sealed half. The insulting sentences and HateCheck slurs do not change; the hostile comments that
+  were held only for "dogs" or "identities" are no longer (insults 11.9 % to 11.4 % on the sealed half).
+
 - **A slash between two words means "or".** No phrase is read across it: "he/she" and "she/he"
   were read as the transphobic slur "he-she", the commonest wrong hold left on innocent comments.
   The slur written with a hyphen or a space is still held, and a slash standing for a letter

@@ -431,9 +431,14 @@ if os.path.exists(path):
 def _own_ordinary(e):
     if not re.match(r'(wikt|veille|native)\.', e['id']) or not e.get('ambiguous') or e.get('polysemous'):
         return False
+    lang, coll = str(e.get('lang') or ''), str(e.get('collides_with') or '')
+    # the term without its apostrophe is another, ordinary word of its language ("dog's" and dogs,
+    # "'skimo" and skimo): what the page of the term says first does not speak for that other word
+    plain = re.sub(r"['\u2019]", '', e['term'])
+    if plain != e['term'] and re.search(r'(^|[ ,;])%s:%s($|[,;])' % (re.escape(lang), re.escape(plain)), coll, re.I):
+        return True
     if e['id'] in PRIMARY or e.get('form_of') in PRIMARY:
         return False
-    lang, coll = str(e.get('lang') or ''), str(e.get('collides_with') or '')
     # "en:of:Muzzie" says a form of another word, here the slur itself: not an ordinary sense
     # ...nor "en:proper name" alone: a capital already tells a name (Muzzie, a slur, is also a name)
     return bool(re.search(r'(^|[ ,;])%s:(?!of:|proper name)' % re.escape(lang), coll)) or (lang == 'en' and 'most frequent words of its language' in coll)

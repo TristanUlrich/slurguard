@@ -14522,7 +14522,7 @@
   },
   {
    "name": "real-words-not-disguises",
-   "why": "A real word is no disguise: the end of a word after its apostrophe is no piece of the next one (it's past: not Spast), letters running together in a real word (click: not dick), a phrase glued that is a real word (doubled: not double D); PD in English",
+   "why": "A real word is no disguise: the end of a word after its apostrophe is no piece of the next one (it's past: not Spast), letters running together in a real word (click: not dick), a phrase glued that is a real word (doubled: not double D); PD in English; a real word holding an entry with its doubled letters squeezed (entities: not titties); the term without its apostrophe is another word (dogs: not \"dog's\")",
    "options": {
     "preset": "standard",
     "mode": "text",
@@ -14573,6 +14573,22 @@
     },
     {
      "text": "call your local PD",
+     "want": "allow"
+    },
+    {
+     "text": "the entities involved",
+     "want": "allow"
+    },
+    {
+     "text": "quantities of water",
+     "want": "allow"
+    },
+    {
+     "text": "nice titties",
+     "want": "mask"
+    },
+    {
+     "text": "I love dogs",
      "want": "allow"
     }
    ]

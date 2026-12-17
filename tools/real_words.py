@@ -1,9 +1,9 @@
-"""Writes data/real-words.json: the real words that two disguise readings turn into an entry.
+"""Writes data/real-words.json: the real words that disguise readings turn into an entry.
 
 Letters that run together on screen (rn for m, cl for d, vv for w) and a phrase glued into one
 word are read to catch a disguised slur. Some real words fall on an entry that way: "click" and
 "clicking" read "dick" and "dicking", "cling" reads "ding", "doubled" is the phrase "double D"
-glued. A real word typed as it is spelled is no disguise: it becomes an exception of the entry it
+glued, "entities" holds "titties" with its doubled letters squeezed. A real word typed as it is spelled is no disguise: it becomes an exception of the entry it
 falls on, and the engine does not read it so (measured on Civil Comments, 17 December 2026: 58
 innocent comments of 24,907 held by these words alone).
 
@@ -61,6 +61,17 @@ for w in sorted(every):
         continue     # a word of the vocabulary itself
     for e in by_bare.get(r, []):
         out.setdefault(e['id'], set()).add(w)
+# Doubled letters squeezed: an entry searched inside words is also sought with its doubles made single
+# (titties as tities, for "tittties" or "tities"). A real word that holds the squeezed form but not the
+# entry itself (entities, quantities, utilities) is no disguise either.
+vocabulary = {e['_k'][0] for e in entries} | {e['_k'][1] for e in entries}
+for e in entries:
+    b, f = e['_k'][0], e['_k'][1]
+    if e.get('match') != 'anywhere' or e.get('nofold') or f == b or len(f) < 4 or not re.fullmatch('[a-z]+', b):
+        continue
+    for w in every:
+        if f in w and b not in w and w not in vocabulary:
+            out.setdefault(e['id'], set()).add(w)
 # A phrase glued is excused only when it holds no word of the vocabulary (sonofabitch holds bitch,
 # smartass ass, damnit damn: those glued are the insult itself), and only when written in plain letters
 # a to z (bố nó glued without its accents, bono, is how the insult is typed in Vietnamese)
