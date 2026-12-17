@@ -527,8 +527,13 @@ print(_moved, 'entries in a non-Latin script now sought in their script')
 # Exceptions: real words that contain an entry. Each excuses only that word, written out.
 EXCEPTIONS = {'nigger': list(dict.fromkeys(sixfingers['allowed']))}
 accepted = json.load(open(os.path.join(ROOT, 'data', 'exceptions.json'), encoding='utf-8'))['accepted']
+# real words that a disguise reading turns into an entry (click, doubled): data/real-words.json, from
+# tools/real_words.py, which reads the built data (opaque ids)
+_rw = os.path.join(ROOT, 'data', 'real-words.json')
+REAL_WORDS = json.load(open(_rw, encoding='utf-8'))['entries'] if os.path.exists(_rw) else {}
 for e in entries:
     exc = list(EXCEPTIONS.get(e['term'], [])) + list(e.get('exceptions', [])) + list(accepted.get(e['id'], [])) + list(accepted.get(opaque(e), []))   # a source id or the built one
+    exc += REAL_WORDS.get(opaque(e), [])
     if exc:
         e['exceptions'] = list(dict.fromkeys(exc))
 

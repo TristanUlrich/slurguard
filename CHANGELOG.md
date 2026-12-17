@@ -2,6 +2,18 @@
 
 ## Unreleased
 
+- **A real word is no disguise.** Three readings made for disguises fell on ordinary English:
+  the end of a word after its apostrophe glued to the next word ("it's past time", "Hawaii's past"
+  read the German slur Spast), letters running together ("click", "clicking", "cling" read dick,
+  dicking, ding) and a phrase glued into one word ("doubled" read "double D"). The first is no
+  longer read; for the two others, the real words that fall on an entry are its exceptions
+  (`data/real-words.json`, from `tools/real_words.py`: the 50,000 commonest words of each language
+  in FrequencyWords, and Webster's for a phrase glued; never a word of the vocabulary, nor a phrase
+  glued that holds one, such as "sonofabitch"). "pd" is ordinary with English declared (PD, a
+  police department). Innocent Civil Comments held, English declared, text mode: 2.7 % to 2.5 % on
+  the open half, 2.5 % to 2.3 % on the sealed half; the insulting sentences, HateCheck slurs and
+  refusals of hateful comments do not change.
+
 - **Dictionary words that are ordinary in their own language stay asleep when the language is
   declared** (rule 4 of the build, polysemous), whatever way the dictionary says it: "ordinary in
   en:flip" or "among the 50,000 most frequent words of its language" now count like "also has an

@@ -1193,6 +1193,8 @@ function find(text, compiled, policy, t, flagLetters = false) {
   // an exception of a phrase entry is a longer phrase written out around it, whole words only
   // ("Uncle Tom's Cabin", the novel)
   const phraseExcused = (c, s, sm, p) => {
+    // the phrase written as one real word ("doubled", not "double D"): no seam inside it
+    if (c.excuses.includes(c.bare) && ![...sm].some((k) => p < k && k < p + c.bare.length)) return true;
     for (const x of c.excuses) {
       if (x.length <= c.bare.length) continue;
       let q = s.indexOf(x);
@@ -1335,7 +1337,8 @@ function find(text, compiled, policy, t, flagLetters = false) {
       }
     } else if (m === 'phrase') {
       // a slogan glued into one word: "whitepower", "xX_whitepower_Xx", "whitepower1999"
-      for (const e of exact.get(c.bare) ?? []) hit(c, e.r.at, [...e.w.how, 'glued-words'], 'phrase');
+      // (not when the phrase glued is a real word of its language: doubled is not "double D")
+      if (!c.excuses.includes(c.bare)) for (const e of exact.get(c.bare) ?? []) hit(c, e.r.at, [...e.w.how, 'glued-words'], 'phrase');
       // a long slogan inside a word: "iamwhitepower". Short ones never (race war, race warmup).
       if (c.bare.length >= MIN_GLUED_PHRASE && bareMay && hay.includes(c.bare)) {
         // allReadings ends pool: search hay from the first of them
@@ -1519,7 +1522,7 @@ function find(text, compiled, policy, t, flagLetters = false) {
         const one = two === 'rn' ? 'm' : two === 'cl' ? 'd' : two === 'vv' ? 'w' : null;
         if (one) { w.s += one; w.at.push(r.at[k]); k++; } else { w.s += r.s[k]; w.at.push(r.at[k]); }
       }
-      variants.push({ s: w.s, r: w, v, tag: 'letters-run-together', min: 4, exactOnly: true, cap: 'review' });
+      variants.push({ s: w.s, r: w, v, tag: 'letters-run-together', min: 4, exactOnly: true, cap: 'review', typed: r.s });
     }
     // a word whose letters come from one other alphabet (Latin letters may be mixed in for the
     // rough lookalikes; transliteration and keyboard layout need the whole word in that alphabet)
@@ -1551,7 +1554,15 @@ function find(text, compiled, policy, t, flagLetters = false) {
       }
     }
   }
+  // the end of a word after its apostrophe ("Hawaii's", "it's", "we'll") is no piece of the next one:
+  // "it's past time" must not read Spast (measured on Civil Comments, 17 December 2026)
+  const afterApostrophe = (vw) => {
+    const at = items[vw.tok.from].i;
+    return vw.tok.to - vw.tok.from <= 2 && at >= 2 && /['\u2019\u02bc\u2018`\u00b4]/.test(text[at - 1]) &&
+      /\p{L}$/u.test(text.slice(Math.max(0, at - 3), at - 1));
+  };
   for (let n = 0; n + 1 < views.length && variants.length < 256; n++) {
+    if (afterApostrophe(views[n])) continue;
     // two pieces of a word, with a lone digit between them ("tur 6 tle") or not
     const gap = n + 2 < views.length && views[n + 1].tok.to - views[n + 1].tok.from === 1 && items[views[n + 1].tok.from].D;
     if (gap) {
@@ -1600,6 +1611,8 @@ function find(text, compiled, policy, t, flagLetters = false) {
       if (c.excuses.includes(v.s) || policy.allowBare.includes(v.s)) continue;
       // a word excused as a whole is not cut to find the entry again (therapist is not "the" + rapist)
       if (v.r && (c.excuses.includes(v.r.s) || policy.allowBare.includes(v.r.s))) continue;
+      // a real word read as its letters running together is no disguise (click is not dick)
+      if (v.typed && c.excuses.includes(v.typed)) continue;
       let cap = v.cap ?? (v.capShort && c.bare.length < MIN_ANYWHERE ? 'review' : undefined);
       if (v.pair && policy.mode === 'text') {
         // in a message, two ordinary words glued are not a slur cut in two ("in dogs",

@@ -975,6 +975,9 @@ def _phrase_excused(c, s, seams, p):
     """An exception of a phrase entry is a longer phrase written out around it, whole words only
     ("Uncle Tom's Cabin", the novel)."""
     bare = c['bare']
+    # the phrase written as one real word ("doubled", not "double D"): no seam inside it
+    if bare in c['excuses'] and not any(p < k < p + len(bare) for k in seams):
+        return True
     for x in c['excuses']:
         if len(x) <= len(bare):
             continue
@@ -1643,7 +1646,8 @@ def _find(text, compiled, policy, t, flag_letters=False):
                         hit(c, at, None, pass_)
                     P = h.find(needle, P + 1)
         elif m == 'phrase':
-            for r_, w_ in exact.get(bare, ()):
+            # (not when the phrase glued is a real word of its language: doubled is not "double D")
+            for r_, w_ in (exact.get(bare, ()) if bare not in c['excuses'] else ()):
                 hit(c, r_['at'], w_['how'] + ['glued-words'], 'phrase')
             if len(bare) >= MIN_GLUED_PHRASE and bare_may and bare in hay:
                 # all_readings ends pool: search hay from the first of them
@@ -1853,7 +1857,7 @@ def _find(text, compiled, policy, t, flag_letters=False):
                     w['at'].append(r['at'][k])
                     k += 1
             variants.append({'s': w['s'], 'r': w, 'v': v, 'tag': 'letters-run-together', 'min': 4, 'exactOnly': True,
-                             'cap': 'review'})
+                             'cap': 'review', 'typed': r['s']})
         # a word whose letters come from one other alphabet (Latin letters may be mixed in for the
         # rough lookalikes; transliteration and keyboard layout need the whole word in that alphabet)
         script, one_, latin = None, True, False
@@ -1896,9 +1900,17 @@ def _find(text, compiled, policy, t, flag_letters=False):
                 if ok and len(w['s']) >= mn and w['s'] != r['s']:
                     variants.append({'s': w['s'], 'r': w, 'v': v, 'tag': how, 'min': mn,
                                      'cap': None if (kind == 'rough' and latin) else 'review'})
+    # the end of a word after its apostrophe ("Hawaii's", "it's", "we'll") is no piece of the next one:
+    # "it's past time" must not read Spast (measured on Civil Comments, 17 December 2026)
+    def after_apostrophe(vw):
+        at = items[vw['tok']['from']]['i']
+        return vw['tok']['to'] - vw['tok']['from'] <= 2 and at >= 2 and text[at - 1] in "'\u2019\u02bc\u2018`\u00b4" \
+            and text[at - 2].isalpha()
     for n in range(len(views) - 1):
         if len(variants) >= 256:
             break
+        if after_apostrophe(views[n]):
+            continue
         # two pieces of a word, with a lone digit between them ("tur 6 tle") or not
         gap = n + 2 < len(views) and views[n + 1]['tok']['to'] - views[n + 1]['tok']['from'] == 1 and \
             items[views[n + 1]['tok']['from']]['D']
@@ -1960,6 +1972,9 @@ def _find(text, compiled, policy, t, flag_letters=False):
                 continue
             # a word excused as a whole is not cut to find the entry again (therapist is not "the" + rapist)
             if v.get('r') and (v['r']['s'] in c['excuses'] or v['r']['s'] in policy['allowBare']):
+                continue
+            # a real word read as its letters running together is no disguise (click is not dick)
+            if v.get('typed') and v['typed'] in c['excuses']:
                 continue
             cap = v.get('cap') or ('review' if v.get('capShort') and len(c['bare']) < MIN_ANYWHERE else None)
             if v.get('pair') and policy['mode'] == 'text':

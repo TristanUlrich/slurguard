@@ -1,0 +1,387 @@
+{
+"what": "real words that the letters-run-together reading, or a phrase glued, turns into the entry (FrequencyWords, Webster): exceptions of that entry",
+"entries": {
+"chat.pl.17": [
+"hornos"
+],
+"chat.ru.4a8dd32568": [
+"ekorn"
+],
+"dsojevic.en.02c833c1b8": [
+"clarkie"
+],
+"dsojevic.en.1ec8963cd2": [
+"click"
+],
+"native.cs.00c3bc202e": [
+"clement"
+],
+"native.cs.8e26353e68": [
+"clemente"
+],
+"native.cs.b0a8ee5c5b": [
+"charn"
+],
+"native.es.1d8518b5ff": [
+"marne"
+],
+"native.es.c71230fc13": [
+"horno"
+],
+"native.es.v4502fa7bc": [
+"zurna"
+],
+"native.es.v83a1daf9f": [
+"jodernos"
+],
+"native.pt.1163d55d48": [
+"goderne"
+],
+"native.ru.166f3484bb.f350b89": [
+"kyparn"
+],
+"native.ru.166f3484bb.f7388df": [
+"kyparn"
+],
+"native.ru.166f3484bb.f7ca863": [
+"kyparn"
+],
+"native.ru.166f3484bb.f848a81": [
+"kyparn"
+],
+"native.ru.1b4914bf88": [
+"yearn"
+],
+"native.ru.df77de2fa7": [
+"yearn"
+],
+"veille.nl.39701414": [
+"hornos"
+],
+"veille.nl.c71230fc": [
+"horno"
+],
+"wikt.bew.11a3bc704e": [
+"mernek"
+],
+"wikt.bg.ee0252e86a": [
+"herne"
+],
+"wikt.csb.3515285edc": [
+"clipi"
+],
+"wikt.da.2c162c69d3": [
+"clase"
+],
+"wikt.da.fc37b07f1c": [
+"burns"
+],
+"wikt.de.8a0e033a39": [
+"hornos"
+],
+"wikt.de.9c4de43fb2": [
+"horno"
+],
+"wikt.en.083587068e": [
+"clutchman"
+],
+"wikt.en.09bf460f9b": [
+"splittail"
+],
+"wikt.en.0c3dfee4e7": [
+"cueball"
+],
+"wikt.en.14be005089": [
+"morno"
+],
+"wikt.en.1fbbf39033": [
+"clobber"
+],
+"wikt.en.252c1517f4": [
+"stickit"
+],
+"wikt.en.25b09ce12a": [
+"funnyman"
+],
+"wikt.en.2759a73923": [
+"candlewasting"
+],
+"wikt.en.28f3f042fc": [
+"ferns"
+],
+"wikt.en.2f30e24fe6": [
+"corne"
+],
+"wikt.en.32e1855ab5": [
+"clump"
+],
+"wikt.en.3a7ab21f50": [
+"warnen"
+],
+"wikt.en.3d998a2bed": [
+"clogs"
+],
+"wikt.en.3dfd6929f0": [
+"men"
+],
+"wikt.en.45293fb507": [
+"clipper"
+],
+"wikt.en.480d6eeb48": [
+"clicky"
+],
+"wikt.en.4d2758b1c7": [
+"doubled"
+],
+"wikt.en.5769e3fdd7": [
+"merne"
+],
+"wikt.en.61cd99dc43": [
+"moneygrubbing"
+],
+"wikt.en.6968d47179": [
+"minuteman"
+],
+"wikt.en.69d1851705": [
+"mornin"
+],
+"wikt.en.6a5263e859": [
+"potboiler"
+],
+"wikt.en.6c7843394e": [
+"tagrag"
+],
+"wikt.en.6f5a524b32": [
+"systern"
+],
+"wikt.en.78ca2d79c7": [
+"mophead"
+],
+"wikt.en.7b14cb6a7c": [
+"clicking"
+],
+"wikt.en.7c6a432f8d": [
+"bunghole"
+],
+"wikt.en.885a709239": [
+"popeholy"
+],
+"wikt.en.891570f69c": [
+"clinks"
+],
+"wikt.en.8ff6e3e4ad": [
+"turtlehead"
+],
+"wikt.en.9222076778": [
+"inkslinger"
+],
+"wikt.en.93839dde19": [
+"clame",
+"darne"
+],
+"wikt.en.945f550974": [
+"cluff"
+],
+"wikt.en.9496ebb9f0": [
+"clutch"
+],
+"wikt.en.95f1f49d85": [
+"spitpoison"
+],
+"wikt.en.9a8ec19a27": [
+"froufrou"
+],
+"wikt.en.9c3febd7f0": [
+"knockoff"
+],
+"wikt.en.9ccef50549": [
+"clink"
+],
+"wikt.en.9dc731cd86": [
+"hairsplitting"
+],
+"wikt.en.9dd0adce3f": [
+"hornos"
+],
+"wikt.en.9f6dd1cc67": [
+"featherbrain"
+],
+"wikt.en.a19889fc15": [
+"clicked"
+],
+"wikt.en.a4852c5bd3": [
+"redrag"
+],
+"wikt.en.a7852df61e": [
+"bigmouth"
+],
+"wikt.en.a7c3f771ad": [
+"auburn"
+],
+"wikt.en.adea50e027": [
+"orangeman"
+],
+"wikt.en.ae567dce6a": [
+"facepiece"
+],
+"wikt.en.b0f5ac9444": [
+"marna"
+],
+"wikt.en.b2bafe56c7": [
+"clitch"
+],
+"wikt.en.b4f2b3a29f": [
+"clope"
+],
+"wikt.en.baf0029e72": [
+"cling"
+],
+"wikt.en.bc702d038d": [
+"cotquean"
+],
+"wikt.en.c5b081b234": [
+"horno"
+],
+"wikt.en.ca380ff6fc": [
+"clickless"
+],
+"wikt.en.cad85ef2a9": [
+"butterbox"
+],
+"wikt.en.d09f1d3b92": [
+"woman"
+],
+"wikt.en.d10a892a0e": [
+"carrottop"
+],
+"wikt.en.dad16b94ee": [
+"blowout"
+],
+"wikt.en.e47b4826de": [
+"clama"
+],
+"wikt.en.ec99280c7e": [
+"clings"
+],
+"wikt.en.f4456cd2cc": [
+"heavyhanded"
+],
+"wikt.en.fee6655965": [
+"ironhanded"
+],
+"wikt.es.5e8bd3890c": [
+"marni"
+],
+"wikt.es.9ae13cf1a0": [
+"corner"
+],
+"wikt.es.a29ee87c78": [
+"tarnal"
+],
+"wikt.fi.043a23f095": [
+"horno"
+],
+"wikt.fi.3fe11f3b86": [
+"barna"
+],
+"wikt.fr.25438e1f53": [
+"merne"
+],
+"wikt.fr.aa28bffccd": [
+"cleche"
+],
+"wikt.ga.03eadc83a7": [
+"carna"
+],
+"wikt.ga.59a3991258": [
+"charn"
+],
+"wikt.ga.f11d228358": [
+"cairn"
+],
+"wikt.id.543fc0752b": [
+"mernek"
+],
+"wikt.id.f778cbd470": [
+"horno"
+],
+"wikt.it.54f9851316": [
+"clare"
+],
+"wikt.it.bd967196a9": [
+"clown"
+],
+"wikt.ms.7f0f1bb38d": [
+"stirn"
+],
+"wikt.nb.6f734571fb": [
+"class"
+],
+"wikt.nl.b379a1bd58": [
+"sorna"
+],
+"wikt.pcm.a0b632adc2": [
+"jarno"
+],
+"wikt.pl.08ec48e00f": [
+"charn"
+],
+"wikt.pl.292b815eaf": [
+"bucla"
+],
+"wikt.pl.2cd2b89eda": [
+"metern"
+],
+"wikt.pl.670bbc7a02": [
+"clown"
+],
+"wikt.pt.5d3f7eb84c": [
+"horno"
+],
+"wikt.pt.972dd9e19d": [
+"corner"
+],
+"wikt.pt.b9624497a9": [
+"clefs"
+],
+"wikt.pt.bacf2a10c0": [
+"tornate"
+],
+"wikt.rsk.82d30b7fa3": [
+"warna"
+],
+"wikt.ru.01fc37102d": [
+"ahorn"
+],
+"wikt.ru.e97a81a8e4": [
+"pakorn"
+],
+"wikt.sh.6efa710ec1": [
+"clodos"
+],
+"wikt.sh.d83f046a20": [
+"marna"
+],
+"wikt.sv.ed2b52c532": [
+"horno"
+],
+"wikt.sw.0297e5ec3c": [
+"kurna"
+],
+"wikt.tl.c47aad904e": [
+"turnira"
+],
+"wikt.tr.c1437c15f1": [
+"clavar"
+],
+"wikt.vi.2c98872d41": [
+"marne"
+],
+"wikt.vi.397a4957e9": [
+"durna"
+],
+"wikt.vi.fab489f027": [
+"borne"
+]
+}
+}

@@ -14519,6 +14519,63 @@
      "want": "review"
     }
    ]
+  },
+  {
+   "name": "real-words-not-disguises",
+   "why": "A real word is no disguise: the end of a word after its apostrophe is no piece of the next one (it's past: not Spast), letters running together in a real word (click: not dick), a phrase glued that is a real word (doubled: not double D); PD in English",
+   "options": {
+    "preset": "standard",
+    "mode": "text",
+    "locale": "en"
+   },
+   "ops": [],
+   "queries": [],
+   "cases": [
+    {
+     "text": "it's past time",
+     "want": "allow"
+    },
+    {
+     "text": "Hawaii's past",
+     "want": "allow"
+    },
+    {
+     "text": "Canada’s past",
+     "want": "allow"
+    },
+    {
+     "text": "s past",
+     "want": "review"
+    },
+    {
+     "text": "you spast",
+     "want": "refuse"
+    },
+    {
+     "text": "keep clicking",
+     "want": "allow"
+    },
+    {
+     "text": "they cling to it",
+     "want": "allow"
+    },
+    {
+     "text": "what a dick",
+     "want": "mask"
+    },
+    {
+     "text": "prices doubled",
+     "want": "allow"
+    },
+    {
+     "text": "double D cups",
+     "want": "mask"
+    },
+    {
+     "text": "call your local PD",
+     "want": "allow"
+    }
+   ]
   }
  ]
 }
