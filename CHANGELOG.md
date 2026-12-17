@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- **The parity check between JavaScript and Python also declares languages**: German, Spanish,
+  Arabic and Hindi in a name, English, French and Croatian in a message, on top of the four presets.
+  Many readings depend on the declared language, and none of them was compared before. 24,012 texts
+  under 11 settings: no difference.
+
 - **Digits at the end read as letters reach every hate word** (`7un73` for Tunte, `m0n90`,
   `m4r1c45`), not only the ones written by hand: a contextual word still wakes only where it would
   undisguised, and a word of the bulk vocabulary only where its language is declared (`ji69` read
