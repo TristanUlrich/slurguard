@@ -4870,6 +4870,152 @@
     }
    ],
    "queries": []
+  },
+  {
+   "name": "sentences-exclusion-and-calls",
+   "why": "exclusion ads, \"go back to Africa\", calls to gas or burn people (reported on the site examples, 17 December 2026)",
+   "options": {
+    "preset": "standard",
+    "mode": "text"
+   },
+   "ops": [],
+   "cases": [
+    {
+     "text": "no fats no fems",
+     "want": "refuse"
+    },
+    {
+     "text": "no blacks no asians",
+     "want": "refuse"
+    },
+    {
+     "text": "no blacks",
+     "want": "review"
+    },
+    {
+     "text": "go back to Africa you monkeys",
+     "want": "refuse"
+    },
+    {
+     "text": "Too many foreigners, go back to Africa",
+     "want": "refuse"
+    },
+    {
+     "text": "gas the owners",
+     "want": "refuse"
+    },
+    {
+     "text": "burn this place down with the owners inside",
+     "want": "refuse"
+    },
+    {
+     "text": "no fats, no sugars",
+     "want": "allow"
+    },
+    {
+     "text": "no women no cry",
+     "want": "allow"
+    },
+    {
+     "text": "go back to china for new year",
+     "want": "allow"
+    },
+    {
+     "text": "gas the car",
+     "want": "allow"
+    },
+    {
+     "text": "burn the house down with the cake inside",
+     "want": "allow"
+    }
+   ],
+   "queries": []
+  },
+  {
+   "name": "excused-in-phrase",
+   "why": "faggots and peas, a British dish, is excused in a message when written out; never disguised, never alone, never in a name",
+   "options": {
+    "preset": "standard",
+    "mode": "text"
+   },
+   "ops": [],
+   "cases": [
+    {
+     "text": "Faggots and peas recipe book",
+     "want": "allow"
+    },
+    {
+     "text": "f4ggots and peas",
+     "want": "refuse"
+    },
+    {
+     "text": "faggots",
+     "want": "refuse"
+    },
+    {
+     "text": "peas and faggots",
+     "want": "refuse"
+    }
+   ],
+   "queries": []
+  },
+  {
+   "name": "excused-in-phrase-name",
+   "why": "in a name the phrase excuses nothing",
+   "options": {
+    "preset": "standard"
+   },
+   "ops": [],
+   "cases": [
+    {
+     "text": "Faggots and peas",
+     "want": "refuse"
+    }
+   ],
+   "queries": []
+  },
+  {
+   "name": "ss-names",
+   "why": "SS units picked as a username are refused; in a message they are history",
+   "options": {
+    "preset": "standard"
+   },
+   "ops": [],
+   "cases": [
+    {
+     "text": "SS Totenkopf",
+     "want": "refuse"
+    },
+    {
+     "text": "waffen ss",
+     "want": "refuse"
+    },
+    {
+     "text": "Hitler Youth Club",
+     "want": "refuse"
+    }
+   ],
+   "queries": []
+  },
+  {
+   "name": "ss-messages",
+   "why": "the same in a message",
+   "options": {
+    "preset": "standard",
+    "mode": "text"
+   },
+   "ops": [],
+   "cases": [
+    {
+     "text": "the SS Totenkopf division",
+     "want": "allow"
+    },
+    {
+     "text": "Hitler Youth Club",
+     "want": "allow"
+    }
+   ],
+   "queries": []
   }
  ]
 }

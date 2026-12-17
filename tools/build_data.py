@@ -535,6 +535,16 @@ for e in entries:
             and lang not in (e.get('ordinary_in') or [])):
         e['foreign_doubt'] = True
 
+# Ordinary phrases around a slur, excused in a message when written out in plain letters, never in a
+# name (the engine's excusedIn): faggots, the British meatballs, served with peas (reported on the
+# site's examples, 17 December 2026)
+_DISH = ['faggots and peas', 'faggots and mushy peas', 'faggots and mash', 'faggots in gravy',
+         'faggots and gravy', 'faggots with peas', 'faggots with gravy', 'brains faggots']
+EXCUSED_IN = {'en.homophobic.01': _DISH, 'en.homophobic.02': _DISH, 'en.homophobic.03': _DISH}
+for e in entries:
+    if e['id'] in EXCUSED_IN:
+        e['excused_in'] = EXCUSED_IN[e['id']]
+
 # Exceptions: real words that contain an entry. Each excuses only that word, written out.
 EXCEPTIONS = {'nigger': list(dict.fromkeys(sixfingers['allowed']))}
 accepted = json.load(open(os.path.join(ROOT, 'data', 'exceptions.json'), encoding='utf-8'))['accepted']

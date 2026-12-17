@@ -2181,9 +2181,44 @@ def _find(text, compiled, policy, t, flag_letters=False):
                 matches.append(dict(m, start=m['start'] + a, end=m['end'] + a))
             for r in sub_reasons:
                 reason(r)
+    if policy['mode'] == 'text' and not flag_letters:
+        _excused_in(text, matches)
     if policy['mode'] == 'text' and t.phrases and not flag_letters:
         _phrase_pass(text, items, tokens, policy, t, matches)
     return matches, reasons
+
+
+def _excused_in(text, matches):
+    """A word inside a longer ordinary phrase, written out in plain letters, is excused in a message
+    ("faggots and peas", a British dish): never in a name, never disguised (f4ggots is no word of the
+    phrase), and only when the whole phrase lies around it (excused_in, tools/build_data.py)."""
+    if not any((m.get('entry') or {}).get('entry', {}).get('excused_in') for m in matches):
+        return
+    words = []
+    w, start = '', 0
+    for i, ch in enumerate(text + ' '):
+        if _is_letter(ch) or _is_mark(ch):
+            if not w:
+                start = i
+            w += ch
+        elif w:
+            words.append((unicodedata.normalize('NFC', w).lower(), start, i))
+            w = ''
+    for k in range(len(matches) - 1, -1, -1):
+        m = matches[k]
+        xs = (m.get('entry') or {}).get('entry', {}).get('excused_in')
+        if not xs:
+            continue
+
+        def inside(x):
+            ws = x.split(' ')
+            for a in range(len(words) - len(ws) + 1):
+                if (words[a][1] <= m['start'] and words[a + len(ws) - 1][2] >= m['end']
+                        and all(words[a + j][0] == y for j, y in enumerate(ws))):
+                    return True
+            return False
+        if any(inside(x) for x in xs):
+            del matches[k]
 
 
 # Arabic as the rules write it: no vowel marks or stretching, one alef, \u0649 as \u064a, \u0629 as \u0647,

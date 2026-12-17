@@ -1804,8 +1804,33 @@ function find(text, compiled, policy, t, flagLetters = false) {
       for (const r of sub.reasons) reasons.add(r);
     }
   }
+  if (policy.mode === 'text' && !flagLetters) excusedIn(text, matches);
   if (policy.mode === 'text' && t.phrases.length && !flagLetters) phrasePass(text, items, tokens, policy, t, matches);
   return { matches, reasons: [...reasons] };
+}
+
+// A word inside a longer ordinary phrase, written out in plain letters, is excused in a message
+// ("faggots and peas", a British dish): never in a name, never disguised (f4ggots is no word of the
+// phrase), and only when the whole phrase lies around it (excused_in, tools/build_data.py)
+function excusedIn(text, matches) {
+  if (!matches.some((m) => m.entry?.entry?.excused_in)) return;
+  const words = [];
+  let w = '', from = 0, i = 0;
+  for (const ch of text + ' ') {
+    if (isL(ch) || isM(ch)) { if (!w) from = i; w += ch; } else if (w) { words.push([w.normalize('NFC').toLowerCase(), from, i]); w = ''; }
+    i += ch.length;
+  }
+  for (let k = matches.length - 1; k >= 0; k--) {
+    const m = matches[k], xs = m.entry?.entry?.excused_in;
+    if (!xs) continue;
+    const inside = xs.some((x) => {
+      const ws = x.split(' ');
+      for (let a = 0; a + ws.length <= words.length; a++)
+        if (words[a][1] <= m.start && words[a + ws.length - 1][2] >= m.end && ws.every((y, j) => words[a + j][0] === y)) return true;
+      return false;
+    });
+    if (inside) matches.splice(k, 1);
+  }
 }
 
 // The sentence rules (phrases.mjs) over the words of the text, each word read like the matcher
