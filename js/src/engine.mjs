@@ -511,6 +511,21 @@ function guessLanguage(text, t) {
 }
 const GUESS_NEIGHBOURS = { gl: ['gl', 'es', 'pt'], ca: ['ca', 'es'] };
 
+// The languages a name's script says, or null: a name has too few words to vote, but its script alone
+// names a language (Chinese, Korean, Hindi...) or a few (Arabic or Persian). Latin and Cyrillic say
+// nothing, Japanese kana neither (Japanese has no words of its own here), Greek neither (its letters
+// disguise Latin ones: a Latin name with an omicron is no Greek name).
+function guessScript(text) {
+  let arabic = false;
+  for (const ch of text) {
+    const cp = ch.codePointAt(0);
+    if (cp < 0x0370) continue;
+    for (let i = 0; i < GUESS_SCRIPTS.length; i += 2) if (guessIn(cp, GUESS_SCRIPTS[i])) return GUESS_SCRIPTS[i + 1] && GUESS_SCRIPTS[i + 1] !== 'el' ? [GUESS_SCRIPTS[i + 1]] : null;
+    if (guessIn(cp, GUESS_ARABIC)) arabic = true;
+  }
+  return arabic ? ['ar', 'fa'] : null;
+}
+
 // Codes that name one language for our words: the dictionary files words under Serbo-Croatian (sh),
 // Bokmal and Nynorsk (nb, nn) or an Arabic dialect (arz, ary...), a project declares hr, no or ar
 const LANG_FAMILIES = [
@@ -685,7 +700,7 @@ function wordAwake(e, policy, capital) {
   const l = String(e.lang);
   const family = LANG_FAMILY[l] ?? [l];     // مرة, "woman" in Egyptian, is "once" in Arabic: asleep
   return (policy.locale.includes(l) && !(e.name_word && capital === 2 && !NOUN_CAPS.has(l))) ||
-    (policy.wake.includes(l) && !(e.name_word && capital) && !(e.ordinary_in ?? []).some((x) => family.includes(x)));
+    (policy.wake.includes(l) && !(e.name_word && capital) && !(policy.byScript && (e.name_word || e.no_exact)) && !(e.ordinary_in ?? []).some((x) => family.includes(x)));
 }
 
 function actionFor(c, policy, exact = false, capital = false) {
@@ -709,7 +724,9 @@ function actionFor(c, policy, exact = false, capital = false) {
   }
   // a word whose own language mostly uses it innocently (apple, banana): only on request
   if (e.polysemous && !policy.polysemous) return 'allow';
-  if (e.ambiguous) {
+  // a doubt that lives only in other languages (Neger, an English word; flikker, "flicker") does not
+  // apply where the project declares the word's own language (tools/build_data.py, foreign_doubt)
+  if (e.ambiguous && !(e.foreign_doubt && policy.locale.includes(String(e.lang)))) {
     const a = own(policy.ambiguous, e.ambiguous) ? policy.ambiguous[e.ambiguous] : 'review';
     if (RANK[a] < RANK[rule]) rule = a;
     // a swear word that is also a frequent ordinary word (kanker: cancer; Opfer: victim) is hidden
@@ -2125,6 +2142,11 @@ function createGuardWith(BASE, options = {}) {
       // the guess only wakes the words of those languages: it silences nothing (ordinary_in, the sentence
       // rules of other languages and the holds of a project without a language stay as they are)
       if (langs) p = { ...p, wake: withFamilies(langs) };
+    } else if (p.mode === 'name' && p.guessLocale && !p.locale.length) {
+      // a name's script wakes the words of its language, never a word that is also a name or a place
+      // (عبيد, a slur and the first name Obaid; عبد, which begins many names): in a name it is that name first
+      const langs = guessScript(text);
+      if (langs) p = { ...p, wake: withFamilies(langs), byScript: true };
     }
     const { matches, reasons } = find(text, compiled, p, t);
     let verdict = 'allow';

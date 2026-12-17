@@ -14468,6 +14468,223 @@
      "want": "review"
     }
    ]
+  },
+  {
+   "name": "hitler-nazi-names",
+   "why": "the Nazi leader picked as a username is refused, nazi held (also a Persian first name); a real name that contains it passes",
+   "options": {
+    "preset": "standard"
+   },
+   "ops": [],
+   "cases": [
+    {
+     "text": "hitler",
+     "want": "refuse"
+    },
+    {
+     "text": "adolfhitler",
+     "want": "refuse"
+    },
+    {
+     "text": "hitler88",
+     "want": "refuse"
+    },
+    {
+     "text": "Whitler",
+     "want": "allow"
+    },
+    {
+     "text": "Şehitler",
+     "want": "allow"
+    },
+    {
+     "text": "nazi",
+     "want": "review"
+    },
+    {
+     "text": "Ashkenazi",
+     "want": "allow"
+    },
+    {
+     "text": "Nazir",
+     "want": "allow"
+    },
+    {
+     "text": "Ignazio",
+     "want": "allow"
+    }
+   ],
+   "queries": []
+  },
+  {
+   "name": "hitler-nazi-messages",
+   "why": "in a message the names are history; the slogans stay refused",
+   "options": {
+    "preset": "standard",
+    "mode": "text"
+   },
+   "ops": [],
+   "cases": [
+    {
+     "text": "hitler invaded poland",
+     "want": "allow"
+    },
+    {
+     "text": "the nazis lost the war",
+     "want": "allow"
+    },
+    {
+     "text": "nazi",
+     "want": "allow"
+    },
+    {
+     "text": "heil hitler",
+     "want": "refuse"
+    }
+   ],
+   "queries": []
+  },
+  {
+   "name": "foreign-doubt-declared-de",
+   "why": "a doubt from another language (an English word, ordinary in Welsh) does not apply where German is declared",
+   "options": {
+    "preset": "standard",
+    "locale": "de"
+   },
+   "ops": [],
+   "cases": [
+    {
+     "text": "Hure",
+     "want": "refuse"
+    },
+    {
+     "text": "Tunte",
+     "want": "refuse"
+    },
+    {
+     "text": "Mongo",
+     "want": "review"
+    },
+    {
+     "text": "Neger",
+     "want": "review"
+    }
+   ],
+   "queries": []
+  },
+  {
+   "name": "foreign-doubt-declared-nl",
+   "why": "the same in Dutch: flikker (\"flicker\"), neger (an English word); teef, a dog in Dutch itself, stays held",
+   "options": {
+    "preset": "standard",
+    "locale": "nl"
+   },
+   "ops": [],
+   "cases": [
+    {
+     "text": "flikker",
+     "want": "refuse"
+    },
+    {
+     "text": "neger",
+     "want": "refuse"
+    },
+    {
+     "text": "teef",
+     "want": "review"
+    }
+   ],
+   "queries": []
+  },
+  {
+   "name": "foreign-doubt-undeclared",
+   "why": "without the language the same words keep their doubt",
+   "options": {
+    "preset": "standard"
+   },
+   "ops": [],
+   "cases": [
+    {
+     "text": "flikker",
+     "want": "review"
+    },
+    {
+     "text": "neger",
+     "want": "review"
+    }
+   ],
+   "queries": []
+  },
+  {
+   "name": "foreign-doubt-own-language",
+   "why": "a doubt of the word's own language keeps it held (zorra, a vixen in Spanish)",
+   "options": {
+    "preset": "standard",
+    "locale": "es"
+   },
+   "ops": [],
+   "cases": [
+    {
+     "text": "zorra",
+     "want": "review"
+    }
+   ],
+   "queries": []
+  },
+  {
+   "name": "name-script",
+   "why": "a name's script wakes the words of its language (held), never a word that is also a name",
+   "options": {
+    "preset": "standard"
+   },
+   "ops": [],
+   "cases": [
+    {
+     "text": "台巴子",
+     "want": "review"
+    },
+    {
+     "text": "绿绿",
+     "want": "review"
+    },
+    {
+     "text": "العبيد",
+     "want": "review"
+    },
+    {
+     "text": "عبد",
+     "want": "allow"
+    },
+    {
+     "text": "عبيد",
+     "want": "allow"
+    },
+    {
+     "text": "محمد عبد الله",
+     "want": "allow"
+    },
+    {
+     "text": "山本",
+     "want": "allow"
+    }
+   ],
+   "queries": []
+  },
+  {
+   "name": "name-script-declared",
+   "why": "a declared language decides instead of the script",
+   "options": {
+    "preset": "standard",
+    "locale": "en"
+   },
+   "ops": [],
+   "cases": [
+    {
+     "text": "绿绿",
+     "want": "allow"
+    }
+   ],
+   "queries": []
   }
  ]
 }

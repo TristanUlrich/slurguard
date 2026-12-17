@@ -80,9 +80,9 @@ LEVELS = [
     ('a chink in the armour', 'allow', 'review', 'review', 'review', 'frequent collision'),
     ('1488', 'allow', 'review', 'review', 'review', 'code or year'),
     ('MERDE', 'allow', 'allow', 'allow', 'allow', 'swear word: no French list yet'),
-    ('fuck', 'allow', 'allow', 'review', 'refuse', 'English swear word: off, then held, then refused'),
+    ('fuck', 'allow', 'refuse', 'refuse', 'refuse', 'English swear word: off in relaxed; a name is refused where a message would hide it'),
     ('Cumming', 'allow', 'allow', 'review', 'review', 'family name that is also a sexual word'),
-    ('therapist', 'allow', 'allow', 'review', 'refuse', 'reads "the rapist": follows the sexual-words setting (maintainer decision)'),
+    ('therapist', 'allow', 'review', 'refuse', 'refuse', 'reads "the rapist": held in standard, refused in strict (maintainer decision, 9 December 2026)'),
     ('enby', 'allow', 'allow', 'allow', 'allow', 'self-description, never refused'),
     ('Jesus', 'allow', 'allow', 'allow', 'allow', 'first name'),
 ]
@@ -121,8 +121,8 @@ group('manage-add', 'an added word is unmasked like the others',
        [('trollface', 'refuse'), ('tr0llf4ce', 'refuse'), ('t r o l l f a c e', 'refuse'), ('trollfaces99', 'refuse'),
         ('Troll', 'allow')],
        ops=[['add', {'term': 'trollface'}]])
-group('manage-add-swear', 'an added swear word follows the swear-word setting: off in standard, refused for children',
-       {'preset': 'standard'}, [('trollface', 'allow')],
+group('manage-add-swear', 'an added swear word follows the swear-word setting: held in a name in standard (severity 2; hidden in a message), refused for children',
+       {'preset': 'standard'}, [('trollface', 'review')],
        ops=[['add', {'term': 'trollface', 'category': 'insult', 'severity': 2}]])
 group('manage-add-swear-kids', 'the same word, kids preset',
        {'preset': 'kids'}, [('trollface', 'refuse'), ('tr0llface', 'refuse')],
@@ -393,13 +393,17 @@ group('rare-collision-english', 'English is not a language where they are ordina
       {'preset': 'standard', 'mode': 'text', 'locale': 'en'}, [('snigger', 'review'), ('fagot', 'review'), ('Fagott', 'review')])
 # The wide reading of strict and kids (7 December 2026): a letter off on purpose and shorter words
 # backwards are held for a person; relaxed and standard do not read them; wide: false turns it off
+# (relaxed and standard read a six-letter hate word backwards too, and hold it: eltrut)
 for p, want in (('relaxed', 'allow'), ('standard', 'allow'), ('strict', 'review'), ('kids', 'review')):
+    narrow = p in ('relaxed', 'standard')
     group('wide-reading-' + p, 'a letter off and a word backwards, read wide in strict and kids', {'preset': p},
-          [('raghaed', want), ('eltrut', want), ('tertle', want), ('Smith', 'allow'), ('Niger', 'allow'),
-           ('Kanak', 'allow')],
-          ops=[['add', {'term': 'turtle', 'category': 'custom'}]])
+          ([('raghezd', want), ('arboc', want)] if narrow else [('raghaed', want), ('eltrut', want)]) +
+          [('tertle', want), ('Smith', 'allow'), ('Niger', 'allow'), ('Kanak', 'allow')] +
+          ([('eltrut', 'review')] if narrow else []),
+          ops=[['add', {'term': 'turtle', 'category': 'custom'}]] + ([['add', {'term': 'cobra', 'category': 'custom'}]] if narrow else []))
 group('wide-reading-off', 'wide: false keeps strict to the standard reading', {'preset': 'strict', 'wide': False},
-      [('raghaed', 'allow'), ('eltrut', 'allow')], ops=[['add', {'term': 'turtle', 'category': 'custom'}]])
+      [('raghezd', 'allow'), ('arboc', 'allow')],
+      ops=[['add', {'term': 'turtle', 'category': 'custom'}], ['add', {'term': 'cobra', 'category': 'custom'}]])
 group('wide-reading-on', 'wide: true reads standard wide too', {'preset': 'standard', 'wide': True},
       [('raghaed', 'review'), ('eltrut', 'review')], ops=[['add', {'term': 'turtle', 'category': 'custom'}]])
 # a place read several ways keeps the strictest: a letter off held, the lookalikes refused
@@ -488,6 +492,11 @@ groups.append({'name': 'security-list-fields', 'why': 'list() and find() never r
                'queries': [{'op': 'list_has_field', 'arg': '_k', 'want': False},
                            {'op': 'list_has_field', 'arg': 'exceptions', 'want': False},
                            {'op': 'list_has_field', 'arg': 'term', 'want': False}]})
+
+# The groups written by hand since 8 December 2026 (threats, sentences in other languages, the wide
+# reading, the vocabulary profiles...): tests/more-cases.json, the same shape, appended as they are.
+# Add a new hand-written group there, never straight into tests/cases.json (this script rewrites it).
+groups += json.load(open(os.path.join(ROOT, 'tests', 'more-cases.json'), encoding='utf-8'))['groups']
 
 json.dump({'what': 'The shared conformance table. js and python must both pass every line.',
            'groups': groups}, open(output, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)

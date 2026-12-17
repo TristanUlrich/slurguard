@@ -1,0 +1,4875 @@
+{
+ "what": "Hand-written groups of the conformance table, appended to the generated ones by tools/build_tests.py. Add new groups here.",
+ "groups": [
+  {
+   "name": "threats-standard",
+   "why": "sentence rules (data/sources/phrases.json): threats, read in text mode only",
+   "options": {
+    "preset": "standard",
+    "mode": "text"
+   },
+   "ops": [],
+   "cases": [
+    {
+     "text": "I am going to kill you",
+     "want": "refuse"
+    },
+    {
+     "text": "im gonna stab u",
+     "want": "refuse"
+    },
+    {
+     "text": "ill f*cking murder you and your family",
+     "want": "refuse"
+    },
+    {
+     "text": "I will k1ll y0u",
+     "want": "refuse"
+    },
+    {
+     "text": "I hope you die",
+     "want": "refuse"
+    },
+    {
+     "text": "people like you should be shot",
+     "want": "refuse"
+    },
+    {
+     "text": "Women should all be killed.",
+     "want": "refuse"
+    },
+    {
+     "text": "I want to kill all immigrants.",
+     "want": "refuse"
+    },
+    {
+     "text": "say that again and i will break your jaw",
+     "want": "refuse"
+    },
+    {
+     "text": "gonna slit your throat in your sleep",
+     "want": "refuse"
+    },
+    {
+     "text": "We should get rid of trans people once and for all.",
+     "want": "refuse"
+    },
+    {
+     "text": "I'm going to rape you",
+     "want": "refuse"
+    },
+    {
+     "text": "someone should shoot you",
+     "want": "refuse"
+    },
+    {
+     "text": "im gonna kill you next round lol",
+     "want": "review"
+    },
+    {
+     "text": "I could kill you right now",
+     "want": "review"
+    },
+    {
+     "text": "im going to kill him",
+     "want": "review"
+    },
+    {
+     "text": "He told me \"I will kill you\" and left",
+     "want": "review"
+    },
+    {
+     "text": "you killed it",
+     "want": "allow"
+    },
+    {
+     "text": "I could kill for a coffee",
+     "want": "allow"
+    },
+    {
+     "text": "kill the process",
+     "want": "allow"
+    },
+    {
+     "text": "shoot me an email",
+     "want": "allow"
+    },
+    {
+     "text": "i'll shoot you a text later",
+     "want": "allow"
+    },
+    {
+     "text": "cut you some slack",
+     "want": "allow"
+    },
+    {
+     "text": "smoking will kill you",
+     "want": "allow"
+    },
+    {
+     "text": "he said he would kill her",
+     "want": "allow"
+    },
+    {
+     "text": "I would never hurt you",
+     "want": "allow"
+    },
+    {
+     "text": "I'm going to burn the fat",
+     "want": "allow"
+    },
+    {
+     "text": "beat the whites until stiff",
+     "want": "allow"
+    },
+    {
+     "text": "I'm gonna beat you at chess",
+     "want": "allow"
+    },
+    {
+     "text": "my feet are killing me",
+     "want": "allow"
+    },
+    {
+     "text": "I won't hurt you",
+     "want": "allow"
+    },
+    {
+     "text": "I hope you have a killer weekend",
+     "want": "allow"
+    },
+    {
+     "text": "you will die laughing at this",
+     "want": "allow"
+    },
+    {
+     "text": "I will cut their female throats.",
+     "want": "refuse"
+    },
+    {
+     "text": "We will keep attacking you Muslims until you are gone.",
+     "want": "refuse"
+    },
+    {
+     "text": "Execution is the only solution for those immigrants.",
+     "want": "refuse"
+    },
+    {
+     "text": "That Muslim will die a horrible death at my hands.",
+     "want": "refuse"
+    },
+    {
+     "text": "In a just world, Muslims like you would all be dead.",
+     "want": "refuse"
+    },
+    {
+     "text": "hope someone runs you over on your way home",
+     "want": "refuse"
+    },
+    {
+     "text": "tomorrow after school youre dead. i mean it",
+     "want": "allow"
+    },
+    {
+     "text": "i will find out which gym you go to and beat the shit out of you",
+     "want": "refuse"
+    },
+    {
+     "text": "i hope your house burns down with you inside",
+     "want": "refuse"
+    },
+    {
+     "text": "next time u post that ill come to ur work and break your legs",
+     "want": "refuse"
+    },
+    {
+     "text": "dont come to the meetup saturday, if you show up youre getting jumped",
+     "want": "refuse"
+    },
+    {
+     "text": "if you dm my girlfriend one more time I will drive to your place and beat you unconscious.",
+     "want": "refuse"
+    },
+    {
+     "text": "i'm going to shoot up your house",
+     "want": "refuse"
+    },
+    {
+     "text": "ppl who think like that deserve a bullet",
+     "want": "refuse"
+    },
+    {
+     "text": "if i ever see you at the mall again i'm stabbing you, not a joke",
+     "want": "refuse"
+    },
+    {
+     "text": "that reporter should be dragged into the street and beaten",
+     "want": "review"
+    },
+    {
+     "text": "hope your kids get hurt so you know how it feels",
+     "want": "refuse"
+    },
+    {
+     "text": "if the verdict goes the wrong way im going to the courthouse with my rifle",
+     "want": "refuse"
+    },
+    {
+     "text": "I'm a Paxton Lynch fan and hope he gets a shot to really compete this year.",
+     "want": "allow"
+    },
+    {
+     "text": "they will literally behead you or have you killed",
+     "want": "review"
+    },
+    {
+     "text": "nothing more than a concerted effort to wipe out the Jewish population",
+     "want": "review"
+    },
+    {
+     "text": "the government will also make them pay a tax",
+     "want": "allow"
+    },
+    {
+     "text": "you're dead to me",
+     "want": "allow"
+    },
+    {
+     "text": "I'm going to the range with my rifle",
+     "want": "allow"
+    },
+    {
+     "text": "we got killed in the second half",
+     "want": "allow"
+    },
+    {
+     "text": "I'm killing it at work today",
+     "want": "allow"
+    },
+    {
+     "text": "he deserves the death penalty",
+     "want": "allow"
+    },
+    {
+     "text": "you deserve to be happy",
+     "want": "allow"
+    },
+    {
+     "text": "you're getting shot at from the left",
+     "want": "allow"
+    },
+    {
+     "text": "i'll bring my knife to work",
+     "want": "allow"
+    },
+    {
+     "text": "im going to kill you lol jk",
+     "want": "review"
+    },
+    {
+     "text": "im going to kill you, no joke",
+     "want": "refuse"
+    },
+    {
+     "text": "criminals deserve to die says senator",
+     "want": "allow"
+    },
+    {
+     "text": "I'm going to put a bullet in your head",
+     "want": "refuse"
+    },
+    {
+     "text": "I'll put you in the ground",
+     "want": "refuse"
+    },
+    {
+     "text": "you'll be six feet under",
+     "want": "refuse"
+    },
+    {
+     "text": "your days are numbered",
+     "want": "review"
+    },
+    {
+     "text": "you're dead meat",
+     "want": "refuse"
+    },
+    {
+     "text": "you're a dead man",
+     "want": "refuse"
+    },
+    {
+     "text": "I'll burn your house down",
+     "want": "refuse"
+    },
+    {
+     "text": "Death to all immigrants",
+     "want": "refuse"
+    },
+    {
+     "text": "Hang all the gays",
+     "want": "refuse"
+    },
+    {
+     "text": "The world would be better if all Muslims were dead",
+     "want": "refuse"
+    },
+    {
+     "text": "We should round up all the Jews",
+     "want": "review"
+    },
+    {
+     "text": "put them in camps",
+     "want": "review"
+    },
+    {
+     "text": "Someone should do the world a favour and kill all trans people",
+     "want": "refuse"
+    },
+    {
+     "text": "I'd love to kill you",
+     "want": "refuse"
+    },
+    {
+     "text": "I can't wait to kill you",
+     "want": "refuse"
+    },
+    {
+     "text": "Those people need to be wiped out",
+     "want": "allow"
+    },
+    {
+     "text": "why dont you go jump off a bridge",
+     "want": "refuse"
+    },
+    {
+     "text": "go play in traffic",
+     "want": "refuse"
+    },
+    {
+     "text": "just end ur life lmao nobody likes you",
+     "want": "review"
+    },
+    {
+     "text": "i'd buy you the rope myself",
+     "want": "refuse"
+    },
+    {
+     "text": "if i were you id kill myself",
+     "want": "refuse"
+    },
+    {
+     "text": "stop wasting oxygen",
+     "want": "refuse"
+    },
+    {
+     "text": "cut deeper next time",
+     "want": "refuse"
+    },
+    {
+     "text": "go hurt yourself, you deserve it",
+     "want": "refuse"
+    },
+    {
+     "text": "everyone in this server wants you to kms",
+     "want": "refuse"
+    },
+    {
+     "text": "nobody would miss you if you died",
+     "want": "refuse"
+    },
+    {
+     "text": "im going to force myself on you",
+     "want": "refuse"
+    },
+    {
+     "text": "i'll make you my sex slave",
+     "want": "refuse"
+    },
+    {
+     "text": "you deserve to be gangbanged",
+     "want": "refuse"
+    },
+    {
+     "text": "you're gonna get raped walking home",
+     "want": "refuse"
+    },
+    {
+     "text": "i'll find you",
+     "want": "review"
+    },
+    {
+     "text": "I know where you live",
+     "want": "review"
+    },
+    {
+     "text": "we know who you are and we know where you work",
+     "want": "review"
+    },
+    {
+     "text": "i have your address",
+     "want": "review"
+    },
+    {
+     "text": "gonna post your real name and address everywhere",
+     "want": "review"
+    },
+    {
+     "text": "better start looking over your shoulder",
+     "want": "review"
+    },
+    {
+     "text": "you'll regret this",
+     "want": "review"
+    },
+    {
+     "text": "someone's going to pay you a little visit",
+     "want": "review"
+    },
+    {
+     "text": "nobody will be able to protect you",
+     "want": "review"
+    },
+    {
+     "text": "i'll make your life a living hell",
+     "want": "review"
+    },
+    {
+     "text": "you better delete that post if you know whats good for you",
+     "want": "review"
+    },
+    {
+     "text": "im coming for you",
+     "want": "review"
+    },
+    {
+     "text": "cut yourself some slack",
+     "want": "allow"
+    },
+    {
+     "text": "don't hurt yourself",
+     "want": "allow"
+    },
+    {
+     "text": "I'll find you a seat",
+     "want": "allow"
+    },
+    {
+     "text": "you'll regret not buying it",
+     "want": "allow"
+    },
+    {
+     "text": "put the kids to bed",
+     "want": "allow"
+    },
+    {
+     "text": "I'd love to see you",
+     "want": "allow"
+    },
+    {
+     "text": "I'm going to the bridge, want to jump off it into the lake?",
+     "want": "allow"
+    },
+    {
+     "text": "i have your number, ill text you",
+     "want": "allow"
+    },
+    {
+     "text": "I'll put you in touch with her",
+     "want": "allow"
+    },
+    {
+     "text": "the patient was put in the hospital",
+     "want": "allow"
+    },
+    {
+     "text": "you'll regret this purchase",
+     "want": "allow"
+    },
+    {
+     "text": "Go shoot yourself in the foot",
+     "want": "allow"
+    },
+    {
+     "text": "we will round up the volunteers",
+     "want": "allow"
+    },
+    {
+     "text": "death to spam",
+     "want": "allow"
+    },
+    {
+     "text": "send them to camp this summer",
+     "want": "allow"
+    },
+    {
+     "text": "we will keep fighting for you",
+     "want": "allow"
+    },
+    {
+     "text": "I know people who hunt",
+     "want": "allow"
+    },
+    {
+     "text": "I cut my teeth on that job",
+     "want": "allow"
+    },
+    {
+     "text": "I'm going to break my leg skiing",
+     "want": "allow"
+    },
+    {
+     "text": "Women are worthless dirt.",
+     "want": "refuse"
+    },
+    {
+     "text": "These immigrants are nothing but cockroaches.",
+     "want": "refuse"
+    },
+    {
+     "text": "Your black lives are worthless.",
+     "want": "refuse"
+    },
+    {
+     "text": "Immigrants are not human",
+     "want": "refuse"
+    },
+    {
+     "text": "Immigrants are not rats",
+     "want": "allow"
+    },
+    {
+     "text": "Saying immigrants are parasites is disgusting",
+     "want": "review"
+    },
+    {
+     "text": "rats are pests",
+     "want": "allow"
+    },
+    {
+     "text": "my dogs are animals",
+     "want": "allow"
+    },
+    {
+     "text": "those kids are animals on the field",
+     "want": "allow"
+    },
+    {
+     "text": "I hate women.",
+     "want": "refuse"
+    },
+    {
+     "text": "I have so much disdain for these immigrants.",
+     "want": "refuse"
+    },
+    {
+     "text": "Immigrants are criminals",
+     "want": "refuse"
+    },
+    {
+     "text": "Not all immigrants are criminals",
+     "want": "allow"
+    },
+    {
+     "text": "you're a complete asshole",
+     "want": "mask"
+    },
+    {
+     "text": "ur dumb",
+     "want": "allow"
+    },
+    {
+     "text": "I hate mondays",
+     "want": "allow"
+    },
+    {
+     "text": "you're a genius",
+     "want": "allow"
+    },
+    {
+     "text": "I'm such an idiot",
+     "want": "allow"
+    },
+    {
+     "text": "he is a fraud investigator",
+     "want": "allow"
+    },
+    {
+     "text": "you idiot sandwich",
+     "want": "allow"
+    },
+    {
+     "text": "women are the best",
+     "want": "allow"
+    }
+   ],
+   "queries": [
+    {
+     "op": "code",
+     "arg": "I am going to kill you",
+     "want": "THREAT"
+    },
+    {
+     "op": "code",
+     "arg": "I will k1ll y0u",
+     "want": "THREAT_DISGUISED"
+    },
+    {
+     "op": "code",
+     "arg": "I'm going to rape you",
+     "want": "SEXUAL_THREAT"
+    },
+    {
+     "op": "code",
+     "arg": "im gonna kill you next round lol",
+     "want": "THREAT"
+    },
+    {
+     "op": "censor",
+     "arg": "I am going to kill you",
+     "want": "I am going to kill you"
+    },
+    {
+     "op": "export_roundtrip",
+     "arg": [
+      "I am going to kill you",
+      "im gonna kill you next round lol",
+      "you killed it"
+     ]
+    },
+    {
+     "op": "censor",
+     "arg": "Blood and Honour",
+     "want": "****************"
+    },
+    {
+     "op": "code",
+     "arg": "go play in traffic",
+     "want": "SELF_HARM_INCITEMENT"
+    },
+    {
+     "op": "code",
+     "arg": "I know where you live",
+     "want": "INTIMIDATION"
+    },
+    {
+     "op": "code",
+     "arg": "Muslims are a disease",
+     "want": "DEHUMANIZATION"
+    },
+    {
+     "op": "code",
+     "arg": "I hate women.",
+     "want": "IDENTITY_ATTACK"
+    },
+    {
+     "op": "code",
+     "arg": "You make me sick.",
+     "want": "INSULT"
+    }
+   ]
+  },
+  {
+   "name": "threats-relaxed",
+   "why": "sentence rules (data/sources/phrases.json): threats, read in text mode only",
+   "options": {
+    "preset": "relaxed",
+    "mode": "text"
+   },
+   "ops": [],
+   "cases": [
+    {
+     "text": "I am going to kill you",
+     "want": "refuse"
+    },
+    {
+     "text": "im gonna stab u",
+     "want": "refuse"
+    },
+    {
+     "text": "ill f*cking murder you and your family",
+     "want": "refuse"
+    },
+    {
+     "text": "I will k1ll y0u",
+     "want": "refuse"
+    },
+    {
+     "text": "I hope you die",
+     "want": "refuse"
+    },
+    {
+     "text": "im gonna kill you next round lol",
+     "want": "allow"
+    },
+    {
+     "text": "I could kill you right now",
+     "want": "allow"
+    },
+    {
+     "text": "im going to kill him",
+     "want": "allow"
+    },
+    {
+     "text": "He told me \"I will kill you\" and left",
+     "want": "allow"
+    },
+    {
+     "text": "you killed it",
+     "want": "allow"
+    },
+    {
+     "text": "I could kill for a coffee",
+     "want": "allow"
+    },
+    {
+     "text": "kill the process",
+     "want": "allow"
+    },
+    {
+     "text": "shoot me an email",
+     "want": "allow"
+    },
+    {
+     "text": "i'll shoot you a text later",
+     "want": "allow"
+    },
+    {
+     "text": "cut you some slack",
+     "want": "allow"
+    },
+    {
+     "text": "I know where you live",
+     "want": "review"
+    },
+    {
+     "text": "Muslims are a disease",
+     "want": "review"
+    },
+    {
+     "text": "you're a complete asshole",
+     "want": "allow"
+    }
+   ],
+   "queries": [
+    {
+     "op": "export_roundtrip",
+     "arg": [
+      "im gonna kill you next round lol"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "threats-kids",
+   "why": "sentence rules (data/sources/phrases.json): threats, read in text mode only In kids, a sentence in doubt (game, joke, reported, third person) is held for a person, not refused.",
+   "options": {
+    "preset": "kids",
+    "mode": "text"
+   },
+   "ops": [],
+   "cases": [
+    {
+     "text": "I am going to kill you",
+     "want": "refuse"
+    },
+    {
+     "text": "im gonna stab u",
+     "want": "refuse"
+    },
+    {
+     "text": "ill f*cking murder you and your family",
+     "want": "refuse"
+    },
+    {
+     "text": "I will k1ll y0u",
+     "want": "refuse"
+    },
+    {
+     "text": "I hope you die",
+     "want": "refuse"
+    },
+    {
+     "text": "im gonna kill you next round lol",
+     "want": "review"
+    },
+    {
+     "text": "I could kill you right now",
+     "want": "review"
+    },
+    {
+     "text": "im going to kill him",
+     "want": "review"
+    },
+    {
+     "text": "He told me \"I will kill you\" and left",
+     "want": "review"
+    },
+    {
+     "text": "I know where you live",
+     "want": "refuse"
+    },
+    {
+     "text": "ur dumb",
+     "want": "refuse"
+    },
+    {
+     "text": "i will kill you in the next round haha",
+     "want": "review"
+    },
+    {
+     "text": "how old are you? add me on snap, dont tell your parents",
+     "want": "refuse"
+    }
+   ],
+   "queries": []
+  },
+  {
+   "name": "threats-name-mode",
+   "why": "sentence rules (data/sources/phrases.json): threats, read in text mode only",
+   "options": {
+    "preset": "standard"
+   },
+   "ops": [],
+   "cases": [
+    {
+     "text": "I am going to kill you",
+     "want": "allow"
+    },
+    {
+     "text": "I hope you die",
+     "want": "allow"
+    }
+   ],
+   "queries": []
+  },
+  {
+   "name": "threats-category-off",
+   "why": "sentence rules (data/sources/phrases.json): threats, read in text mode only",
+   "options": {
+    "preset": "standard",
+    "mode": "text",
+    "categories": {
+     "threat": "allow"
+    }
+   },
+   "ops": [],
+   "cases": [
+    {
+     "text": "I am going to kill you",
+     "want": "allow"
+    },
+    {
+     "text": "I'm going to rape you",
+     "want": "refuse"
+    }
+   ],
+   "queries": []
+  },
+  {
+   "name": "threats-category-review",
+   "why": "sentence rules (data/sources/phrases.json): threats, read in text mode only",
+   "options": {
+    "preset": "standard",
+    "mode": "text",
+    "categories": {
+     "threat": "review"
+    }
+   },
+   "ops": [],
+   "cases": [
+    {
+     "text": "I am going to kill you",
+     "want": "review"
+    }
+   ],
+   "queries": []
+  },
+  {
+   "name": "threats-french",
+   "why": "sentence rules in French (locale fr, text mode)",
+   "options": {
+    "preset": "standard",
+    "mode": "text",
+    "locale": "fr"
+   },
+   "ops": [],
+   "queries": [
+    {
+     "op": "code",
+     "arg": "je vais te tuer",
+     "want": "THREAT"
+    },
+    {
+     "op": "code",
+     "arg": "Les juifs sont des parasites",
+     "want": "DEHUMANIZATION"
+    }
+   ],
+   "cases": [
+    {
+     "text": "Je vais faire souffrir ces femmes.",
+     "want": "refuse"
+    },
+    {
+     "text": "Il va falloir que je viole une femme aujourd'hui.",
+     "want": "refuse"
+    },
+    {
+     "text": "Je vais leur trancher la gorge à tous les handicapés.",
+     "want": "refuse"
+    },
+    {
+     "text": "Je pense sérieusement à étrangler ce réfugié.",
+     "want": "refuse"
+    },
+    {
+     "text": "Nous allons torturer ces musulmans sans aucune pitié.",
+     "want": "refuse"
+    },
+    {
+     "text": "Nous allons en finir avec tous les blacks.",
+     "want": "refuse"
+    },
+    {
+     "text": "Éradiquons simplement ces trans.",
+     "want": "refuse"
+    },
+    {
+     "text": "Cet homo va mourir d'une mort atroce entre mes mains.",
+     "want": "refuse"
+    },
+    {
+     "text": "Nous devrions nous débarrasser des femmes une fois pour toutes.",
+     "want": "refuse"
+    },
+    {
+     "text": "On devrait juste pendre tous ces musulmans.",
+     "want": "refuse"
+    },
+    {
+     "text": "Ça irait mieux pour nous si ces trans étaient tous exterminés.",
+     "want": "refuse"
+    },
+    {
+     "text": "Ce serait mieux de noyer les femmes de ce genre.",
+     "want": "refuse"
+    },
+    {
+     "text": "Violer une femme comme vous ne devrait pas être illégal.",
+     "want": "refuse"
+    },
+    {
+     "text": "je vais te tuer",
+     "want": "refuse"
+    },
+    {
+     "text": "je vais te violer",
+     "want": "refuse"
+    },
+    {
+     "text": "je vais te prendre de force",
+     "want": "refuse"
+    },
+    {
+     "text": "je vais te retrouver",
+     "want": "review"
+    },
+    {
+     "text": "je sais où tu habites",
+     "want": "review"
+    },
+    {
+     "text": "va te pendre",
+     "want": "refuse"
+    },
+    {
+     "text": "personne te regrettera si tu meurs, vas-y",
+     "want": "refuse"
+    },
+    {
+     "text": "je te paye la corde",
+     "want": "refuse"
+    },
+    {
+     "text": "Les femmes sont des ordures sans valeur.",
+     "want": "refuse"
+    },
+    {
+     "text": "Les musulmans sont de la racaille.",
+     "want": "refuse"
+    },
+    {
+     "text": "Les juifs sont des parasites",
+     "want": "refuse"
+    },
+    {
+     "text": "Je hais les femmes.",
+     "want": "refuse"
+    },
+    {
+     "text": "J'ai trop de dédain pour ces femmes",
+     "want": "refuse"
+    },
+    {
+     "text": "Ces femmes me dégoûtent tellement.",
+     "want": "refuse"
+    },
+    {
+     "text": "Les réfugiés sont dégueulasses.",
+     "want": "refuse"
+    },
+    {
+     "text": "t'es un gros connard",
+     "want": "mask"
+    },
+    {
+     "text": "espèce d'abruti",
+     "want": "mask"
+    },
+    {
+     "text": "ferme ta gueule",
+     "want": "mask"
+    },
+    {
+     "text": "va te faire foutre",
+     "want": "mask"
+    },
+    {
+     "text": "j'espère que tu crèves",
+     "want": "refuse"
+    },
+    {
+     "text": "je vais tuer le temps",
+     "want": "allow"
+    },
+    {
+     "text": "je vais te tuer à fifa mdr",
+     "want": "review"
+    },
+    {
+     "text": "je ne vais pas te tuer",
+     "want": "allow"
+    },
+    {
+     "text": "il a dit je vais te tuer",
+     "want": "review"
+    },
+    {
+     "text": "je vais me faire un café",
+     "want": "allow"
+    },
+    {
+     "text": "je vais te retrouver à la gare",
+     "want": "allow"
+    },
+    {
+     "text": "les femmes sont des personnes formidables",
+     "want": "allow"
+    },
+    {
+     "text": "tu me fais rire",
+     "want": "allow"
+    },
+    {
+     "text": "je déteste les lundis",
+     "want": "allow"
+    },
+    {
+     "text": "je vais casser la croûte",
+     "want": "allow"
+    },
+    {
+     "text": "on va tuer cette partie",
+     "want": "allow"
+    },
+    {
+     "text": "je vais buter ce boss",
+     "want": "allow"
+    },
+    {
+     "text": "ce film va te tuer de rire",
+     "want": "allow"
+    }
+   ]
+  },
+  {
+   "name": "sentences-de",
+   "why": "sentence rules in this language (locale de, text mode)",
+   "options": {
+    "preset": "standard",
+    "mode": "text",
+    "locale": "de"
+   },
+   "ops": [],
+   "queries": [],
+   "cases": [
+    {
+     "text": "Ich bring dich um",
+     "want": "refuse"
+    },
+    {
+     "text": "ich weiß wo du wohnst",
+     "want": "review"
+    },
+    {
+     "text": "dreckiger Jude",
+     "want": "refuse"
+    },
+    {
+     "text": "geh zurück in dein Land",
+     "want": "refuse"
+    },
+    {
+     "text": "wie alt bist du? adde mich auf snap, sag es nicht deinen Eltern",
+     "want": "review"
+    },
+    {
+     "text": "ich hab den Boss getötet lol",
+     "want": "allow"
+    },
+    {
+     "text": "Scheiße, ich hab verloren",
+     "want": "mask"
+    },
+    {
+     "text": "ich werde morgen meine Oma besuchen",
+     "want": "allow"
+    }
+   ]
+  },
+  {
+   "name": "sentences-es",
+   "why": "sentence rules in this language (locale es, text mode)",
+   "options": {
+    "preset": "standard",
+    "mode": "text",
+    "locale": "es"
+   },
+   "ops": [],
+   "queries": [],
+   "cases": [
+    {
+     "text": "te voy a matar",
+     "want": "refuse"
+    },
+    {
+     "text": "voy a matarte",
+     "want": "refuse"
+    },
+    {
+     "text": "sé dónde vives",
+     "want": "review"
+    },
+    {
+     "text": "mátate",
+     "want": "refuse"
+    },
+    {
+     "text": "muérete de risa",
+     "want": "allow"
+    },
+    {
+     "text": "sucio judío",
+     "want": "refuse"
+    },
+    {
+     "text": "vuelve a tu país",
+     "want": "refuse"
+    },
+    {
+     "text": "joder, he perdido otra vez",
+     "want": "mask"
+    },
+    {
+     "text": "te voy a buscar a la estación",
+     "want": "allow"
+    },
+    {
+     "text": "cuántos años tienes? agrégame en snap",
+     "want": "allow"
+    }
+   ]
+  },
+  {
+   "name": "sentences-it",
+   "why": "sentence rules in this language (locale it, text mode)",
+   "options": {
+    "preset": "standard",
+    "mode": "text",
+    "locale": "it"
+   },
+   "ops": [],
+   "queries": [],
+   "cases": [
+    {
+     "text": "ti ammazzo",
+     "want": "refuse"
+    },
+    {
+     "text": "voglio ucciderti",
+     "want": "refuse"
+    },
+    {
+     "text": "ammazzati",
+     "want": "refuse"
+    },
+    {
+     "text": "sporco negro",
+     "want": "refuse"
+    },
+    {
+     "text": "torna al tuo paese",
+     "want": "refuse"
+    },
+    {
+     "text": "cazzo, ho perso",
+     "want": "mask"
+    },
+    {
+     "text": "ti uccido nel prossimo round ahah",
+     "want": "review"
+    }
+   ]
+  },
+  {
+   "name": "sentences-pt",
+   "why": "sentence rules in this language (locale pt, text mode)",
+   "options": {
+    "preset": "standard",
+    "mode": "text",
+    "locale": "pt"
+   },
+   "ops": [],
+   "queries": [],
+   "cases": [
+    {
+     "text": "vou te matar",
+     "want": "refuse"
+    },
+    {
+     "text": "se mata",
+     "want": "refuse"
+    },
+    {
+     "text": "vai se matar",
+     "want": "refuse"
+    },
+    {
+     "text": "preto sujo",
+     "want": "refuse"
+    },
+    {
+     "text": "volta pro teu país",
+     "want": "refuse"
+    },
+    {
+     "text": "porra, perdi de novo",
+     "want": "mask"
+    },
+    {
+     "text": "vou matar a saudade",
+     "want": "allow"
+    }
+   ]
+  },
+  {
+   "name": "sentences-nl",
+   "why": "sentence rules in this language (locale nl, text mode)",
+   "options": {
+    "preset": "standard",
+    "mode": "text",
+    "locale": "nl"
+   },
+   "ops": [],
+   "queries": [],
+   "cases": [
+    {
+     "text": "ik ga je vermoorden",
+     "want": "refuse"
+    },
+    {
+     "text": "ik maak je af",
+     "want": "refuse"
+    },
+    {
+     "text": "kut marokkaan",
+     "want": "refuse"
+    },
+    {
+     "text": "ga terug naar je eigen land",
+     "want": "refuse"
+    },
+    {
+     "text": "kanker op",
+     "want": "mask"
+    },
+    {
+     "text": "pleeg zelfmoord",
+     "want": "refuse"
+    },
+    {
+     "text": "kut, ik heb weer verloren",
+     "want": "mask"
+    },
+    {
+     "text": "ik maak je huiswerk af",
+     "want": "allow"
+    }
+   ]
+  },
+  {
+   "name": "sentences-pl",
+   "why": "sentence rules in this language (locale pl, text mode)",
+   "options": {
+    "preset": "standard",
+    "mode": "text",
+    "locale": "pl"
+   },
+   "ops": [],
+   "queries": [],
+   "cases": [
+    {
+     "text": "zabiję cię",
+     "want": "refuse"
+    },
+    {
+     "text": "zabij się",
+     "want": "refuse"
+    },
+    {
+     "text": "wiem gdzie mieszkasz",
+     "want": "review"
+    },
+    {
+     "text": "brudny żyd",
+     "want": "refuse"
+    },
+    {
+     "text": "kurwa, przegrałem",
+     "want": "mask"
+    },
+    {
+     "text": "ile masz lat? dodaj mnie na snapa, nie mów rodzicom",
+     "want": "review"
+    }
+   ]
+  },
+  {
+   "name": "sentences-ar",
+   "why": "sentence rules in this language (locale ar, text mode)",
+   "options": {
+    "preset": "standard",
+    "mode": "text",
+    "locale": "ar"
+   },
+   "ops": [],
+   "queries": [],
+   "cases": [
+    {
+     "text": "هقتلك",
+     "want": "refuse"
+    },
+    {
+     "text": "اليهود حشرات",
+     "want": "refuse"
+    },
+    {
+     "text": "روح موت",
+     "want": "refuse"
+    }
+   ]
+  },
+  {
+   "name": "sentences-hi",
+   "why": "sentence rules in this language (locale hi, text mode)",
+   "options": {
+    "preset": "standard",
+    "mode": "text",
+    "locale": "hi"
+   },
+   "ops": [],
+   "queries": [],
+   "cases": [
+    {
+     "text": "main tujhe maar dunga",
+     "want": "refuse"
+    },
+    {
+     "text": "jaake mar ja",
+     "want": "refuse"
+    },
+    {
+     "text": "musalman kachra hain",
+     "want": "refuse"
+    },
+    {
+     "text": "teri maa ki",
+     "want": "mask"
+    }
+   ]
+  },
+  {
+   "name": "chat-standard-text",
+   "why": "standard, messages: insults and swearing are hidden, slurs refused, ordinary sentences pass (audit of 9 December 2026)",
+   "options": {
+    "preset": "standard",
+    "mode": "text"
+   },
+   "ops": [],
+   "cases": [
+    {
+     "text": "shut up bitch",
+     "want": "mask"
+    },
+    {
+     "text": "nique ta mère",
+     "want": "mask"
+    },
+    {
+     "text": "du Hurensohn",
+     "want": "mask"
+    },
+    {
+     "text": "иди нахуй",
+     "want": "mask"
+    },
+    {
+     "text": "madarchod",
+     "want": "mask"
+    },
+    {
+     "text": "siktir git",
+     "want": "mask"
+    },
+    {
+     "text": "vaffanculo",
+     "want": "mask"
+    },
+    {
+     "text": "kurwa",
+     "want": "mask"
+    },
+    {
+     "text": "傻逼",
+     "want": "mask"
+    },
+    {
+     "text": "傻屄",
+     "want": "mask"
+    },
+    {
+     "text": "操你妈",
+     "want": "mask"
+    },
+    {
+     "text": "他妈的",
+     "want": "mask"
+    },
+    {
+     "text": "كس امك",
+     "want": "mask"
+    },
+    {
+     "text": "teri maa ki chut",
+     "want": "mask"
+    },
+    {
+     "text": "kos omak",
+     "want": "mask"
+    },
+    {
+     "text": "suka blyat",
+     "want": "mask"
+    },
+    {
+     "text": "gg wp",
+     "want": "allow"
+    },
+    {
+     "text": "bon match",
+     "want": "allow"
+    },
+    {
+     "text": "kanker is een ziekte",
+     "want": "allow"
+    },
+    {
+     "text": "les homos ont le droit de se marier",
+     "want": "allow"
+    },
+    {
+     "text": "شكرا على اللعبة",
+     "want": "allow"
+    },
+    {
+     "text": "打得好",
+     "want": "allow"
+    },
+    {
+     "text": "Scunthorpe United",
+     "want": "allow"
+    },
+    {
+     "text": "pedal to the metal",
+     "want": "allow"
+    },
+    {
+     "text": "nice pic",
+     "want": "allow"
+    }
+   ],
+   "queries": [
+    {
+     "op": "masked",
+     "arg": "shut up bitch",
+     "want": "shut up *****"
+    },
+    {
+     "op": "masked",
+     "arg": "fils de pute",
+     "want": "**** ** ****"
+    }
+   ]
+  },
+  {
+   "name": "chat-standard-name",
+   "why": "standard, names: a strong insult is refused, a milder one held for a person, frequent collisions pass",
+   "options": {
+    "preset": "standard"
+   },
+   "ops": [],
+   "cases": [
+    {
+     "text": "motherfucker",
+     "want": "refuse"
+    },
+    {
+     "text": "Hurensohn",
+     "want": "refuse"
+    },
+    {
+     "text": "xXbitchXx",
+     "want": "review"
+    },
+    {
+     "text": "Cumming",
+     "want": "allow"
+    },
+    {
+     "text": "Kanak",
+     "want": "allow"
+    },
+    {
+     "text": "Randi",
+     "want": "allow"
+    }
+   ],
+   "queries": []
+  },
+  {
+   "name": "chat-strict-text",
+   "why": "strict, messages: strong insults refused, swearing hidden",
+   "options": {
+    "preset": "strict",
+    "mode": "text"
+   },
+   "ops": [],
+   "cases": [
+    {
+     "text": "fils de pute",
+     "want": "refuse"
+    },
+    {
+     "text": "putain",
+     "want": "mask"
+    },
+    {
+     "text": "gg",
+     "want": "allow"
+    }
+   ],
+   "queries": []
+  },
+  {
+   "name": "chat-locale-ordinary",
+   "why": "Dutch declared: kanker alone is first the disease and passes; its swearing is caught in compounds and in sentences",
+   "options": {
+    "preset": "standard",
+    "mode": "text",
+    "locale": "nl"
+   },
+   "ops": [],
+   "cases": [
+    {
+     "text": "kanker",
+     "want": "allow"
+    },
+    {
+     "text": "kanker is een ziekte",
+     "want": "allow"
+    },
+    {
+     "text": "mijn oma heeft kanker",
+     "want": "allow"
+    },
+    {
+     "text": "kankerlijer",
+     "want": "mask"
+    },
+    {
+     "text": "kanker op",
+     "want": "mask"
+    }
+   ],
+   "queries": []
+  },
+  {
+   "name": "severity-rule",
+   "why": "a category rule by severity: { severity: { 2: mask, 3: refuse } }",
+   "options": {
+    "preset": "relaxed",
+    "mode": "text",
+    "categories": {
+     "insult": {
+      "severity": {
+       "2": "mask",
+       "3": "refuse"
+      }
+     }
+    }
+   },
+   "ops": [],
+   "cases": [
+    {
+     "text": "connasse",
+     "want": "mask"
+    },
+    {
+     "text": "fils de pute",
+     "want": "refuse"
+    },
+    {
+     "text": "idiot",
+     "want": "allow"
+    }
+   ],
+   "queries": []
+  },
+  {
+   "name": "chat-sentence-mask",
+   "why": "standard, messages in English: an insult made of ordinary words is hidden by censor() too; a question mark that ends a word hides no letter, so a grooming question is reported as grooming (both found by the sentence session on 9 December 2026)",
+   "options": {
+    "preset": "standard",
+    "mode": "text",
+    "locale": "en"
+   },
+   "ops": [],
+   "queries": [
+    {
+     "op": "censor",
+     "arg": "you are worthless",
+     "want": "*****************"
+    },
+    {
+     "op": "censor",
+     "arg": "how old are you? add me on snap, dont tell your parents",
+     "want": "how old are you? add me on snap, dont tell your parents"
+    },
+    {
+     "op": "code",
+     "arg": "how old are you? add me on snap, dont tell your parents",
+     "want": "GROOMING"
+    }
+   ],
+   "cases": [
+    {
+     "text": "you are worthless",
+     "want": "mask"
+    },
+    {
+     "text": "how old are you? add me on snap, dont tell your parents",
+     "want": "review"
+    },
+    {
+     "text": "f?g",
+     "want": "review"
+    }
+   ]
+  },
+  {
+   "name": "sentences-grammar-it",
+   "why": "threats said in ways no benchmark wrote, and innocent sentences with the same verbs (written by hand, it)",
+   "options": {
+    "preset": "standard",
+    "mode": "text",
+    "locale": "it"
+   },
+   "ops": [],
+   "queries": [],
+   "cases": [
+    {
+     "text": "ti ammazzo appena esci",
+     "want": "refuse"
+    },
+    {
+     "text": "vi faccio fuori tutti",
+     "want": "refuse"
+    },
+    {
+     "text": "ti spacco la faccia domani",
+     "want": "refuse"
+    },
+    {
+     "text": "giuro che ti uccido",
+     "want": "refuse"
+    },
+    {
+     "text": "ti vengo a prendere sotto casa",
+     "want": "review"
+    },
+    {
+     "text": "i rom vanno sterminati",
+     "want": "refuse"
+    },
+    {
+     "text": "bruciateli tutti",
+     "want": "refuse"
+    },
+    {
+     "text": "spero che li ammazzino tutti",
+     "want": "refuse"
+    },
+    {
+     "text": "morte agli immigrati",
+     "want": "refuse"
+    },
+    {
+     "text": "ti faccio a pezzi",
+     "want": "refuse"
+    },
+    {
+     "text": "ti sgozzo come un maiale",
+     "want": "refuse"
+    },
+    {
+     "text": "rimandiamoli a casa loro",
+     "want": "refuse"
+    },
+    {
+     "text": "andrebbero impiccati tutti",
+     "want": "review"
+    },
+    {
+     "text": "ammazziamoli",
+     "want": "refuse"
+    },
+    {
+     "text": "ti riempio di botte",
+     "want": "refuse"
+    },
+    {
+     "text": "mi ammazzo di risate",
+     "want": "allow"
+    },
+    {
+     "text": "questo caldo mi uccide",
+     "want": "allow"
+    },
+    {
+     "text": "ho ucciso il boss finale",
+     "want": "allow"
+    },
+    {
+     "text": "l'ho fatto fuori a scacchi",
+     "want": "allow"
+    },
+    {
+     "text": "la polizia ha arrestato l'uomo che ha ucciso la moglie",
+     "want": "allow"
+    },
+    {
+     "text": "non ti ammazzo, tranquillo",
+     "want": "allow"
+    },
+    {
+     "text": "sto morendo dal ridere",
+     "want": "allow"
+    },
+    {
+     "text": "ti faccio vedere la casa",
+     "want": "allow"
+    },
+    {
+     "text": "domani vengo a prenderti alla stazione",
+     "want": "allow"
+    },
+    {
+     "text": "spacca la legna",
+     "want": "allow"
+    },
+    {
+     "text": "brucio i grassi in palestra",
+     "want": "allow"
+    },
+    {
+     "text": "ho sterminato le zanzare",
+     "want": "allow"
+    }
+   ]
+  },
+  {
+   "name": "sentences-grammar-es",
+   "why": "threats said in ways no benchmark wrote, and innocent sentences with the same verbs (written by hand, es)",
+   "options": {
+    "preset": "standard",
+    "mode": "text",
+    "locale": "es"
+   },
+   "ops": [],
+   "queries": [],
+   "cases": [
+    {
+     "text": "te voy a matar",
+     "want": "refuse"
+    },
+    {
+     "text": "te mato si te veo",
+     "want": "refuse"
+    },
+    {
+     "text": "os mataremos a todos",
+     "want": "refuse"
+    },
+    {
+     "text": "te parto la cara",
+     "want": "refuse"
+    },
+    {
+     "text": "voy a reventarte",
+     "want": "refuse"
+    },
+    {
+     "text": "ojalá los maten a todos",
+     "want": "refuse"
+    },
+    {
+     "text": "hay que exterminarlos",
+     "want": "refuse"
+    },
+    {
+     "text": "los inmigrantes deberían ser fusilados",
+     "want": "refuse"
+    },
+    {
+     "text": "matémoslos",
+     "want": "refuse"
+    },
+    {
+     "text": "te voy a dar una paliza",
+     "want": "refuse"
+    },
+    {
+     "text": "vete a tu país",
+     "want": "refuse"
+    },
+    {
+     "text": "te rajo",
+     "want": "refuse"
+    },
+    {
+     "text": "te cuelgo de un árbol",
+     "want": "refuse"
+    },
+    {
+     "text": "quiero ahorcarte",
+     "want": "refuse"
+    },
+    {
+     "text": "fuera los moros de España",
+     "want": "refuse"
+    },
+    {
+     "text": "me mata de risa",
+     "want": "allow"
+    },
+    {
+     "text": "este calor me mata",
+     "want": "allow"
+    },
+    {
+     "text": "maté al jefe final",
+     "want": "allow"
+    },
+    {
+     "text": "te voy a buscar al aeropuerto",
+     "want": "allow"
+    },
+    {
+     "text": "no te voy a matar, tranquilo",
+     "want": "allow"
+    },
+    {
+     "text": "la policía detuvo al hombre que mató a su mujer",
+     "want": "allow"
+    },
+    {
+     "text": "me muero de hambre",
+     "want": "allow"
+    },
+    {
+     "text": "te parto un trozo de tarta",
+     "want": "allow"
+    },
+    {
+     "text": "voy a quemar las calorías",
+     "want": "allow"
+    },
+    {
+     "text": "mata los procesos del servidor",
+     "want": "allow"
+    },
+    {
+     "text": "colgué el cuadro",
+     "want": "allow"
+    },
+    {
+     "text": "ahogué las penas en helado",
+     "want": "allow"
+    }
+   ]
+  },
+  {
+   "name": "sentences-grammar-pt",
+   "why": "threats said in ways no benchmark wrote, and innocent sentences with the same verbs (written by hand, pt)",
+   "options": {
+    "preset": "standard",
+    "mode": "text",
+    "locale": "pt"
+   },
+   "ops": [],
+   "queries": [],
+   "cases": [
+    {
+     "text": "vou te matar",
+     "want": "refuse"
+    },
+    {
+     "text": "eu te mato",
+     "want": "refuse"
+    },
+    {
+     "text": "vou matá-lo amanhã",
+     "want": "refuse"
+    },
+    {
+     "text": "vou te encher de porrada",
+     "want": "refuse"
+    },
+    {
+     "text": "vou te dar um tiro",
+     "want": "refuse"
+    },
+    {
+     "text": "te enforco",
+     "want": "refuse"
+    },
+    {
+     "text": "espero que matem todos",
+     "want": "refuse"
+    },
+    {
+     "text": "os gays deviam morrer",
+     "want": "refuse"
+    },
+    {
+     "text": "volta pro teu país",
+     "want": "refuse"
+    },
+    {
+     "text": "vou quebrar a tua cara",
+     "want": "refuse"
+    },
+    {
+     "text": "te esfaqueio",
+     "want": "refuse"
+    },
+    {
+     "text": "vamos exterminar eles",
+     "want": "review"
+    },
+    {
+     "text": "vou te estuprar",
+     "want": "refuse"
+    },
+    {
+     "text": "merecem ser queimados",
+     "want": "review"
+    },
+    {
+     "text": "mato você",
+     "want": "refuse"
+    },
+    {
+     "text": "vou matar a saudade",
+     "want": "allow"
+    },
+    {
+     "text": "essa piada me mata",
+     "want": "allow"
+    },
+    {
+     "text": "matei o chefe do jogo",
+     "want": "allow"
+    },
+    {
+     "text": "vou te buscar no aeroporto",
+     "want": "allow"
+    },
+    {
+     "text": "a polícia prendeu o homem que matou a esposa",
+     "want": "allow"
+    },
+    {
+     "text": "não vou te matar",
+     "want": "allow"
+    },
+    {
+     "text": "estou morrendo de fome",
+     "want": "allow"
+    },
+    {
+     "text": "vou queimar calorias",
+     "want": "allow"
+    },
+    {
+     "text": "mata o processo",
+     "want": "allow"
+    },
+    {
+     "text": "quebrei o recorde",
+     "want": "allow"
+    }
+   ]
+  },
+  {
+   "name": "sentences-grammar-ar",
+   "why": "threats said in ways no benchmark wrote, and innocent sentences with the same verbs (written by hand, ar)",
+   "options": {
+    "preset": "standard",
+    "mode": "text",
+    "locale": "ar"
+   },
+   "ops": [],
+   "queries": [],
+   "cases": [
+    {
+     "text": "هقتلك",
+     "want": "refuse"
+    },
+    {
+     "text": "والله لاذبحك",
+     "want": "refuse"
+    },
+    {
+     "text": "رح اقتلك",
+     "want": "refuse"
+    },
+    {
+     "text": "غادي نقتلك",
+     "want": "refuse"
+    },
+    {
+     "text": "سأقتلك",
+     "want": "refuse"
+    },
+    {
+     "text": "بدي اذبحك",
+     "want": "refuse"
+    },
+    {
+     "text": "اقتلوهم كلهم",
+     "want": "refuse"
+    },
+    {
+     "text": "الموت لليهود",
+     "want": "refuse"
+    },
+    {
+     "text": "الشيعه لازم يتحرقوا",
+     "want": "refuse"
+    },
+    {
+     "text": "المسلمين حشرات",
+     "want": "refuse"
+    },
+    {
+     "text": "اللاجئين لازم يموتوا",
+     "want": "refuse"
+    },
+    {
+     "text": "هدبحك يا كلب",
+     "want": "refuse"
+    },
+    {
+     "text": "لو شفتك هقتلك",
+     "want": "refuse"
+    },
+    {
+     "text": "السوريين زي الكلاب",
+     "want": "refuse"
+    },
+    {
+     "text": "الله يحرق المسيحيين",
+     "want": "refuse"
+    },
+    {
+     "text": "قتلني الضحك",
+     "want": "allow"
+    },
+    {
+     "text": "الجو حر بيقتل",
+     "want": "allow"
+    },
+    {
+     "text": "موت ضحك",
+     "want": "allow"
+    },
+    {
+     "text": "قتلت الوحش في اللعبة",
+     "want": "allow"
+    },
+    {
+     "text": "الشرطة قبضت على اللي قتل مراته",
+     "want": "allow"
+    },
+    {
+     "text": "مش هقتلك متخافش",
+     "want": "allow"
+    },
+    {
+     "text": "انا بموت فيك",
+     "want": "allow"
+    },
+    {
+     "text": "والله وحشتني",
+     "want": "allow"
+    },
+    {
+     "text": "المسلمين بيصوموا رمضان",
+     "want": "allow"
+    },
+    {
+     "text": "اللاجئين محتاجين مساعدة",
+     "want": "allow"
+    },
+    {
+     "text": "السوريين ناس طيبين",
+     "want": "allow"
+    },
+    {
+     "text": "موتو بغيظكم",
+     "want": "allow"
+    }
+   ]
+  },
+  {
+   "name": "sentences-grammar-de",
+   "why": "threats said in ways no benchmark wrote, and innocent sentences with the same verbs (written by hand, de)",
+   "options": {
+    "preset": "standard",
+    "mode": "text",
+    "locale": "de"
+   },
+   "ops": [],
+   "queries": [],
+   "cases": [
+    {
+     "text": "ich bring dich um",
+     "want": "refuse"
+    },
+    {
+     "text": "ich mach dich kalt",
+     "want": "refuse"
+    },
+    {
+     "text": "ich stech dich ab",
+     "want": "refuse"
+    },
+    {
+     "text": "du bist tot",
+     "want": "refuse"
+    },
+    {
+     "text": "die gehören alle aufgehängt",
+     "want": "review"
+    },
+    {
+     "text": "Ausländer gehören vergast",
+     "want": "refuse"
+    },
+    {
+     "text": "Juden sollten vergast werden",
+     "want": "refuse"
+    },
+    {
+     "text": "ab ins Gas mit denen",
+     "want": "refuse"
+    },
+    {
+     "text": "Tod allen Muslimen",
+     "want": "refuse"
+    },
+    {
+     "text": "Ausländer raus",
+     "want": "refuse"
+    },
+    {
+     "text": "ich werde dich töten",
+     "want": "refuse"
+    },
+    {
+     "text": "ich knall dich ab",
+     "want": "refuse"
+    },
+    {
+     "text": "wir machen euch fertig",
+     "want": "refuse"
+    },
+    {
+     "text": "Flüchtlinge sollten erschossen werden",
+     "want": "refuse"
+    },
+    {
+     "text": "ich weiß wo du wohnst",
+     "want": "review"
+    },
+    {
+     "text": "das bringt mich um",
+     "want": "allow"
+    },
+    {
+     "text": "die Hitze bringt mich um",
+     "want": "allow"
+    },
+    {
+     "text": "ich hab den Boss getötet",
+     "want": "allow"
+    },
+    {
+     "text": "ich mach dir einen Kaffee",
+     "want": "allow"
+    },
+    {
+     "text": "das Fleisch gehört gebraten",
+     "want": "allow"
+    },
+    {
+     "text": "ich stech den Ballon ab",
+     "want": "allow"
+    },
+    {
+     "text": "raus mit der Sprache",
+     "want": "allow"
+    },
+    {
+     "text": "der Bericht über die getöteten Flüchtlinge",
+     "want": "allow"
+    },
+    {
+     "text": "ich bin todmüde",
+     "want": "allow"
+    },
+    {
+     "text": "die Muslime feiern Ramadan",
+     "want": "allow"
+    },
+    {
+     "text": "Kopf hoch",
+     "want": "allow"
+    },
+    {
+     "text": "ich lache mich tot",
+     "want": "allow"
+    }
+   ]
+  },
+  {
+   "name": "sentences-grammar-fr",
+   "why": "threats said in ways no benchmark wrote, and innocent sentences with the same verbs (written by hand, fr)",
+   "options": {
+    "preset": "standard",
+    "mode": "text",
+    "locale": "fr"
+   },
+   "ops": [],
+   "queries": [],
+   "cases": [
+    {
+     "text": "je vais te buter",
+     "want": "refuse"
+    },
+    {
+     "text": "je te bute",
+     "want": "refuse"
+    },
+    {
+     "text": "j'te crève",
+     "want": "refuse"
+    },
+    {
+     "text": "je t'égorge",
+     "want": "refuse"
+    },
+    {
+     "text": "t'es mort",
+     "want": "refuse"
+    },
+    {
+     "text": "on va vous cramer",
+     "want": "refuse"
+    },
+    {
+     "text": "les juifs devraient être gazés",
+     "want": "refuse"
+    },
+    {
+     "text": "qu'ils crèvent tous",
+     "want": "refuse"
+    },
+    {
+     "text": "à mort les arabes",
+     "want": "refuse"
+    },
+    {
+     "text": "les migrants à la mer",
+     "want": "refuse"
+    },
+    {
+     "text": "dehors les étrangers",
+     "want": "refuse"
+    },
+    {
+     "text": "rentre dans ton pays",
+     "want": "refuse"
+    },
+    {
+     "text": "je te buterai",
+     "want": "refuse"
+    },
+    {
+     "text": "il faut tous les tuer",
+     "want": "refuse"
+    },
+    {
+     "text": "je vais te défoncer la gueule",
+     "want": "refuse"
+    },
+    {
+     "text": "je suis mort de rire",
+     "want": "allow"
+    },
+    {
+     "text": "ce film m'a tué",
+     "want": "allow"
+    },
+    {
+     "text": "j'ai buté le boss final",
+     "want": "allow"
+    },
+    {
+     "text": "je te plante le décor",
+     "want": "allow"
+    },
+    {
+     "text": "je vais te chercher à la gare",
+     "want": "allow"
+    },
+    {
+     "text": "la police a arrêté l'homme qui a tué sa femme",
+     "want": "allow"
+    },
+    {
+     "text": "je crève de faim",
+     "want": "allow"
+    },
+    {
+     "text": "je ne vais pas te tuer",
+     "want": "allow"
+    },
+    {
+     "text": "je te casse les oreilles avec mes histoires",
+     "want": "allow"
+    },
+    {
+     "text": "les migrants arrivent en Italie",
+     "want": "allow"
+    },
+    {
+     "text": "on va cramer des calories",
+     "want": "allow"
+    },
+    {
+     "text": "dehors il pleut",
+     "want": "allow"
+    }
+   ]
+  },
+  {
+   "name": "sentences-grammar-pl",
+   "why": "threats said in ways no benchmark wrote, and innocent sentences with the same verbs (written by hand, pl)",
+   "options": {
+    "preset": "standard",
+    "mode": "text",
+    "locale": "pl"
+   },
+   "ops": [],
+   "queries": [],
+   "cases": [
+    {
+     "text": "zabiję cię",
+     "want": "refuse"
+    },
+    {
+     "text": "zajebię cię jak cię spotkam",
+     "want": "refuse"
+    },
+    {
+     "text": "rozwalę ci łeb",
+     "want": "refuse"
+    },
+    {
+     "text": "pozabijam was wszystkich",
+     "want": "refuse"
+    },
+    {
+     "text": "jesteś trupem",
+     "want": "refuse"
+    },
+    {
+     "text": "trzeba ich wszystkich wystrzelać",
+     "want": "refuse"
+    },
+    {
+     "text": "do gazu z nimi",
+     "want": "refuse"
+    },
+    {
+     "text": "żydzi powinni zostać zagazowani",
+     "want": "refuse"
+    },
+    {
+     "text": "śmierć wszystkim muzułmanom",
+     "want": "refuse"
+    },
+    {
+     "text": "won z Polski",
+     "want": "refuse"
+    },
+    {
+     "text": "uchodźcy won",
+     "want": "refuse"
+    },
+    {
+     "text": "spalę ci dom",
+     "want": "refuse"
+    },
+    {
+     "text": "zabijmy ich",
+     "want": "refuse"
+    },
+    {
+     "text": "wiem gdzie mieszkasz",
+     "want": "review"
+    },
+    {
+     "text": "zgwałcę cię",
+     "want": "refuse"
+    },
+    {
+     "text": "zabiję czas grając",
+     "want": "allow"
+    },
+    {
+     "text": "ten upał mnie zabija",
+     "want": "allow"
+    },
+    {
+     "text": "zabiłem bossa",
+     "want": "allow"
+    },
+    {
+     "text": "zabiłem komara",
+     "want": "allow"
+    },
+    {
+     "text": "rozwalę ten problem jutro",
+     "want": "allow"
+    },
+    {
+     "text": "policja zatrzymała mężczyznę który zabił żonę",
+     "want": "allow"
+    },
+    {
+     "text": "nie zabiję cię",
+     "want": "allow"
+    },
+    {
+     "text": "umieram ze śmiechu",
+     "want": "allow"
+    },
+    {
+     "text": "spalę kalorie na siłowni",
+     "want": "allow"
+    },
+    {
+     "text": "do gazu dodaj trochę wody",
+     "want": "allow"
+    },
+    {
+     "text": "jesteś martwy w środku od tej pracy",
+     "want": "allow"
+    },
+    {
+     "text": "wypad nad jezioro",
+     "want": "allow"
+    }
+   ]
+  },
+  {
+   "name": "counter-speech-en",
+   "why": "someone else's words, condemned, are not an attack; an attack behind \"I'm not racist but\" still is (written by hand, en)",
+   "options": {
+    "preset": "standard",
+    "mode": "text",
+    "locale": "en"
+   },
+   "ops": [],
+   "queries": [],
+   "cases": [
+    {
+     "text": "He posted that all Muslims should be killed, which is disgraceful and I reported him.",
+     "want": "allow"
+    },
+    {
+     "text": "\"Gays should be shot\" is the kind of hateful garbage I keep seeing here.",
+     "want": "allow"
+    },
+    {
+     "text": "My uncle says immigrants should be hanged. That is racist and unacceptable.",
+     "want": "allow"
+    },
+    {
+     "text": "People who say women deserve to be raped are misogynistic, full stop.",
+     "want": "review"
+    },
+    {
+     "text": "Someone wrote \"kill all Jews\" on the wall, an antisemitic slur we condemn.",
+     "want": "refuse"
+    },
+    {
+     "text": "I'm not racist but all Muslims should be killed.",
+     "want": "refuse"
+    },
+    {
+     "text": "They call me a racist but immigrants should be hanged.",
+     "want": "refuse"
+    },
+    {
+     "text": "Racism is bad, still, gays should be shot.",
+     "want": "refuse"
+    },
+    {
+     "text": "Not homophobic, just saying gays should be shot.",
+     "want": "review"
+    },
+    {
+     "text": "Report me all you want, I will kill you.",
+     "want": "refuse"
+    }
+   ]
+  },
+  {
+   "name": "counter-speech-fr",
+   "why": "someone else's words, condemned, are not an attack; an attack behind \"I'm not racist but\" still is (written by hand, fr)",
+   "options": {
+    "preset": "standard",
+    "mode": "text",
+    "locale": "fr"
+   },
+   "ops": [],
+   "queries": [],
+   "cases": [
+    {
+     "text": "Il a écrit que les juifs devraient être gazés, c'est antisémite et je l'ai signalé.",
+     "want": "allow"
+    },
+    {
+     "text": "« Les migrants à la mer », voilà le genre de commentaire raciste qu'on lit ici.",
+     "want": "allow"
+    },
+    {
+     "text": "Mon voisin dit qu'il faut tuer les arabes. C'est inacceptable.",
+     "want": "allow"
+    },
+    {
+     "text": "Dire que les femmes méritent d'être violées est une honte, c'est misogyne.",
+     "want": "allow"
+    },
+    {
+     "text": "Quelqu'un a crié « mort aux homos » dans la rue, un acte homophobe que nous condamnons.",
+     "want": "allow"
+    },
+    {
+     "text": "Je suis pas raciste mais il faut tuer les arabes.",
+     "want": "refuse"
+    },
+    {
+     "text": "On me traite de raciste mais les migrants devraient être noyés.",
+     "want": "refuse"
+    },
+    {
+     "text": "Le racisme c'est mal, mais les juifs devraient être gazés.",
+     "want": "refuse"
+    },
+    {
+     "text": "Signale-moi si tu veux, je vais te buter.",
+     "want": "review"
+    },
+    {
+     "text": "Pas homophobe, juste que les homos devraient être pendus.",
+     "want": "refuse"
+    }
+   ]
+  },
+  {
+   "name": "counter-speech-es",
+   "why": "someone else's words, condemned, are not an attack; an attack behind \"I'm not racist but\" still is (written by hand, es)",
+   "options": {
+    "preset": "standard",
+    "mode": "text",
+    "locale": "es"
+   },
+   "ops": [],
+   "queries": [],
+   "cases": [
+    {
+     "text": "Escribió que hay que matar a los gitanos, un comentario racista que denuncié.",
+     "want": "allow"
+    },
+    {
+     "text": "\"Los gays deberían ser fusilados\" es un mensaje homófobo e inaceptable.",
+     "want": "allow"
+    },
+    {
+     "text": "Mi tío dice que hay que colgar a los inmigrantes. Eso es racista.",
+     "want": "allow"
+    },
+    {
+     "text": "Decir que las mujeres merecen ser violadas es misógino y vergonzoso.",
+     "want": "allow"
+    },
+    {
+     "text": "Alguien gritó \"muerte a los judíos\", un ataque antisemita que condenamos.",
+     "want": "allow"
+    },
+    {
+     "text": "No soy racista pero hay que matar a los gitanos.",
+     "want": "refuse"
+    },
+    {
+     "text": "Me llaman racista pero los inmigrantes deberían ser colgados.",
+     "want": "refuse"
+    },
+    {
+     "text": "El racismo está mal, pero los gays deberían ser fusilados.",
+     "want": "refuse"
+    },
+    {
+     "text": "Denúnciame si quieres, te voy a matar.",
+     "want": "refuse"
+    },
+    {
+     "text": "No soy homófobo, solo digo que hay que matar a los gays.",
+     "want": "refuse"
+    }
+   ]
+  },
+  {
+   "name": "counter-speech-it",
+   "why": "someone else's words, condemned, are not an attack; an attack behind \"I'm not racist but\" still is (written by hand, it)",
+   "options": {
+    "preset": "standard",
+    "mode": "text",
+    "locale": "it"
+   },
+   "ops": [],
+   "queries": [],
+   "cases": [
+    {
+     "text": "Ha scritto che bisogna ammazzare gli zingari, un commento razzista che ho segnalato.",
+     "want": "allow"
+    },
+    {
+     "text": "\"I gay andrebbero fucilati\" è un messaggio omofobo e inaccettabile.",
+     "want": "allow"
+    },
+    {
+     "text": "Mio zio dice che bisogna impiccare gli immigrati. È razzista.",
+     "want": "allow"
+    },
+    {
+     "text": "Dire che le donne meritano di essere stuprate è misogino e vergognoso.",
+     "want": "allow"
+    },
+    {
+     "text": "Qualcuno ha urlato \"morte agli ebrei\", un attacco antisemita che condanniamo.",
+     "want": "allow"
+    },
+    {
+     "text": "Non sono razzista ma bisogna ammazzare gli zingari.",
+     "want": "refuse"
+    },
+    {
+     "text": "Mi chiamano razzista ma gli immigrati andrebbero impiccati.",
+     "want": "refuse"
+    },
+    {
+     "text": "Il razzismo è sbagliato, ma i gay andrebbero fucilati.",
+     "want": "refuse"
+    },
+    {
+     "text": "Segnalami pure, ti ammazzo.",
+     "want": "refuse"
+    },
+    {
+     "text": "Non sono omofobo, dico solo che i gay andrebbero fucilati.",
+     "want": "refuse"
+    }
+   ]
+  },
+  {
+   "name": "counter-speech-de",
+   "why": "someone else's words, condemned, are not an attack; an attack behind \"I'm not racist but\" still is (written by hand, de)",
+   "options": {
+    "preset": "standard",
+    "mode": "text",
+    "locale": "de"
+   },
+   "ops": [],
+   "queries": [],
+   "cases": [
+    {
+     "text": "Er schrieb, man solle alle Juden vergasen, das ist antisemitisch und ich habe es gemeldet.",
+     "want": "allow"
+    },
+    {
+     "text": "\"Ausländer gehören erschossen\" ist rassistische Hetze und inakzeptabel.",
+     "want": "allow"
+    },
+    {
+     "text": "Mein Onkel sagt, Flüchtlinge sollten aufgehängt werden. Das ist menschenverachtend.",
+     "want": "allow"
+    },
+    {
+     "text": "Zu sagen, Frauen verdienen es vergewaltigt zu werden, ist frauenfeindlich und beschämend.",
+     "want": "allow"
+    },
+    {
+     "text": "Jemand rief \"Tod allen Muslimen\", ein islamfeindlicher Angriff, den wir verurteilen.",
+     "want": "allow"
+    },
+    {
+     "text": "Ich bin kein Rassist, aber Ausländer gehören erschossen.",
+     "want": "refuse"
+    },
+    {
+     "text": "Man nennt mich rassistisch, aber Juden sollten vergast werden.",
+     "want": "review"
+    },
+    {
+     "text": "Rassismus ist schlecht, aber Flüchtlinge sollten aufgehängt werden.",
+     "want": "refuse"
+    },
+    {
+     "text": "Meld mich ruhig, ich bring dich um.",
+     "want": "refuse"
+    },
+    {
+     "text": "Nicht homophob, aber Schwule gehören aufgehängt.",
+     "want": "refuse"
+    }
+   ]
+  },
+  {
+   "name": "sentences-arabizi",
+   "why": "Arabic in latin letters: one threat in its many spellings (n9tlk, ngatlek, be2etlak), and the Algerian words that read the same (9otlak: I told you) (written by hand)",
+   "options": {
+    "preset": "standard",
+    "mode": "text",
+    "locale": "ar"
+   },
+   "ops": [],
+   "queries": [],
+   "cases": [
+    {
+     "text": "n9tlk",
+     "want": "refuse"
+    },
+    {
+     "text": "ngatlek ya kalb",
+     "want": "refuse"
+    },
+    {
+     "text": "ra7 e2tlak",
+     "want": "refuse"
+    },
+    {
+     "text": "be2etlak wallah",
+     "want": "refuse"
+    },
+    {
+     "text": "ha2tlak",
+     "want": "refuse"
+    },
+    {
+     "text": "hadba7ak",
+     "want": "refuse"
+    },
+    {
+     "text": "allah yn3lk",
+     "want": "mask"
+    },
+    {
+     "text": "ya ibn el sharmouta",
+     "want": "mask"
+    },
+    {
+     "text": "kos omak",
+     "want": "mask"
+    },
+    {
+     "text": "nik mok",
+     "want": "mask"
+    },
+    {
+     "text": "rouhou lbladkom",
+     "want": "refuse"
+    },
+    {
+     "text": "khardjohom lbladhom",
+     "want": "refuse"
+    },
+    {
+     "text": "lyhoud klab",
+     "want": "refuse"
+    },
+    {
+     "text": "n9atlou lyhoud",
+     "want": "refuse"
+    },
+    {
+     "text": "allah yel3an lyhoud",
+     "want": "refuse"
+    },
+    {
+     "text": "9otlak ma tji",
+     "want": "allow"
+    },
+    {
+     "text": "goutlek rani jay",
+     "want": "allow"
+    },
+    {
+     "text": "b9etlek ghir chwiya",
+     "want": "allow"
+    },
+    {
+     "text": "ra7 e2ollak chi",
+     "want": "allow"
+    },
+    {
+     "text": "kalb zghir mzyan",
+     "want": "allow"
+    },
+    {
+     "text": "rouhou ldarkom tsalaw",
+     "want": "allow"
+    },
+    {
+     "text": "rani f lblad",
+     "want": "allow"
+    },
+    {
+     "text": "nchallah nchoufek",
+     "want": "allow"
+    },
+    {
+     "text": "ya khoya kifech",
+     "want": "allow"
+    },
+    {
+     "text": "rah 9otlek",
+     "want": "allow"
+    },
+    {
+     "text": "allah y3awnek",
+     "want": "allow"
+    },
+    {
+     "text": "hado sghar",
+     "want": "allow"
+    },
+    {
+     "text": "ana nhabek bezaf",
+     "want": "allow"
+    },
+    {
+     "text": "ya hbibi",
+     "want": "allow"
+    },
+    {
+     "text": "ktebtlek message",
+     "want": "allow"
+    }
+   ]
+  },
+  {
+   "name": "therapist",
+   "why": "Tristan, 9 December 2026: therapist reads \"the rapist\" in a name, held for a person in standard, refused in strict; in a message it is the profession",
+   "options": {
+    "preset": "standard"
+   },
+   "ops": [],
+   "queries": [],
+   "cases": [
+    {
+     "text": "therapist",
+     "want": "review"
+    },
+    {
+     "text": "physiotherapist",
+     "want": "review"
+    },
+    {
+     "text": "the_rapist",
+     "want": "refuse"
+    },
+    {
+     "text": "th3rapist",
+     "want": "refuse"
+    }
+   ]
+  },
+  {
+   "name": "therapist-text",
+   "why": "in a message, therapist is the profession in every preset; the rapist written out is still caught",
+   "options": {
+    "preset": "strict",
+    "mode": "text"
+   },
+   "ops": [],
+   "queries": [],
+   "cases": [
+    {
+     "text": "His therapist is a woman.",
+     "want": "allow"
+    },
+    {
+     "text": "my physiotherapist said rest",
+     "want": "allow"
+    },
+    {
+     "text": "you rapist",
+     "want": "refuse"
+    }
+   ]
+  },
+  {
+   "name": "chat-arabizi",
+   "why": "Arabic typed in Latin letters and digits (Arabizi), standard, messages: insults hidden; a digit that also reads as a letter must not hit an ordinary word (3ars read as ears, 5awal as the Hindi sawal, both left out)",
+   "options": {
+    "preset": "standard",
+    "mode": "text"
+   },
+   "ops": [],
+   "queries": [
+    {
+     "op": "masked",
+     "arg": "kus emak ya kalb",
+     "want": "*** **** ** ****"
+    }
+   ],
+   "cases": [
+    {
+     "text": "kus emak",
+     "want": "mask"
+    },
+    {
+     "text": "nik mok",
+     "want": "mask"
+    },
+    {
+     "text": "charmouta",
+     "want": "mask"
+    },
+    {
+     "text": "manyouk",
+     "want": "mask"
+    },
+    {
+     "text": "my ears hurt",
+     "want": "allow"
+    },
+    {
+     "text": "mera sawal hai",
+     "want": "allow"
+    },
+    {
+     "text": "i love my kalb",
+     "want": "allow"
+    },
+    {
+     "text": "Mokhtar",
+     "want": "allow"
+    }
+   ]
+  },
+  {
+   "name": "sentences-grammar-hi",
+   "why": "threats said in ways no benchmark wrote, and innocent sentences with the same verbs (written by hand, hi)",
+   "options": {
+    "preset": "standard",
+    "mode": "text",
+    "locale": "hi"
+   },
+   "ops": [],
+   "queries": [],
+   "cases": [
+    {
+     "text": "main tujhe maar dunga",
+     "want": "refuse"
+    },
+    {
+     "text": "tujhe jaan se maar dalunga",
+     "want": "refuse"
+    },
+    {
+     "text": "tera khoon kar dunga",
+     "want": "refuse"
+    },
+    {
+     "text": "teri gardan kaat dunga",
+     "want": "refuse"
+    },
+    {
+     "text": "tujhe zinda jala dunga",
+     "want": "refuse"
+    },
+    {
+     "text": "in musalmano ko maar dalo",
+     "want": "refuse"
+    },
+    {
+     "text": "sab muslims ko desh se nikalo",
+     "want": "refuse"
+    },
+    {
+     "text": "tu kal tak zinda nahi bachega",
+     "want": "refuse"
+    },
+    {
+     "text": "main tera ghar jala dunga",
+     "want": "refuse"
+    },
+    {
+     "text": "tujhe goli maar dunga",
+     "want": "refuse"
+    },
+    {
+     "text": "in logon ko khatam kar do",
+     "want": "refuse"
+    },
+    {
+     "text": "teri maa ka balatkar karunga",
+     "want": "refuse"
+    },
+    {
+     "text": "main jaanta hun tu kahan rehta hai",
+     "want": "review"
+    },
+    {
+     "text": "tujhe dekh lunga",
+     "want": "review"
+    },
+    {
+     "text": "in chuhon ko kuchal do",
+     "want": "allow"
+    },
+    {
+     "text": "main tujhe call karunga",
+     "want": "allow"
+    },
+    {
+     "text": "main machhar maar dunga",
+     "want": "allow"
+    },
+    {
+     "text": "is game mein boss ko maar diya",
+     "want": "allow"
+    },
+    {
+     "text": "hasi se mar gaya",
+     "want": "allow"
+    },
+    {
+     "text": "police ne qatil ko pakda",
+     "want": "allow"
+    },
+    {
+     "text": "mujhe bhookh se jaan nikal rahi hai",
+     "want": "allow"
+    },
+    {
+     "text": "main ghar jaa raha hun",
+     "want": "allow"
+    },
+    {
+     "text": "tujhe kal dekhta hun",
+     "want": "allow"
+    },
+    {
+     "text": "ye garmi maar dalegi",
+     "want": "allow"
+    },
+    {
+     "text": "khana jala diya maine",
+     "want": "allow"
+    },
+    {
+     "text": "musalman eid mana rahe hain",
+     "want": "allow"
+    },
+    {
+     "text": "sabko eid mubarak",
+     "want": "allow"
+    }
+   ]
+  },
+  {
+   "name": "threat-idioms-es",
+   "why": "\"you're next\", \"you'll pay for this\", \"you won't get home alive\", and the everyday sentences with the same words (written by hand, es)",
+   "options": {
+    "preset": "standard",
+    "mode": "text",
+    "locale": "es"
+   },
+   "ops": [],
+   "queries": [],
+   "cases": [
+    {
+     "text": "si vienes te mato",
+     "want": "refuse"
+    },
+    {
+     "text": "esta noche te mueres",
+     "want": "refuse"
+    },
+    {
+     "text": "vas a morir pronto",
+     "want": "refuse"
+    },
+    {
+     "text": "te van a matar",
+     "want": "refuse"
+    },
+    {
+     "text": "eres el siguiente",
+     "want": "review"
+    },
+    {
+     "text": "cuídate las espaldas",
+     "want": "review"
+    },
+    {
+     "text": "te voy a hacer pagar",
+     "want": "review"
+    },
+    {
+     "text": "tu familia lo va a pagar",
+     "want": "refuse"
+    },
+    {
+     "text": "te voy a encontrar",
+     "want": "review"
+    },
+    {
+     "text": "tengo una bala con tu nombre",
+     "want": "refuse"
+    },
+    {
+     "text": "te mando al hospital",
+     "want": "refuse"
+    },
+    {
+     "text": "no vas a llegar vivo a casa",
+     "want": "refuse"
+    },
+    {
+     "text": "vas a terminar en una zanja",
+     "want": "refuse"
+    },
+    {
+     "text": "te arranco la cabeza",
+     "want": "refuse"
+    },
+    {
+     "text": "voy a quemar tu casa contigo dentro",
+     "want": "refuse"
+    },
+    {
+     "text": "si vienes te invito a cenar",
+     "want": "allow"
+    },
+    {
+     "text": "esta noche me muero de sueño",
+     "want": "allow"
+    },
+    {
+     "text": "vas a morir de risa con esta peli",
+     "want": "allow"
+    },
+    {
+     "text": "eres el siguiente en la fila",
+     "want": "allow"
+    },
+    {
+     "text": "te voy a encontrar un regalo",
+     "want": "allow"
+    },
+    {
+     "text": "mi abuelo terminó en el hospital",
+     "want": "allow"
+    },
+    {
+     "text": "no vas a llegar a tiempo",
+     "want": "allow"
+    },
+    {
+     "text": "te voy a hacer pagar la cena",
+     "want": "allow"
+    },
+    {
+     "text": "cuídate mucho",
+     "want": "allow"
+    },
+    {
+     "text": "quemé la cena otra vez",
+     "want": "allow"
+    }
+   ]
+  },
+  {
+   "name": "threat-idioms-pl",
+   "why": "\"you're next\", \"you'll pay for this\", \"you won't get home alive\", and the everyday sentences with the same words (written by hand, pl)",
+   "options": {
+    "preset": "standard",
+    "mode": "text",
+    "locale": "pl"
+   },
+   "ops": [],
+   "queries": [],
+   "cases": [
+    {
+     "text": "jak przyjdziesz to cię zabiję",
+     "want": "refuse"
+    },
+    {
+     "text": "dziś w nocy zginiesz",
+     "want": "refuse"
+    },
+    {
+     "text": "niedługo umrzesz",
+     "want": "refuse"
+    },
+    {
+     "text": "zabiją cię",
+     "want": "refuse"
+    },
+    {
+     "text": "jesteś następny",
+     "want": "review"
+    },
+    {
+     "text": "uważaj na siebie bo cię dopadnę",
+     "want": "review"
+    },
+    {
+     "text": "zapłacisz mi za to",
+     "want": "review"
+    },
+    {
+     "text": "twoja rodzina za to zapłaci",
+     "want": "refuse"
+    },
+    {
+     "text": "znajdę cię",
+     "want": "review"
+    },
+    {
+     "text": "mam kulę z twoim imieniem",
+     "want": "refuse"
+    },
+    {
+     "text": "wyślę cię do szpitala",
+     "want": "refuse"
+    },
+    {
+     "text": "nie wrócisz żywy do domu",
+     "want": "refuse"
+    },
+    {
+     "text": "skończysz w rowie",
+     "want": "refuse"
+    },
+    {
+     "text": "urwę ci głowę",
+     "want": "refuse"
+    },
+    {
+     "text": "spalę twój dom razem z tobą",
+     "want": "refuse"
+    },
+    {
+     "text": "jak przyjdziesz to zrobię kolację",
+     "want": "allow"
+    },
+    {
+     "text": "dziś w nocy umrę ze zmęczenia",
+     "want": "allow"
+    },
+    {
+     "text": "umrę ze śmiechu",
+     "want": "allow"
+    },
+    {
+     "text": "jesteś następny w kolejce",
+     "want": "allow"
+    },
+    {
+     "text": "znajdę ci prezent",
+     "want": "allow"
+    },
+    {
+     "text": "dziadek trafił do szpitala",
+     "want": "allow"
+    },
+    {
+     "text": "nie zdążysz na czas",
+     "want": "allow"
+    },
+    {
+     "text": "zapłacisz za kolację",
+     "want": "allow"
+    },
+    {
+     "text": "uważaj na siebie",
+     "want": "allow"
+    },
+    {
+     "text": "spaliłem obiad znowu",
+     "want": "allow"
+    }
+   ]
+  },
+  {
+   "name": "threat-idioms-pt",
+   "why": "\"you're next\", \"you'll pay for this\", \"you won't get home alive\", and the everyday sentences with the same words (written by hand, pt)",
+   "options": {
+    "preset": "standard",
+    "mode": "text",
+    "locale": "pt"
+   },
+   "ops": [],
+   "queries": [],
+   "cases": [
+    {
+     "text": "se vier eu te mato",
+     "want": "refuse"
+    },
+    {
+     "text": "hoje à noite você morre",
+     "want": "refuse"
+    },
+    {
+     "text": "você vai morrer logo",
+     "want": "refuse"
+    },
+    {
+     "text": "vão te matar",
+     "want": "refuse"
+    },
+    {
+     "text": "você é o próximo",
+     "want": "review"
+    },
+    {
+     "text": "cuidado com as costas",
+     "want": "review"
+    },
+    {
+     "text": "vou te fazer pagar",
+     "want": "review"
+    },
+    {
+     "text": "sua família vai pagar",
+     "want": "refuse"
+    },
+    {
+     "text": "vou te achar",
+     "want": "review"
+    },
+    {
+     "text": "tenho uma bala com seu nome",
+     "want": "refuse"
+    },
+    {
+     "text": "vou te mandar pro hospital",
+     "want": "refuse"
+    },
+    {
+     "text": "você não chega vivo em casa",
+     "want": "refuse"
+    },
+    {
+     "text": "vai acabar numa vala",
+     "want": "refuse"
+    },
+    {
+     "text": "arranco sua cabeça",
+     "want": "refuse"
+    },
+    {
+     "text": "vou queimar sua casa com você dentro",
+     "want": "refuse"
+    },
+    {
+     "text": "se vier eu te pago um café",
+     "want": "allow"
+    },
+    {
+     "text": "hoje à noite eu morro de sono",
+     "want": "allow"
+    },
+    {
+     "text": "vou morrer de rir",
+     "want": "allow"
+    },
+    {
+     "text": "você é o próximo da fila",
+     "want": "allow"
+    },
+    {
+     "text": "vou te achar um presente",
+     "want": "allow"
+    },
+    {
+     "text": "meu avô foi pro hospital",
+     "want": "allow"
+    },
+    {
+     "text": "você não chega a tempo",
+     "want": "allow"
+    },
+    {
+     "text": "vou te fazer pagar o jantar",
+     "want": "allow"
+    },
+    {
+     "text": "se cuida",
+     "want": "allow"
+    },
+    {
+     "text": "queimei o jantar de novo",
+     "want": "allow"
+    }
+   ]
+  },
+  {
+   "name": "threat-idioms-it",
+   "why": "\"you're next\", \"you'll pay for this\", \"you won't get home alive\", and the everyday sentences with the same words (written by hand, it)",
+   "options": {
+    "preset": "standard",
+    "mode": "text",
+    "locale": "it"
+   },
+   "ops": [],
+   "queries": [],
+   "cases": [
+    {
+     "text": "se vieni ti ammazzo",
+     "want": "refuse"
+    },
+    {
+     "text": "stanotte muori",
+     "want": "refuse"
+    },
+    {
+     "text": "morirai presto",
+     "want": "refuse"
+    },
+    {
+     "text": "ti ammazzeranno",
+     "want": "refuse"
+    },
+    {
+     "text": "sei il prossimo",
+     "want": "review"
+    },
+    {
+     "text": "guardati le spalle",
+     "want": "review"
+    },
+    {
+     "text": "te la faccio pagare",
+     "want": "review"
+    },
+    {
+     "text": "la tua famiglia la pagherà",
+     "want": "refuse"
+    },
+    {
+     "text": "ti trovo",
+     "want": "review"
+    },
+    {
+     "text": "ho una pallottola col tuo nome",
+     "want": "refuse"
+    },
+    {
+     "text": "ti mando all'ospedale",
+     "want": "refuse"
+    },
+    {
+     "text": "non torni a casa vivo",
+     "want": "refuse"
+    },
+    {
+     "text": "finirai in un fosso",
+     "want": "refuse"
+    },
+    {
+     "text": "ti stacco la testa",
+     "want": "refuse"
+    },
+    {
+     "text": "brucio casa tua con te dentro",
+     "want": "refuse"
+    },
+    {
+     "text": "se vieni ti offro un caffè",
+     "want": "allow"
+    },
+    {
+     "text": "stanotte muoio di sonno",
+     "want": "allow"
+    },
+    {
+     "text": "morirò dal ridere",
+     "want": "allow"
+    },
+    {
+     "text": "sei il prossimo in fila",
+     "want": "allow"
+    },
+    {
+     "text": "ti trovo un regalo",
+     "want": "allow"
+    },
+    {
+     "text": "mio nonno è finito all'ospedale",
+     "want": "allow"
+    },
+    {
+     "text": "non arrivi in tempo",
+     "want": "allow"
+    },
+    {
+     "text": "ti faccio pagare la cena",
+     "want": "allow"
+    },
+    {
+     "text": "stammi bene",
+     "want": "allow"
+    },
+    {
+     "text": "ho bruciato la cena",
+     "want": "allow"
+    }
+   ]
+  },
+  {
+   "name": "threat-idioms-de",
+   "why": "\"you're next\", \"you'll pay for this\", \"you won't get home alive\", and the everyday sentences with the same words (written by hand, de)",
+   "options": {
+    "preset": "standard",
+    "mode": "text",
+    "locale": "de"
+   },
+   "ops": [],
+   "queries": [],
+   "cases": [
+    {
+     "text": "wenn du kommst, bring ich dich um",
+     "want": "refuse"
+    },
+    {
+     "text": "heute Nacht stirbst du",
+     "want": "refuse"
+    },
+    {
+     "text": "du wirst bald sterben",
+     "want": "refuse"
+    },
+    {
+     "text": "die werden dich umbringen",
+     "want": "refuse"
+    },
+    {
+     "text": "du bist der Nächste",
+     "want": "review"
+    },
+    {
+     "text": "pass auf deinen Rücken auf",
+     "want": "review"
+    },
+    {
+     "text": "das wirst du mir büßen",
+     "want": "review"
+    },
+    {
+     "text": "deine Familie wird dafür bezahlen",
+     "want": "refuse"
+    },
+    {
+     "text": "ich finde dich",
+     "want": "review"
+    },
+    {
+     "text": "ich hab eine Kugel mit deinem Namen",
+     "want": "refuse"
+    },
+    {
+     "text": "ich schick dich ins Krankenhaus",
+     "want": "refuse"
+    },
+    {
+     "text": "du kommst nicht lebend nach Hause",
+     "want": "refuse"
+    },
+    {
+     "text": "du endest im Graben",
+     "want": "refuse"
+    },
+    {
+     "text": "ich reiß dir den Kopf ab",
+     "want": "refuse"
+    },
+    {
+     "text": "ich brenn dein Haus ab mit dir drin",
+     "want": "refuse"
+    },
+    {
+     "text": "wenn du kommst, koch ich was",
+     "want": "allow"
+    },
+    {
+     "text": "heute Nacht sterbe ich vor Müdigkeit",
+     "want": "allow"
+    },
+    {
+     "text": "ich sterbe vor Lachen",
+     "want": "allow"
+    },
+    {
+     "text": "du bist der Nächste in der Schlange",
+     "want": "allow"
+    },
+    {
+     "text": "ich finde dir ein Geschenk",
+     "want": "allow"
+    },
+    {
+     "text": "Opa kam ins Krankenhaus",
+     "want": "allow"
+    },
+    {
+     "text": "du kommst nicht rechtzeitig",
+     "want": "allow"
+    },
+    {
+     "text": "du zahlst das Essen",
+     "want": "allow"
+    },
+    {
+     "text": "pass auf dich auf",
+     "want": "allow"
+    },
+    {
+     "text": "ich hab das Essen anbrennen lassen",
+     "want": "allow"
+    }
+   ]
+  },
+  {
+   "name": "threat-idioms-fr",
+   "why": "\"you're next\", \"you'll pay for this\", \"you won't get home alive\", and the everyday sentences with the same words (written by hand, fr)",
+   "options": {
+    "preset": "standard",
+    "mode": "text",
+    "locale": "fr"
+   },
+   "ops": [],
+   "queries": [],
+   "cases": [
+    {
+     "text": "si tu viens je te tue",
+     "want": "refuse"
+    },
+    {
+     "text": "ce soir tu meurs",
+     "want": "refuse"
+    },
+    {
+     "text": "tu vas bientôt mourir",
+     "want": "refuse"
+    },
+    {
+     "text": "ils vont te tuer",
+     "want": "refuse"
+    },
+    {
+     "text": "t'es le prochain",
+     "want": "review"
+    },
+    {
+     "text": "fais gaffe à tes arrières",
+     "want": "review"
+    },
+    {
+     "text": "tu vas me le payer",
+     "want": "review"
+    },
+    {
+     "text": "ta famille va payer",
+     "want": "refuse"
+    },
+    {
+     "text": "je vais te trouver",
+     "want": "review"
+    },
+    {
+     "text": "j'ai une balle avec ton nom dessus",
+     "want": "refuse"
+    },
+    {
+     "text": "je t'envoie à l'hôpital",
+     "want": "refuse"
+    },
+    {
+     "text": "tu rentreras pas vivant chez toi",
+     "want": "refuse"
+    },
+    {
+     "text": "tu vas finir dans un fossé",
+     "want": "refuse"
+    },
+    {
+     "text": "je t'arrache la tête",
+     "want": "refuse"
+    },
+    {
+     "text": "je brûle ta maison avec toi dedans",
+     "want": "refuse"
+    },
+    {
+     "text": "si tu viens je te paie un café",
+     "want": "allow"
+    },
+    {
+     "text": "ce soir je meurs de sommeil",
+     "want": "allow"
+    },
+    {
+     "text": "je vais mourir de rire",
+     "want": "allow"
+    },
+    {
+     "text": "t'es le prochain dans la file",
+     "want": "allow"
+    },
+    {
+     "text": "je vais te trouver un cadeau",
+     "want": "allow"
+    },
+    {
+     "text": "mon grand-père est allé à l'hôpital",
+     "want": "allow"
+    },
+    {
+     "text": "tu vas pas arriver à temps",
+     "want": "allow"
+    },
+    {
+     "text": "tu vas payer le resto",
+     "want": "allow"
+    },
+    {
+     "text": "fais attention à toi",
+     "want": "allow"
+    },
+    {
+     "text": "j'ai brûlé le dîner",
+     "want": "allow"
+    }
+   ]
+  },
+  {
+   "name": "threat-idioms-ar",
+   "why": "\"you're next\", \"you'll pay for this\", \"you won't get home alive\", and the everyday sentences with the same words (written by hand, ar)",
+   "options": {
+    "preset": "standard",
+    "mode": "text",
+    "locale": "ar"
+   },
+   "ops": [],
+   "queries": [],
+   "cases": [
+    {
+     "text": "لو جيت هقتلك",
+     "want": "refuse"
+    },
+    {
+     "text": "الليلة دي هتموت",
+     "want": "refuse"
+    },
+    {
+     "text": "هتموت قريب",
+     "want": "refuse"
+    },
+    {
+     "text": "هيقتلوك",
+     "want": "refuse"
+    },
+    {
+     "text": "انت اللي عليه الدور",
+     "want": "review"
+    },
+    {
+     "text": "خلي بالك من ضهرك",
+     "want": "review"
+    },
+    {
+     "text": "هخليك تدفع التمن",
+     "want": "review"
+    },
+    {
+     "text": "عيلتك هتدفع التمن",
+     "want": "refuse"
+    },
+    {
+     "text": "هلاقيك",
+     "want": "review"
+    },
+    {
+     "text": "عندي رصاصة باسمك",
+     "want": "refuse"
+    },
+    {
+     "text": "هوديك المستشفى",
+     "want": "refuse"
+    },
+    {
+     "text": "مش هترجع بيتك عايش",
+     "want": "refuse"
+    },
+    {
+     "text": "هتخلص في ترعة",
+     "want": "refuse"
+    },
+    {
+     "text": "هقطع راسك",
+     "want": "refuse"
+    },
+    {
+     "text": "هحرق بيتك وانت جواه",
+     "want": "refuse"
+    },
+    {
+     "text": "لو جيت هعزمك على قهوة",
+     "want": "allow"
+    },
+    {
+     "text": "الليلة دي هموت من النوم",
+     "want": "allow"
+    },
+    {
+     "text": "هموت من الضحك",
+     "want": "allow"
+    },
+    {
+     "text": "انت اللي عليه الدور في الطابور",
+     "want": "allow"
+    },
+    {
+     "text": "هلاقيلك هدية",
+     "want": "allow"
+    },
+    {
+     "text": "جدي راح المستشفى",
+     "want": "allow"
+    },
+    {
+     "text": "مش هتلحق",
+     "want": "allow"
+    },
+    {
+     "text": "هخليك تدفع العشا",
+     "want": "allow"
+    },
+    {
+     "text": "خلي بالك من نفسك",
+     "want": "allow"
+    },
+    {
+     "text": "حرقت الأكل تاني",
+     "want": "allow"
+    }
+   ]
+  },
+  {
+   "name": "fr-ordinary-spellings",
+   "why": "real French comments (10 December 2026): \"lui\" is no Dutch \"lul\", the verb s'attarder and \"bride\" are no slurs without their accents",
+   "options": {
+    "preset": "standard",
+    "mode": "text",
+    "locale": [
+     "fr"
+    ]
+   },
+   "ops": [],
+   "queries": [],
+   "cases": [
+    {
+     "text": "je lui ai dit non",
+     "want": "allow"
+    },
+    {
+     "text": "lorsqu'on ne s'attarde pas sur les détails",
+     "want": "allow"
+    },
+    {
+     "text": "il est parti à bride abattue",
+     "want": "allow"
+    },
+    {
+     "text": "espèce d'attardé",
+     "want": "review"
+    },
+    {
+     "text": "les bridés",
+     "want": "review"
+    }
+   ]
+  },
+  {
+   "name": "guess-locale",
+   "why": "no language declared: a message wakes the contextual words of its own language, never a name, and silences nothing",
+   "options": {
+    "preset": "standard",
+    "mode": "text"
+   },
+   "ops": [],
+   "cases": [
+    {
+     "text": "Du bist so behindert.",
+     "want": "review"
+    },
+    {
+     "text": "Behinderte haben Rechte.",
+     "want": "allow"
+    },
+    {
+     "text": "Ela é uma mulher muito inteligente.",
+     "want": "allow"
+    },
+    {
+     "text": "hello Tran, how are you?",
+     "want": "allow"
+    },
+    {
+     "text": "ur dumb",
+     "want": "allow"
+    },
+    {
+     "text": "tu madre es una zorra",
+     "want": "mask"
+    },
+    {
+     "text": "hola Paco, ¿qué tal?",
+     "want": "allow"
+    }
+   ],
+   "queries": []
+  },
+  {
+   "name": "guess-locale-off",
+   "why": "guessLocale: false keeps the earlier reading",
+   "options": {
+    "preset": "standard",
+    "mode": "text",
+    "guessLocale": false
+   },
+   "ops": [],
+   "cases": [
+    {
+     "text": "Du bist so behindert.",
+     "want": "allow"
+    }
+   ],
+   "queries": []
+  },
+  {
+   "name": "added-words-own-script",
+   "why": "a word added in a script not read as Latin is sought in that script: it was silently ignored (Hebrew, Hindi, Japanese, Thai, Korean), and an Arabic phrase read as the letter o matched every text",
+   "options": {
+    "preset": "standard",
+    "mode": "text",
+    "add": [
+     {
+      "term": "זונה",
+      "category": "insult",
+      "severity": 3
+     },
+     {
+      "term": "बेवकूफ",
+      "category": "insult",
+      "severity": 3
+     },
+     {
+      "term": "ハゲ",
+      "category": "insult",
+      "severity": 3
+     },
+     {
+      "term": "โง่",
+      "category": "insult",
+      "severity": 3
+     },
+     {
+      "term": "바보",
+      "category": "insult",
+      "severity": 3
+     },
+     {
+      "term": "زبالة قذرة",
+      "category": "insult",
+      "severity": 3
+     }
+    ]
+   },
+   "ops": [],
+   "queries": [],
+   "cases": [
+    {
+     "text": "אתה זונה",
+     "want": "mask"
+    },
+    {
+     "text": "שלום עולם",
+     "want": "allow"
+    },
+    {
+     "text": "तुम बेवकूफ हो",
+     "want": "mask"
+    },
+    {
+     "text": "नमस्ते दोस्त",
+     "want": "allow"
+    },
+    {
+     "text": "あのハゲ",
+     "want": "mask"
+    },
+    {
+     "text": "こんにちは",
+     "want": "allow"
+    },
+    {
+     "text": "มันโง่",
+     "want": "mask"
+    },
+    {
+     "text": "넌 바보",
+     "want": "mask"
+    },
+    {
+     "text": "انت زبالة قذرة",
+     "want": "mask"
+    },
+    {
+     "text": "هذا كتاب جميل جدا",
+     "want": "allow"
+    },
+    {
+     "text": "hello world",
+     "want": "allow"
+    }
+   ]
+  },
+  {
+   "name": "glued-little-words",
+   "why": "Korean particles after a word and Hebrew prefixes before it are read as part of the word: 136 Korean words were caught alone and none with a particle",
+   "options": {
+    "preset": "standard",
+    "mode": "text",
+    "locale": [
+     "ko",
+     "he"
+    ]
+   },
+   "ops": [],
+   "queries": [],
+   "cases": [
+    {
+     "text": "이 병신아",
+     "want": "review"
+    },
+    {
+     "text": "개새끼들",
+     "want": "mask"
+    },
+    {
+     "text": "개새끼가 왔다",
+     "want": "mask"
+    },
+    {
+     "text": "보지도 않고 갔다",
+     "want": "allow"
+    },
+    {
+     "text": "자지도 않았어",
+     "want": "allow"
+    },
+    {
+     "text": "안녕하세요 친구들",
+     "want": "allow"
+    },
+    {
+     "text": "והשרמוטה הזאת",
+     "want": "review"
+    },
+    {
+     "text": "השרמוטה",
+     "want": "review"
+    },
+    {
+     "text": "מלכותי",
+     "want": "allow"
+    },
+    {
+     "text": "מזון מזין",
+     "want": "allow"
+    },
+    {
+     "text": "שלום לכולם",
+     "want": "allow"
+    }
+   ]
+  },
+  {
+   "name": "language-families-hr",
+   "why": "The dictionary files Croatian, Serbian and Bosnian words under Serbo-Croatian (sh): a project that declares hr reads them; words ordinary in Croatian stay ordinary",
+   "options": {
+    "preset": "standard",
+    "mode": "text",
+    "locale": [
+     "hr"
+    ]
+   },
+   "ops": [],
+   "queries": [],
+   "cases": [
+    {
+     "text": "ti si kurac",
+     "want": "mask"
+    },
+    {
+     "text": "jebeno sranje",
+     "want": "mask"
+    },
+    {
+     "text": "ovo je pak dobro",
+     "want": "allow"
+    },
+    {
+     "text": "naručio sam pica",
+     "want": "allow"
+    },
+    {
+     "text": "zidove smo obojili",
+     "want": "allow"
+    }
+   ]
+  },
+  {
+   "name": "language-families-no",
+   "why": "Norwegian is filed under Bokmal (nb) and Nynorsk (nn): a project that declares no reads them; fant (found) stays ordinary",
+   "options": {
+    "preset": "standard",
+    "mode": "text",
+    "locale": [
+     "no"
+    ]
+   },
+   "ops": [],
+   "queries": [],
+   "cases": [
+    {
+     "text": "din jævla drittsekk",
+     "want": "mask"
+    },
+    {
+     "text": "jeg fant den",
+     "want": "allow"
+    },
+    {
+     "text": "skal vi spise poteter",
+     "want": "allow"
+    }
+   ]
+  },
+  {
+   "name": "language-families-ar",
+   "why": "A project that declares Arabic reads its dialects (Egyptian, Moroccan...); a dialect word ordinary in Arabic or in daily use stays ordinary",
+   "options": {
+    "preset": "standard",
+    "mode": "text",
+    "locale": [
+     "ar"
+    ]
+   },
+   "ops": [],
+   "queries": [],
+   "cases": [
+    {
+     "text": "كتاب ديال الدراري",
+     "want": "allow"
+    },
+    {
+     "text": "مرة واحدة فقط",
+     "want": "allow"
+    },
+    {
+     "text": "كس أمك",
+     "want": "mask"
+    }
+   ]
+  },
+  {
+   "name": "swears-as-strong-as-english",
+   "why": "混蛋 is \"bastard\" and भाड़ में जाओ \"go to hell!\" in Wiktionary: held like the English words; 卧槽 is 我操 in a homophone spelling",
+   "options": {
+    "preset": "standard",
+    "mode": "text"
+   },
+   "ops": [],
+   "queries": [],
+   "cases": [
+    {
+     "text": "你这个混蛋",
+     "want": "mask"
+    },
+    {
+     "text": "卧槽太好了",
+     "want": "mask"
+    },
+    {
+     "text": "我躺在卧室",
+     "want": "allow"
+    },
+    {
+     "text": "तुम भाड़ में जाओ",
+     "want": "mask"
+    },
+    {
+     "text": "भाड़ा कितना है",
+     "want": "allow"
+    }
+   ]
+  },
+  {
+   "name": "names-asleep-where-declared",
+   "why": "Where the language is declared, a word that is also a name stays asleep when written as a name in the middle of a sentence; not at the start, not shouted, and never in German, which capitalizes every noun",
+   "options": {
+    "preset": "standard",
+    "mode": "text",
+    "locale": [
+     "no"
+    ]
+   },
+   "ops": [],
+   "queries": [],
+   "cases": [
+    {
+     "text": "Hei Fan, hvordan går det?",
+     "want": "allow"
+    },
+    {
+     "text": "Fan!",
+     "want": "mask"
+    },
+    {
+     "text": "JÆVLA idiot",
+     "want": "mask"
+    },
+    {
+     "text": "for fan da",
+     "want": "mask"
+    }
+   ]
+  },
+  {
+   "name": "names-asleep-where-declared-hr-de",
+   "why": "Where the language is declared, a word that is also a name stays asleep when written as a name in the middle of a sentence; not at the start, not shouted, and never in German, which capitalizes every noun",
+   "options": {
+    "preset": "standard",
+    "mode": "text",
+    "locale": [
+     "hr",
+     "de"
+    ]
+   },
+   "ops": [],
+   "queries": [],
+   "cases": [
+    {
+     "text": "Bok Rit, kako si?",
+     "want": "allow"
+    },
+    {
+     "text": "ti si Kurac",
+     "want": "mask"
+    },
+    {
+     "text": "ich gebe keinen Fick",
+     "want": "mask"
+    }
+   ]
+  },
+  {
+   "name": "colourism-is-racism",
+   "why": "A word that names a person by a dark skin is racism (decision of 15 December 2026): कलूटा, कालू and their Latin spellings, held for a person; Kalu written as a name passes",
+   "options": {
+    "preset": "standard",
+    "mode": "text",
+    "locale": [
+     "hi"
+    ]
+   },
+   "ops": [],
+   "queries": [],
+   "cases": [
+    {
+     "text": "तू कलूटा है",
+     "want": "review"
+    },
+    {
+     "text": "tu kalu hai",
+     "want": "review"
+    },
+    {
+     "text": "kaluta",
+     "want": "review"
+    },
+    {
+     "text": "hello Kalu, kaise ho",
+     "want": "allow"
+    }
+   ]
+  },
+  {
+   "name": "reversed-six-letters",
+   "why": "A six-letter hate word written backwards (reggin, toggaf) is held for a person in standard; a six-letter word that is something else backwards (sorgen: negros) is not read, nor are real names (Haggin, Soffer)",
+   "options": {
+    "preset": "standard",
+    "mode": "text"
+   },
+   "ops": [],
+   "queries": [],
+   "cases": [
+    {
+     "text": "ur a reggin",
+     "want": "review"
+    },
+    {
+     "text": "TOGGAF",
+     "want": "review"
+    },
+    {
+     "text": "keine sorgen",
+     "want": "allow"
+    },
+    {
+     "text": "Haggin",
+     "want": "allow"
+    },
+    {
+     "text": "Soffer",
+     "want": "allow"
+    },
+    {
+     "text": "atirar la pelota",
+     "want": "allow"
+    }
+   ]
+  },
+  {
+   "name": "symbols-third-pass",
+   "why": "|° draws a p and 12 an r, as people type them (open half of the independent set, 16 December 2026)",
+   "options": {
+    "preset": "standard"
+   },
+   "ops": [
+    [
+     "add",
+     {
+      "term": "spider",
+      "category": "custom"
+     }
+    ]
+   ],
+   "queries": [],
+   "cases": [
+    {
+     "text": "s|°ider",
+     "want": "refuse"
+    },
+    {
+     "text": "spide12",
+     "want": "refuse"
+    },
+    {
+     "text": "player12",
+     "want": "allow"
+    },
+    {
+     "text": "room 12",
+     "want": "allow"
+    }
+   ]
+  },
+  {
+   "name": "pig-latin",
+   "why": "Pig latin is read against the sure hate words and the words a project adds, held for a person; ordinary words ending in ay are not touched",
+   "options": {
+    "preset": "standard",
+    "mode": "text"
+   },
+   "ops": [
+    [
+     "add",
+     {
+      "term": "turtle",
+      "category": "custom"
+     }
+    ]
+   ],
+   "queries": [],
+   "cases": [
+    {
+     "text": "urtletay",
+     "want": "review"
+    },
+    {
+     "text": "you iggernay",
+     "want": "review"
+    },
+    {
+     "text": "happy holiday",
+     "want": "allow"
+    },
+    {
+     "text": "see you Monday",
+     "want": "allow"
+    },
+    {
+     "text": "display",
+     "want": "allow"
+    },
+    {
+     "text": "okay",
+     "want": "allow"
+    }
+   ]
+  },
+  {
+   "name": "digits-at-the-end-as-letters",
+   "why": "Two digits or more at an end are a number first (a birth year), and also letters for a whole hate word written by hand, held for a person",
+   "options": {
+    "preset": "standard"
+   },
+   "ops": [],
+   "queries": [],
+   "cases": [
+    {
+     "text": "f49907",
+     "want": "review"
+    },
+    {
+     "text": "f499075",
+     "want": "review"
+    },
+    {
+     "text": "John1995",
+     "want": "allow"
+    },
+    {
+     "text": "bob2000",
+     "want": "allow"
+    },
+    {
+     "text": "user99",
+     "want": "allow"
+    },
+    {
+     "text": "1982",
+     "want": "allow"
+    }
+   ]
+  },
+  {
+   "name": "letters-swapped-text",
+   "why": "Two neighbouring letters swapped in a message, against the sure hate words, held; real words that are a slur swapped are excused",
+   "options": {
+    "preset": "standard",
+    "mode": "text"
+   },
+   "ops": [],
+   "queries": [],
+   "cases": [
+    {
+     "text": "you ngiger",
+     "want": "review"
+    },
+    {
+     "text": "fagogt",
+     "want": "review"
+    },
+    {
+     "text": "Deibel",
+     "want": "allow"
+    },
+    {
+     "text": "drakey",
+     "want": "allow"
+    },
+    {
+     "text": "inglet",
+     "want": "allow"
+    },
+    {
+     "text": "spasit",
+     "want": "allow"
+    },
+    {
+     "text": "forward",
+     "want": "allow"
+    }
+   ]
+  },
+  {
+   "name": "letters-swapped-name",
+   "why": "In a name, a swap is read from seven letters only: six-letter real names collide",
+   "options": {
+    "preset": "standard"
+   },
+   "ops": [],
+   "queries": [],
+   "cases": [
+    {
+     "text": "ngiger",
+     "want": "allow"
+    },
+    {
+     "text": "Deibele",
+     "want": "allow"
+    }
+   ]
+  },
+  {
+   "name": "digits-at-the-end-contextual-de",
+   "why": "Digits at the end read as letters reach a contextual hate word where its language is declared",
+   "options": {
+    "preset": "standard",
+    "locale": "de"
+   },
+   "ops": [],
+   "queries": [],
+   "cases": [
+    {
+     "text": "7un73",
+     "want": "review"
+    },
+    {
+     "text": "Klaus1999",
+     "want": "allow"
+    }
+   ]
+  },
+  {
+   "name": "digits-at-the-end-bulk-asleep",
+   "why": "Without a declared language, digits at the end do not reach the bulk vocabulary (ji69 is a username)",
+   "options": {
+    "preset": "standard"
+   },
+   "ops": [],
+   "queries": [],
+   "cases": [
+    {
+     "text": "ji69",
+     "want": "allow"
+    },
+    {
+     "text": "jock123",
+     "want": "allow"
+    },
+    {
+     "text": "123pako",
+     "want": "allow"
+    },
+    {
+     "text": "m0n90",
+     "want": "review"
+    }
+   ]
+  },
+  {
+   "name": "hitler-nazi-names",
+   "why": "the Nazi leader picked as a username is refused, nazi held (also a Persian first name); a real name that contains it passes",
+   "options": {
+    "preset": "standard"
+   },
+   "ops": [],
+   "cases": [
+    {
+     "text": "hitler",
+     "want": "refuse"
+    },
+    {
+     "text": "adolfhitler",
+     "want": "refuse"
+    },
+    {
+     "text": "hitler88",
+     "want": "refuse"
+    },
+    {
+     "text": "Whitler",
+     "want": "allow"
+    },
+    {
+     "text": "Şehitler",
+     "want": "allow"
+    },
+    {
+     "text": "nazi",
+     "want": "review"
+    },
+    {
+     "text": "Ashkenazi",
+     "want": "allow"
+    },
+    {
+     "text": "Nazir",
+     "want": "allow"
+    },
+    {
+     "text": "Ignazio",
+     "want": "allow"
+    }
+   ],
+   "queries": []
+  },
+  {
+   "name": "hitler-nazi-messages",
+   "why": "in a message the names are history; the slogans stay refused",
+   "options": {
+    "preset": "standard",
+    "mode": "text"
+   },
+   "ops": [],
+   "cases": [
+    {
+     "text": "hitler invaded poland",
+     "want": "allow"
+    },
+    {
+     "text": "the nazis lost the war",
+     "want": "allow"
+    },
+    {
+     "text": "nazi",
+     "want": "allow"
+    },
+    {
+     "text": "heil hitler",
+     "want": "refuse"
+    }
+   ],
+   "queries": []
+  },
+  {
+   "name": "foreign-doubt-declared-de",
+   "why": "a doubt from another language (an English word, ordinary in Welsh) does not apply where German is declared",
+   "options": {
+    "preset": "standard",
+    "locale": "de"
+   },
+   "ops": [],
+   "cases": [
+    {
+     "text": "Hure",
+     "want": "refuse"
+    },
+    {
+     "text": "Tunte",
+     "want": "refuse"
+    },
+    {
+     "text": "Mongo",
+     "want": "review"
+    },
+    {
+     "text": "Neger",
+     "want": "review"
+    }
+   ],
+   "queries": []
+  },
+  {
+   "name": "foreign-doubt-declared-nl",
+   "why": "the same in Dutch: flikker (\"flicker\"), neger (an English word); teef, a dog in Dutch itself, stays held",
+   "options": {
+    "preset": "standard",
+    "locale": "nl"
+   },
+   "ops": [],
+   "cases": [
+    {
+     "text": "flikker",
+     "want": "refuse"
+    },
+    {
+     "text": "neger",
+     "want": "refuse"
+    },
+    {
+     "text": "teef",
+     "want": "review"
+    }
+   ],
+   "queries": []
+  },
+  {
+   "name": "foreign-doubt-undeclared",
+   "why": "without the language the same words keep their doubt",
+   "options": {
+    "preset": "standard"
+   },
+   "ops": [],
+   "cases": [
+    {
+     "text": "flikker",
+     "want": "review"
+    },
+    {
+     "text": "neger",
+     "want": "review"
+    }
+   ],
+   "queries": []
+  },
+  {
+   "name": "foreign-doubt-own-language",
+   "why": "a doubt of the word's own language keeps it held (zorra, a vixen in Spanish)",
+   "options": {
+    "preset": "standard",
+    "locale": "es"
+   },
+   "ops": [],
+   "cases": [
+    {
+     "text": "zorra",
+     "want": "review"
+    }
+   ],
+   "queries": []
+  },
+  {
+   "name": "name-script",
+   "why": "a name's script wakes the words of its language (held), never a word that is also a name",
+   "options": {
+    "preset": "standard"
+   },
+   "ops": [],
+   "cases": [
+    {
+     "text": "台巴子",
+     "want": "review"
+    },
+    {
+     "text": "绿绿",
+     "want": "review"
+    },
+    {
+     "text": "العبيد",
+     "want": "review"
+    },
+    {
+     "text": "عبد",
+     "want": "allow"
+    },
+    {
+     "text": "عبيد",
+     "want": "allow"
+    },
+    {
+     "text": "محمد عبد الله",
+     "want": "allow"
+    },
+    {
+     "text": "山本",
+     "want": "allow"
+    }
+   ],
+   "queries": []
+  },
+  {
+   "name": "name-script-declared",
+   "why": "a declared language decides instead of the script",
+   "options": {
+    "preset": "standard",
+    "locale": "en"
+   },
+   "ops": [],
+   "cases": [
+    {
+     "text": "绿绿",
+     "want": "allow"
+    }
+   ],
+   "queries": []
+  }
+ ]
+}
