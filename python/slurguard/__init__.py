@@ -986,10 +986,12 @@ def _phrase_cuts(c, t):
     return c['cuts']
 
 
-def _phrase_excused(c, s, seams, p, t):
+def _phrase_excused(c, s, seams, p, t, spaces, tails):
     """An exception of a phrase entry is a longer phrase written out around it, whole words only
     ("Uncle Tom's Cabin", the novel)."""
     bare = c['bare']
+    if p in tails:     # starting on the end of a word cut by an apostrophe (it's not rocket)
+        return True
     # the phrase read across words cut elsewhere: "a shell" is not "as hell".
     # The text's seams inside the phrase must be none (glued) or
     # hold every space of the phrase (spaced letters, "f u c k you")
@@ -997,6 +999,9 @@ def _phrase_excused(c, s, seams, p, t):
     if cuts:
         inner = [k for k in seams if p < k < p + len(bare)]
         if inner and not all(p + k in seams for k in cuts):
+            return True
+        # a phrase written only with a hyphen (a-hole, hard-on), here written as words apart: ordinary words
+        if c['entry'].get('hyphen_only') and len(inner) == len(cuts) and all(p + k in spaces for k in cuts):
             return True
     # the phrase written as one real word ("doubled", not "double D"): no seam inside it
     if bare in c['excuses'] and not any(p < k < p + len(bare) for k in seams):
@@ -1519,10 +1524,24 @@ def _find(text, compiled, policy, t, flag_letters=False):
     def across_or(ors, p, n_):
         return any(p < k < p + n_ for k in ors)
 
-    or_seams = set()
+    # ...and where a space, not a hyphen, stands between two words (a hyphen_only phrase: "a hole" is not a-hole)
+    def space_join(a, b):
+        x, y = (a, b) if a['tok']['from'] < b['tok']['from'] else (b, a)
+        return any(z['c'] in ' \t\n\r' for z in items[x['tok']['to']:y['tok']['from']])
+
+    # ...and where an apostrophe alone joins them: the end of "it's" is no word to start a phrase (snot rocket)
+    def tail_join(a, b):
+        x, y = (a, b) if a['tok']['from'] < b['tok']['from'] else (b, a)
+        return y['tok']['from'] - x['tok']['to'] == 1 and items[x['tok']['to']]['c'] in "'\u2019"
+
+    or_seams, space_seams, tail_seams = set(), set(), set()
     for n, v in enumerate(views):
         if n and or_join(views[n - 1], v):
             or_seams.add(len(glued))
+        if n and space_join(views[n - 1], v):
+            space_seams.add(len(glued))
+        if n and tail_join(views[n - 1], v):
+            tail_seams.add(len(glued))
         glued += v['primary']['s']
         glued_at.extend(v['primary']['at'])
         seams.add(len(glued))
@@ -1533,11 +1552,15 @@ def _find(text, compiled, policy, t, flag_letters=False):
         if not any(fam in v['special'] for v in views):
             continue
         order = list(reversed(views)) if fam == 'rev' else views
-        g = {'s': '', 'at': [], 'seams': {0}, 'ors': set()}
+        g = {'s': '', 'at': [], 'seams': {0}, 'ors': set(), 'spaces': set(), 'tails': set()}
         for n, v in enumerate(order):
             r = v['special'].get(fam) or v['primary']
             if n and or_join(order[n - 1], v):
                 g['ors'].add(len(g['s']))
+            if n and space_join(order[n - 1], v):
+                g['spaces'].add(len(g['s']))
+            if n and tail_join(order[n - 1], v):
+                g['tails'].add(len(g['s']))
             g['s'] += r['s']
             g['at'].extend(r['at'])
             g['seams'].add(len(g['s']))
@@ -1781,7 +1804,7 @@ def _find(text, compiled, policy, t, flag_letters=False):
             p = glued.find(bare)
             while p != -1 and not full(c):
                 if p in seams and p + len(bare) in seams and not across_or(or_seams, p, len(bare)) \
-                        and not _phrase_excused(c, glued, seams, p, t):
+                        and not _phrase_excused(c, glued, seams, p, t, space_seams, tail_seams):
                     hit(c, glued_at[p:p + len(bare)], None, 'phrase')
                 p = glued.find(bare, p + 1)
         if m == 'phrase' and bare and bare_may:
@@ -1789,7 +1812,7 @@ def _find(text, compiled, policy, t, flag_letters=False):
                 p = g['s'].find(bare)
                 while p != -1 and not full(c):
                     if p in g['seams'] and p + len(bare) in g['seams'] and not across_or(g['ors'], p, len(bare)) \
-                            and not _phrase_excused(c, g['s'], g['seams'], p, t):
+                            and not _phrase_excused(c, g['s'], g['seams'], p, t, g['spaces'], g['tails']):
                         hit(c, g['at'][p:p + len(bare)], None, 'phrase')
                     p = g['s'].find(bare, p + 1)
 

@@ -464,6 +464,20 @@ for e in entries:
         _own += 1
 print(_own, 'dictionary words ordinary in their own language made polysemous')
 
+# A phrase Wiktionary writes only with a hyphen (a-hole, hard-on) is matched as the words written apart
+# only when one of them is itself an awake entry of its language (cock-up: "cock up" still counts);
+# otherwise "a hole in the road" and "hard on crime" are ordinary English (the engine reads hyphen_only)
+_awake_words = {(str(e.get('lang')), unicodedata.normalize('NFC', e['term']).lower())
+                for e in entries if not e.get('polysemous') and ' ' not in e['term'].strip()}
+_hy = 0
+for e in entries:
+    if e.get('hyphen_only'):
+        if any((str(e.get('lang')), unicodedata.normalize('NFC', w).lower()) in _awake_words for w in e['term'].split()):
+            del e['hyphen_only']
+        else:
+            _hy += 1
+print(_hy, 'phrases matched only written together or with a hyphen')
+
 # An inflected form or variant carries its lemma's doubts: when "Pike" or "Fritz" is a real name or an
 # ordinary word somewhere, "Pikes" and "Fritzen" are contextual too, whatever their own spelling.
 by_id = {e['id']: e for e in entries}

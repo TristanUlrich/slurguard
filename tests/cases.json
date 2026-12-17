@@ -14753,6 +14753,72 @@
      "want": "mask"
     }
    ]
+  },
+  {
+   "name": "hyphen-only-phrases",
+   "why": "A phrase Wiktionary writes only with a hyphen (a-hole, hard-on) is not read in the same words written apart, unless one of them is itself a slur or swear (cock up)",
+   "options": {
+    "preset": "standard",
+    "mode": "text",
+    "locale": "en"
+   },
+   "ops": [],
+   "queries": [],
+   "cases": [
+    {
+     "text": "there is a hole in the road",
+     "want": "allow"
+    },
+    {
+     "text": "tough and hard on crime",
+     "want": "allow"
+    },
+    {
+     "text": "you a-hole",
+     "want": "mask"
+    },
+    {
+     "text": "you ahole",
+     "want": "mask"
+    },
+    {
+     "text": "got a hard-on",
+     "want": "mask"
+    },
+    {
+     "text": "what a cock up",
+     "want": "mask"
+    },
+    {
+     "text": "a h o l e",
+     "want": "mask"
+    }
+   ]
+  },
+  {
+   "name": "phrase-not-from-apostrophe-tail",
+   "why": "A phrase does not start on the end of a word cut by an apostrophe: it's not rocket science",
+   "options": {
+    "preset": "standard",
+    "mode": "text",
+    "locale": "en"
+   },
+   "ops": [],
+   "queries": [],
+   "cases": [
+    {
+     "text": "it's not rocket science",
+     "want": "allow"
+    },
+    {
+     "text": "you snot rocket",
+     "want": "mask"
+    },
+    {
+     "text": "that's fucked up",
+     "want": "mask"
+    }
+   ]
   }
  ]
 }

@@ -355,6 +355,8 @@ def main():
             continue
         cat, sev, hate, explicit, held = classify(c)
         e = make(word, code, c, cat, sev, hate, explicit, held)
+        if e['match'] == 'phrase' and '-' in word.strip('-') and (word.replace('-', ' '), code) not in cand:
+            e['hyphen_only'] = True     # a-hole, hard-on: never written apart in Wiktionary (build_data.py decides)
         if compact(word) not in already:            # written by hand: only its forms are added
             prev = entries.get(e['id'])
             # two spellings, one id ("homo" and the suffix "-homo"): the plain word wins, then the more serious

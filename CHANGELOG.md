@@ -2,6 +2,18 @@
 
 ## Unreleased
 
+- **A phrase written only with a hyphen is not read in words written apart.** "a-hole" and "hard-on"
+  became the phrases "a hole" and "hard on", which held "a hole in the road" and "hard on crime".
+  An entry whose Wiktionary word exists only with a hyphen is marked `hyphen_only` (894 of them,
+  carried into `data/sources/wiktionary.json`; `tools/build_wiktionary.py` writes it from now on). It
+  is no longer read in the same words separated by spaces, unless one of them is itself an awake entry
+  of its language ("cock up" is still masked): 685 keep the mark. Written with a hyphen, glued or in spaced letters it is
+  read as before. And a phrase no longer starts on the end of a word cut by an apostrophe: "it's not
+  rocket science" is not "snot rocket". Innocent Civil Comments held, English declared, text mode:
+  19 fewer on the open half, one of them a real insult ("what an a hole you are"), 1.6 % on the sealed
+  half; the hostile comments held only for such a phrase are no longer (insults 11.4 % to 11.3 % on
+  the sealed half). The insulting sentences and HateCheck slurs do not change.
+
 - **A mild word that is itself a first name is a name at the start of a sentence too.** A word that
   is also a name, written with a capital in the middle of a sentence, already stayed asleep where its
   language is declared. When the dictionary itself writes the word with a capital ("Richard", "Karen",

@@ -1208,7 +1208,8 @@ function find(text, compiled, policy, t, flagLetters = false) {
 
   // an exception of a phrase entry is a longer phrase written out around it, whole words only
   // ("Uncle Tom's Cabin", the novel)
-  const phraseExcused = (c, s, sm, p) => {
+  const phraseExcused = (c, s, sm, p, sp, tl) => {
+    if (tl.has(p)) return true;     // starting on the end of a word cut by an apostrophe (it's not rocket)
     // the phrase read across words cut elsewhere: "a shell" is not "as hell".
     // The text's seams inside the phrase must be none (glued) or
     // hold every space of the phrase (spaced letters, "f u c k you")
@@ -1216,6 +1217,8 @@ function find(text, compiled, policy, t, flagLetters = false) {
     if (cuts) {
       const inner = [...sm].filter((k) => p < k && k < p + c.bare.length);
       if (inner.length && !cuts.every((k) => sm.has(p + k))) return true;
+      // a phrase written only with a hyphen (a-hole, hard-on), here written as words apart: ordinary words
+      if (c.entry.hyphen_only && inner.length === cuts.length && cuts.every((k) => sp.has(p + k))) return true;
     }
     // the phrase written as one real word ("doubled", not "double D"): no seam inside it
     if (c.excuses.includes(c.bare) && ![...sm].some((k) => p < k && k < p + c.bare.length)) return true;
@@ -1237,10 +1240,22 @@ function find(text, compiled, policy, t, flagLetters = false) {
     const [x, y] = a.tok.from < b.tok.from ? [a, b] : [b, a];
     return y.tok.from - x.tok.to === 1 && items[x.tok.to].c === '/';
   };
-  const orSeams = new Set();
+  // ...and where a space, not a hyphen, stands between two words (a hyphen_only phrase: "a hole" is not a-hole)
+  const spaceJoin = (a, b) => {
+    const [x, y] = a.tok.from < b.tok.from ? [a, b] : [b, a];
+    return items.slice(x.tok.to, y.tok.from).some((z) => z.c === ' ' || z.c === '\t' || z.c === '\n' || z.c === '\r');
+  };
+  // ...and where an apostrophe alone joins them: the end of "it's" is no word to start a phrase (snot rocket)
+  const tailJoin = (a, b) => {
+    const [x, y] = a.tok.from < b.tok.from ? [a, b] : [b, a];
+    return y.tok.from - x.tok.to === 1 && (items[x.tok.to].c === "'" || items[x.tok.to].c === '\u2019');
+  };
+  const orSeams = new Set(), spaceSeams = new Set(), tailSeams = new Set();
   for (let n = 0; n < views.length; n++) {
     const v = views[n];
     if (n && orJoin(views[n - 1], v)) orSeams.add(glued.length);
+    if (n && spaceJoin(views[n - 1], v)) spaceSeams.add(glued.length);
+    if (n && tailJoin(views[n - 1], v)) tailSeams.add(glued.length);
     glued += v.primary.s; for (const k of v.primary.at) gluedAt.push(k); seams.add(glued.length);
   }
   const acrossOr = (ors, p, L) => [...ors].some((k) => p < k && k < p + L);
@@ -1250,10 +1265,12 @@ function find(text, compiled, policy, t, flagLetters = false) {
   for (const fam of ['sq', 'half', 'rev']) {
     if (!views.some((v) => v.special[fam])) continue;
     const order = fam === 'rev' ? [...views].reverse() : views;
-    const g = { s: '', at: [], seams: new Set([0]), ors: new Set() };
+    const g = { s: '', at: [], seams: new Set([0]), ors: new Set(), spaces: new Set(), tails: new Set() };
     for (let n = 0; n < order.length; n++) {
       const v = order[n], r = v.special[fam] ?? v.primary;
       if (n && orJoin(order[n - 1], v)) g.ors.add(g.s.length);
+      if (n && spaceJoin(order[n - 1], v)) g.spaces.add(g.s.length);
+      if (n && tailJoin(order[n - 1], v)) g.tails.add(g.s.length);
       g.s += r.s; g.at.push(...r.at); g.seams.add(g.s.length);
     }
     gluedAlts.push(g);
@@ -1458,7 +1475,7 @@ function find(text, compiled, policy, t, flagLetters = false) {
     if (m === 'phrase' && c.bare && bareMay && glued.includes(c.bare)) {
       let p = glued.indexOf(c.bare);
       while (p !== -1 && !full(c)) {
-        if (seams.has(p) && seams.has(p + c.bare.length) && !acrossOr(orSeams, p, c.bare.length) && !phraseExcused(c, glued, seams, p)) hit(c, gluedAt.slice(p, p + c.bare.length), null, 'phrase');
+        if (seams.has(p) && seams.has(p + c.bare.length) && !acrossOr(orSeams, p, c.bare.length) && !phraseExcused(c, glued, seams, p, spaceSeams, tailSeams)) hit(c, gluedAt.slice(p, p + c.bare.length), null, 'phrase');
         p = glued.indexOf(c.bare, p + 1);
       }
     }
@@ -1466,7 +1483,7 @@ function find(text, compiled, policy, t, flagLetters = false) {
       for (const g of gluedAlts) {
         let p = g.s.indexOf(c.bare);
         while (p !== -1 && !full(c)) {
-          if (g.seams.has(p) && g.seams.has(p + c.bare.length) && !acrossOr(g.ors, p, c.bare.length) && !phraseExcused(c, g.s, g.seams, p)) hit(c, g.at.slice(p, p + c.bare.length), null, 'phrase');
+          if (g.seams.has(p) && g.seams.has(p + c.bare.length) && !acrossOr(g.ors, p, c.bare.length) && !phraseExcused(c, g.s, g.seams, p, g.spaces, g.tails)) hit(c, g.at.slice(p, p + c.bare.length), null, 'phrase');
           p = g.s.indexOf(c.bare, p + 1);
         }
       }
