@@ -14695,6 +14695,39 @@
      "want": "review"
     }
    ]
+  },
+  {
+   "name": "phrase-seams-agree",
+   "why": "A phrase entry read in the glued view needs the text's word breaks to be none or to hold every space of the phrase: \"a shell\" is not \"as hell\"; spaced letters and glued words still match",
+   "options": {
+    "preset": "standard",
+    "mode": "text",
+    "locale": "en"
+   },
+   "ops": [],
+   "queries": [],
+   "cases": [
+    {
+     "text": "she found a shell on the beach",
+     "want": "allow"
+    },
+    {
+     "text": "cold as hell",
+     "want": "mask"
+    },
+    {
+     "text": "cold ashell",
+     "want": "mask"
+    },
+    {
+     "text": "f u c k you",
+     "want": "mask"
+    },
+    {
+     "text": "fuckyou",
+     "want": "mask"
+    }
+   ]
   }
  ]
 }

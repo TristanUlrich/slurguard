@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- **A phrase is not read across words cut elsewhere.** In the glued view, where a text's words are
+  read stuck together, "a shell" was read as "as hell". The text's word breaks inside a phrase must
+  now be none (written glued) or hold every space of the phrase (spaced letters, "f u c k you").
+  Innocent Civil Comments held, English declared, text mode: 3 fewer on the open half (all "a shell
+  game"), one insulting comment held only for that phrase is no longer; the insulting sentences and
+  HateCheck slurs do not change.
+
 - **An ordinary word with its own Wiktionary record is asleep.** The build counted the ordinary
   senses of a record that also carries the offensive one; when Wiktionary gives the ordinary word a
   record of its own ("heap", the noun, beside "heap", the slur), those senses were never seen, and the

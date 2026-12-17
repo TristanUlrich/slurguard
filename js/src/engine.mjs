@@ -373,6 +373,19 @@ function scriptOf(ch) {
   return 'other';
 }
 
+// where the words of a phrase entry meet, counted in letters of its bare form; null when the words
+// read alone do not add up to the whole
+function phraseCuts(c, t) {
+  if (c.cuts !== undefined) return c.cuts;
+  const words = c.term.trim().split(/\s+/);
+  const cuts = [];
+  let n = 0;
+  for (const w of words.slice(0, -1)) { n += bareTerm(w, t).length; cuts.push(n); }
+  n += bareTerm(words[words.length - 1], t).length;
+  c.cuts = words.length > 1 && n === c.bare.length && cuts.every((k) => k > 0 && k < n) ? cuts : null;
+  return c.cuts;
+}
+
 function bareTerm(term, t) {
   const st = stream(term, t).items;
   const r = readings(st, 0, st.length, t)[0];
@@ -1193,6 +1206,14 @@ function find(text, compiled, policy, t, flagLetters = false) {
   // an exception of a phrase entry is a longer phrase written out around it, whole words only
   // ("Uncle Tom's Cabin", the novel)
   const phraseExcused = (c, s, sm, p) => {
+    // the phrase read across words cut elsewhere: "a shell" is not "as hell".
+    // The text's seams inside the phrase must be none (glued) or
+    // hold every space of the phrase (spaced letters, "f u c k you")
+    const cuts = phraseCuts(c, t);
+    if (cuts) {
+      const inner = [...sm].filter((k) => p < k && k < p + c.bare.length);
+      if (inner.length && !cuts.every((k) => sm.has(p + k))) return true;
+    }
     // the phrase written as one real word ("doubled", not "double D"): no seam inside it
     if (c.excuses.includes(c.bare) && ![...sm].some((k) => p < k && k < p + c.bare.length)) return true;
     for (const x of c.excuses) {

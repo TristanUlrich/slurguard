@@ -971,10 +971,33 @@ def _flag_runs(text, t):
     return runs
 
 
-def _phrase_excused(c, s, seams, p):
+def _phrase_cuts(c, t):
+    """Where the words of a phrase entry meet, counted in letters of its bare form; None when the
+    words read alone do not add up to the whole."""
+    if 'cuts' in c:
+        return c['cuts']
+    words = c['term'].split()
+    cuts, n = [], 0
+    for w in words[:-1]:
+        n += len(_bare_term(w, t))
+        cuts.append(n)
+    n += len(_bare_term(words[-1], t)) if words else 0
+    c['cuts'] = cuts if len(words) > 1 and n == len(c['bare']) and all(0 < k < n for k in cuts) else None
+    return c['cuts']
+
+
+def _phrase_excused(c, s, seams, p, t):
     """An exception of a phrase entry is a longer phrase written out around it, whole words only
     ("Uncle Tom's Cabin", the novel)."""
     bare = c['bare']
+    # the phrase read across words cut elsewhere: "a shell" is not "as hell".
+    # The text's seams inside the phrase must be none (glued) or
+    # hold every space of the phrase (spaced letters, "f u c k you")
+    cuts = _phrase_cuts(c, t)
+    if cuts:
+        inner = [k for k in seams if p < k < p + len(bare)]
+        if inner and not all(p + k in seams for k in cuts):
+            return True
     # the phrase written as one real word ("doubled", not "double D"): no seam inside it
     if bare in c['excuses'] and not any(p < k < p + len(bare) for k in seams):
         return True
@@ -1752,7 +1775,7 @@ def _find(text, compiled, policy, t, flag_letters=False):
             p = glued.find(bare)
             while p != -1 and not full(c):
                 if p in seams and p + len(bare) in seams and not across_or(or_seams, p, len(bare)) \
-                        and not _phrase_excused(c, glued, seams, p):
+                        and not _phrase_excused(c, glued, seams, p, t):
                     hit(c, glued_at[p:p + len(bare)], None, 'phrase')
                 p = glued.find(bare, p + 1)
         if m == 'phrase' and bare and bare_may:
@@ -1760,7 +1783,7 @@ def _find(text, compiled, policy, t, flag_letters=False):
                 p = g['s'].find(bare)
                 while p != -1 and not full(c):
                     if p in g['seams'] and p + len(bare) in g['seams'] and not across_or(g['ors'], p, len(bare)) \
-                            and not _phrase_excused(c, g['s'], g['seams'], p):
+                            and not _phrase_excused(c, g['s'], g['seams'], p, t):
                         hit(c, g['at'][p:p + len(bare)], None, 'phrase')
                     p = g['s'].find(bare, p + 1)
 
