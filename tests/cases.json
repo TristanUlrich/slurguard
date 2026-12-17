@@ -14576,6 +14576,35 @@
      "want": "allow"
     }
    ]
+  },
+  {
+   "name": "slash-means-or",
+   "why": "A slash between two words means or (he/she, and/or): no phrase runs across it; the same phrase written with a hyphen or a space is still read",
+   "options": {
+    "preset": "standard",
+    "mode": "text",
+    "locale": "en"
+   },
+   "ops": [],
+   "queries": [],
+   "cases": [
+    {
+     "text": "he/she should go",
+     "want": "allow"
+    },
+    {
+     "text": "ask him if he/she is coming",
+     "want": "allow"
+    },
+    {
+     "text": "you he-she freak",
+     "want": "review"
+    },
+    {
+     "text": "n/gger",
+     "want": "refuse"
+    }
+   ]
   }
  ]
 }

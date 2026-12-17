@@ -1481,7 +1481,19 @@ def _find(text, compiled, policy, t, flag_letters=False):
         return any(covers(r, p, n_x, first, last) for r, p, n_x in occ)
 
     glued, glued_at, seams = '', [], {0}
-    for v in views:
+
+    # a slash between two words means "or" (he/she, and/or): no phrase runs across it
+    def or_join(a, b):
+        x, y = (a, b) if a['tok']['from'] < b['tok']['from'] else (b, a)
+        return y['tok']['from'] - x['tok']['to'] == 1 and items[x['tok']['to']]['c'] == '/'
+
+    def across_or(ors, p, n_):
+        return any(p < k < p + n_ for k in ors)
+
+    or_seams = set()
+    for n, v in enumerate(views):
+        if n and or_join(views[n - 1], v):
+            or_seams.add(len(glued))
         glued += v['primary']['s']
         glued_at.extend(v['primary']['at'])
         seams.add(len(glued))
@@ -1492,9 +1504,11 @@ def _find(text, compiled, policy, t, flag_letters=False):
         if not any(fam in v['special'] for v in views):
             continue
         order = list(reversed(views)) if fam == 'rev' else views
-        g = {'s': '', 'at': [], 'seams': {0}}
-        for v in order:
+        g = {'s': '', 'at': [], 'seams': {0}, 'ors': set()}
+        for n, v in enumerate(order):
             r = v['special'].get(fam) or v['primary']
+            if n and or_join(order[n - 1], v):
+                g['ors'].add(len(g['s']))
             g['s'] += r['s']
             g['at'].extend(r['at'])
             g['seams'].add(len(g['s']))
@@ -1737,14 +1751,16 @@ def _find(text, compiled, policy, t, flag_letters=False):
         if m == 'phrase' and bare and bare_may and bare in glued:
             p = glued.find(bare)
             while p != -1 and not full(c):
-                if p in seams and p + len(bare) in seams and not _phrase_excused(c, glued, seams, p):
+                if p in seams and p + len(bare) in seams and not across_or(or_seams, p, len(bare)) \
+                        and not _phrase_excused(c, glued, seams, p):
                     hit(c, glued_at[p:p + len(bare)], None, 'phrase')
                 p = glued.find(bare, p + 1)
         if m == 'phrase' and bare and bare_may:
             for g in glued_alts:
                 p = g['s'].find(bare)
                 while p != -1 and not full(c):
-                    if p in g['seams'] and p + len(bare) in g['seams'] and not _phrase_excused(c, g['s'], g['seams'], p):
+                    if p in g['seams'] and p + len(bare) in g['seams'] and not across_or(g['ors'], p, len(bare)) \
+                            and not _phrase_excused(c, g['s'], g['seams'], p):
                         hit(c, g['at'][p:p + len(bare)], None, 'phrase')
                     p = g['s'].find(bare, p + 1)
 

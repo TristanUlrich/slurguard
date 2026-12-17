@@ -1208,15 +1208,30 @@ function find(text, compiled, policy, t, flagLetters = false) {
   // glued view for names: every word stuck together, seams remembered
   let glued = '';
   const gluedAt = [], seams = new Set([0]);
-  for (const v of views) { glued += v.primary.s; for (const k of v.primary.at) gluedAt.push(k); seams.add(glued.length); }
+  // a slash between two words means "or" (he/she, and/or): no phrase runs across it
+  const orJoin = (a, b) => {
+    const [x, y] = a.tok.from < b.tok.from ? [a, b] : [b, a];
+    return y.tok.from - x.tok.to === 1 && items[x.tok.to].c === '/';
+  };
+  const orSeams = new Set();
+  for (let n = 0; n < views.length; n++) {
+    const v = views[n];
+    if (n && orJoin(views[n - 1], v)) orSeams.add(glued.length);
+    glued += v.primary.s; for (const k of v.primary.at) gluedAt.push(k); seams.add(glued.length);
+  }
+  const acrossOr = (ors, p, L) => [...ors].some((k) => p < k && k < p + L);
   // the same, word by word, through each disguise that rewrites every word: stretched letters,
   // doubled letters, and text shown backwards (whose words also come in reverse order)
   const gluedAlts = [];
   for (const fam of ['sq', 'half', 'rev']) {
     if (!views.some((v) => v.special[fam])) continue;
     const order = fam === 'rev' ? [...views].reverse() : views;
-    const g = { s: '', at: [], seams: new Set([0]) };
-    for (const v of order) { const r = v.special[fam] ?? v.primary; g.s += r.s; g.at.push(...r.at); g.seams.add(g.s.length); }
+    const g = { s: '', at: [], seams: new Set([0]), ors: new Set() };
+    for (let n = 0; n < order.length; n++) {
+      const v = order[n], r = v.special[fam] ?? v.primary;
+      if (n && orJoin(order[n - 1], v)) g.ors.add(g.s.length);
+      g.s += r.s; g.at.push(...r.at); g.seams.add(g.s.length);
+    }
     gluedAlts.push(g);
   }
   const allReadings = [];
@@ -1419,7 +1434,7 @@ function find(text, compiled, policy, t, flagLetters = false) {
     if (m === 'phrase' && c.bare && bareMay && glued.includes(c.bare)) {
       let p = glued.indexOf(c.bare);
       while (p !== -1 && !full(c)) {
-        if (seams.has(p) && seams.has(p + c.bare.length) && !phraseExcused(c, glued, seams, p)) hit(c, gluedAt.slice(p, p + c.bare.length), null, 'phrase');
+        if (seams.has(p) && seams.has(p + c.bare.length) && !acrossOr(orSeams, p, c.bare.length) && !phraseExcused(c, glued, seams, p)) hit(c, gluedAt.slice(p, p + c.bare.length), null, 'phrase');
         p = glued.indexOf(c.bare, p + 1);
       }
     }
@@ -1427,7 +1442,7 @@ function find(text, compiled, policy, t, flagLetters = false) {
       for (const g of gluedAlts) {
         let p = g.s.indexOf(c.bare);
         while (p !== -1 && !full(c)) {
-          if (g.seams.has(p) && g.seams.has(p + c.bare.length) && !phraseExcused(c, g.s, g.seams, p)) hit(c, g.at.slice(p, p + c.bare.length), null, 'phrase');
+          if (g.seams.has(p) && g.seams.has(p + c.bare.length) && !acrossOr(g.ors, p, c.bare.length) && !phraseExcused(c, g.s, g.seams, p)) hit(c, g.at.slice(p, p + c.bare.length), null, 'phrase');
           p = g.s.indexOf(c.bare, p + 1);
         }
       }

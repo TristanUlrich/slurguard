@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- **A slash between two words means "or".** No phrase is read across it: "he/she" and "she/he"
+  were read as the transphobic slur "he-she", the commonest wrong hold left on innocent comments.
+  The slur written with a hyphen or a space is still held, and a slash standing for a letter
+  inside a word (n/gger) is still read. Innocent Civil Comments held, English declared, text mode:
+  2.4 % to 2.3 % on the open half, 2.3 % to 2.2 % on the sealed half; one identity attack of the
+  open half that lists "he/she" among other words is no longer held, the sealed half does not change.
+
 - **A real word is no disguise.** Three readings made for disguises fell on ordinary English:
   the end of a word after its apostrophe glued to the next word ("it's past time", "Hawaii's past"
   read the German slur Spast), letters running together ("click", "clicking", "cling" read dick,
