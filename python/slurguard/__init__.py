@@ -1825,11 +1825,13 @@ def _find(text, compiled, policy, t, flag_letters=False):
                 else:
                     variants.append({'s': core, 'r': r, 'v': v, 'tag': 'one-letter-off', 'typo': True, 'cap': 'review',
                                      'cut': 0, 'end': len(core)})
-        # digits at an end read as letters too (f49907): whole word, the sure hate words only, held
+        # digits at an end read as letters too (f49907, 7un73): whole word, hate words only (a
+        # contextual one still wakes only where it would undisguised, a word of the bulk vocabulary
+        # only where its language is declared), held
         for n in v['numeric'] or ():
             if re.fullmatch('[a-z]{4,}', n['s']):
                 variants.append({'s': n['s'], 'r': n, 'v': v, 'tag': None if 'leetspeak' in v['how'] else 'leetspeak',
-                                 'min': 4, 'exactOnly': True, 'cap': 'review', 'sure': True})
+                                 'min': 4, 'exactOnly': True, 'cap': 'review', 'hateOnly': True})
         # a word of a real writing system read through fancy-text fonts: whole word, held at most
         if v['styledExact']:
             variants.append({'s': v['styledExact']['s'], 'r': v['styledExact'], 'v': v, 'tag': 'styled-letters',
@@ -1944,6 +1946,11 @@ def _find(text, compiled, policy, t, flag_letters=False):
             # French, not the contextual cava
             if (v.get('typo') or v.get('tag') == 'split-word') and (e.get('requires_locale') or e.get('ambiguous') or e.get('polysemous')
                                   or str(c['id']).startswith(('wikt.', 'veille.', 'native.'))):
+                continue
+            # ...and a word of the bulk vocabulary only where its language is declared (ji69 read jigg)
+            if v.get('hateOnly') and (not (e.get('category') in _HATE_CODE or e.get('category') == 'custom') or
+                                      (str(c['id']).startswith(('wikt.', 'veille.', 'native.'))
+                                       and str(e.get('lang')) not in policy['locale'])):
                 continue
             if v.get('sure') and (e.get('requires_locale') or e.get('ambiguous') or e.get('polysemous') or e.get('ordinary_in')
                                   or str(c['id']).startswith(('wikt.', 'veille.', 'native.'))

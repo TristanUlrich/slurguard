@@ -1504,8 +1504,10 @@ function find(text, compiled, policy, t, flagLetters = false) {
         variants.push(core === r.s ? { s: r.s, r, v, tag: 'one-letter-off', typo: true, cap: 'review' }
           : { s: core, r, v, tag: 'one-letter-off', typo: true, cap: 'review', cut: 0, end: core.length });
     }
-    // digits at an end read as letters too (f49907): whole word, the sure hate words only, held
-    if (v.numeric) for (const n of v.numeric) if (/^[a-z]{4,}$/.test(n.s)) variants.push({ s: n.s, r: n, v, tag: v.how.includes('leetspeak') ? null : 'leetspeak', min: 4, exactOnly: true, cap: 'review', sure: true });
+    // digits at an end read as letters too (f49907, 7un73): whole word, hate words only (a
+    // contextual one still wakes only where it would undisguised, a word of the bulk vocabulary
+    // only where its language is declared), held
+    if (v.numeric) for (const n of v.numeric) if (/^[a-z]{4,}$/.test(n.s)) variants.push({ s: n.s, r: n, v, tag: v.how.includes('leetspeak') ? null : 'leetspeak', min: 4, exactOnly: true, cap: 'review', hateOnly: true });
     // a word of a real writing system read through fancy-text fonts: whole word, held at most
     if (v.styledExact) variants.push({ s: v.styledExact.s, r: v.styledExact, v, tag: 'styled-letters', min: 3, cap: 'review' });
     // letters that run together on screen: rn for m, cl for d, vv for w, ri for n
@@ -1590,6 +1592,9 @@ function find(text, compiled, policy, t, flagLetters = false) {
       // ...and two words are glued back together only for those words too: "ça va" is two words of
       // French, not the contextual cava
       if ((v.typo || v.tag === 'split-word') && (c.entry.requires_locale || c.entry.ambiguous || c.entry.polysemous || /^(wikt|veille|native)\./.test(String(c.id)))) continue;
+      // ...and a word of the bulk vocabulary only where its language is declared (ji69 read jigg)
+      if (v.hateOnly && (!(HATE_CODE.has(c.entry.category) || c.entry.category === 'custom') ||
+        (/^(wikt|veille|native)\./.test(String(c.id)) && !policy.locale.includes(String(c.entry.lang))))) continue;
       if (v.sure && (c.entry.requires_locale || c.entry.ambiguous || c.entry.polysemous || c.entry.ordinary_in ||
         /^(wikt|veille|native)\./.test(String(c.id)) || !(HATE_CODE.has(c.entry.category) || c.entry.category === 'custom'))) continue;
       if (c.excuses.includes(v.s) || policy.allowBare.includes(v.s)) continue;

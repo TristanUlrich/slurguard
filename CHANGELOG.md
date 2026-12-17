@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+- **Digits at the end read as letters reach every hate word** (`7un73` for Tunte, `m0n90`,
+  `m4r1c45`), not only the ones written by hand: a contextual word still wakes only where it would
+  undisguised, and a word of the bulk vocabulary only where its language is declared (`ji69` read
+  as a Wiktionary slur was held otherwise). Disguised HateCheck slurs without a language: 1,571 to
+  1,577 on the open half, 2,089 to 2,095 on the sealed half; with the language declared: 1,841 to
+  1,862 and 2,460 to 2,488; SIXFINGERS disguises 1,436 to 1,446. None of 426,778 usernames is held
+  in name mode, text mode, or with German, Spanish, Portuguese or Italian declared, and the
+  benchmark's real names do not change.
+
 - **Two neighbouring letters swapped are read** (`ngiger`, `fagogt`), from six letters in a message
   and seven in a name, against the hate words written by hand with no ordinary sense anywhere, held
   for a person. Disguised HateCheck slurs in name mode: 1,557 to 1,571 on the open half, 2,079 to

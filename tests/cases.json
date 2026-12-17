@@ -14421,6 +14421,53 @@
      "want": "allow"
     }
    ]
+  },
+  {
+   "name": "digits-at-the-end-contextual-de",
+   "why": "Digits at the end read as letters reach a contextual hate word where its language is declared",
+   "options": {
+    "preset": "standard",
+    "locale": "de"
+   },
+   "ops": [],
+   "queries": [],
+   "cases": [
+    {
+     "text": "7un73",
+     "want": "review"
+    },
+    {
+     "text": "Klaus1999",
+     "want": "allow"
+    }
+   ]
+  },
+  {
+   "name": "digits-at-the-end-bulk-asleep",
+   "why": "Without a declared language, digits at the end do not reach the bulk vocabulary (ji69 is a username)",
+   "options": {
+    "preset": "standard"
+   },
+   "ops": [],
+   "queries": [],
+   "cases": [
+    {
+     "text": "ji69",
+     "want": "allow"
+    },
+    {
+     "text": "jock123",
+     "want": "allow"
+    },
+    {
+     "text": "123pako",
+     "want": "allow"
+    },
+    {
+     "text": "m0n90",
+     "want": "review"
+    }
+   ]
   }
  ]
 }
