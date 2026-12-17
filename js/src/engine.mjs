@@ -1120,8 +1120,11 @@ function find(text, compiled, policy, t, flagLetters = false) {
     const at0 = start0 - before.length, src = String(text ?? '');
     const ch1 = at0 + ch0.length < src.length ? String.fromCodePoint(src.codePointAt(at0 + ch0.length)) : '';
     const capital = ch0 !== '' && ch0.toLowerCase() !== ch0;
+    // ...or opening it, for a mild word that is itself a first name (Richard, Karen: the dictionary writes
+    // it with a capital, so a capital says nothing more at the start of a sentence; "Moron!" still counts)
+    const titled = /^\p{Lu}\p{Ll}+$/u.test(String(c.term ?? "")) && !HATE_CODE.has(c.entry.category) && (c.entry.severity ?? 4) <= 2;
     const named = capital && ch1.toLowerCase() === ch1 && ch1.toUpperCase() !== ch1 &&
-      !/(^|[.!?¿¡:…"“«])$/u.test(src.slice(0, at0).trimEnd());
+      (titled || !/(^|[.!?¿¡:…"“«])$/u.test(src.slice(0, at0).trimEnd()));
     let action = actionFor(c, policy, exact, named ? 2 : capital ? 1 : 0);
     if (cap && RANK[action] > RANK[cap]) action = cap;
     // already reported here: a stricter reading of the same place wins (a typo held, then the

@@ -14728,6 +14728,31 @@
      "want": "mask"
     }
    ]
+  },
+  {
+   "name": "first-name-opening-sentence",
+   "why": "A mild word that is itself a first name (Richard), written as a name, is a name at the start of a sentence too; written small it is the word; a hateful one stays",
+   "options": {
+    "preset": "standard",
+    "mode": "text",
+    "locale": "en"
+   },
+   "ops": [],
+   "queries": [],
+   "cases": [
+    {
+     "text": "Richard said no",
+     "want": "allow"
+    },
+    {
+     "text": "Richard Nixon resigned",
+     "want": "allow"
+    },
+    {
+     "text": "you are a richard",
+     "want": "mask"
+    }
+   ]
   }
  ]
 }

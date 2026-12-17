@@ -1420,8 +1420,14 @@ def _find(text, compiled, policy, t, flag_letters=False):
         # then a name word stays asleep even where its language is declared
         ch1 = raw[k + 1:k + 2]
         capital = ch0 != '' and ch0.lower() != ch0
+        # ...or opening it, for a mild word that is itself a first name (Richard, Karen: the dictionary writes
+        # it with a capital, so a capital says nothing more at the start of a sentence; "Moron!" still counts)
+        term = c.get('term') or ''
+        titled = (len(term) > 1 and unicodedata.category(term[0]) == 'Lu'
+                  and all(unicodedata.category(ch) == 'Ll' for ch in term[1:])
+                  and c['entry'].get('category') not in _HATE_CODE and (c['entry'].get('severity') or 4) <= 2)
         named = (capital and ch1.lower() == ch1 and ch1.upper() != ch1
-                 and not re.search(r'(^|[.!?¿¡:…"“«])$', raw[:k].rstrip()))
+                 and (titled or not re.search(r'(^|[.!?¿¡:…"“«])$', raw[:k].rstrip())))
         action = _action_for(c, policy, exact, 2 if named else 1 if capital else 0)
         if cap and RANK[action] > RANK[cap]:
             action = cap

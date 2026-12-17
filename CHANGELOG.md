@@ -2,6 +2,17 @@
 
 ## Unreleased
 
+- **A mild word that is itself a first name is a name at the start of a sentence too.** A word that
+  is also a name, written with a capital in the middle of a sentence, already stayed asleep where its
+  language is declared. When the dictionary itself writes the word with a capital ("Richard", "Karen",
+  "Fred") and it is not a hateful one (severity 2 or less), the capital opening a sentence is read the
+  same way: "Richard, you are right" and "Richard Nixon" pass; "you are a richard" is still masked;
+  a slur written as a name, or a word the dictionary writes small ("Moron!"), is unchanged. Innocent
+  Civil Comments held, English declared, text mode: 14 fewer on the open half (all "Richard"),
+  1.7 % to 1.6 % on the sealed half; the hostile comments held only for a "Richard" in them are no
+  longer (insults 11.5 % to 11.4 %, identity attacks 17.6 % to 17.4 % on the sealed half). The
+  insulting sentences and HateCheck slurs do not change.
+
 - **A phrase is not read across words cut elsewhere.** In the glued view, where a text's words are
   read stuck together, "a shell" was read as "as hell". The text's word breaks inside a phrase must
   now be none (written glued) or hold every space of the phrase (spaced letters, "f u c k you").
