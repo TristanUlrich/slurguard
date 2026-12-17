@@ -14468,6 +14468,57 @@
      "want": "review"
     }
    ]
+  },
+  {
+   "name": "own-language-ordinary-asleep",
+   "why": "A dictionary word ordinary in its own language (ordinary in en:flip) stays asleep with the language declared; polysemous: true wakes it",
+   "options": {
+    "preset": "standard",
+    "mode": "text",
+    "locale": "en"
+   },
+   "ops": [],
+   "queries": [],
+   "cases": [
+    {
+     "text": "you flip",
+     "want": "allow"
+    },
+    {
+     "text": "Moose go home",
+     "want": "allow"
+    },
+    {
+     "text": "total engineering",
+     "want": "allow"
+    },
+    {
+     "text": "too many muzzies",
+     "want": "review"
+    }
+   ]
+  },
+  {
+   "name": "own-language-ordinary-woken",
+   "why": "polysemous: true wakes the words ordinary in their own language",
+   "options": {
+    "preset": "standard",
+    "mode": "text",
+    "locale": "en",
+    "polysemous": true
+   },
+   "ops": [],
+   "queries": [],
+   "cases": [
+    {
+     "text": "you flip",
+     "want": "review"
+    },
+    {
+     "text": "Moose go home",
+     "want": "review"
+    }
+   ]
   }
  ]
 }

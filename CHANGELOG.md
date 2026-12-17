@@ -2,6 +2,17 @@
 
 ## Unreleased
 
+- **Dictionary words that are ordinary in their own language stay asleep when the language is
+  declared** (rule 4 of the build, polysemous), whatever way the dictionary says it: "ordinary in
+  en:flip" or "among the 50,000 most frequent words of its language" now count like "also has an
+  ordinary sense". 215 words (Flip, Moose, GRID, cancer, engineering, -pot, Mormons...), and their
+  forms; a word whose first sense is the slur stays contextual, and "en:of:" (a form of another
+  word) or "proper name" alone do not count. Innocent Civil Comments held, English declared, text
+  mode: 4.2 % to 2.7 % on the open half (24,907 comments), 4.1 % to 2.5 % on the sealed half
+  (24,879). Cost: insulting sentences of the benchmark 1,104 to 1,100 (1,101 to 1,096 with the
+  language declared: Jihadi), HateCheck slurs with the language declared 253 to 252; refusals of
+  hateful comments do not change. `polysemous: true` wakes them again.
+
 - **The parity check between JavaScript and Python also declares languages**: German, Spanish,
   Arabic and Hindi in a name, English, French and Croatian in a message, on top of the four presets.
   Many readings depend on the declared language, and none of them was compared before. 24,012 texts

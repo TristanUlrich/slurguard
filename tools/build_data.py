@@ -424,11 +424,35 @@ if os.path.exists(path):
             e['requires_locale'] = True
             e['collides_with'] = (e.get('collides_with', '') + '; real name: ' + ', '.join(found[:4])).strip('; ')
 
+# 4b. A dictionary word whose ordinary sense is in its own language, written "ordinary in en:flip"
+# or "among the 50,000 most frequent words of its language" rather than "also has an ordinary
+# sense", is polysemous too (rule 4): Flip, Moose, Richard, engineering, cancer were woken by a
+# declared language alone and held innocent comments. A slur first stays contextual (PRIMARY).
+def _own_ordinary(e):
+    if not re.match(r'(wikt|veille|native)\.', e['id']) or not e.get('ambiguous') or e.get('polysemous'):
+        return False
+    if e['id'] in PRIMARY or e.get('form_of') in PRIMARY:
+        return False
+    lang, coll = str(e.get('lang') or ''), str(e.get('collides_with') or '')
+    # "en:of:Muzzie" says a form of another word, here the slur itself: not an ordinary sense
+    # ...nor "en:proper name" alone: a capital already tells a name (Muzzie, a slur, is also a name)
+    return bool(re.search(r'(^|[ ,;])%s:(?!of:|proper name)' % re.escape(lang), coll)) or (lang == 'en' and 'most frequent words of its language' in coll)
+_own = 0
+for e in entries:
+    if _own_ordinary(e):
+        e['polysemous'] = True
+        _own += 1
+print(_own, 'dictionary words ordinary in their own language made polysemous')
+
 # An inflected form or variant carries its lemma's doubts: when "Pike" or "Fritz" is a real name or an
 # ordinary word somewhere, "Pikes" and "Fritzen" are contextual too, whatever their own spelling.
 by_id = {e['id']: e for e in entries}
 for e in entries:
+    lemma_id = e.get('form_of')
     lemma = by_id.get(e.pop('form_of', None))      # the lemma's id spells the lemma: never shipped
+    if lemma is not None and lemma.get('polysemous') and not e.get('polysemous') and e['id'] not in PRIMARY \
+            and lemma_id not in PRIMARY and re.match(r'(wikt|veille|native)\.', e['id']):
+        e['polysemous'] = True     # Mormons like Mormon
     if lemma is not None and lemma.get('requires_locale') and not e.get('requires_locale'):
         e['ambiguous'] = 'high'
         e['requires_locale'] = True
