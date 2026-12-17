@@ -2,6 +2,20 @@
 
 ## Unreleased
 
+- **An ordinary word with its own Wiktionary record is asleep.** The build counted the ordinary
+  senses of a record that also carries the offensive one; when Wiktionary gives the ordinary word a
+  record of its own ("heap", the noun, beside "heap", the slur), those senses were never seen, and the
+  entry stayed awake once English was declared. `tools/ordinary_pages.py` counts every record of the
+  word and lists in `data/ordinary-pages.json` the 88 entries with at least three ordinary senses in
+  use (not obsolete, archaic or rare) for each offensive one: heap, bummer, ding, gin, slate, Karen.
+  They are polysemous (rule 4). A slur whose offensive sense comes first stays as it was, and so do
+  slurs with few ordinary senses (homo, mong, hillbilly: 3 against 2). A form that is also a form of
+  another, awake slur keeps following it ("muzzies", plural of muzzy and of Muzzie). One real loss:
+  "trollop", whose ordinary record is a verb, is asleep too (the `polysemous` option wakes it).
+  Innocent Civil Comments held, English declared, text mode: 2.0 % to 1.9 % on the open half, 1.9 %
+  to 1.7 % on the sealed half. The insulting sentences and HateCheck slurs do not change; the hostile
+  comments held only for "bummer", "ding dong" or "tossing" are no longer (insults 11.7 % to 11.5 % on
+  the sealed half).
 - **The collision note keeps the word's own language.** The note of the other words an entry collides
   with is cut after eight; the ordinary words of the entry's own language now come first
   (`tools/build_wiktionary.py`; the 210 entries it changes are carried into `data/sources/wiktionary.json`).

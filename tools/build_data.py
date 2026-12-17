@@ -196,6 +196,8 @@ _ordinary = os.path.join(ROOT, 'data', 'ordinary-words.json')
 ORDINARY_WORDS = json.load(open(_ordinary, encoding='utf-8'))['words'] if os.path.exists(_ordinary) else {}
 _primary = os.path.join(ROOT, 'data', 'primary-senses.json')
 PRIMARY = set(json.load(open(_primary, encoding='utf-8'))) if os.path.exists(_primary) else set()
+_pages = os.path.join(ROOT, 'data', 'ordinary-pages.json')
+ORDINARY_PAGES = set(json.load(open(_pages, encoding='utf-8'))) if os.path.exists(_pages) else set()
 
 
 # a category or severity decided by a person for a dictionary entry (data/recategorised.json: a word
@@ -231,6 +233,10 @@ for name in ('dsojevic.json', 'wiktionary.json', 'romanized.json'):
                 e['requires_locale'] = True
             # 4. a word its own language mostly uses innocently (apple, banana, artistic) is
             #    never active by default, even with the language declared: option `polysemous`.
+            # ...and so is one whose ordinary word has its own Wiktionary record, with at least three
+            # ordinary senses for each offensive one (tools/ordinary_pages.py): heap, gammon, dozen
+            if e['id'] in ORDINARY_PAGES:
+                e['polysemous'] = True
             if e.get('polysemous') or 'also has an ordinary sense' in e.get('collides_with', ''):
                 e['polysemous'] = True
             # ...unless its offensive sense is the FIRST sense Wiktionary gives (tools/primary_senses.py):
@@ -461,11 +467,19 @@ print(_own, 'dictionary words ordinary in their own language made polysemous')
 # An inflected form or variant carries its lemma's doubts: when "Pike" or "Fritz" is a real name or an
 # ordinary word somewhere, "Pikes" and "Fritzen" are contextual too, whatever their own spelling.
 by_id = {e['id']: e for e in entries}
+# ...but a form that is also a form of another slur, awake, follows that one: "muzzies" is the plural of
+# muzzy (blurry, asleep by its ordinary record) and of Muzzie, the slur
+_awake = {(str(e.get('lang')), e['term'].lower()) for e in entries if not e.get('polysemous')}
+def _form_of_awake_slur(e):
+    lang = str(e.get('lang') or '')
+    return any((lang, m.group(1).lower()) in _awake
+               for m in re.finditer(r'%s:of:([^,;]+)' % re.escape(lang), str(e.get('collides_with') or '')))
 for e in entries:
     lemma_id = e.get('form_of')
     lemma = by_id.get(e.pop('form_of', None))      # the lemma's id spells the lemma: never shipped
     if lemma is not None and lemma.get('polysemous') and not e.get('polysemous') and e['id'] not in PRIMARY \
-            and lemma_id not in PRIMARY and re.match(r'(wikt|veille|native)\.', e['id']):
+            and lemma_id not in PRIMARY and re.match(r'(wikt|veille|native)\.', e['id']) \
+            and not (lemma_id in ORDINARY_PAGES and _form_of_awake_slur(e)):
         e['polysemous'] = True     # Mormons like Mormon
     if lemma is not None and lemma.get('requires_locale') and not e.get('requires_locale'):
         e['ambiguous'] = 'high'

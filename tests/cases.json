@@ -14650,6 +14650,51 @@
      "want": "mask"
     }
    ]
+  },
+  {
+   "name": "ordinary-record-asleep",
+   "why": "An ordinary word with its own Wiktionary record, three senses in use for each offensive one (heap, dozen, bummer), stays asleep with the language declared; its slur-only forms (muzzies) stay awake",
+   "options": {
+    "preset": "standard",
+    "mode": "text",
+    "locale": "en"
+   },
+   "ops": [],
+   "queries": [],
+   "cases": [
+    {
+     "text": "a heap of junk",
+     "want": "allow"
+    },
+    {
+     "text": "top of the heap",
+     "want": "allow"
+    },
+    {
+     "text": "a dozen eggs",
+     "want": "allow"
+    },
+    {
+     "text": "what a bummer",
+     "want": "allow"
+    },
+    {
+     "text": "ding dong",
+     "want": "allow"
+    },
+    {
+     "text": "lead head jigs and a bobber",
+     "want": "allow"
+    },
+    {
+     "text": "the Mormons of Utah",
+     "want": "allow"
+    },
+    {
+     "text": "too many muzzies",
+     "want": "review"
+    }
+   ]
   }
  ]
 }
