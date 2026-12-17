@@ -14471,7 +14471,7 @@
   },
   {
    "name": "hitler-nazi-names",
-   "why": "the Nazi leader picked as a username is refused, nazi held (also a Persian first name); a real name that contains it passes",
+   "why": "the Nazi leader picked as a username is refused, nazi held (also a Persian first name); a real name that contains it passes; the surnames come from the learning sources (Wikidata, GeoNames), never from the benchmark",
    "options": {
     "preset": "standard"
    },
