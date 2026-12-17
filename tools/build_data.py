@@ -441,7 +441,16 @@ def _own_ordinary(e):
         return False
     # "en:of:Muzzie" says a form of another word, here the slur itself: not an ordinary sense
     # ...nor "en:proper name" alone: a capital already tells a name (Muzzie, a slur, is also a name)
-    return bool(re.search(r'(^|[ ,;])%s:(?!of:|proper name)' % re.escape(lang), coll)) or (lang == 'en' and 'most frequent words of its language' in coll)
+    # ...nor an acronym for a word that is none, nor a form with digits or a slash (ABO, A/B/O, 4-8-0 for
+    # abo, a slur in Australia; POS stays asleep beside its own collisions)
+    words = [m.group(2) for m in re.finditer(r'(^|[ ,;])%s:((?!of:|proper name)[^,;]+)' % re.escape(lang), coll)]
+    # ...nor a word that differs only by its accents (Norwegian fån for fan, the swear word): who means it
+    # types the accent, while a capital is often left out (mat for Mat)
+    bare_ = lambda x: ''.join(ch for ch in unicodedata.normalize('NFD', x.lower()) if not unicodedata.combining(ch))
+    words = [w for w in words if not (bare_(w) == bare_(e['term']) and w.lower() != e['term'].lower())]
+    caps = lambda x: x == x.upper() and x != x.lower() and len(x) > 1
+    return any(not re.search(r'[\d/]', w) and not (caps(w) and not caps(e['term'])) for w in words) \
+        or (lang == 'en' and 'most frequent words of its language' in coll)
 _own = 0
 for e in entries:
     if _own_ordinary(e):

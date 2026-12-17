@@ -2,6 +2,17 @@
 
 ## Unreleased
 
+- **The collision note keeps the word's own language.** The note of the other words an entry collides
+  with is cut after eight; the ordinary words of the entry's own language now come first
+  (`tools/build_wiktionary.py`; the 210 entries it changes are carried into `data/sources/wiktionary.json`).
+  Rule 4b of the build read "Mat" (with "mat"), "Les" (with "les") and "Pat" as awake slurs because the
+  English word had been cut off. Rule 4b no longer counts a word that differs only by its accents
+  (Norwegian "fån" no longer puts the swear word "fan" to sleep; "cộng" in Vietnamese wakes), nor an
+  acronym for a word that is none ("ABO" for "abo", a slur in Australia, which stays awake), nor a form
+  with digits or a slash ("/pos": "POS" wakes). Innocent Civil Comments held, English declared, text
+  mode: 15 fewer on the open half, 6 more, all calling someone a POS; insults caught 11.4 % to 11.7 %
+  on the sealed half, identity attacks 17.4 % to 17.6 %.
+
 - **Two more real words that were read as disguises.** An entry searched inside words is also sought
   with its doubled letters squeezed ("titties" as "tities"); the real words that hold the squeezed form
   but not the entry (entities, quantities, identities, utilities, abdomen, domestic) are now its

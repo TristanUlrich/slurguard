@@ -14621,6 +14621,35 @@
      "want": "refuse"
     }
    ]
+  },
+  {
+   "name": "own-language-collision-not-cut",
+   "why": "An ordinary word of the entry's own language spelled the same but for capitals (mat for Mat, les for Les) counts even when the collision note is long; a word that differs by its accents (fån) or an acronym for a word that is none (ABO for abo) does not",
+   "options": {
+    "preset": "standard",
+    "mode": "text",
+    "locale": "en"
+   },
+   "ops": [],
+   "queries": [],
+   "cases": [
+    {
+     "text": "The Mat Su Borough budget",
+     "want": "allow"
+    },
+    {
+     "text": "put out the welcome mat",
+     "want": "allow"
+    },
+    {
+     "text": "Les is right about this",
+     "want": "allow"
+    },
+    {
+     "text": "you are a crude POS",
+     "want": "mask"
+    }
+   ]
   }
  ]
 }
