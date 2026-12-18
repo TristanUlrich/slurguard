@@ -2028,9 +2028,9 @@ def _find(text, compiled, policy, t, flag_letters=False):
             # names (the Czech negryni, one letter from Negroni)
             e = c['entry']
             # ...and two words are glued back together only for those words too: "ca va" is two words of
-            # French, not the contextual cava
+            # French, not the contextual cava; nor for a street spelling, itself a disguise ("5 hits" is not shitts)
             if (v.get('typo') or v.get('tag') == 'split-word') and (e.get('requires_locale') or e.get('ambiguous') or e.get('polysemous')
-                                  or str(c['id']).startswith(('wikt.', 'veille.', 'native.'))):
+                                  or str(c['id']).startswith(('wikt.', 'veille.', 'native.', 'spell.'))):
                 continue
             # ...and a word of the bulk vocabulary only where its language is declared (ji69 read jigg)
             if v.get('hateOnly') and (not (e.get('category') in _HATE_CODE or e.get('category') == 'custom') or

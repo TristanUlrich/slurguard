@@ -14950,6 +14950,60 @@
      "want": "mask"
     }
    ]
+  },
+  {
+   "name": "street-spellings",
+   "why": "The street spellings of the commonest swear words are read; a real word spelled alike is not: fvck, phuck, bytch",
+   "options": {
+    "preset": "standard",
+    "mode": "text",
+    "locale": "en"
+   },
+   "ops": [],
+   "queries": [],
+   "cases": [
+    {
+     "text": "shut the fvck up",
+     "want": "mask"
+    },
+    {
+     "text": "phuck off",
+     "want": "mask"
+    },
+    {
+     "text": "you bytch",
+     "want": "mask"
+    },
+    {
+     "text": "fax machine",
+     "want": "allow"
+    },
+    {
+     "text": "the beaching of whales",
+     "want": "allow"
+    },
+    {
+     "text": "FAQ page",
+     "want": "allow"
+    }
+   ]
+  },
+  {
+   "name": "street-spellings-as-written",
+   "why": "A street spelling is read only as written, never glued back from two words: 4 or 5 hits",
+   "options": {
+    "preset": "standard",
+    "mode": "text",
+    "locale": "en"
+   },
+   "ops": [],
+   "queries": [],
+   "cases": [
+    {
+     "text": "would have gotten 4 or 5 hits",
+     "want": "allow"
+    }
+   ]
   }
  ]
 }

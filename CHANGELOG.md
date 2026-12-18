@@ -2,6 +2,20 @@
 
 ## Unreleased
 
+- **The street spellings of the commonest swear words are read.** "fvck", "fcking", "fcuk", "fuxk",
+  "phuck", "shyt", "bytch", "biotch", "kvnt" were let through: leetspeak reads digits and symbols, not
+  one letter typed for another, and no list holds them all. `tools/spellings.py` writes them from
+  spelling rules for fuck, shit, bitch and cunt (ph for f, v for u, a vowel left out only where a k
+  sound stays whole, k, q, x or cc for ck, the usual endings) and leaves out every form that is a real
+  word somewhere: Webster's, the commonest words of the other languages (English subtitles hold the
+  street spellings themselves), the larger places of GeoNames, or a real word with an ending
+  ("beaching", "faxs"). 756 entries in `data/sources/spellings.json`, read only as written: never glued
+  back from two words ("4 or 5 hits" is not "shitts"). Measured on the test suite of rustrict, an open
+  filter in Rust (MIT): its lines to catch go from 43.1 % to 45.5 % on one half and 41.9 % to 44.8 % on
+  the other, its innocent lines do not change. Civil Comments, English declared, text mode: four more
+  insulting comments held on the open half ("f**k", "a$$"), innocent comments unchanged; the insulting
+  sentences and HateCheck slurs do not change.
+
 - **A mild word "slur first" that is also a form of a very common word is mostly innocent.** "cans"
   and "balls" stayed awake because Wiktionary gives their offensive sense first, though they are first
   the plurals of "can" and "ball": "cans of beer", "golf balls" and "curve balls" were masked.

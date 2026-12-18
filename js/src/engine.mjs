@@ -1661,8 +1661,8 @@ function find(text, compiled, policy, t, flagLetters = false) {
       // nor against the bulk Wiktionary vocabulary, whose inflections are one letter from real
       // names (the Czech negryni, one letter from Negroni)
       // ...and two words are glued back together only for those words too: "ça va" is two words of
-      // French, not the contextual cava
-      if ((v.typo || v.tag === 'split-word') && (c.entry.requires_locale || c.entry.ambiguous || c.entry.polysemous || /^(wikt|veille|native)\./.test(String(c.id)))) continue;
+      // French, not the contextual cava; nor for a street spelling, itself a disguise ("5 hits" is not shitts)
+      if ((v.typo || v.tag === 'split-word') && (c.entry.requires_locale || c.entry.ambiguous || c.entry.polysemous || /^(wikt|veille|native|spell)\./.test(String(c.id)))) continue;
       // ...and a word of the bulk vocabulary only where its language is declared (ji69 read jigg)
       if (v.hateOnly && (!(HATE_CODE.has(c.entry.category) || c.entry.category === 'custom') ||
         (/^(wikt|veille|native)\./.test(String(c.id)) && !policy.locale.includes(String(c.entry.lang))))) continue;

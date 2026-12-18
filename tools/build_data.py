@@ -287,6 +287,15 @@ for e in NATIVE['entries']:
     e = {k: v for k, v in e.items() if k != 'from'}
     e['source'] = e.get('source') or NATIVE['source']      # the Polish words of SGJP name their own
     CHAT['entries'].append(e)
+# the street spellings of the commonest English swear words (fvck, fcking, phuck, bytch), from spelling
+# rules, the real words of any language left out (data/sources/spellings.json, from tools/spellings.py)
+_sp = os.path.join(SRC, 'spellings.json')
+if os.path.exists(_sp):
+    SPELLINGS = json.load(open(_sp, encoding='utf-8'))
+    for e in SPELLINGS['entries']:
+        e = {k: v for k, v in e.items() if k != 'meaning'}
+        e['source'] = SPELLINGS['source']
+        CHAT['entries'].append(e)
 # the swear words of the same nine Wiktionaries (14 December 2026): every sense marked vulgar; read only
 # in a message of their language, declared or guessed
 VULGAR = json.load(open(os.path.join(SRC, 'native-vulgar.json'), encoding='utf-8'))
