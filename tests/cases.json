@@ -16303,6 +16303,57 @@
     }
    ],
    "queries": []
+  },
+  {
+   "name": "slur-glued-to-violence",
+   "why": "a short slur glued to a word of violence or contempt, in front or behind, a number at the end left out: held",
+   "options": {
+    "preset": "standard"
+   },
+   "ops": [],
+   "queries": [],
+   "cases": [
+    {
+     "text": "faghead",
+     "want": "review"
+    },
+    {
+     "text": "spickiller",
+     "want": "review"
+    },
+    {
+     "text": "killkikes",
+     "want": "review"
+    },
+    {
+     "text": "kikekiller99",
+     "want": "review"
+    },
+    {
+     "text": "dykeboy1999",
+     "want": "review"
+    },
+    {
+     "text": "Hangman",
+     "want": "allow"
+    },
+    {
+     "text": "Burnham",
+     "want": "allow"
+    },
+    {
+     "text": "Facebook",
+     "want": "allow"
+    },
+    {
+     "text": "Hunter1987",
+     "want": "allow"
+    },
+    {
+     "text": "Gaston",
+     "want": "allow"
+    }
+   ]
   }
  ]
 }
