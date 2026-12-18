@@ -14819,6 +14819,60 @@
      "want": "mask"
     }
    ]
+  },
+  {
+   "name": "apostrophe-ending-not-masked-letter",
+   "why": "An apostrophe before an English ending is the ending, not a hidden letter: Islam's is not islamos",
+   "options": {
+    "preset": "standard",
+    "mode": "text",
+    "locale": "en"
+   },
+   "ops": [],
+   "queries": [],
+   "cases": [
+    {
+     "text": "Islam's history is long",
+     "want": "allow"
+    },
+    {
+     "text": "Islam’s history is long",
+     "want": "allow"
+    },
+    {
+     "text": "wh're",
+     "want": "mask"
+    },
+    {
+     "text": "n'gger",
+     "want": "refuse"
+    }
+   ]
+  },
+  {
+   "name": "glued-real-english-word",
+   "why": "An English word spelled with a word people glue to a slur is no disguise: thefts is not the fts",
+   "options": {
+    "preset": "standard",
+    "mode": "text",
+    "locale": "en"
+   },
+   "ops": [],
+   "queries": [],
+   "cases": [
+    {
+     "text": "car thefts are down",
+     "want": "allow"
+    },
+    {
+     "text": "Uranus is cold",
+     "want": "allow"
+    },
+    {
+     "text": "you fts",
+     "want": "mask"
+    }
+   ]
   }
  ]
 }

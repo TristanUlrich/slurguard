@@ -693,6 +693,8 @@ function categoryRule(c, policy) {
 // languages that write every noun with a capital (einen guten Fick): where such a language is declared,
 // a capital says nothing of a name (on a guess the capital still keeps Stoffel asleep: measured)
 const NOUN_CAPS = new Set(['de', 'lb', 'bar', 'gsw', 'nds', 'ksh', 'pfl', 'swg', 'vmf', 'sli']);
+// the English endings an apostrophe opens (it's, I'd, I'm, we'll, I've, don't; not "re": wh're)
+const APOS_TAILS = new Set(['s', 't', 'd', 'm', 'll', 've']);
 
 function wordAwake(e, policy, capital) {
   const l = String(e.lang);
@@ -986,6 +988,8 @@ function find(text, compiled, policy, t, flagLetters = false) {
     const x = items[a.tok.to];
     if (x.L || x.D || /\s/.test(x.c) || a.primary.s.length + b.primary.s.length + 1 > 40) continue;
     if (a.primary.s.length + b.primary.s.length < 4 || /[^a-z]/.test(a.primary.s + b.primary.s)) continue;
+    // an apostrophe before an English ending is the ending, not a hidden letter ("Islam's" is not islamos)
+    if ((x.c === "'" || x.c === '\u2019') && APOS_TAILS.has(b.primary.s)) continue;
     const r = { s: a.primary.s + '*' + b.primary.s, at: [...a.primary.at, a.tok.to, ...b.primary.at], sepMask: a.primary.s.length };
     words.push({ all: [r], primary: r, how: ['masked-letters'], tok: { from: a.tok.from, to: b.tok.to } });
   }

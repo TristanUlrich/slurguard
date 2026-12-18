@@ -2,6 +2,17 @@
 
 ## Unreleased
 
+- **An apostrophe before an English ending is not a hidden letter, and an English word is no glued
+  disguise.** "Islam's" was read with its apostrophe as a masked letter, "islamos", a Spanish slur,
+  and refused; an apostrophe followed by s, t, d, m, ll or ve is now the ending it opens ("wh're"
+  is still masked: "re" is left out). And the reading of a short entry glued to a word people put in
+  front or behind ("thebitch", "dogboy") turned real words into entries: "thefts" was "the fts",
+  "Uranus" "ur anus". `tools/real_words.py` now makes every English word spelled so (FrequencyWords
+  and Webster) an exception of the entry it falls on: 337 words. Innocent Civil Comments held, English
+  declared, text mode: 7 fewer on the open half, 1.6 % on the sealed half; the hostile comments held
+  only for such a reading are no longer (identity attacks 17.4 % to 17.3 % on the sealed half). The
+  insulting sentences and HateCheck slurs do not change.
+
 - **A phrase written only with a hyphen is not read in words written apart.** "a-hole" and "hard-on"
   became the phrases "a hole" and "hard on", which held "a hole in the road" and "hard on crime".
   An entry whose Wiktionary word exists only with a hyphen is marked `hyphen_only` (894 of them,

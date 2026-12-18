@@ -89,6 +89,19 @@ for e in entries:
     if any(w in b for w in words_of.get(lang, ())):
         continue
     out.setdefault(e['id'], set()).add(b)
+# A whole-word entry glued to a word people put in front or behind (thebitch, dogboy) is read too: an
+# English word that is spelled so is no disguise ("thefts" is not "the fts", "uranus" not "ur anus")
+core = json.load(open(os.path.join(root, 'js/data/core.json'), encoding='utf-8'))
+english = lists.get('en', set())
+for e in entries:
+    b = e['_k'][0]
+    if e.get('match') != 'word' or len(b) < 3 or not re.fullmatch('[a-z]+', b):
+        continue
+    for h in [''] + core['glue']:
+        for t in [''] + core['glue_end']:
+            w = h + b + t
+            if (h or t) and w in english and w not in vocabulary:
+                out.setdefault(e['id'], set()).add(w)
 json.dump({'what': 'real words that the letters-run-together reading, or a phrase glued, turns into the entry '
                    '(FrequencyWords, Webster): exceptions of that entry',
            'entries': {k: sorted(v) for k, v in sorted(out.items())}},

@@ -888,6 +888,8 @@ def _merge_policy(raw, data):
 # languages that write every noun with a capital (einen guten Fick): where such a language is declared,
 # a capital says nothing of a name (on a guess the capital still keeps Stoffel asleep: measured)
 _NOUN_CAPS = {'de', 'lb', 'bar', 'gsw', 'nds', 'ksh', 'pfl', 'swg', 'vmf', 'sli'}
+# the English endings an apostrophe opens (it's, I'd, I'm, we'll, I've, don't; not "re": wh're)
+_APOS_TAILS = {'s', 't', 'd', 'm', 'll', 've'}
 
 
 def _word_awake(e, policy, capital):
@@ -1253,6 +1255,9 @@ def _find(text, compiled, policy, t, flag_letters=False):
         if x['L'] or x['D'] or x['c'].isspace() or len(a_['primary']['s']) + len(b_['primary']['s']) + 1 > 40:
             continue
         if len(a_['primary']['s']) + len(b_['primary']['s']) < 4 or re.search('[^a-z]', a_['primary']['s'] + b_['primary']['s']):
+            continue
+        # an apostrophe before an English ending is the ending, not a hidden letter ("Islam's" is not islamos)
+        if x['c'] in ("'", '\u2019') and b_['primary']['s'] in _APOS_TAILS:
             continue
         r = {'s': a_['primary']['s'] + '*' + b_['primary']['s'],
              'at': a_['primary']['at'] + [a_['tok']['to']] + b_['primary']['at'], 'sepMask': len(a_['primary']['s'])}
