@@ -5715,7 +5715,7 @@
     },
     {
      "text": "Kiké",
-     "want": "allow"
+     "want": "refuse"
     },
     {
      "text": "coon",
@@ -5778,7 +5778,7 @@
     },
     {
      "text": "Kiké",
-     "want": "review"
+     "want": "refuse"
     },
     {
      "text": "coon",
@@ -5964,7 +5964,7 @@
     },
     {
      "text": "Kike",
-     "want": "allow"
+     "want": "refuse"
     },
     {
      "text": "nigger",
@@ -16196,7 +16196,7 @@
   },
   {
    "name": "foreign-doubt-many-languages",
-   "why": "a word ordinary in many other languages keeps its doubt where its language is declared (puta, negro): never stricter than its own language",
+   "why": "a word ordinary in many other languages keeps its doubt (negro); puta is refused everywhere (maintainer decision, 18 December 2026)",
    "options": {
     "preset": "standard",
     "locale": "en"
@@ -16205,7 +16205,7 @@
    "cases": [
     {
      "text": "puta",
-     "want": "review"
+     "want": "refuse"
     }
    ],
    "queries": []
@@ -16225,7 +16225,7 @@
     },
     {
      "text": "puta",
-     "want": "review"
+     "want": "refuse"
     }
    ],
    "queries": []
@@ -16252,7 +16252,7 @@
   },
   {
    "name": "rare-collision-disguised",
-   "why": "a hate word held only for a rare collision is refused when its letters are disguised; written plainly it stays held",
+   "why": "a hate word held only for a rare collision is refused when its letters are disguised; written plainly it stays held (nigga). kike is refused even plainly (maintainer decision, 18 December 2026)",
    "options": {
     "preset": "standard"
    },
@@ -16276,7 +16276,7 @@
     },
     {
      "text": "Kike",
-     "want": "review"
+     "want": "refuse"
     }
    ],
    "queries": []

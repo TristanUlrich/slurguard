@@ -75,7 +75,7 @@ LEVELS = [
     ('nigger', 'refuse', 'refuse', 'refuse', 'refuse', 'hate without ambiguity'),
     ('Negro', 'allow', 'review', 'refuse', 'refuse', 'rare collision: a name, a Spanish word'),
     ('Van Dyke', 'allow', 'review', 'refuse', 'refuse', 'rare collision: a family name'),
-    ('Kiké', 'allow', 'review', 'refuse', 'refuse', 'rare collision: a Spanish first name'),
+    ('Kiké', 'refuse', 'refuse', 'refuse', 'refuse', 'antisemitic slur refused everywhere, despite the Spanish first name (maintainer decision, 18 December 2026)'),
     ('coon', 'allow', 'review', 'review', 'review', 'frequent collision: even strict only holds'),
     ('a chink in the armour', 'allow', 'review', 'review', 'review', 'frequent collision'),
     ('1488', 'allow', 'review', 'review', 'review', 'code or year'),
@@ -92,7 +92,7 @@ for k, p in enumerate(('relaxed', 'standard', 'strict', 'kids')):
 # 5. The project's language: a word that is ordinary in that language passes.
 group('locale-es', 'negro is the ordinary word for "black" in Spanish',
        {'preset': 'strict', 'locale': 'es-ES'},
-       [('negro', 'allow'), ('Negros', 'allow'), ('Kike', 'allow'), ('nigger', 'refuse'), ('macaco', 'allow')])
+       [('negro', 'allow'), ('Negros', 'allow'), ('Kike', 'refuse'), ('nigger', 'refuse'), ('macaco', 'allow')])
 group('locale-fr', 'retard is an ordinary word in French',
        {'preset': 'strict', 'locale': ['fr']}, [('en retard', 'allow'), ('negro', 'refuse'), ('bougnoule', 'refuse')])
 

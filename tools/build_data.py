@@ -44,14 +44,15 @@ BY_WORD = {
 }
 # Words that collide with real names or ordinary words, but rarely. `strict` refuses them
 # (the SIXFINGERS setting, chosen knowingly on 17 September 2026), `standard` holds them.
-RARE = {'nigga', 'niggas', 'yid', 'yids', 'kike', 'kikes', 'dyke', 'dykes', 'fag', 'fags',
+RARE = {'nigga', 'niggas', 'yid', 'yids', 'dyke', 'dykes', 'fag', 'fags',
         'negro', 'negros', 'macaco', 'macacos', 'negre', 'negres', 'bamboula', 'bamboulas',
         'retard', 'retards', 'zyd'}
 # Languages where the word is ORDINARY, not an insult: a project that declares one lets it through.
 ORDINARY = {
     'negro': ['es', 'pt'], 'negros': ['es', 'pt'], 'macaco': ['pt', 'es'], 'macacos': ['pt', 'es'],
     'retard': ['fr'], 'retards': ['fr'], 'zyd': ['pl'],
-    'kike': ['es'],          # Kike, the Spanish nickname for Enrique
+    # kike is NOT ordinary in Spanish here: Tristan chose on 18 December 2026 to refuse it
+    # everywhere, even though Kike is also a nickname for Enrique.
     'paki': ['sl'],          # "ob Paki", by the river Paka, in Slovenian
 }
 COLLIDES = {

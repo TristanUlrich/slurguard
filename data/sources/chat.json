@@ -95,7 +95,7 @@
     {"id": "chat.es.2", "term": "hijueputa", "lang": "es", "category": "insult", "severity": 3, "match": "anywhere", "meaning": "strong insult (Colombia)"},
     {"id": "chat.es.3", "term": "hdp", "lang": "es", "category": "insult", "severity": 3, "match": "word", "meaning": "\"hijo de puta\""},
     {"id": "chat.es.4", "term": "hdlgp", "lang": "es", "category": "insult", "severity": 3, "match": "word", "meaning": "\"hijo de la gran puta\""},
-    {"id": "chat.es.5", "term": "puta", "lang": "es", "category": "insult", "severity": 3, "match": "word", "meaning": "sexual insult aimed at women; also a very common swear word (\"puta madre\")", "ambiguous": "low", "collides_with": "a town (GeoNames)"},
+    {"id": "chat.es.5", "term": "puta", "lang": "es", "category": "insult", "severity": 3, "match": "word", "meaning": "sexual insult aimed at women; also a very common swear word (\"puta madre\")", "collides_with": "a town (GeoNames)"},
     {"id": "chat.es.6", "term": "puto", "lang": "es", "category": "insult", "severity": 2, "match": "word", "meaning": "intensifier in Spain (\"puto juego\"), a homophobic insult in Mexico"},
     {"id": "chat.es.7", "term": "maricón", "lang": "es", "category": "homophobia", "severity": 4, "match": "word", "meaning": "homophobic slur"},
     {"id": "chat.es.8", "term": "maricon", "lang": "es", "category": "homophobia", "severity": 4, "match": "word", "meaning": "homophobic slur"},
