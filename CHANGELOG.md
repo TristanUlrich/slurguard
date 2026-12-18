@@ -2,6 +2,17 @@
 
 ## Unreleased
 
+- **A word of another language that is a common, plain English word is ordinary in English.** German
+  "Packs" (rabble) and Spanish "fifa" were read in English comments: "six packs of beer", "the FIFA
+  world cup". `tools/english_ordinary.py` lists the entries of other languages whose word is among the
+  50,000 commonest of English (FrequencyWords), has an English Wiktionary record with no offensive
+  sense (nor is a form of a word that has one: retards, negros) and has no English entry of its own
+  (retard, negro stay): 178 entries, made ordinary in English. Where their own language is declared
+  they are read as before ("eres una fifa"). Innocent Civil Comments held, English declared, text
+  mode: 6 fewer on the open half, 1.6 % to 1.5 % on the sealed half. Three insulting comments on the
+  open half said only "nitwits", caught by the Dutch entry: they pass now, as "idiots" and "morons"
+  already did in text mode. The insulting sentences and HateCheck slurs do not change.
+
 - **An apostrophe before an English ending is not a hidden letter, and an English word is no glued
   disguise.** "Islam's" was read with its apostrophe as a masked letter, "islamos", a Spanish slur,
   and refused; an apostrophe followed by s, t, d, m, ll or ve is now the ending it opens ("wh're"

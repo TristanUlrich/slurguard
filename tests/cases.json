@@ -14873,6 +14873,44 @@
      "want": "mask"
     }
    ]
+  },
+  {
+   "name": "foreign-word-plain-english",
+   "why": "An entry of another language that is a common, plain English word is ordinary in English: six packs of beer",
+   "options": {
+    "preset": "standard",
+    "mode": "text",
+    "locale": "en"
+   },
+   "ops": [],
+   "queries": [],
+   "cases": [
+    {
+     "text": "six packs of beer",
+     "want": "allow"
+    },
+    {
+     "text": "the FIFA world cup",
+     "want": "allow"
+    }
+   ]
+  },
+  {
+   "name": "foreign-word-plain-english-own-language",
+   "why": "...and still read where its own language is declared",
+   "options": {
+    "preset": "standard",
+    "mode": "text",
+    "locale": "es"
+   },
+   "ops": [],
+   "queries": [],
+   "cases": [
+    {
+     "text": "eres una fifa",
+     "want": "mask"
+    }
+   ]
   }
  ]
 }

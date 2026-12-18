@@ -972,6 +972,13 @@ OWN_COMMON = json.load(open(_oc, encoding='utf-8'))['entries'] if os.path.exists
 for e in entries:
     if e['id'] in OWN_COMMON:
         e['ordinary_in'] = sorted(set(e.get('ordinary_in') or []) | set(OWN_COMMON[e['id']]))
+# an entry of another language that is a common, plain English word is ordinary in English
+# (data/english-ordinary.json, from tools/english_ordinary.py: German Packs, rabble, is "six packs of beer")
+_eo = os.path.join(SRC, '..', 'english-ordinary.json')
+ENGLISH_ORDINARY = json.load(open(_eo, encoding='utf-8'))['entries'] if os.path.exists(_eo) else {}
+for e in entries:
+    if e['id'] in ENGLISH_ORDINARY:
+        e['ordinary_in'] = sorted(set(e.get('ordinary_in') or []) | set(ENGLISH_ORDINARY[e['id']]))
 _nw = os.path.join(SRC, '..', 'name-words.json')
 NAME_WORDS = set(json.load(open(_nw, encoding='utf-8'))['words']) if os.path.exists(_nw) else set()
 for e in entries:
