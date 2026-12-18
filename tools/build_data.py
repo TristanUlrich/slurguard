@@ -695,9 +695,11 @@ SEQUENCES = {'|\\/|': 'm', '\\/\\/': 'w', '/\\/\\': 'm', "']['": 't', '|\\|': 'n
              '`/': 'y', '|=': 'f', '|*': 'p', '|>': 'p'}
 # Words people glue in front of a short slur to get it past a filter: "iam", "the", "lil".
 GLUE = ['im', 'iam', 'ur', 'youre', 'the', 'big', 'lil', 'little', 'real', 'notta',
-        'ihate', 'fuck', 'fking', 'dirty', 'stupid', 'xx', 'its', 'lord', 'king', 'mr', 'my']
+        'ihate', 'fuck', 'fking', 'dirty', 'stupid', 'xx', 'its', 'lord', 'king', 'mr', 'my',
+        'kill', 'killall', 'gas', 'hang', 'burn', 'hate', 'nuke']
 # ... and behind it (dogboy, xXdogXx): the same idea at the end of the word
-GLUE_END = ['boy', 'boi', 'lord', 'king', 'man', 'girl', 'gang', 'lover', 'xx', 'x', '69', '420', 'tv', 'yt', 'ttv']
+GLUE_END = ['boy', 'boi', 'lord', 'king', 'man', 'girl', 'gang', 'lover', 'xx', 'x', '69', '420', 'tv', 'yt', 'ttv',
+            'killer', 'killers', 'killa', 'slayer', 'hunter', 'hater', 'head', 'face', 'burner', 'basher']
 
 FOLD = {'ß': 'ss', 'æ': 'ae', 'œ': 'oe', 'ø': 'o', 'đ': 'd', 'ð': 'd', 'ł': 'l', 'ħ': 'h',
         'ŧ': 't', 'ı': 'i', 'ŋ': 'n', 'ĸ': 'k'}   # letters NFD does not decompose
