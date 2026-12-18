@@ -85,7 +85,7 @@ def main(argv=None):
         try:
             v = version('slurguard')
         except PackageNotFoundError:
-            v = '0.2.0'
+            v = '0.2.1'
         print('%s (data %s)' % (v, Guard().data_version))
         return 0
     cmd, rest = (args[0], args[1:]) if args else (None, [])

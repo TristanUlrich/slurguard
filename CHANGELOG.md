@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## 0.2.1 (18 December 2026)
+
+- **On npm too**: 0.2.0 reached PyPI only, because the release workflow named the npm tarball
+  `dist/...`, which npm read as a GitHub repository. Everything in 0.2.0 is in 0.2.1.
 - **A capital I standing for l is read in a phrase entry too**: "go to heII" is "go to hell", as
   "kiII yourself" already was for the sentence rules. Illinois, Il Divo and SHELL OIL pass.
 - **The Cyrillic ғ reads f**: "ғuck you", "ғaggot".
