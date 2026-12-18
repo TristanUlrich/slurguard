@@ -8,7 +8,7 @@
 <input id="name" placeholder="Type a username" autofocus>
 <p id="out"></p>
 <script type="module">
-  const CDN = 'https://cdn.jsdelivr.net/npm/slurguard@0.1.0';
+  const CDN = 'https://cdn.jsdelivr.net/npm/slurguard@0.2.0';
   const { createGuard } = await import(CDN + '/src/lite.mjs');
   const en = await (await fetch(CDN + '/data/packs/en.json')).json();
   const guard = createGuard({ packs: [en], locale: 'en', maxLength: 64 });

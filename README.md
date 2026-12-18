@@ -7,10 +7,10 @@ harassment and swearing. It reads letters the way a person sees them, so a slur 
 lookalike letters, digits, invisible characters or a fancy-text font is still found, and it knows
 where those same letters are innocent, so the people of Scunthorpe, a woman called Laura and a user
 called `proud_gay` are not turned away. It is a library for JavaScript and Python with identical
-verdicts, no dependencies, and a vocabulary of 95,504 entries in 325 languages.
+verdicts, no dependencies, and a vocabulary of 96,274 entries in 325 languages.
 
 [![ci](https://github.com/TristanUlrich/slurguard/actions/workflows/ci.yml/badge.svg)](https://github.com/TristanUlrich/slurguard/actions/workflows/ci.yml)
-![status: early](https://img.shields.io/badge/status-early%20%280.1%29-orange)
+![status: early](https://img.shields.io/badge/status-early%20%280.2%29-orange)
 ![code: MIT](https://img.shields.io/badge/code-MIT-blue)
 ![data: CC BY-SA 4.0](https://img.shields.io/badge/data-CC%20BY--SA%204.0-blue)
 ![dependencies: 0](https://img.shields.io/badge/dependencies-0-brightgreen)
@@ -31,9 +31,9 @@ for a person. Every filter runs at its widest documented setting, and the whole 
 again with one command; the [Benchmark](#benchmark) section explains how to read it, and what it
 does not prove.
 
-> **Status.** Version 0.1.0 is on npm and PyPI. What this page describes beyond it (the `mask`
-> verdict, sentence rules in ten languages, the language guessed from a message, words from
-> fourteen more Wiktionaries) is in this repository and not released yet: see
+> **Status.** Version 0.2.0 (18 December 2026) is on npm and PyPI: the `mask` verdict, sentence
+> rules in ten languages, the language guessed from a message, words from fourteen more
+> Wiktionaries, street spellings and strong words read inside words; see
 > [CHANGELOG.md](CHANGELOG.md). Of the slurs it has never seen, it stops 57 % and refuses 28 %
 > outright, and 66 % with their language declared. Known gaps and what comes next: [ROADMAP.md](ROADMAP.md).
 
@@ -662,9 +662,9 @@ moderation queue.
 
 ## Languages
 
-95,504 entries in 325 languages: a core of 2,416 (written by hand, among them 475 chat words in
+96,274 entries in 325 languages: a core of 3,176 (written by hand or from spelling rules, among them 475 chat words in
 thirteen languages and their forms, a curated English list, codes and symbols documented by the ADL,
-Bellingcat and the KAS) and 93,088 in language packs, extracted from the English Wiktionary, from
+Bellingcat and the KAS) and 93,098 in language packs, extracted from the English Wiktionary, from
 Wiktionaries in their own language and, for Polish, from the forms the SGJP dictionary inflects. Each
 Wiktionary entry was checked against every ordinary word of every language in Wiktionary, then
 against 670,742 real names, places and words, to find where its letters are innocent.
@@ -673,12 +673,12 @@ Coverage is uneven: 49 languages have 100 entries or more; 203 have fewer than 1
 
 | language | entries | of which hate | | language | entries | of which hate |
 |---|---|---|---|---|---|---|
-| Polish | 27,032 | 3,102 | | Finnish | 2,672 | 1,886 |
-| English | 12,990 | 3,218 | | Greek | 1,781 | 650 |
-| German | 5,636 | 1,162 | | Portuguese | 1,762 | 445 |
+| Polish | 27,032 | 3,102 | | Finnish | 2,672 | 1,887 |
+| English | 13,743 | 3,222 | | Greek | 1,781 | 650 |
+| German | 5,638 | 1,164 | | Portuguese | 1,762 | 445 |
 | Spanish | 5,095 | 608 | | Turkish | 1,555 | 504 |
 | Russian | 4,513 | 1,869 | | Italian | 1,550 | 265 |
-| Czech | 4,273 | 938 | | Swedish | 1,099 | 559 |
+| Czech | 4,273 | 938 | | Swedish | 1,099 | 560 |
 | French | 4,119 | 1,434 | | Hungarian | 975 | 611 |
 | Chinese | 3,559 | 341 | | Arabic | 837 | 653 |
 | Dutch | 2,714 | 838 | | Serbo-Croatian | 791 | 330 |
@@ -743,7 +743,7 @@ With no bundler at all, a page can load it from a CDN; [examples/browser-lite.ht
 does this in fifteen lines:
 
 ```js
-const CDN = 'https://cdn.jsdelivr.net/npm/slurguard@0.1.0';
+const CDN = 'https://cdn.jsdelivr.net/npm/slurguard@0.2.0';
 const { createGuard } = await import(CDN + '/src/lite.mjs');
 const en = await (await fetch(CDN + '/data/packs/en.json')).json();
 const guard = createGuard({ packs: [en], locale: 'en' });

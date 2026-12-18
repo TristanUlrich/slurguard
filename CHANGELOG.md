@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 0.2.0 (18 December 2026)
+
 - **A word spelled like one of the commonest words of the declared language is that word.** Polish
   "żeby" (so that) was masked as a Hindi entry in a Polish message. `tools/common_elsewhere.py` marks
   every entry spelled, accents aside, like one of the 2,000 commonest words of another language as
