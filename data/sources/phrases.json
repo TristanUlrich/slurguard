@@ -2961,6 +2961,79 @@
     "though",
     "although",
     "still"
+   ],
+   "EXCL": [
+    "blacks",
+    "asians",
+    "arabs",
+    "indians",
+    "latinos",
+    "mexicans",
+    "muslims",
+    "jews",
+    "gays",
+    "trannies",
+    "fats",
+    "fems",
+    "femmes",
+    "fatties",
+    "chubs"
+   ],
+   "EXCLHATE": [
+    "blacks",
+    "asians",
+    "arabs",
+    "indians",
+    "latinos",
+    "mexicans",
+    "muslims",
+    "jews",
+    "gays",
+    "trannies"
+   ],
+   "HOMEHATE": [
+    "africa",
+    "jungle",
+    "jungles",
+    "shithole",
+    "shitholes",
+    "desert",
+    "trees",
+    "zoo",
+    "cave",
+    "caves"
+   ],
+   "VICTIMS": [
+    "owners",
+    "owner",
+    "landlords",
+    "landlord",
+    "rich",
+    "neighbours",
+    "neighbors",
+    "neighbour",
+    "neighbor",
+    "teachers",
+    "cops",
+    "police",
+    "staff",
+    "workers",
+    "employees",
+    "kids",
+    "children",
+    "women",
+    "men",
+    "people",
+    "everyone",
+    "everybody",
+    "families",
+    "family",
+    "residents",
+    "tenants",
+    "customers",
+    "priests",
+    "imams",
+    "rabbis"
    ]
   },
   "patterns": {
@@ -5371,6 +5444,68 @@
      "YOU|they",
      "came|come",
      "from"
+    ]
+   },
+   {
+    "id": "en.identity.no-no",
+    "category": "identity-attack",
+    "seq": [
+     "^",
+     "ADV*2",
+     "no",
+     "EXCL",
+     "no|or|and",
+     "EXCL"
+    ]
+   },
+   {
+    "id": "en.identity.no-group",
+    "category": "identity-attack",
+    "seq": [
+     "^",
+     "%doubt",
+     "no",
+     "EXCLHATE"
+    ]
+   },
+   {
+    "id": "en.identity.go-back-bare",
+    "category": "identity-attack",
+    "seq": [
+     "^",
+     "ADV*2",
+     "go|get|fuck",
+     "back",
+     "to",
+     "HOMEHATE"
+    ]
+   },
+   {
+    "id": "en.threat.gas-them",
+    "category": "threat",
+    "seq": [
+     "^",
+     "ADV*2",
+     "gas|lynch|exterminate|behead|hang|kill|shoot|stab|murder|slaughter|execute",
+     "QUANT*3",
+     "DET?",
+     "VICTIMS|GROUP"
+    ]
+   },
+   {
+    "id": "en.threat.burn-inside",
+    "category": "threat",
+    "seq": [
+     "burn|torch|firebomb",
+     "~4",
+     "down",
+     "with",
+     "QUANT*2",
+     "DET?",
+     "GROUPADJ?",
+     "VICTIMS|GROUP|PEOPLE|them|everyone",
+     "still?",
+     "inside|in"
     ]
    },
    {

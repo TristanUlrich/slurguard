@@ -581,6 +581,51 @@ for e in entries:
         _moved += 1
 print(_moved, 'entries in a non-Latin script now sought in their script')
 
+# A doubt that lives in another language: "Neger" is an English word, "flikker" sounds like "flicker",
+# "Tunte" is ordinary in Welsh. Where the project declares the word's own language, such a doubt does
+# not apply, and the word is judged like any other of that language (refused, not held, in standard).
+# A doubt of the word's own language (zorra, a vixen), a name, a place or a brand keeps it held.
+# The name of each language is read from the doubts themselves ("also has an ordinary sense in Dutch").
+_lang_name = {}
+for e in entries:
+    for seg in (e.get('collides_with') or '').split(';'):
+        m = re.match(r'\s*also has an ordinary sense in (.+)$', seg)
+        if m and e.get('lang'):
+            _lang_name.setdefault(e['lang'], Counter())[m.group(1).strip()] += 1
+_lang_name = {k: v.most_common(1)[0][0] for k, v in _lang_name.items()}
+
+
+def _foreign(seg, lang):
+    seg = seg.strip()
+    m = re.match(r'ordinary in (.+)$', seg)
+    if m:
+        langs = [x.split(':')[0].strip() for x in m.group(1).split(',')]
+        return all(re.fullmatch(r'[a-z]{2,3}(-[a-z]+)?', x) for x in langs) and lang not in langs
+    m = re.match(r'an ordinary sense too in (.+)$', seg)
+    if m:
+        return lang in _lang_name and m.group(1).strip() != _lang_name[lang]
+    if re.match(r'an English word\b', seg):
+        return lang != 'en'
+    return 'sound-alike' in seg or seg == 'a word of another language in the vocabulary'
+
+
+for e in entries:
+    segs = [x for x in (e.get('collides_with') or '').split(';') if x.strip()]
+    lang = e.get('lang')
+    if (e.get('ambiguous') and lang and segs and all(_foreign(x, lang) for x in segs)
+            and lang not in (e.get('ordinary_in') or [])):
+        e['foreign_doubt'] = True
+
+# Ordinary phrases around a slur, excused in a message when written out in plain letters, never in a
+# name (the engine's excusedIn): faggots, the British meatballs, served with peas (reported on the
+# site's examples, 17 December 2026)
+_DISH = ['faggots and peas', 'faggots and mushy peas', 'faggots and mash', 'faggots in gravy',
+         'faggots and gravy', 'faggots with peas', 'faggots with gravy', 'brains faggots']
+EXCUSED_IN = {'en.homophobic.01': _DISH, 'en.homophobic.02': _DISH, 'en.homophobic.03': _DISH}
+for e in entries:
+    if e['id'] in EXCUSED_IN:
+        e['excused_in'] = EXCUSED_IN[e['id']]
+
 # Exceptions: real words that contain an entry. Each excuses only that word, written out.
 EXCEPTIONS = {'nigger': list(dict.fromkeys(sixfingers['allowed']))}
 accepted = json.load(open(os.path.join(ROOT, 'data', 'exceptions.json'), encoding='utf-8'))['accepted']

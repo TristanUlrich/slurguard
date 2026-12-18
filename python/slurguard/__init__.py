@@ -140,6 +140,24 @@ def _guess_in(cp, rs):
     return any(a <= cp <= b for a, b in rs)
 
 
+def _guess_script(text):
+    """The languages a name's script says, or None: a name has too few words to vote, but its script alone
+    names a language (Chinese, Korean, Hindi...) or a few (Arabic or Persian). Latin and Cyrillic say
+    nothing, Japanese kana neither (Japanese has no words of its own here), Greek neither (its letters
+    disguise Latin ones: a Latin name with an omicron is no Greek name)."""
+    arabic = False
+    for ch in text:
+        cp = ord(ch)
+        if cp < 0x0370:
+            continue
+        for rs, lang in _GUESS_SCRIPTS:
+            if _guess_in(cp, rs):
+                return [lang] if lang and lang != 'el' else None
+        if _guess_in(cp, _GUESS_ARABIC):
+            arabic = True
+    return ['ar', 'fa'] if arabic else None
+
+
 def _guess_language(text, t):
     """The languages a message may be written in, or None when its words do not say: a script of one
     language decides alone; otherwise the common words vote. A first language with one whole word's
@@ -902,6 +920,7 @@ def _word_awake(e, policy, capital):
     named = e.get('name_word') and capital == 2 and lang not in _NOUN_CAPS
     return (lang in policy['locale'] and not named) or (
         lang in policy['wake'] and not (e.get('name_word') and capital)
+        and not (policy.get('byScript') and (e.get('name_word') or e.get('no_exact')))
         and not any(x in family for x in (e.get('ordinary_in') or ())))
 
 
@@ -932,7 +951,9 @@ def _action_for(c, policy, exact=False, capital=False):
     # a word whose own language mostly uses it innocently (apple, banana): only on request
     if e.get('polysemous') and not policy.get('polysemous'):
         return 'allow'
-    if e.get('ambiguous'):
+    # a doubt that lives only in other languages (Neger, an English word; flikker, "flicker") does not
+    # apply where the project declares the word's own language (tools/build_data.py, foreign_doubt)
+    if e.get('ambiguous') and not (e.get('foreign_doubt') and str(e.get('lang')) in policy['locale']):
         a = policy['ambiguous'].get(e['ambiguous'], 'review')
         if RANK[a] < RANK[rule]:
             rule = a
@@ -2258,9 +2279,44 @@ def _find(text, compiled, policy, t, flag_letters=False):
                 matches.append(dict(m, start=m['start'] + a, end=m['end'] + a))
             for r in sub_reasons:
                 reason(r)
+    if policy['mode'] == 'text' and not flag_letters:
+        _excused_in(text, matches)
     if policy['mode'] == 'text' and t.phrases and not flag_letters:
         _phrase_pass(text, items, tokens, policy, t, matches)
     return matches, reasons
+
+
+def _excused_in(text, matches):
+    """A word inside a longer ordinary phrase, written out in plain letters, is excused in a message
+    ("faggots and peas", a British dish): never in a name, never disguised (f4ggots is no word of the
+    phrase), and only when the whole phrase lies around it (excused_in, tools/build_data.py)."""
+    if not any((m.get('entry') or {}).get('entry', {}).get('excused_in') for m in matches):
+        return
+    words = []
+    w, start = '', 0
+    for i, ch in enumerate(text + ' '):
+        if _is_letter(ch) or _is_mark(ch):
+            if not w:
+                start = i
+            w += ch
+        elif w:
+            words.append((unicodedata.normalize('NFC', w).lower(), start, i))
+            w = ''
+    for k in range(len(matches) - 1, -1, -1):
+        m = matches[k]
+        xs = (m.get('entry') or {}).get('entry', {}).get('excused_in')
+        if not xs:
+            continue
+
+        def inside(x):
+            ws = x.split(' ')
+            for a in range(len(words) - len(ws) + 1):
+                if (words[a][1] <= m['start'] and words[a + len(ws) - 1][2] >= m['end']
+                        and all(words[a + j][0] == y for j, y in enumerate(ws))):
+                    return True
+            return False
+        if any(inside(x) for x in xs):
+            del matches[k]
 
 
 # Arabic as the rules write it: no vowel marks or stretching, one alef, \u0649 as \u064a, \u0629 as \u0647,
@@ -2708,6 +2764,12 @@ class Guard:
             if langs:
                 # the guess only wakes the words of those languages: it silences nothing
                 policy = dict(policy, wake=_with_families(langs))
+        elif policy['mode'] == 'name' and policy['guessLocale'] and not policy['locale']:
+            # a name's script wakes the words of its language, never a word that is also a name or a place
+            # (عبيد, a slur and the first name Obaid; عبد, which begins many names): in a name it is that name first
+            langs = _guess_script(text)
+            if langs:
+                policy = dict(policy, wake=_with_families(langs), byScript=True)
         matches, reasons = _find(text, self._compiled, policy, self._t)
         verdict = 'allow'
         for m in matches:

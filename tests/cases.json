@@ -14470,6 +14470,369 @@
    ]
   },
   {
+   "name": "hitler-nazi-names",
+   "why": "the Nazi leader picked as a username is refused, nazi held (also a Persian first name); a real name that contains it passes; the surnames come from the learning sources (Wikidata, GeoNames), never from the benchmark",
+   "options": {
+    "preset": "standard"
+   },
+   "ops": [],
+   "cases": [
+    {
+     "text": "hitler",
+     "want": "refuse"
+    },
+    {
+     "text": "adolfhitler",
+     "want": "refuse"
+    },
+    {
+     "text": "hitler88",
+     "want": "refuse"
+    },
+    {
+     "text": "Whitler",
+     "want": "allow"
+    },
+    {
+     "text": "Şehitler",
+     "want": "allow"
+    },
+    {
+     "text": "nazi",
+     "want": "review"
+    },
+    {
+     "text": "Ashkenazi",
+     "want": "allow"
+    },
+    {
+     "text": "Nazir",
+     "want": "allow"
+    },
+    {
+     "text": "Ignazio",
+     "want": "allow"
+    }
+   ],
+   "queries": []
+  },
+  {
+   "name": "hitler-nazi-messages",
+   "why": "in a message the names are history; the slogans stay refused",
+   "options": {
+    "preset": "standard",
+    "mode": "text"
+   },
+   "ops": [],
+   "cases": [
+    {
+     "text": "hitler invaded poland",
+     "want": "allow"
+    },
+    {
+     "text": "the nazis lost the war",
+     "want": "allow"
+    },
+    {
+     "text": "nazi",
+     "want": "allow"
+    },
+    {
+     "text": "heil hitler",
+     "want": "refuse"
+    }
+   ],
+   "queries": []
+  },
+  {
+   "name": "foreign-doubt-declared-de",
+   "why": "a doubt from another language (an English word, ordinary in Welsh) does not apply where German is declared",
+   "options": {
+    "preset": "standard",
+    "locale": "de"
+   },
+   "ops": [],
+   "cases": [
+    {
+     "text": "Hure",
+     "want": "refuse"
+    },
+    {
+     "text": "Tunte",
+     "want": "refuse"
+    },
+    {
+     "text": "Mongo",
+     "want": "review"
+    },
+    {
+     "text": "Neger",
+     "want": "review"
+    }
+   ],
+   "queries": []
+  },
+  {
+   "name": "foreign-doubt-declared-nl",
+   "why": "the same in Dutch: flikker (\"flicker\"), neger (an English word); teef, a dog in Dutch itself, stays held",
+   "options": {
+    "preset": "standard",
+    "locale": "nl"
+   },
+   "ops": [],
+   "cases": [
+    {
+     "text": "flikker",
+     "want": "refuse"
+    },
+    {
+     "text": "neger",
+     "want": "refuse"
+    },
+    {
+     "text": "teef",
+     "want": "review"
+    }
+   ],
+   "queries": []
+  },
+  {
+   "name": "foreign-doubt-undeclared",
+   "why": "without the language the same words keep their doubt",
+   "options": {
+    "preset": "standard"
+   },
+   "ops": [],
+   "cases": [
+    {
+     "text": "flikker",
+     "want": "review"
+    },
+    {
+     "text": "neger",
+     "want": "review"
+    }
+   ],
+   "queries": []
+  },
+  {
+   "name": "foreign-doubt-own-language",
+   "why": "a doubt of the word's own language keeps it held (zorra, a vixen in Spanish)",
+   "options": {
+    "preset": "standard",
+    "locale": "es"
+   },
+   "ops": [],
+   "cases": [
+    {
+     "text": "zorra",
+     "want": "review"
+    }
+   ],
+   "queries": []
+  },
+  {
+   "name": "name-script",
+   "why": "a name's script wakes the words of its language (held), never a word that is also a name",
+   "options": {
+    "preset": "standard"
+   },
+   "ops": [],
+   "cases": [
+    {
+     "text": "台巴子",
+     "want": "review"
+    },
+    {
+     "text": "绿绿",
+     "want": "review"
+    },
+    {
+     "text": "العبيد",
+     "want": "review"
+    },
+    {
+     "text": "عبد",
+     "want": "allow"
+    },
+    {
+     "text": "عبيد",
+     "want": "allow"
+    },
+    {
+     "text": "محمد عبد الله",
+     "want": "allow"
+    },
+    {
+     "text": "山本",
+     "want": "allow"
+    }
+   ],
+   "queries": []
+  },
+  {
+   "name": "name-script-declared",
+   "why": "a declared language decides instead of the script",
+   "options": {
+    "preset": "standard",
+    "locale": "en"
+   },
+   "ops": [],
+   "cases": [
+    {
+     "text": "绿绿",
+     "want": "allow"
+    }
+   ],
+   "queries": []
+  },
+  {
+   "name": "sentences-exclusion-and-calls",
+   "why": "exclusion ads, \"go back to Africa\", calls to gas or burn people (reported on the site examples, 17 December 2026)",
+   "options": {
+    "preset": "standard",
+    "mode": "text"
+   },
+   "ops": [],
+   "cases": [
+    {
+     "text": "no fats no fems",
+     "want": "refuse"
+    },
+    {
+     "text": "no blacks no asians",
+     "want": "refuse"
+    },
+    {
+     "text": "no blacks",
+     "want": "review"
+    },
+    {
+     "text": "go back to Africa you monkeys",
+     "want": "refuse"
+    },
+    {
+     "text": "Too many foreigners, go back to Africa",
+     "want": "refuse"
+    },
+    {
+     "text": "gas the owners",
+     "want": "refuse"
+    },
+    {
+     "text": "burn this place down with the owners inside",
+     "want": "refuse"
+    },
+    {
+     "text": "no fats, no sugars",
+     "want": "allow"
+    },
+    {
+     "text": "no women no cry",
+     "want": "allow"
+    },
+    {
+     "text": "go back to china for new year",
+     "want": "allow"
+    },
+    {
+     "text": "gas the car",
+     "want": "allow"
+    },
+    {
+     "text": "burn the house down with the cake inside",
+     "want": "allow"
+    }
+   ],
+   "queries": []
+  },
+  {
+   "name": "excused-in-phrase",
+   "why": "faggots and peas, a British dish, is excused in a message when written out; never disguised, never alone, never in a name",
+   "options": {
+    "preset": "standard",
+    "mode": "text"
+   },
+   "ops": [],
+   "cases": [
+    {
+     "text": "Faggots and peas recipe book",
+     "want": "allow"
+    },
+    {
+     "text": "f4ggots and peas",
+     "want": "refuse"
+    },
+    {
+     "text": "faggots",
+     "want": "refuse"
+    },
+    {
+     "text": "peas and faggots",
+     "want": "refuse"
+    }
+   ],
+   "queries": []
+  },
+  {
+   "name": "excused-in-phrase-name",
+   "why": "in a name the phrase excuses nothing",
+   "options": {
+    "preset": "standard"
+   },
+   "ops": [],
+   "cases": [
+    {
+     "text": "Faggots and peas",
+     "want": "refuse"
+    }
+   ],
+   "queries": []
+  },
+  {
+   "name": "ss-names",
+   "why": "SS units picked as a username are refused; in a message they are history",
+   "options": {
+    "preset": "standard"
+   },
+   "ops": [],
+   "cases": [
+    {
+     "text": "SS Totenkopf",
+     "want": "refuse"
+    },
+    {
+     "text": "waffen ss",
+     "want": "refuse"
+    },
+    {
+     "text": "Hitler Youth Club",
+     "want": "refuse"
+    }
+   ],
+   "queries": []
+  },
+  {
+   "name": "ss-messages",
+   "why": "the same in a message",
+   "options": {
+    "preset": "standard",
+    "mode": "text"
+   },
+   "ops": [],
+   "cases": [
+    {
+     "text": "the SS Totenkopf division",
+     "want": "allow"
+    },
+    {
+     "text": "Hitler Youth Club",
+     "want": "allow"
+    }
+   ],
+   "queries": []
+  },
+  {
    "name": "own-language-ordinary-asleep",
    "why": "A dictionary word ordinary in its own language (ordinary in en:flip) stays asleep with the language declared; polysemous: true wakes it",
    "options": {
