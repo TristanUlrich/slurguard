@@ -1,10 +1,23 @@
 # Changelog
 
-## Unreleased
+## 0.2.2 (19 December 2026)
 
-- **A short slur glued to a word of violence or contempt is read**: faghead, spickiller, killkikes,
-  and with a number at the end, kikekiller99, dykeboy1999. Held for a person. Real names, places
-  and neutral phrases measured unchanged; Hangman, Burnham, Hunter1987 pass.
+- **A slur behind a strong disguise is refused, not held**: digits for letters, spaced or mixed
+  alphabets, fancy or upside-down letters (`xX_n1gga_Xx`, `n i g g a`). Written plainly, a word held
+  for a rare collision stays held. Disguised HateCheck slurs refused in usernames, standard preset:
+  1,732 to 2,121.
+- **A verdict no longer flips with the declared language for a word ordinary in many languages**:
+  the doubt kept for a foreign word that looks like a surname now applies only to words ordinary in
+  one other language at most. *mariquita* (also a ladybird in Spanish) is held, not refused.
+- **Maintainer decisions**: *puta* and *kike* are refused in usernames whatever the declared
+  language, plainly and disguised (K1ke). *Neger* stays held in standard, because it is also a
+  surname. The strict and kids presets refuse all of them.
+- **"gas the kikes / gays / muslims / blacks / gypsies"** is refused in usernames too.
+- **A short slur glued to a word of violence or contempt is read**: faghead, spickiller, killkikes
+  (refused, by the decision above), and with a number at the end, kikekiller99, dykeboy1999, held
+  for a person. Hangman, Burnham, Hunter1987 pass.
+- Real names, places and identity usernames measured unchanged (about 230,000 texts, standard,
+  strict and standard with Spanish declared).
 
 ## 0.2.1 (18 December 2026)
 
