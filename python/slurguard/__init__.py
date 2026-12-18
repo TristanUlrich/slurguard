@@ -1387,6 +1387,14 @@ def _find(text, compiled, policy, t, flag_letters=False):
         return seen_per_entry.get(c['id'], 0) >= MAX_HITS_PER_ENTRY or \
             tried_per_entry.get(c['id'], 0) >= 4 * MAX_HITS_PER_ENTRY
 
+    # a strong word found inside a word (entry.inside) counts only written in plain letters there: "(until"
+    # is no disguised cunt; alone, or at the edge of a word, the usual disguises still count
+    def plain_inside(at):
+        src = '' if text is None else str(text)
+        a, b = items[at[0]]['i'], items[at[-1]]['j']
+        in_word = (a > 0 and src[a - 1].isalpha()) or (b < len(src) and src[b].isalpha())
+        return not in_word or (b > a and src[a:b].isalpha())
+
     def hit(c, at, how, pass_, cap=None):
         if not at or full(c):
             return
@@ -1683,7 +1691,9 @@ def _find(text, compiled, policy, t, flag_letters=False):
         if g3 is None:
             g3 = c['grams'] = _grams_of(bare, folded)
         bare_may = grams.issuperset(g3[0])
-        if m == 'anywhere' and len(bare) >= MIN_ANYWHERE:
+        # a strong word of four letters is sought inside words too when the real words that hold it are its
+        # exceptions (entry.inside, from tools/inside_words.py: cyberfuck, assfukka)
+        if m == 'anywhere' and len(bare) >= (4 if c['entry'].get('inside') else MIN_ANYWHERE):
             in_bare = bare_may and bare in hay
             in_fold = not c['entry'].get('nofold') and len(folded) >= MIN_ANYWHERE and grams.issuperset(g3[1]) and \
                 folded in fold_hay
@@ -1713,7 +1723,7 @@ def _find(text, compiled, policy, t, flag_letters=False):
                             r = fold_pool[i] = _fold_runs(pool[i])
                     at = r['at'][p:p + len(needle)]
                     first = r['ends'][p] if r.get('ends') else at[0]
-                    if not excused(c, first, at[-1]):
+                    if not excused(c, first, at[-1]) and (not c['entry'].get('inside') or plain_inside(at)):
                         hit(c, at, None, pass_)
                     P = h.find(needle, P + 1)
         elif m == 'phrase':

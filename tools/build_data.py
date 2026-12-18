@@ -588,9 +588,17 @@ accepted = json.load(open(os.path.join(ROOT, 'data', 'exceptions.json'), encodin
 # tools/real_words.py, which reads the built data (opaque ids)
 _rw = os.path.join(ROOT, 'data', 'real-words.json')
 REAL_WORDS = json.load(open(_rw, encoding='utf-8'))['entries'] if os.path.exists(_rw) else {}
+# strong words read inside other words (cyberfucked, camslut), each with the real words that hold it as
+# exceptions: data/inside-words.json, from tools/inside_words.py, which reads the built data (opaque ids)
+_iw = os.path.join(ROOT, 'data', 'inside-words.json')
+INSIDE = json.load(open(_iw, encoding='utf-8'))['entries'] if os.path.exists(_iw) and os.environ.get('SG_INSIDE', '1') != '0' else {}
 for e in entries:
     exc = list(EXCEPTIONS.get(e['term'], [])) + list(e.get('exceptions', [])) + list(accepted.get(e['id'], [])) + list(accepted.get(opaque(e), []))   # a source id or the built one
     exc += REAL_WORDS.get(opaque(e), [])
+    if opaque(e) in INSIDE and e.get('match') == 'word':
+        e['match'] = 'anywhere'
+        e['inside'] = True
+        exc += INSIDE[opaque(e)]
     if exc:
         e['exceptions'] = list(dict.fromkeys(exc))
 

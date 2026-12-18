@@ -1090,6 +1090,15 @@ function find(text, compiled, policy, t, flagLetters = false) {
   const triedPerEntry = new Map();
   // 32 occurrences kept per entry; and at most 128 tried, kept or not, which bounds the work
   const full = (c) => (seenPerEntry.get(c.id) ?? 0) >= MAX_HITS_PER_ENTRY || (triedPerEntry.get(c.id) ?? 0) >= 4 * MAX_HITS_PER_ENTRY;
+  // a strong word found inside a word (entry.inside) counts only written in plain letters there: "(until"
+  // is no disguised cunt; alone, or at the edge of a word, the usual disguises still count
+  const plainInside = (at) => {
+    const src = String(text ?? ''), a = items[at[0]].i, b = items[at[at.length - 1]].j;
+    const before = a > 0 ? String.fromCodePoint(src.codePointAt(a - (a > 1 && /[\udc00-\udfff]/.test(src[a - 1]) ? 2 : 1))) : '';
+    const after = b < src.length ? String.fromCodePoint(src.codePointAt(b)) : '';
+    const inWord = /\p{L}/u.test(before) || /\p{L}/u.test(after);
+    return !inWord || /^\p{L}+$/u.test(src.slice(a, b));
+  };
   const hit = (c, at, how, pass, cap) => {
     if (!at.length || full(c)) return;
     triedPerEntry.set(c.id, (triedPerEntry.get(c.id) ?? 0) + 1);
@@ -1374,7 +1383,9 @@ function find(text, compiled, policy, t, flagLetters = false) {
     // cannot be in it: checked on the set of pieces before scanning the whole text
     const g3 = (c.grams ??= gramsOf(c.bare, c.folded));
     const bareMay = hasAll(grams, g3[0]);
-    if (m === 'anywhere' && c.bare.length >= MIN_ANYWHERE) {
+    // a strong word of four letters is sought inside words too when the real words that hold it are its
+    // exceptions (entry.inside, from tools/inside_words.py: cyberfuck, assfukka)
+    if (m === 'anywhere' && c.bare.length >= (c.entry.inside ? 4 : MIN_ANYWHERE)) {
       const inBare = bareMay && hay.includes(c.bare);
       const inFold = !c.entry.nofold && c.folded.length >= MIN_ANYWHERE && hasAll(grams, g3[1]) && foldHay.includes(c.folded);
       // the occurrences are found in the joined text, then traced back to their reading, in the
@@ -1391,7 +1402,7 @@ function find(text, compiled, policy, t, flagLetters = false) {
           if (pass === 'folded') { const f = foldPool.get(i); if (f) r = f; else foldPool.set(i, (r = foldRuns(r))); }
           const at = r.at.slice(p, p + needle.length);
           const first = r.ends ? r.ends[p] : at[0];
-          if (!excused(c, first, at[at.length - 1])) hit(c, at, null, pass);
+          if (!excused(c, first, at[at.length - 1]) && (!c.entry.inside || plainInside(at))) hit(c, at, null, pass);
           P = h.indexOf(needle, P + 1);
         }
       }

@@ -2,6 +2,22 @@
 
 ## Unreleased
 
+- **A strong word is read inside a word nobody listed.** "cyberfucked", "clitfuck", "buttfucka" went
+  through: a whole-word entry was caught alone or glued to a known word, and no list holds every
+  compound people make up. The rule is turned around: a strong word (a hateful category, an insult or
+  profanity, severity 3 or 4, never in doubt) that hides inside few real words is sought anywhere,
+  four letters and up, and every real word that holds it is an exception of the entry
+  (`tools/inside_words.py`, `data/inside-words.json`). Real words: the commonest words of every
+  language, Webster's with its regular endings (jigging, tinkered), the places of GeoNames and the
+  names of Wikidata ("Scunthorpe"). A word that forms across the seam of two common English words
+  stays a whole word ("saltwater" and "smartwatch" hold twat), and so does one that more than 40 real
+  words hold. Inside a word it counts only in plain letters ("(until" is no cunt). The language packs
+  give only their words of six letters or more at severity 4: their shorter words sit inside ordinary
+  compounds (Transmenschen, discapacitados). Measured: the lines to catch of rustrict go from 45.5 % to
+  47.9 % (open half) and 44.8 % to 47.3 % (counted half), its innocent lines from 1.4 to 1.5 %; the
+  disguised HateCheck slurs of the counted half from 2095 to 2110 of 4044; real names and places
+  stopped by mistake: 1 more of 233,614; Civil Comments and the neutral phrases unchanged.
+
 - **The street spellings of the commonest swear words are read.** "fvck", "fcking", "fcuk", "fuxk",
   "phuck", "shyt", "bytch", "biotch", "kvnt" were let through: leetspeak reads digits and symbols, not
   one letter typed for another, and no list holds them all. `tools/spellings.py` writes them from

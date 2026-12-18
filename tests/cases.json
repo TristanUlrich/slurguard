@@ -15004,6 +15004,89 @@
      "want": "allow"
     }
    ]
+  },
+  {
+   "name": "strong-word-inside-word",
+   "why": "A strong word is read inside a word nobody listed: cyberfucked, clitfuck, buttfucka",
+   "options": {
+    "preset": "standard",
+    "mode": "text",
+    "locale": "en"
+   },
+   "ops": [],
+   "queries": [],
+   "cases": [
+    {
+     "text": "you cyberfucked it",
+     "want": "mask"
+    },
+    {
+     "text": "clitfuck",
+     "want": "mask"
+    },
+    {
+     "text": "buttfucka",
+     "want": "mask"
+    }
+   ]
+  },
+  {
+   "name": "strong-word-inside-real-word",
+   "why": "A real word that holds a strong word is no disguise: Scunthorpe, saltwater, smartwatch, jigging, tinkered",
+   "options": {
+    "preset": "standard",
+    "mode": "text",
+    "locale": "en"
+   },
+   "ops": [],
+   "queries": [],
+   "cases": [
+    {
+     "text": "Scunthorpe United",
+     "want": "allow"
+    },
+    {
+     "text": "the saltwater",
+     "want": "allow"
+    },
+    {
+     "text": "Smartwatch?",
+     "want": "allow"
+    },
+    {
+     "text": "jigging helps",
+     "want": "allow"
+    },
+    {
+     "text": "if that is tinkered with",
+     "want": "allow"
+    },
+    {
+     "text": "rejigged the zones",
+     "want": "allow"
+    }
+   ]
+  },
+  {
+   "name": "strong-word-inside-plain-letters",
+   "why": "Inside a word, a strong word counts only in plain letters: a bracket is no c in (until",
+   "options": {
+    "preset": "standard",
+    "mode": "text",
+    "locale": "en"
+   },
+   "ops": [],
+   "queries": [],
+   "cases": [
+    {
+     "text": "a winless (until now) team",
+     "want": "allow"
+    },
+    {
+     "text": "(well, kneeled)",
+     "want": "allow"
+    }
+   ]
   }
  ]
 }
