@@ -2,6 +2,21 @@
 
 ## Unreleased
 
+## 0.2.0 (18 December 2026)
+
+- **A word spelled like one of the commonest words of the declared language is that word.** Polish
+  "żeby" (so that) was masked as a Hindi entry in a Polish message. `tools/common_elsewhere.py` marks
+  every entry spelled, accents aside, like one of the 2,000 commonest words of another language as
+  ordinary there (`data/common-elsewhere.json`, 395 entries): declared in that language, it passes.
+  Never for a word that language lists itself, nor for a word listed in two languages or more or in
+  English (puta, idiota, and fuck, which the subtitles of every language borrow).
+- **The engine-gaps and phrases-2 branches are merged**: digits at the end and swapped letters read
+  for hate words, a name's script waking its language, exclusion ads and calls to violence; sentence
+  shapes read in real comments in five languages and a general threat layer. Together with the above,
+  measured against the vocabulary branch alone: HateCheck slurs of the counted half 122 to 125 of 215,
+  slur sentences 914 to 968 of 1,545, swears 346 to 373 of 1,100; real names and places, neutral
+  phrases and innocent Civil Comments unchanged.
+
 - **A strong word is read inside a word nobody listed.** "cyberfucked", "clitfuck", "buttfucka" went
   through: a whole-word entry was caught alone or glued to a known word, and no list holds every
   compound people make up. The rule is turned around: a strong word (a hateful category, an insult or

@@ -7,10 +7,10 @@ harassment and swearing. It reads letters the way a person sees them, so a slur 
 lookalike letters, digits, invisible characters or a fancy-text font is still found, and it knows
 where those same letters are innocent, so the people of Scunthorpe, a woman called Laura and a user
 called `proud_gay` are not turned away. It is a library for JavaScript and Python with identical
-verdicts, no dependencies, and a vocabulary of 95,504 entries in 325 languages.
+verdicts, no dependencies, and a vocabulary of 96,274 entries in 325 languages.
 
 [![ci](https://github.com/TristanUlrich/slurguard/actions/workflows/ci.yml/badge.svg)](https://github.com/TristanUlrich/slurguard/actions/workflows/ci.yml)
-![status: early](https://img.shields.io/badge/status-early%20%280.1%29-orange)
+![status: early](https://img.shields.io/badge/status-early%20%280.2%29-orange)
 ![code: MIT](https://img.shields.io/badge/code-MIT-blue)
 ![data: CC BY-SA 4.0](https://img.shields.io/badge/data-CC%20BY--SA%204.0-blue)
 ![dependencies: 0](https://img.shields.io/badge/dependencies-0-brightgreen)
@@ -31,10 +31,10 @@ for a person. Every filter runs at its widest documented setting, and the whole 
 again with one command; the [Benchmark](#benchmark) section explains how to read it, and what it
 does not prove.
 
-> **Status.** Version 0.1.0 is on npm and PyPI. What this page describes beyond it (the `mask`
-> verdict, sentence rules in ten languages, the language guessed from a message, words from
-> fourteen more Wiktionaries) is in this repository and not released yet: see
-> [CHANGELOG.md](CHANGELOG.md). Of the slurs it has never seen, it stops 57 % and refuses 28 %
+> **Status.** Version 0.2.0 (18 December 2026) is on npm and PyPI: the `mask` verdict, sentence
+> rules in ten languages, the language guessed from a message, words from fourteen more
+> Wiktionaries, street spellings and strong words read inside words; see
+> [CHANGELOG.md](CHANGELOG.md). Of the slurs it has never seen, it stops 58 % and refuses 28 %
 > outright, and 66 % with their language declared. Known gaps and what comes next: [ROADMAP.md](ROADMAP.md).
 
 ## Purpose
@@ -420,9 +420,9 @@ it, and its held slurs for it.
 
 | | real names and places stopped (of 233,614) | identity usernames stopped (of 720) | neutral phrases stopped (of 3,847) | unseen slurs stopped (of 215) | disguised slurs stopped (of 6,956) |
 |---|---|---|---|---|---|
-| **slurguard** (standard) | **106** (21 refused, 85 held) | **0** | 182 | **56.7 %** (28.4 % refused) | **53.0 %** |
+| **slurguard** (standard) | **106** (21 refused, 85 held) | **0** | 182 | **58.1 %** (28.4 % refused) | **53.0 %** |
 | slurguard (standard, language declared) | 382 | 10 | 80 | 65.6 % | 62.4 % |
-| slurguard (strict) | 173 | 0 | 182 | 56.7 % (35.8 % refused) | 53.9 % |
+| slurguard (strict) | 173 | 0 | 182 | 58.1 % (35.8 % refused) | 53.9 % |
 | namespace-guard | 371 | 60 | 427 | 16.3 % | 21.3 % |
 | obscenity | 595 | 5 | 185 | 7.9 % | 3.7 % |
 | glin-profanity (24 languages) | 930 | 8 | 388 | 14.0 % | 13.2 % |
@@ -453,7 +453,7 @@ What each column measures:
   such a measurement, the last one being the rule that holds a severe slur when no language is
   declared. It has therefore served as a validation set, and its figure is likely optimistic. About
   half of what slurguard stops there is held for a person rather than refused. With 215
-  slurs, the 95 % interval for slurguard runs from 50.1 to 63.2 %, and from 59.0 to 71.6 % with
+  slurs, the 95 % interval for slurguard runs from 51.5 to 64.5 %, and from 59.0 to 71.6 % with
   the language declared.
 - **Disguised slurs** are 22 kinds of disguise applied to every HateCheck slur, both halves,
   whether or not the filter knows the word written plainly. This column measures what reaches a
@@ -482,14 +482,14 @@ The four presets trade these failures differently:
 | preset | names and places refused | held for a person | unseen slurs stopped | disguised slurs stopped | swear words refused |
 |---|---|---|---|---|---|
 | relaxed | 7 | 0 | 20.9 % | 20.8 % | 0.5 % |
-| **standard** | **21** | **85** | **56.7 %** | **53.0 %** | 32.0 % |
-| strict | 45 | 128 | 56.7 % | 53.9 % | 32.0 % |
-| kids | 75 | 125 | 56.7 % | 65.0 % | 48.5 % |
+| **standard** | **21** | **85** | **58.1 %** | **53.0 %** | 34.4 % |
+| strict | 45 | 128 | 58.1 % | 53.9 % | 34.4 % |
+| kids | 75 | 125 | 58.1 % | 65.0 % | 49.0 % |
 
 Two more sets push the disguises further. The **attack bench** (`node bench/attacks.mjs`) applies
 61 techniques gathered from research papers, Unicode security reports and the tricks people use
 against game filters (right-to-left overrides, braille, `|\|` for *n*, a word typed on a Russian
-keyboard), and counts how many disguised versions each filter still catches: **slurguard 89.7 %**,
+keyboard), and counts how many disguised versions each filter still catches: **slurguard 89.2 %**,
 namespace-guard 66.0 %, glin-profanity 56.5 %, obscenity 40.9 %, allprofanity 38.0 %,
 @2toad/profanity 19.9 %, bad-words 4.8 %. We wrote this bench, and its seed words include our own
 list.
@@ -662,9 +662,9 @@ moderation queue.
 
 ## Languages
 
-95,504 entries in 325 languages: a core of 2,416 (written by hand, among them 475 chat words in
+96,274 entries in 325 languages: a core of 3,176 (written by hand or from spelling rules, among them 475 chat words in
 thirteen languages and their forms, a curated English list, codes and symbols documented by the ADL,
-Bellingcat and the KAS) and 93,088 in language packs, extracted from the English Wiktionary, from
+Bellingcat and the KAS) and 93,098 in language packs, extracted from the English Wiktionary, from
 Wiktionaries in their own language and, for Polish, from the forms the SGJP dictionary inflects. Each
 Wiktionary entry was checked against every ordinary word of every language in Wiktionary, then
 against 670,742 real names, places and words, to find where its letters are innocent.
@@ -673,12 +673,12 @@ Coverage is uneven: 49 languages have 100 entries or more; 203 have fewer than 1
 
 | language | entries | of which hate | | language | entries | of which hate |
 |---|---|---|---|---|---|---|
-| Polish | 27,032 | 3,102 | | Finnish | 2,672 | 1,886 |
-| English | 12,990 | 3,218 | | Greek | 1,781 | 650 |
-| German | 5,636 | 1,162 | | Portuguese | 1,762 | 445 |
+| Polish | 27,032 | 3,102 | | Finnish | 2,672 | 1,887 |
+| English | 13,743 | 3,222 | | Greek | 1,781 | 650 |
+| German | 5,638 | 1,164 | | Portuguese | 1,762 | 445 |
 | Spanish | 5,095 | 608 | | Turkish | 1,555 | 504 |
 | Russian | 4,513 | 1,869 | | Italian | 1,550 | 265 |
-| Czech | 4,273 | 938 | | Swedish | 1,099 | 559 |
+| Czech | 4,273 | 938 | | Swedish | 1,099 | 560 |
 | French | 4,119 | 1,434 | | Hungarian | 975 | 611 |
 | Chinese | 3,559 | 341 | | Arabic | 837 | 653 |
 | Dutch | 2,714 | 838 | | Serbo-Croatian | 791 | 330 |
@@ -699,16 +699,16 @@ with its language declared:
 | French | 32 | 25 (78 %) | 26 (81 %) |
 | Dutch | 34 | 20 (59 %) | 27 (79 %) |
 | English | 35 | 25 (71 %) | 26 (74 %) |
-| Chinese | 15 | 7 (47 %) | 11 (73 %) |
+| Chinese | 15 | 11 (73 %) | 11 (73 %) |
 | Italian | 26 | 15 (58 %) | 19 (73 %) |
 | Spanish | 30 | 15 (50 %) | 21 (70 %) |
 | Portuguese | 28 | 20 (71 %) | 18 (64 %) |
 | Polish | 90 | 49 (54 %) | 55 (61 %) |
-| Arabic | 37 | 16 (43 %) | 22 (59 %) |
+| Arabic | 37 | 21 (57 %) | 22 (59 %) |
 | Hindi | 24 | 5 (21 %) | 8 (33 %) |
 
-Hindi stays the weakest: its slurs are mostly typed in Latin letters, in many spellings. Dutch,
-Arabic and Spanish lose the most when the language is not declared: many of their slurs are held
+Hindi stays the weakest: its slurs are mostly typed in Latin letters, in many spellings. Dutch
+and Spanish lose the most when the language is not declared: many of their slurs are held
 only where their language is read, declared or guessed from a message (here each slur is checked
 alone, with nothing to guess from). Portuguese catches two fewer with its language declared, the
 only language to do so. Both weak spots are on the [roadmap](ROADMAP.md).
@@ -743,7 +743,7 @@ With no bundler at all, a page can load it from a CDN; [examples/browser-lite.ht
 does this in fifteen lines:
 
 ```js
-const CDN = 'https://cdn.jsdelivr.net/npm/slurguard@0.1.0';
+const CDN = 'https://cdn.jsdelivr.net/npm/slurguard@0.2.0';
 const { createGuard } = await import(CDN + '/src/lite.mjs');
 const en = await (await fetch(CDN + '/data/packs/en.json')).json();
 const guard = createGuard({ packs: [en], locale: 'en' });
