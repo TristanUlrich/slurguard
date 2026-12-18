@@ -27,7 +27,7 @@ for name in sorted(os.listdir(R)):
         filters.update(v['filters'])
         ms.update(v['ms'])
 
-ORDER = ['slurguard (relaxed)', 'slurguard (standard)', 'slurguard (standard, refusals only)',
+ORDER = ['slurguard (relaxed)', 'slurguard (standard)', 'slurguard (standard, language declared)', 'slurguard (standard, refusals only)',
          'slurguard (strict)', 'slurguard (strict, refusals only)', 'slurguard (kids)',
          'slurguard Python (standard)', 'obscenity', 'namespace-guard', 'glin-profanity', 'glin-profanity (24 languages)',
          'allprofanity', 'allprofanity (10 languages)', 'bad-words', 'leo-profanity',

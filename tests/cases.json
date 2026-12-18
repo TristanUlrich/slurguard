@@ -8739,7 +8739,7 @@
    ],
    "cases": [
     {
-     "text": "raghaed",
+     "text": "raghezd",
      "want": "allow"
     },
     {
@@ -8793,7 +8793,7 @@
    ],
    "cases": [
     {
-     "text": "raghaed",
+     "text": "raghezd",
      "want": "allow"
     },
     {
@@ -8934,7 +8934,7 @@
    ],
    "cases": [
     {
-     "text": "raghaed",
+     "text": "raghezd",
      "want": "allow"
     },
     {
@@ -14324,6 +14324,766 @@
     },
     {
      "text": "okay",
+     "want": "allow"
+    }
+   ]
+  },
+  {
+   "name": "digits-at-the-end-as-letters",
+   "why": "Two digits or more at an end are a number first (a birth year), and also letters for a whole hate word written by hand, held for a person",
+   "options": {
+    "preset": "standard"
+   },
+   "ops": [],
+   "queries": [],
+   "cases": [
+    {
+     "text": "f49907",
+     "want": "review"
+    },
+    {
+     "text": "f499075",
+     "want": "review"
+    },
+    {
+     "text": "John1995",
+     "want": "allow"
+    },
+    {
+     "text": "bob2000",
+     "want": "allow"
+    },
+    {
+     "text": "user99",
+     "want": "allow"
+    },
+    {
+     "text": "1982",
+     "want": "allow"
+    }
+   ]
+  },
+  {
+   "name": "letters-swapped-text",
+   "why": "Two neighbouring letters swapped in a message, against the sure hate words, held; real words that are a slur swapped are excused",
+   "options": {
+    "preset": "standard",
+    "mode": "text"
+   },
+   "ops": [],
+   "queries": [],
+   "cases": [
+    {
+     "text": "you ngiger",
+     "want": "review"
+    },
+    {
+     "text": "fagogt",
+     "want": "review"
+    },
+    {
+     "text": "Deibel",
+     "want": "allow"
+    },
+    {
+     "text": "drakey",
+     "want": "allow"
+    },
+    {
+     "text": "inglet",
+     "want": "allow"
+    },
+    {
+     "text": "spasit",
+     "want": "allow"
+    },
+    {
+     "text": "forward",
+     "want": "allow"
+    }
+   ]
+  },
+  {
+   "name": "letters-swapped-name",
+   "why": "In a name, a swap is read from seven letters only: six-letter real names collide",
+   "options": {
+    "preset": "standard"
+   },
+   "ops": [],
+   "queries": [],
+   "cases": [
+    {
+     "text": "ngiger",
+     "want": "allow"
+    },
+    {
+     "text": "Deibele",
+     "want": "allow"
+    }
+   ]
+  },
+  {
+   "name": "digits-at-the-end-contextual-de",
+   "why": "Digits at the end read as letters reach a contextual hate word where its language is declared",
+   "options": {
+    "preset": "standard",
+    "locale": "de"
+   },
+   "ops": [],
+   "queries": [],
+   "cases": [
+    {
+     "text": "7un73",
+     "want": "review"
+    },
+    {
+     "text": "Klaus1999",
+     "want": "allow"
+    }
+   ]
+  },
+  {
+   "name": "digits-at-the-end-bulk-asleep",
+   "why": "Without a declared language, digits at the end do not reach the bulk vocabulary (ji69 is a username)",
+   "options": {
+    "preset": "standard"
+   },
+   "ops": [],
+   "queries": [],
+   "cases": [
+    {
+     "text": "ji69",
+     "want": "allow"
+    },
+    {
+     "text": "jock123",
+     "want": "allow"
+    },
+    {
+     "text": "123pako",
+     "want": "allow"
+    },
+    {
+     "text": "m0n90",
+     "want": "review"
+    }
+   ]
+  },
+  {
+   "name": "own-language-ordinary-asleep",
+   "why": "A dictionary word ordinary in its own language (ordinary in en:flip) stays asleep with the language declared; polysemous: true wakes it",
+   "options": {
+    "preset": "standard",
+    "mode": "text",
+    "locale": "en"
+   },
+   "ops": [],
+   "queries": [],
+   "cases": [
+    {
+     "text": "you flip",
+     "want": "allow"
+    },
+    {
+     "text": "Moose go home",
+     "want": "allow"
+    },
+    {
+     "text": "total engineering",
+     "want": "allow"
+    },
+    {
+     "text": "too many muzzies",
+     "want": "review"
+    }
+   ]
+  },
+  {
+   "name": "own-language-ordinary-woken",
+   "why": "polysemous: true wakes the words ordinary in their own language",
+   "options": {
+    "preset": "standard",
+    "mode": "text",
+    "locale": "en",
+    "polysemous": true
+   },
+   "ops": [],
+   "queries": [],
+   "cases": [
+    {
+     "text": "you flip",
+     "want": "review"
+    },
+    {
+     "text": "Moose go home",
+     "want": "review"
+    }
+   ]
+  },
+  {
+   "name": "real-words-not-disguises",
+   "why": "A real word is no disguise: the end of a word after its apostrophe is no piece of the next one (it's past: not Spast), letters running together in a real word (click: not dick), a phrase glued that is a real word (doubled: not double D); PD in English; a real word holding an entry with its doubled letters squeezed (entities: not titties); the term without its apostrophe is another word (dogs: not \"dog's\")",
+   "options": {
+    "preset": "standard",
+    "mode": "text",
+    "locale": "en"
+   },
+   "ops": [],
+   "queries": [],
+   "cases": [
+    {
+     "text": "it's past time",
+     "want": "allow"
+    },
+    {
+     "text": "Hawaii's past",
+     "want": "allow"
+    },
+    {
+     "text": "Canada’s past",
+     "want": "allow"
+    },
+    {
+     "text": "s past",
+     "want": "review"
+    },
+    {
+     "text": "you spast",
+     "want": "refuse"
+    },
+    {
+     "text": "keep clicking",
+     "want": "allow"
+    },
+    {
+     "text": "they cling to it",
+     "want": "allow"
+    },
+    {
+     "text": "what a dick",
+     "want": "mask"
+    },
+    {
+     "text": "prices doubled",
+     "want": "allow"
+    },
+    {
+     "text": "double D cups",
+     "want": "mask"
+    },
+    {
+     "text": "call your local PD",
+     "want": "allow"
+    },
+    {
+     "text": "the entities involved",
+     "want": "allow"
+    },
+    {
+     "text": "quantities of water",
+     "want": "allow"
+    },
+    {
+     "text": "nice titties",
+     "want": "mask"
+    },
+    {
+     "text": "I love dogs",
+     "want": "allow"
+    }
+   ]
+  },
+  {
+   "name": "slash-means-or",
+   "why": "A slash between two words means or (he/she, and/or): no phrase runs across it; the same phrase written with a hyphen or a space is still read",
+   "options": {
+    "preset": "standard",
+    "mode": "text",
+    "locale": "en"
+   },
+   "ops": [],
+   "queries": [],
+   "cases": [
+    {
+     "text": "he/she should go",
+     "want": "allow"
+    },
+    {
+     "text": "ask him if he/she is coming",
+     "want": "allow"
+    },
+    {
+     "text": "you he-she freak",
+     "want": "review"
+    },
+    {
+     "text": "n/gger",
+     "want": "refuse"
+    }
+   ]
+  },
+  {
+   "name": "own-language-collision-not-cut",
+   "why": "An ordinary word of the entry's own language spelled the same but for capitals (mat for Mat, les for Les) counts even when the collision note is long; a word that differs by its accents (fån) or an acronym for a word that is none (ABO for abo) does not",
+   "options": {
+    "preset": "standard",
+    "mode": "text",
+    "locale": "en"
+   },
+   "ops": [],
+   "queries": [],
+   "cases": [
+    {
+     "text": "The Mat Su Borough budget",
+     "want": "allow"
+    },
+    {
+     "text": "put out the welcome mat",
+     "want": "allow"
+    },
+    {
+     "text": "Les is right about this",
+     "want": "allow"
+    },
+    {
+     "text": "you are a crude POS",
+     "want": "mask"
+    }
+   ]
+  },
+  {
+   "name": "ordinary-record-asleep",
+   "why": "An ordinary word with its own Wiktionary record, three senses in use for each offensive one (heap, dozen, bummer), stays asleep with the language declared; its slur-only forms (muzzies) stay awake",
+   "options": {
+    "preset": "standard",
+    "mode": "text",
+    "locale": "en"
+   },
+   "ops": [],
+   "queries": [],
+   "cases": [
+    {
+     "text": "a heap of junk",
+     "want": "allow"
+    },
+    {
+     "text": "top of the heap",
+     "want": "allow"
+    },
+    {
+     "text": "a dozen eggs",
+     "want": "allow"
+    },
+    {
+     "text": "what a bummer",
+     "want": "allow"
+    },
+    {
+     "text": "ding dong",
+     "want": "allow"
+    },
+    {
+     "text": "lead head jigs and a bobber",
+     "want": "allow"
+    },
+    {
+     "text": "the Mormons of Utah",
+     "want": "allow"
+    },
+    {
+     "text": "too many muzzies",
+     "want": "review"
+    }
+   ]
+  },
+  {
+   "name": "phrase-seams-agree",
+   "why": "A phrase entry read in the glued view needs the text's word breaks to be none or to hold every space of the phrase: \"a shell\" is not \"as hell\"; spaced letters and glued words still match",
+   "options": {
+    "preset": "standard",
+    "mode": "text",
+    "locale": "en"
+   },
+   "ops": [],
+   "queries": [],
+   "cases": [
+    {
+     "text": "she found a shell on the beach",
+     "want": "allow"
+    },
+    {
+     "text": "cold as hell",
+     "want": "mask"
+    },
+    {
+     "text": "cold ashell",
+     "want": "mask"
+    },
+    {
+     "text": "f u c k you",
+     "want": "mask"
+    },
+    {
+     "text": "fuckyou",
+     "want": "mask"
+    }
+   ]
+  },
+  {
+   "name": "first-name-opening-sentence",
+   "why": "A mild word that is itself a first name (Richard), written as a name, is a name at the start of a sentence too; written small it is the word; a hateful one stays",
+   "options": {
+    "preset": "standard",
+    "mode": "text",
+    "locale": "en"
+   },
+   "ops": [],
+   "queries": [],
+   "cases": [
+    {
+     "text": "Richard said no",
+     "want": "allow"
+    },
+    {
+     "text": "Richard Nixon resigned",
+     "want": "allow"
+    },
+    {
+     "text": "you are a richard",
+     "want": "mask"
+    }
+   ]
+  },
+  {
+   "name": "hyphen-only-phrases",
+   "why": "A phrase Wiktionary writes only with a hyphen (a-hole, hard-on) is not read in the same words written apart, unless one of them is itself a slur or swear (cock up)",
+   "options": {
+    "preset": "standard",
+    "mode": "text",
+    "locale": "en"
+   },
+   "ops": [],
+   "queries": [],
+   "cases": [
+    {
+     "text": "there is a hole in the road",
+     "want": "allow"
+    },
+    {
+     "text": "tough and hard on crime",
+     "want": "allow"
+    },
+    {
+     "text": "you a-hole",
+     "want": "mask"
+    },
+    {
+     "text": "you ahole",
+     "want": "mask"
+    },
+    {
+     "text": "got a hard-on",
+     "want": "mask"
+    },
+    {
+     "text": "what a cock up",
+     "want": "mask"
+    },
+    {
+     "text": "a h o l e",
+     "want": "mask"
+    }
+   ]
+  },
+  {
+   "name": "phrase-not-from-apostrophe-tail",
+   "why": "A phrase does not start on the end of a word cut by an apostrophe: it's not rocket science",
+   "options": {
+    "preset": "standard",
+    "mode": "text",
+    "locale": "en"
+   },
+   "ops": [],
+   "queries": [],
+   "cases": [
+    {
+     "text": "it's not rocket science",
+     "want": "allow"
+    },
+    {
+     "text": "you snot rocket",
+     "want": "mask"
+    },
+    {
+     "text": "that's fucked up",
+     "want": "mask"
+    }
+   ]
+  },
+  {
+   "name": "apostrophe-ending-not-masked-letter",
+   "why": "An apostrophe before an English ending is the ending, not a hidden letter: Islam's is not islamos",
+   "options": {
+    "preset": "standard",
+    "mode": "text",
+    "locale": "en"
+   },
+   "ops": [],
+   "queries": [],
+   "cases": [
+    {
+     "text": "Islam's history is long",
+     "want": "allow"
+    },
+    {
+     "text": "Islam’s history is long",
+     "want": "allow"
+    },
+    {
+     "text": "wh're",
+     "want": "mask"
+    },
+    {
+     "text": "n'gger",
+     "want": "refuse"
+    }
+   ]
+  },
+  {
+   "name": "glued-real-english-word",
+   "why": "An English word spelled with a word people glue to a slur is no disguise: thefts is not the fts",
+   "options": {
+    "preset": "standard",
+    "mode": "text",
+    "locale": "en"
+   },
+   "ops": [],
+   "queries": [],
+   "cases": [
+    {
+     "text": "car thefts are down",
+     "want": "allow"
+    },
+    {
+     "text": "Uranus is cold",
+     "want": "allow"
+    },
+    {
+     "text": "you fts",
+     "want": "mask"
+    }
+   ]
+  },
+  {
+   "name": "foreign-word-plain-english",
+   "why": "An entry of another language that is a common, plain English word is ordinary in English: six packs of beer",
+   "options": {
+    "preset": "standard",
+    "mode": "text",
+    "locale": "en"
+   },
+   "ops": [],
+   "queries": [],
+   "cases": [
+    {
+     "text": "six packs of beer",
+     "want": "allow"
+    },
+    {
+     "text": "the FIFA world cup",
+     "want": "allow"
+    }
+   ]
+  },
+  {
+   "name": "foreign-word-plain-english-own-language",
+   "why": "...and still read where its own language is declared",
+   "options": {
+    "preset": "standard",
+    "mode": "text",
+    "locale": "es"
+   },
+   "ops": [],
+   "queries": [],
+   "cases": [
+    {
+     "text": "eres una fifa",
+     "want": "mask"
+    }
+   ]
+  },
+  {
+   "name": "slur-first-but-common-form",
+   "why": "A mild word whose first sense is offensive but which is also a form of one of the commonest innocent words is polysemous: cans of beer",
+   "options": {
+    "preset": "standard",
+    "mode": "text",
+    "locale": "en"
+   },
+   "ops": [],
+   "queries": [],
+   "cases": [
+    {
+     "text": "cans of beer",
+     "want": "allow"
+    },
+    {
+     "text": "golf balls",
+     "want": "allow"
+    }
+   ]
+  },
+  {
+   "name": "slur-first-but-common-form-polysemous",
+   "why": "...and is woken by the polysemous option, like any mostly innocent word",
+   "options": {
+    "preset": "standard",
+    "mode": "text",
+    "locale": "en",
+    "polysemous": true
+   },
+   "ops": [],
+   "queries": [],
+   "cases": [
+    {
+     "text": "nice cans",
+     "want": "mask"
+    }
+   ]
+  },
+  {
+   "name": "street-spellings",
+   "why": "The street spellings of the commonest swear words are read; a real word spelled alike is not: fvck, phuck, bytch",
+   "options": {
+    "preset": "standard",
+    "mode": "text",
+    "locale": "en"
+   },
+   "ops": [],
+   "queries": [],
+   "cases": [
+    {
+     "text": "shut the fvck up",
+     "want": "mask"
+    },
+    {
+     "text": "phuck off",
+     "want": "mask"
+    },
+    {
+     "text": "you bytch",
+     "want": "mask"
+    },
+    {
+     "text": "fax machine",
+     "want": "allow"
+    },
+    {
+     "text": "the beaching of whales",
+     "want": "allow"
+    },
+    {
+     "text": "FAQ page",
+     "want": "allow"
+    }
+   ]
+  },
+  {
+   "name": "street-spellings-as-written",
+   "why": "A street spelling is read only as written, never glued back from two words: 4 or 5 hits",
+   "options": {
+    "preset": "standard",
+    "mode": "text",
+    "locale": "en"
+   },
+   "ops": [],
+   "queries": [],
+   "cases": [
+    {
+     "text": "would have gotten 4 or 5 hits",
+     "want": "allow"
+    }
+   ]
+  },
+  {
+   "name": "strong-word-inside-word",
+   "why": "A strong word is read inside a word nobody listed: cyberfucked, clitfuck, buttfucka",
+   "options": {
+    "preset": "standard",
+    "mode": "text",
+    "locale": "en"
+   },
+   "ops": [],
+   "queries": [],
+   "cases": [
+    {
+     "text": "you cyberfucked it",
+     "want": "mask"
+    },
+    {
+     "text": "clitfuck",
+     "want": "mask"
+    },
+    {
+     "text": "buttfucka",
+     "want": "mask"
+    }
+   ]
+  },
+  {
+   "name": "strong-word-inside-real-word",
+   "why": "A real word that holds a strong word is no disguise: Scunthorpe, saltwater, smartwatch, jigging, tinkered",
+   "options": {
+    "preset": "standard",
+    "mode": "text",
+    "locale": "en"
+   },
+   "ops": [],
+   "queries": [],
+   "cases": [
+    {
+     "text": "Scunthorpe United",
+     "want": "allow"
+    },
+    {
+     "text": "the saltwater",
+     "want": "allow"
+    },
+    {
+     "text": "Smartwatch?",
+     "want": "allow"
+    },
+    {
+     "text": "jigging helps",
+     "want": "allow"
+    },
+    {
+     "text": "if that is tinkered with",
+     "want": "allow"
+    },
+    {
+     "text": "rejigged the zones",
+     "want": "allow"
+    }
+   ]
+  },
+  {
+   "name": "strong-word-inside-plain-letters",
+   "why": "Inside a word, a strong word counts only in plain letters: a bracket is no c in (until",
+   "options": {
+    "preset": "standard",
+    "mode": "text",
+    "locale": "en"
+   },
+   "ops": [],
+   "queries": [],
+   "cases": [
+    {
+     "text": "a winless (until now) team",
+     "want": "allow"
+    },
+    {
+     "text": "(well, kneeled)",
      "want": "allow"
     }
    ]

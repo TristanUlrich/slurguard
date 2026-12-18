@@ -1,0 +1,6811 @@
+{
+"what": "street spellings of the commonest English swear words, from spelling rules (tools/spellings.py); a form that is a real word somewhere (FrequencyWords, Webster, GeoNames) is left out",
+"license": "CC BY-SA 4.0, like the rest of the data",
+"source": "slurguard (spelling rules, 18 December 2026)",
+"entries": [
+{
+"id": "spell.en.fuking",
+"term": "fuking",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucking\""
+},
+{
+"id": "spell.en.fukin",
+"term": "fukin",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuckin\""
+},
+{
+"id": "spell.en.fuker",
+"term": "fuker",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucker\""
+},
+{
+"id": "spell.en.fukers",
+"term": "fukers",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuckers\""
+},
+{
+"id": "spell.en.fuked",
+"term": "fuked",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucked\""
+},
+{
+"id": "spell.en.fuks",
+"term": "fuks",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucks\""
+},
+{
+"id": "spell.en.fuken",
+"term": "fuken",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucken\""
+},
+{
+"id": "spell.en.fukking",
+"term": "fukking",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucking\""
+},
+{
+"id": "spell.en.fukkin",
+"term": "fukkin",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuckin\""
+},
+{
+"id": "spell.en.fukker",
+"term": "fukker",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucker\""
+},
+{
+"id": "spell.en.fukkers",
+"term": "fukkers",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuckers\""
+},
+{
+"id": "spell.en.fukked",
+"term": "fukked",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucked\""
+},
+{
+"id": "spell.en.fukks",
+"term": "fukks",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucks\""
+},
+{
+"id": "spell.en.fukken",
+"term": "fukken",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucken\""
+},
+{
+"id": "spell.en.fuq",
+"term": "fuq",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuck\""
+},
+{
+"id": "spell.en.fuqer",
+"term": "fuqer",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucker\""
+},
+{
+"id": "spell.en.fuqers",
+"term": "fuqers",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuckers\""
+},
+{
+"id": "spell.en.fuqed",
+"term": "fuqed",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucked\""
+},
+{
+"id": "spell.en.fuqs",
+"term": "fuqs",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucks\""
+},
+{
+"id": "spell.en.fuqen",
+"term": "fuqen",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucken\""
+},
+{
+"id": "spell.en.fuc",
+"term": "fuc",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuck\""
+},
+{
+"id": "spell.en.fucing",
+"term": "fucing",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucking\""
+},
+{
+"id": "spell.en.fucin",
+"term": "fucin",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuckin\""
+},
+{
+"id": "spell.en.fucer",
+"term": "fucer",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucker\""
+},
+{
+"id": "spell.en.fucers",
+"term": "fucers",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuckers\""
+},
+{
+"id": "spell.en.fuced",
+"term": "fuced",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucked\""
+},
+{
+"id": "spell.en.fucs",
+"term": "fucs",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucks\""
+},
+{
+"id": "spell.en.fucen",
+"term": "fucen",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucken\""
+},
+{
+"id": "spell.en.fucc",
+"term": "fucc",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuck\""
+},
+{
+"id": "spell.en.fuccing",
+"term": "fuccing",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucking\""
+},
+{
+"id": "spell.en.fuccin",
+"term": "fuccin",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuckin\""
+},
+{
+"id": "spell.en.fuccer",
+"term": "fuccer",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucker\""
+},
+{
+"id": "spell.en.fuccers",
+"term": "fuccers",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuckers\""
+},
+{
+"id": "spell.en.fucced",
+"term": "fucced",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucked\""
+},
+{
+"id": "spell.en.fuccs",
+"term": "fuccs",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucks\""
+},
+{
+"id": "spell.en.fuccen",
+"term": "fuccen",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucken\""
+},
+{
+"id": "spell.en.fux",
+"term": "fux",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuck\""
+},
+{
+"id": "spell.en.fuxer",
+"term": "fuxer",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucker\""
+},
+{
+"id": "spell.en.fuxers",
+"term": "fuxers",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuckers\""
+},
+{
+"id": "spell.en.fuxed",
+"term": "fuxed",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucked\""
+},
+{
+"id": "spell.en.fuxs",
+"term": "fuxs",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucks\""
+},
+{
+"id": "spell.en.fuxk",
+"term": "fuxk",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuck\""
+},
+{
+"id": "spell.en.fuxking",
+"term": "fuxking",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucking\""
+},
+{
+"id": "spell.en.fuxkin",
+"term": "fuxkin",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuckin\""
+},
+{
+"id": "spell.en.fuxker",
+"term": "fuxker",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucker\""
+},
+{
+"id": "spell.en.fuxkers",
+"term": "fuxkers",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuckers\""
+},
+{
+"id": "spell.en.fuxked",
+"term": "fuxked",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucked\""
+},
+{
+"id": "spell.en.fuxks",
+"term": "fuxks",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucks\""
+},
+{
+"id": "spell.en.fuxken",
+"term": "fuxken",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucken\""
+},
+{
+"id": "spell.en.fukc",
+"term": "fukc",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuck\""
+},
+{
+"id": "spell.en.fukcing",
+"term": "fukcing",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucking\""
+},
+{
+"id": "spell.en.fukcin",
+"term": "fukcin",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuckin\""
+},
+{
+"id": "spell.en.fukcer",
+"term": "fukcer",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucker\""
+},
+{
+"id": "spell.en.fukcers",
+"term": "fukcers",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuckers\""
+},
+{
+"id": "spell.en.fukced",
+"term": "fukced",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucked\""
+},
+{
+"id": "spell.en.fukcs",
+"term": "fukcs",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucks\""
+},
+{
+"id": "spell.en.fukcen",
+"term": "fukcen",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucken\""
+},
+{
+"id": "spell.en.fuxx",
+"term": "fuxx",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuck\""
+},
+{
+"id": "spell.en.fuxxing",
+"term": "fuxxing",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucking\""
+},
+{
+"id": "spell.en.fuxxin",
+"term": "fuxxin",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuckin\""
+},
+{
+"id": "spell.en.fuxxer",
+"term": "fuxxer",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucker\""
+},
+{
+"id": "spell.en.fuxxers",
+"term": "fuxxers",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuckers\""
+},
+{
+"id": "spell.en.fuxxed",
+"term": "fuxxed",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucked\""
+},
+{
+"id": "spell.en.fuxxs",
+"term": "fuxxs",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucks\""
+},
+{
+"id": "spell.en.fuxxen",
+"term": "fuxxen",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucken\""
+},
+{
+"id": "spell.en.fuqq",
+"term": "fuqq",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuck\""
+},
+{
+"id": "spell.en.fuqqing",
+"term": "fuqqing",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucking\""
+},
+{
+"id": "spell.en.fuqqin",
+"term": "fuqqin",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuckin\""
+},
+{
+"id": "spell.en.fuqqer",
+"term": "fuqqer",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucker\""
+},
+{
+"id": "spell.en.fuqqers",
+"term": "fuqqers",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuckers\""
+},
+{
+"id": "spell.en.fuqqed",
+"term": "fuqqed",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucked\""
+},
+{
+"id": "spell.en.fuqqs",
+"term": "fuqqs",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucks\""
+},
+{
+"id": "spell.en.fuqqen",
+"term": "fuqqen",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucken\""
+},
+{
+"id": "spell.en.fvck",
+"term": "fvck",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuck\""
+},
+{
+"id": "spell.en.fvcking",
+"term": "fvcking",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucking\""
+},
+{
+"id": "spell.en.fvckin",
+"term": "fvckin",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuckin\""
+},
+{
+"id": "spell.en.fvcker",
+"term": "fvcker",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucker\""
+},
+{
+"id": "spell.en.fvckers",
+"term": "fvckers",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuckers\""
+},
+{
+"id": "spell.en.fvcked",
+"term": "fvcked",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucked\""
+},
+{
+"id": "spell.en.fvcks",
+"term": "fvcks",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucks\""
+},
+{
+"id": "spell.en.fvcken",
+"term": "fvcken",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucken\""
+},
+{
+"id": "spell.en.fvk",
+"term": "fvk",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuck\""
+},
+{
+"id": "spell.en.fvking",
+"term": "fvking",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucking\""
+},
+{
+"id": "spell.en.fvkin",
+"term": "fvkin",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuckin\""
+},
+{
+"id": "spell.en.fvker",
+"term": "fvker",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucker\""
+},
+{
+"id": "spell.en.fvkers",
+"term": "fvkers",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuckers\""
+},
+{
+"id": "spell.en.fvked",
+"term": "fvked",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucked\""
+},
+{
+"id": "spell.en.fvks",
+"term": "fvks",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucks\""
+},
+{
+"id": "spell.en.fvken",
+"term": "fvken",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucken\""
+},
+{
+"id": "spell.en.fvkk",
+"term": "fvkk",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuck\""
+},
+{
+"id": "spell.en.fvkking",
+"term": "fvkking",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucking\""
+},
+{
+"id": "spell.en.fvkkin",
+"term": "fvkkin",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuckin\""
+},
+{
+"id": "spell.en.fvkker",
+"term": "fvkker",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucker\""
+},
+{
+"id": "spell.en.fvkkers",
+"term": "fvkkers",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuckers\""
+},
+{
+"id": "spell.en.fvkked",
+"term": "fvkked",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucked\""
+},
+{
+"id": "spell.en.fvkks",
+"term": "fvkks",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucks\""
+},
+{
+"id": "spell.en.fvkken",
+"term": "fvkken",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucken\""
+},
+{
+"id": "spell.en.fvq",
+"term": "fvq",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuck\""
+},
+{
+"id": "spell.en.fvqing",
+"term": "fvqing",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucking\""
+},
+{
+"id": "spell.en.fvqin",
+"term": "fvqin",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuckin\""
+},
+{
+"id": "spell.en.fvqer",
+"term": "fvqer",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucker\""
+},
+{
+"id": "spell.en.fvqers",
+"term": "fvqers",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuckers\""
+},
+{
+"id": "spell.en.fvqed",
+"term": "fvqed",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucked\""
+},
+{
+"id": "spell.en.fvqs",
+"term": "fvqs",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucks\""
+},
+{
+"id": "spell.en.fvqen",
+"term": "fvqen",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucken\""
+},
+{
+"id": "spell.en.fvc",
+"term": "fvc",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuck\""
+},
+{
+"id": "spell.en.fvcing",
+"term": "fvcing",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucking\""
+},
+{
+"id": "spell.en.fvcin",
+"term": "fvcin",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuckin\""
+},
+{
+"id": "spell.en.fvcer",
+"term": "fvcer",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucker\""
+},
+{
+"id": "spell.en.fvcers",
+"term": "fvcers",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuckers\""
+},
+{
+"id": "spell.en.fvced",
+"term": "fvced",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucked\""
+},
+{
+"id": "spell.en.fvcs",
+"term": "fvcs",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucks\""
+},
+{
+"id": "spell.en.fvcen",
+"term": "fvcen",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucken\""
+},
+{
+"id": "spell.en.fvcc",
+"term": "fvcc",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuck\""
+},
+{
+"id": "spell.en.fvccing",
+"term": "fvccing",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucking\""
+},
+{
+"id": "spell.en.fvccin",
+"term": "fvccin",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuckin\""
+},
+{
+"id": "spell.en.fvccer",
+"term": "fvccer",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucker\""
+},
+{
+"id": "spell.en.fvccers",
+"term": "fvccers",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuckers\""
+},
+{
+"id": "spell.en.fvcced",
+"term": "fvcced",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucked\""
+},
+{
+"id": "spell.en.fvccs",
+"term": "fvccs",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucks\""
+},
+{
+"id": "spell.en.fvccen",
+"term": "fvccen",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucken\""
+},
+{
+"id": "spell.en.fvx",
+"term": "fvx",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuck\""
+},
+{
+"id": "spell.en.fvxing",
+"term": "fvxing",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucking\""
+},
+{
+"id": "spell.en.fvxin",
+"term": "fvxin",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuckin\""
+},
+{
+"id": "spell.en.fvxer",
+"term": "fvxer",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucker\""
+},
+{
+"id": "spell.en.fvxers",
+"term": "fvxers",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuckers\""
+},
+{
+"id": "spell.en.fvxed",
+"term": "fvxed",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucked\""
+},
+{
+"id": "spell.en.fvxs",
+"term": "fvxs",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucks\""
+},
+{
+"id": "spell.en.fvxen",
+"term": "fvxen",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucken\""
+},
+{
+"id": "spell.en.fvxk",
+"term": "fvxk",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuck\""
+},
+{
+"id": "spell.en.fvxking",
+"term": "fvxking",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucking\""
+},
+{
+"id": "spell.en.fvxkin",
+"term": "fvxkin",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuckin\""
+},
+{
+"id": "spell.en.fvxker",
+"term": "fvxker",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucker\""
+},
+{
+"id": "spell.en.fvxkers",
+"term": "fvxkers",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuckers\""
+},
+{
+"id": "spell.en.fvxked",
+"term": "fvxked",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucked\""
+},
+{
+"id": "spell.en.fvxks",
+"term": "fvxks",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucks\""
+},
+{
+"id": "spell.en.fvxken",
+"term": "fvxken",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucken\""
+},
+{
+"id": "spell.en.fvkc",
+"term": "fvkc",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuck\""
+},
+{
+"id": "spell.en.fvkcing",
+"term": "fvkcing",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucking\""
+},
+{
+"id": "spell.en.fvkcin",
+"term": "fvkcin",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuckin\""
+},
+{
+"id": "spell.en.fvkcer",
+"term": "fvkcer",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucker\""
+},
+{
+"id": "spell.en.fvkcers",
+"term": "fvkcers",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuckers\""
+},
+{
+"id": "spell.en.fvkced",
+"term": "fvkced",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucked\""
+},
+{
+"id": "spell.en.fvkcs",
+"term": "fvkcs",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucks\""
+},
+{
+"id": "spell.en.fvkcen",
+"term": "fvkcen",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucken\""
+},
+{
+"id": "spell.en.fvcck",
+"term": "fvcck",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuck\""
+},
+{
+"id": "spell.en.fvccking",
+"term": "fvccking",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucking\""
+},
+{
+"id": "spell.en.fvcckin",
+"term": "fvcckin",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuckin\""
+},
+{
+"id": "spell.en.fvccker",
+"term": "fvccker",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucker\""
+},
+{
+"id": "spell.en.fvcckers",
+"term": "fvcckers",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuckers\""
+},
+{
+"id": "spell.en.fvccked",
+"term": "fvccked",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucked\""
+},
+{
+"id": "spell.en.fvccks",
+"term": "fvccks",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucks\""
+},
+{
+"id": "spell.en.fvccken",
+"term": "fvccken",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucken\""
+},
+{
+"id": "spell.en.fvxx",
+"term": "fvxx",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuck\""
+},
+{
+"id": "spell.en.fvxxing",
+"term": "fvxxing",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucking\""
+},
+{
+"id": "spell.en.fvxxin",
+"term": "fvxxin",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuckin\""
+},
+{
+"id": "spell.en.fvxxer",
+"term": "fvxxer",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucker\""
+},
+{
+"id": "spell.en.fvxxers",
+"term": "fvxxers",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuckers\""
+},
+{
+"id": "spell.en.fvxxed",
+"term": "fvxxed",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucked\""
+},
+{
+"id": "spell.en.fvxxs",
+"term": "fvxxs",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucks\""
+},
+{
+"id": "spell.en.fvxxen",
+"term": "fvxxen",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucken\""
+},
+{
+"id": "spell.en.fvqq",
+"term": "fvqq",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuck\""
+},
+{
+"id": "spell.en.fvqqing",
+"term": "fvqqing",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucking\""
+},
+{
+"id": "spell.en.fvqqin",
+"term": "fvqqin",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuckin\""
+},
+{
+"id": "spell.en.fvqqer",
+"term": "fvqqer",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucker\""
+},
+{
+"id": "spell.en.fvqqers",
+"term": "fvqqers",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuckers\""
+},
+{
+"id": "spell.en.fvqqed",
+"term": "fvqqed",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucked\""
+},
+{
+"id": "spell.en.fvqqs",
+"term": "fvqqs",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucks\""
+},
+{
+"id": "spell.en.fvqqen",
+"term": "fvqqen",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucken\""
+},
+{
+"id": "spell.en.fuuk",
+"term": "fuuk",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuck\""
+},
+{
+"id": "spell.en.fuuking",
+"term": "fuuking",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucking\""
+},
+{
+"id": "spell.en.fuukin",
+"term": "fuukin",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuckin\""
+},
+{
+"id": "spell.en.fuuker",
+"term": "fuuker",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucker\""
+},
+{
+"id": "spell.en.fuukers",
+"term": "fuukers",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuckers\""
+},
+{
+"id": "spell.en.fuuked",
+"term": "fuuked",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucked\""
+},
+{
+"id": "spell.en.fuuks",
+"term": "fuuks",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucks\""
+},
+{
+"id": "spell.en.fuuken",
+"term": "fuuken",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucken\""
+},
+{
+"id": "spell.en.fuukk",
+"term": "fuukk",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuck\""
+},
+{
+"id": "spell.en.fuukking",
+"term": "fuukking",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucking\""
+},
+{
+"id": "spell.en.fuukkin",
+"term": "fuukkin",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuckin\""
+},
+{
+"id": "spell.en.fuukker",
+"term": "fuukker",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucker\""
+},
+{
+"id": "spell.en.fuukkers",
+"term": "fuukkers",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuckers\""
+},
+{
+"id": "spell.en.fuukked",
+"term": "fuukked",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucked\""
+},
+{
+"id": "spell.en.fuukks",
+"term": "fuukks",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucks\""
+},
+{
+"id": "spell.en.fuukken",
+"term": "fuukken",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucken\""
+},
+{
+"id": "spell.en.fuuq",
+"term": "fuuq",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuck\""
+},
+{
+"id": "spell.en.fuuqing",
+"term": "fuuqing",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucking\""
+},
+{
+"id": "spell.en.fuuqin",
+"term": "fuuqin",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuckin\""
+},
+{
+"id": "spell.en.fuuqer",
+"term": "fuuqer",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucker\""
+},
+{
+"id": "spell.en.fuuqers",
+"term": "fuuqers",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuckers\""
+},
+{
+"id": "spell.en.fuuqed",
+"term": "fuuqed",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucked\""
+},
+{
+"id": "spell.en.fuuqs",
+"term": "fuuqs",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucks\""
+},
+{
+"id": "spell.en.fuuqen",
+"term": "fuuqen",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucken\""
+},
+{
+"id": "spell.en.fuuc",
+"term": "fuuc",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuck\""
+},
+{
+"id": "spell.en.fuucing",
+"term": "fuucing",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucking\""
+},
+{
+"id": "spell.en.fuucin",
+"term": "fuucin",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuckin\""
+},
+{
+"id": "spell.en.fuucer",
+"term": "fuucer",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucker\""
+},
+{
+"id": "spell.en.fuucers",
+"term": "fuucers",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuckers\""
+},
+{
+"id": "spell.en.fuuced",
+"term": "fuuced",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucked\""
+},
+{
+"id": "spell.en.fuucs",
+"term": "fuucs",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucks\""
+},
+{
+"id": "spell.en.fuucen",
+"term": "fuucen",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucken\""
+},
+{
+"id": "spell.en.fuucc",
+"term": "fuucc",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuck\""
+},
+{
+"id": "spell.en.fuuccing",
+"term": "fuuccing",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucking\""
+},
+{
+"id": "spell.en.fuuccin",
+"term": "fuuccin",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuckin\""
+},
+{
+"id": "spell.en.fuuccer",
+"term": "fuuccer",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucker\""
+},
+{
+"id": "spell.en.fuuccers",
+"term": "fuuccers",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuckers\""
+},
+{
+"id": "spell.en.fuucced",
+"term": "fuucced",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucked\""
+},
+{
+"id": "spell.en.fuuccs",
+"term": "fuuccs",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucks\""
+},
+{
+"id": "spell.en.fuuccen",
+"term": "fuuccen",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucken\""
+},
+{
+"id": "spell.en.fuux",
+"term": "fuux",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuck\""
+},
+{
+"id": "spell.en.fuuxing",
+"term": "fuuxing",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucking\""
+},
+{
+"id": "spell.en.fuuxin",
+"term": "fuuxin",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuckin\""
+},
+{
+"id": "spell.en.fuuxer",
+"term": "fuuxer",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucker\""
+},
+{
+"id": "spell.en.fuuxers",
+"term": "fuuxers",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuckers\""
+},
+{
+"id": "spell.en.fuuxed",
+"term": "fuuxed",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucked\""
+},
+{
+"id": "spell.en.fuuxs",
+"term": "fuuxs",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucks\""
+},
+{
+"id": "spell.en.fuuxen",
+"term": "fuuxen",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucken\""
+},
+{
+"id": "spell.en.fuuxk",
+"term": "fuuxk",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuck\""
+},
+{
+"id": "spell.en.fuuxking",
+"term": "fuuxking",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucking\""
+},
+{
+"id": "spell.en.fuuxkin",
+"term": "fuuxkin",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuckin\""
+},
+{
+"id": "spell.en.fuuxker",
+"term": "fuuxker",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucker\""
+},
+{
+"id": "spell.en.fuuxkers",
+"term": "fuuxkers",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuckers\""
+},
+{
+"id": "spell.en.fuuxked",
+"term": "fuuxked",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucked\""
+},
+{
+"id": "spell.en.fuuxks",
+"term": "fuuxks",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucks\""
+},
+{
+"id": "spell.en.fuuxken",
+"term": "fuuxken",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucken\""
+},
+{
+"id": "spell.en.fuukc",
+"term": "fuukc",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuck\""
+},
+{
+"id": "spell.en.fuukcing",
+"term": "fuukcing",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucking\""
+},
+{
+"id": "spell.en.fuukcin",
+"term": "fuukcin",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuckin\""
+},
+{
+"id": "spell.en.fuukcer",
+"term": "fuukcer",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucker\""
+},
+{
+"id": "spell.en.fuukcers",
+"term": "fuukcers",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuckers\""
+},
+{
+"id": "spell.en.fuukced",
+"term": "fuukced",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucked\""
+},
+{
+"id": "spell.en.fuukcs",
+"term": "fuukcs",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucks\""
+},
+{
+"id": "spell.en.fuukcen",
+"term": "fuukcen",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucken\""
+},
+{
+"id": "spell.en.fuuxx",
+"term": "fuuxx",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuck\""
+},
+{
+"id": "spell.en.fuuxxing",
+"term": "fuuxxing",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucking\""
+},
+{
+"id": "spell.en.fuuxxin",
+"term": "fuuxxin",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuckin\""
+},
+{
+"id": "spell.en.fuuxxer",
+"term": "fuuxxer",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucker\""
+},
+{
+"id": "spell.en.fuuxxers",
+"term": "fuuxxers",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuckers\""
+},
+{
+"id": "spell.en.fuuxxed",
+"term": "fuuxxed",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucked\""
+},
+{
+"id": "spell.en.fuuxxs",
+"term": "fuuxxs",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucks\""
+},
+{
+"id": "spell.en.fuuxxen",
+"term": "fuuxxen",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucken\""
+},
+{
+"id": "spell.en.fuuqq",
+"term": "fuuqq",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuck\""
+},
+{
+"id": "spell.en.fuuqqing",
+"term": "fuuqqing",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucking\""
+},
+{
+"id": "spell.en.fuuqqin",
+"term": "fuuqqin",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuckin\""
+},
+{
+"id": "spell.en.fuuqqer",
+"term": "fuuqqer",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucker\""
+},
+{
+"id": "spell.en.fuuqqers",
+"term": "fuuqqers",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuckers\""
+},
+{
+"id": "spell.en.fuuqqed",
+"term": "fuuqqed",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucked\""
+},
+{
+"id": "spell.en.fuuqqs",
+"term": "fuuqqs",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucks\""
+},
+{
+"id": "spell.en.fuuqqen",
+"term": "fuuqqen",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucken\""
+},
+{
+"id": "spell.en.fck",
+"term": "fck",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuck\""
+},
+{
+"id": "spell.en.fcking",
+"term": "fcking",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucking\""
+},
+{
+"id": "spell.en.fckin",
+"term": "fckin",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuckin\""
+},
+{
+"id": "spell.en.fcker",
+"term": "fcker",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucker\""
+},
+{
+"id": "spell.en.fcked",
+"term": "fcked",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucked\""
+},
+{
+"id": "spell.en.fking",
+"term": "fking",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucking\""
+},
+{
+"id": "spell.en.fkin",
+"term": "fkin",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuckin\""
+},
+{
+"id": "spell.en.fker",
+"term": "fker",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucker\""
+},
+{
+"id": "spell.en.fked",
+"term": "fked",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucked\""
+},
+{
+"id": "spell.en.fkk",
+"term": "fkk",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuck\""
+},
+{
+"id": "spell.en.fkking",
+"term": "fkking",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucking\""
+},
+{
+"id": "spell.en.fkkin",
+"term": "fkkin",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuckin\""
+},
+{
+"id": "spell.en.fkker",
+"term": "fkker",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucker\""
+},
+{
+"id": "spell.en.fkked",
+"term": "fkked",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucked\""
+},
+{
+"id": "spell.en.phuck",
+"term": "phuck",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuck\""
+},
+{
+"id": "spell.en.phucking",
+"term": "phucking",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucking\""
+},
+{
+"id": "spell.en.phuckin",
+"term": "phuckin",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuckin\""
+},
+{
+"id": "spell.en.phucker",
+"term": "phucker",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucker\""
+},
+{
+"id": "spell.en.phuckers",
+"term": "phuckers",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuckers\""
+},
+{
+"id": "spell.en.phucked",
+"term": "phucked",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucked\""
+},
+{
+"id": "spell.en.phucks",
+"term": "phucks",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucks\""
+},
+{
+"id": "spell.en.phucken",
+"term": "phucken",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucken\""
+},
+{
+"id": "spell.en.phuk",
+"term": "phuk",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuck\""
+},
+{
+"id": "spell.en.phuking",
+"term": "phuking",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucking\""
+},
+{
+"id": "spell.en.phukin",
+"term": "phukin",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuckin\""
+},
+{
+"id": "spell.en.phuker",
+"term": "phuker",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucker\""
+},
+{
+"id": "spell.en.phukers",
+"term": "phukers",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuckers\""
+},
+{
+"id": "spell.en.phuked",
+"term": "phuked",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucked\""
+},
+{
+"id": "spell.en.phuks",
+"term": "phuks",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucks\""
+},
+{
+"id": "spell.en.phuken",
+"term": "phuken",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucken\""
+},
+{
+"id": "spell.en.phukk",
+"term": "phukk",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuck\""
+},
+{
+"id": "spell.en.phukking",
+"term": "phukking",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucking\""
+},
+{
+"id": "spell.en.phukkin",
+"term": "phukkin",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuckin\""
+},
+{
+"id": "spell.en.phukker",
+"term": "phukker",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucker\""
+},
+{
+"id": "spell.en.phukkers",
+"term": "phukkers",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuckers\""
+},
+{
+"id": "spell.en.phukked",
+"term": "phukked",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucked\""
+},
+{
+"id": "spell.en.phukks",
+"term": "phukks",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucks\""
+},
+{
+"id": "spell.en.phukken",
+"term": "phukken",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucken\""
+},
+{
+"id": "spell.en.phuq",
+"term": "phuq",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuck\""
+},
+{
+"id": "spell.en.phuqing",
+"term": "phuqing",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucking\""
+},
+{
+"id": "spell.en.phuqin",
+"term": "phuqin",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuckin\""
+},
+{
+"id": "spell.en.phuqer",
+"term": "phuqer",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucker\""
+},
+{
+"id": "spell.en.phuqers",
+"term": "phuqers",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuckers\""
+},
+{
+"id": "spell.en.phuqed",
+"term": "phuqed",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucked\""
+},
+{
+"id": "spell.en.phuqs",
+"term": "phuqs",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucks\""
+},
+{
+"id": "spell.en.phuqen",
+"term": "phuqen",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucken\""
+},
+{
+"id": "spell.en.phucing",
+"term": "phucing",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucking\""
+},
+{
+"id": "spell.en.phucin",
+"term": "phucin",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuckin\""
+},
+{
+"id": "spell.en.phucer",
+"term": "phucer",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucker\""
+},
+{
+"id": "spell.en.phucers",
+"term": "phucers",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuckers\""
+},
+{
+"id": "spell.en.phuced",
+"term": "phuced",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucked\""
+},
+{
+"id": "spell.en.phucs",
+"term": "phucs",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucks\""
+},
+{
+"id": "spell.en.phucen",
+"term": "phucen",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucken\""
+},
+{
+"id": "spell.en.phucc",
+"term": "phucc",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuck\""
+},
+{
+"id": "spell.en.phuccing",
+"term": "phuccing",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucking\""
+},
+{
+"id": "spell.en.phuccin",
+"term": "phuccin",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuckin\""
+},
+{
+"id": "spell.en.phuccer",
+"term": "phuccer",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucker\""
+},
+{
+"id": "spell.en.phuccers",
+"term": "phuccers",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuckers\""
+},
+{
+"id": "spell.en.phucced",
+"term": "phucced",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucked\""
+},
+{
+"id": "spell.en.phuccs",
+"term": "phuccs",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucks\""
+},
+{
+"id": "spell.en.phuccen",
+"term": "phuccen",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucken\""
+},
+{
+"id": "spell.en.phux",
+"term": "phux",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuck\""
+},
+{
+"id": "spell.en.phuxing",
+"term": "phuxing",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucking\""
+},
+{
+"id": "spell.en.phuxin",
+"term": "phuxin",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuckin\""
+},
+{
+"id": "spell.en.phuxer",
+"term": "phuxer",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucker\""
+},
+{
+"id": "spell.en.phuxers",
+"term": "phuxers",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuckers\""
+},
+{
+"id": "spell.en.phuxed",
+"term": "phuxed",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucked\""
+},
+{
+"id": "spell.en.phuxs",
+"term": "phuxs",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucks\""
+},
+{
+"id": "spell.en.phuxen",
+"term": "phuxen",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucken\""
+},
+{
+"id": "spell.en.phuxk",
+"term": "phuxk",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuck\""
+},
+{
+"id": "spell.en.phuxking",
+"term": "phuxking",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucking\""
+},
+{
+"id": "spell.en.phuxkin",
+"term": "phuxkin",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuckin\""
+},
+{
+"id": "spell.en.phuxker",
+"term": "phuxker",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucker\""
+},
+{
+"id": "spell.en.phuxkers",
+"term": "phuxkers",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuckers\""
+},
+{
+"id": "spell.en.phuxked",
+"term": "phuxked",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucked\""
+},
+{
+"id": "spell.en.phuxks",
+"term": "phuxks",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucks\""
+},
+{
+"id": "spell.en.phuxken",
+"term": "phuxken",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucken\""
+},
+{
+"id": "spell.en.phukc",
+"term": "phukc",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuck\""
+},
+{
+"id": "spell.en.phukcing",
+"term": "phukcing",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucking\""
+},
+{
+"id": "spell.en.phukcin",
+"term": "phukcin",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuckin\""
+},
+{
+"id": "spell.en.phukcer",
+"term": "phukcer",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucker\""
+},
+{
+"id": "spell.en.phukcers",
+"term": "phukcers",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuckers\""
+},
+{
+"id": "spell.en.phukced",
+"term": "phukced",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucked\""
+},
+{
+"id": "spell.en.phukcs",
+"term": "phukcs",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucks\""
+},
+{
+"id": "spell.en.phukcen",
+"term": "phukcen",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucken\""
+},
+{
+"id": "spell.en.phucck",
+"term": "phucck",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuck\""
+},
+{
+"id": "spell.en.phuccking",
+"term": "phuccking",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucking\""
+},
+{
+"id": "spell.en.phucckin",
+"term": "phucckin",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuckin\""
+},
+{
+"id": "spell.en.phuccker",
+"term": "phuccker",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucker\""
+},
+{
+"id": "spell.en.phucckers",
+"term": "phucckers",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuckers\""
+},
+{
+"id": "spell.en.phuccked",
+"term": "phuccked",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucked\""
+},
+{
+"id": "spell.en.phuccks",
+"term": "phuccks",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucks\""
+},
+{
+"id": "spell.en.phuccken",
+"term": "phuccken",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucken\""
+},
+{
+"id": "spell.en.phuxx",
+"term": "phuxx",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuck\""
+},
+{
+"id": "spell.en.phuxxing",
+"term": "phuxxing",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucking\""
+},
+{
+"id": "spell.en.phuxxin",
+"term": "phuxxin",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuckin\""
+},
+{
+"id": "spell.en.phuxxer",
+"term": "phuxxer",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucker\""
+},
+{
+"id": "spell.en.phuxxers",
+"term": "phuxxers",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuckers\""
+},
+{
+"id": "spell.en.phuxxed",
+"term": "phuxxed",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucked\""
+},
+{
+"id": "spell.en.phuxxs",
+"term": "phuxxs",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucks\""
+},
+{
+"id": "spell.en.phuxxen",
+"term": "phuxxen",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucken\""
+},
+{
+"id": "spell.en.phuqq",
+"term": "phuqq",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuck\""
+},
+{
+"id": "spell.en.phuqqing",
+"term": "phuqqing",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucking\""
+},
+{
+"id": "spell.en.phuqqin",
+"term": "phuqqin",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuckin\""
+},
+{
+"id": "spell.en.phuqqer",
+"term": "phuqqer",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucker\""
+},
+{
+"id": "spell.en.phuqqers",
+"term": "phuqqers",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuckers\""
+},
+{
+"id": "spell.en.phuqqed",
+"term": "phuqqed",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucked\""
+},
+{
+"id": "spell.en.phuqqs",
+"term": "phuqqs",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucks\""
+},
+{
+"id": "spell.en.phuqqen",
+"term": "phuqqen",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucken\""
+},
+{
+"id": "spell.en.phvck",
+"term": "phvck",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuck\""
+},
+{
+"id": "spell.en.phvcking",
+"term": "phvcking",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucking\""
+},
+{
+"id": "spell.en.phvckin",
+"term": "phvckin",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuckin\""
+},
+{
+"id": "spell.en.phvcker",
+"term": "phvcker",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucker\""
+},
+{
+"id": "spell.en.phvckers",
+"term": "phvckers",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuckers\""
+},
+{
+"id": "spell.en.phvcked",
+"term": "phvcked",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucked\""
+},
+{
+"id": "spell.en.phvcks",
+"term": "phvcks",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucks\""
+},
+{
+"id": "spell.en.phvcken",
+"term": "phvcken",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucken\""
+},
+{
+"id": "spell.en.phvk",
+"term": "phvk",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuck\""
+},
+{
+"id": "spell.en.phvking",
+"term": "phvking",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucking\""
+},
+{
+"id": "spell.en.phvkin",
+"term": "phvkin",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuckin\""
+},
+{
+"id": "spell.en.phvker",
+"term": "phvker",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucker\""
+},
+{
+"id": "spell.en.phvkers",
+"term": "phvkers",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuckers\""
+},
+{
+"id": "spell.en.phvked",
+"term": "phvked",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucked\""
+},
+{
+"id": "spell.en.phvks",
+"term": "phvks",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucks\""
+},
+{
+"id": "spell.en.phvken",
+"term": "phvken",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucken\""
+},
+{
+"id": "spell.en.phvkk",
+"term": "phvkk",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuck\""
+},
+{
+"id": "spell.en.phvkking",
+"term": "phvkking",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucking\""
+},
+{
+"id": "spell.en.phvkkin",
+"term": "phvkkin",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuckin\""
+},
+{
+"id": "spell.en.phvkker",
+"term": "phvkker",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucker\""
+},
+{
+"id": "spell.en.phvkkers",
+"term": "phvkkers",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuckers\""
+},
+{
+"id": "spell.en.phvkked",
+"term": "phvkked",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucked\""
+},
+{
+"id": "spell.en.phvkks",
+"term": "phvkks",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucks\""
+},
+{
+"id": "spell.en.phvkken",
+"term": "phvkken",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucken\""
+},
+{
+"id": "spell.en.phvq",
+"term": "phvq",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuck\""
+},
+{
+"id": "spell.en.phvqing",
+"term": "phvqing",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucking\""
+},
+{
+"id": "spell.en.phvqin",
+"term": "phvqin",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuckin\""
+},
+{
+"id": "spell.en.phvqer",
+"term": "phvqer",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucker\""
+},
+{
+"id": "spell.en.phvqers",
+"term": "phvqers",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuckers\""
+},
+{
+"id": "spell.en.phvqed",
+"term": "phvqed",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucked\""
+},
+{
+"id": "spell.en.phvqs",
+"term": "phvqs",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucks\""
+},
+{
+"id": "spell.en.phvqen",
+"term": "phvqen",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucken\""
+},
+{
+"id": "spell.en.phvc",
+"term": "phvc",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuck\""
+},
+{
+"id": "spell.en.phvcing",
+"term": "phvcing",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucking\""
+},
+{
+"id": "spell.en.phvcin",
+"term": "phvcin",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuckin\""
+},
+{
+"id": "spell.en.phvcer",
+"term": "phvcer",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucker\""
+},
+{
+"id": "spell.en.phvcers",
+"term": "phvcers",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuckers\""
+},
+{
+"id": "spell.en.phvced",
+"term": "phvced",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucked\""
+},
+{
+"id": "spell.en.phvcs",
+"term": "phvcs",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucks\""
+},
+{
+"id": "spell.en.phvcen",
+"term": "phvcen",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucken\""
+},
+{
+"id": "spell.en.phvcc",
+"term": "phvcc",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuck\""
+},
+{
+"id": "spell.en.phvccing",
+"term": "phvccing",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucking\""
+},
+{
+"id": "spell.en.phvccin",
+"term": "phvccin",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuckin\""
+},
+{
+"id": "spell.en.phvccer",
+"term": "phvccer",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucker\""
+},
+{
+"id": "spell.en.phvccers",
+"term": "phvccers",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuckers\""
+},
+{
+"id": "spell.en.phvcced",
+"term": "phvcced",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucked\""
+},
+{
+"id": "spell.en.phvccs",
+"term": "phvccs",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucks\""
+},
+{
+"id": "spell.en.phvccen",
+"term": "phvccen",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucken\""
+},
+{
+"id": "spell.en.phvx",
+"term": "phvx",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuck\""
+},
+{
+"id": "spell.en.phvxing",
+"term": "phvxing",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucking\""
+},
+{
+"id": "spell.en.phvxin",
+"term": "phvxin",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuckin\""
+},
+{
+"id": "spell.en.phvxer",
+"term": "phvxer",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucker\""
+},
+{
+"id": "spell.en.phvxers",
+"term": "phvxers",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuckers\""
+},
+{
+"id": "spell.en.phvxed",
+"term": "phvxed",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucked\""
+},
+{
+"id": "spell.en.phvxs",
+"term": "phvxs",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucks\""
+},
+{
+"id": "spell.en.phvxen",
+"term": "phvxen",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucken\""
+},
+{
+"id": "spell.en.phvxk",
+"term": "phvxk",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuck\""
+},
+{
+"id": "spell.en.phvxking",
+"term": "phvxking",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucking\""
+},
+{
+"id": "spell.en.phvxkin",
+"term": "phvxkin",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuckin\""
+},
+{
+"id": "spell.en.phvxker",
+"term": "phvxker",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucker\""
+},
+{
+"id": "spell.en.phvxkers",
+"term": "phvxkers",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuckers\""
+},
+{
+"id": "spell.en.phvxked",
+"term": "phvxked",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucked\""
+},
+{
+"id": "spell.en.phvxks",
+"term": "phvxks",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucks\""
+},
+{
+"id": "spell.en.phvxken",
+"term": "phvxken",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucken\""
+},
+{
+"id": "spell.en.phvkc",
+"term": "phvkc",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuck\""
+},
+{
+"id": "spell.en.phvkcing",
+"term": "phvkcing",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucking\""
+},
+{
+"id": "spell.en.phvkcin",
+"term": "phvkcin",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuckin\""
+},
+{
+"id": "spell.en.phvkcer",
+"term": "phvkcer",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucker\""
+},
+{
+"id": "spell.en.phvkcers",
+"term": "phvkcers",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuckers\""
+},
+{
+"id": "spell.en.phvkced",
+"term": "phvkced",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucked\""
+},
+{
+"id": "spell.en.phvkcs",
+"term": "phvkcs",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucks\""
+},
+{
+"id": "spell.en.phvkcen",
+"term": "phvkcen",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucken\""
+},
+{
+"id": "spell.en.phvcck",
+"term": "phvcck",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuck\""
+},
+{
+"id": "spell.en.phvccking",
+"term": "phvccking",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucking\""
+},
+{
+"id": "spell.en.phvcckin",
+"term": "phvcckin",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuckin\""
+},
+{
+"id": "spell.en.phvccker",
+"term": "phvccker",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucker\""
+},
+{
+"id": "spell.en.phvcckers",
+"term": "phvcckers",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuckers\""
+},
+{
+"id": "spell.en.phvccked",
+"term": "phvccked",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucked\""
+},
+{
+"id": "spell.en.phvccks",
+"term": "phvccks",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucks\""
+},
+{
+"id": "spell.en.phvccken",
+"term": "phvccken",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucken\""
+},
+{
+"id": "spell.en.phvxx",
+"term": "phvxx",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuck\""
+},
+{
+"id": "spell.en.phvxxing",
+"term": "phvxxing",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucking\""
+},
+{
+"id": "spell.en.phvxxin",
+"term": "phvxxin",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuckin\""
+},
+{
+"id": "spell.en.phvxxer",
+"term": "phvxxer",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucker\""
+},
+{
+"id": "spell.en.phvxxers",
+"term": "phvxxers",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuckers\""
+},
+{
+"id": "spell.en.phvxxed",
+"term": "phvxxed",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucked\""
+},
+{
+"id": "spell.en.phvxxs",
+"term": "phvxxs",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucks\""
+},
+{
+"id": "spell.en.phvxxen",
+"term": "phvxxen",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucken\""
+},
+{
+"id": "spell.en.phvqq",
+"term": "phvqq",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuck\""
+},
+{
+"id": "spell.en.phvqqing",
+"term": "phvqqing",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucking\""
+},
+{
+"id": "spell.en.phvqqin",
+"term": "phvqqin",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuckin\""
+},
+{
+"id": "spell.en.phvqqer",
+"term": "phvqqer",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucker\""
+},
+{
+"id": "spell.en.phvqqers",
+"term": "phvqqers",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuckers\""
+},
+{
+"id": "spell.en.phvqqed",
+"term": "phvqqed",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucked\""
+},
+{
+"id": "spell.en.phvqqs",
+"term": "phvqqs",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucks\""
+},
+{
+"id": "spell.en.phvqqen",
+"term": "phvqqen",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucken\""
+},
+{
+"id": "spell.en.phuuck",
+"term": "phuuck",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuck\""
+},
+{
+"id": "spell.en.phuucking",
+"term": "phuucking",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucking\""
+},
+{
+"id": "spell.en.phuuckin",
+"term": "phuuckin",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuckin\""
+},
+{
+"id": "spell.en.phuucker",
+"term": "phuucker",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucker\""
+},
+{
+"id": "spell.en.phuuckers",
+"term": "phuuckers",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuckers\""
+},
+{
+"id": "spell.en.phuucked",
+"term": "phuucked",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucked\""
+},
+{
+"id": "spell.en.phuucks",
+"term": "phuucks",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucks\""
+},
+{
+"id": "spell.en.phuucken",
+"term": "phuucken",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucken\""
+},
+{
+"id": "spell.en.phuuk",
+"term": "phuuk",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuck\""
+},
+{
+"id": "spell.en.phuuking",
+"term": "phuuking",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucking\""
+},
+{
+"id": "spell.en.phuukin",
+"term": "phuukin",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuckin\""
+},
+{
+"id": "spell.en.phuuker",
+"term": "phuuker",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucker\""
+},
+{
+"id": "spell.en.phuukers",
+"term": "phuukers",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuckers\""
+},
+{
+"id": "spell.en.phuuked",
+"term": "phuuked",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucked\""
+},
+{
+"id": "spell.en.phuuks",
+"term": "phuuks",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucks\""
+},
+{
+"id": "spell.en.phuuken",
+"term": "phuuken",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucken\""
+},
+{
+"id": "spell.en.phuukk",
+"term": "phuukk",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuck\""
+},
+{
+"id": "spell.en.phuukking",
+"term": "phuukking",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucking\""
+},
+{
+"id": "spell.en.phuukkin",
+"term": "phuukkin",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuckin\""
+},
+{
+"id": "spell.en.phuukker",
+"term": "phuukker",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucker\""
+},
+{
+"id": "spell.en.phuukkers",
+"term": "phuukkers",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuckers\""
+},
+{
+"id": "spell.en.phuukked",
+"term": "phuukked",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucked\""
+},
+{
+"id": "spell.en.phuukks",
+"term": "phuukks",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucks\""
+},
+{
+"id": "spell.en.phuukken",
+"term": "phuukken",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucken\""
+},
+{
+"id": "spell.en.phuuq",
+"term": "phuuq",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuck\""
+},
+{
+"id": "spell.en.phuuqing",
+"term": "phuuqing",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucking\""
+},
+{
+"id": "spell.en.phuuqin",
+"term": "phuuqin",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuckin\""
+},
+{
+"id": "spell.en.phuuqer",
+"term": "phuuqer",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucker\""
+},
+{
+"id": "spell.en.phuuqers",
+"term": "phuuqers",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuckers\""
+},
+{
+"id": "spell.en.phuuqed",
+"term": "phuuqed",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucked\""
+},
+{
+"id": "spell.en.phuuqs",
+"term": "phuuqs",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucks\""
+},
+{
+"id": "spell.en.phuuqen",
+"term": "phuuqen",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucken\""
+},
+{
+"id": "spell.en.phuuc",
+"term": "phuuc",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuck\""
+},
+{
+"id": "spell.en.phuucing",
+"term": "phuucing",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucking\""
+},
+{
+"id": "spell.en.phuucin",
+"term": "phuucin",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuckin\""
+},
+{
+"id": "spell.en.phuucer",
+"term": "phuucer",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucker\""
+},
+{
+"id": "spell.en.phuucers",
+"term": "phuucers",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuckers\""
+},
+{
+"id": "spell.en.phuuced",
+"term": "phuuced",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucked\""
+},
+{
+"id": "spell.en.phuucs",
+"term": "phuucs",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucks\""
+},
+{
+"id": "spell.en.phuucen",
+"term": "phuucen",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucken\""
+},
+{
+"id": "spell.en.phuucc",
+"term": "phuucc",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuck\""
+},
+{
+"id": "spell.en.phuuccing",
+"term": "phuuccing",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucking\""
+},
+{
+"id": "spell.en.phuuccin",
+"term": "phuuccin",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuckin\""
+},
+{
+"id": "spell.en.phuuccer",
+"term": "phuuccer",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucker\""
+},
+{
+"id": "spell.en.phuuccers",
+"term": "phuuccers",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuckers\""
+},
+{
+"id": "spell.en.phuucced",
+"term": "phuucced",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucked\""
+},
+{
+"id": "spell.en.phuuccs",
+"term": "phuuccs",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucks\""
+},
+{
+"id": "spell.en.phuuccen",
+"term": "phuuccen",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucken\""
+},
+{
+"id": "spell.en.phuux",
+"term": "phuux",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuck\""
+},
+{
+"id": "spell.en.phuuxing",
+"term": "phuuxing",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucking\""
+},
+{
+"id": "spell.en.phuuxin",
+"term": "phuuxin",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuckin\""
+},
+{
+"id": "spell.en.phuuxer",
+"term": "phuuxer",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucker\""
+},
+{
+"id": "spell.en.phuuxers",
+"term": "phuuxers",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuckers\""
+},
+{
+"id": "spell.en.phuuxed",
+"term": "phuuxed",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucked\""
+},
+{
+"id": "spell.en.phuuxs",
+"term": "phuuxs",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucks\""
+},
+{
+"id": "spell.en.phuuxen",
+"term": "phuuxen",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucken\""
+},
+{
+"id": "spell.en.phuuxk",
+"term": "phuuxk",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuck\""
+},
+{
+"id": "spell.en.phuuxking",
+"term": "phuuxking",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucking\""
+},
+{
+"id": "spell.en.phuuxkin",
+"term": "phuuxkin",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuckin\""
+},
+{
+"id": "spell.en.phuuxker",
+"term": "phuuxker",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucker\""
+},
+{
+"id": "spell.en.phuuxkers",
+"term": "phuuxkers",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuckers\""
+},
+{
+"id": "spell.en.phuuxked",
+"term": "phuuxked",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucked\""
+},
+{
+"id": "spell.en.phuuxks",
+"term": "phuuxks",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucks\""
+},
+{
+"id": "spell.en.phuuxken",
+"term": "phuuxken",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucken\""
+},
+{
+"id": "spell.en.phuukc",
+"term": "phuukc",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuck\""
+},
+{
+"id": "spell.en.phuukcing",
+"term": "phuukcing",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucking\""
+},
+{
+"id": "spell.en.phuukcin",
+"term": "phuukcin",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuckin\""
+},
+{
+"id": "spell.en.phuukcer",
+"term": "phuukcer",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucker\""
+},
+{
+"id": "spell.en.phuukcers",
+"term": "phuukcers",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuckers\""
+},
+{
+"id": "spell.en.phuukced",
+"term": "phuukced",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucked\""
+},
+{
+"id": "spell.en.phuukcs",
+"term": "phuukcs",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucks\""
+},
+{
+"id": "spell.en.phuukcen",
+"term": "phuukcen",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucken\""
+},
+{
+"id": "spell.en.phuucck",
+"term": "phuucck",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuck\""
+},
+{
+"id": "spell.en.phuuccking",
+"term": "phuuccking",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucking\""
+},
+{
+"id": "spell.en.phuucckin",
+"term": "phuucckin",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuckin\""
+},
+{
+"id": "spell.en.phuuccker",
+"term": "phuuccker",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucker\""
+},
+{
+"id": "spell.en.phuucckers",
+"term": "phuucckers",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuckers\""
+},
+{
+"id": "spell.en.phuuccked",
+"term": "phuuccked",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucked\""
+},
+{
+"id": "spell.en.phuuccks",
+"term": "phuuccks",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucks\""
+},
+{
+"id": "spell.en.phuuccken",
+"term": "phuuccken",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucken\""
+},
+{
+"id": "spell.en.phuuxx",
+"term": "phuuxx",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuck\""
+},
+{
+"id": "spell.en.phuuxxing",
+"term": "phuuxxing",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucking\""
+},
+{
+"id": "spell.en.phuuxxin",
+"term": "phuuxxin",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuckin\""
+},
+{
+"id": "spell.en.phuuxxer",
+"term": "phuuxxer",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucker\""
+},
+{
+"id": "spell.en.phuuxxers",
+"term": "phuuxxers",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuckers\""
+},
+{
+"id": "spell.en.phuuxxed",
+"term": "phuuxxed",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucked\""
+},
+{
+"id": "spell.en.phuuxxs",
+"term": "phuuxxs",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucks\""
+},
+{
+"id": "spell.en.phuuxxen",
+"term": "phuuxxen",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucken\""
+},
+{
+"id": "spell.en.phuuqq",
+"term": "phuuqq",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuck\""
+},
+{
+"id": "spell.en.phuuqqing",
+"term": "phuuqqing",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucking\""
+},
+{
+"id": "spell.en.phuuqqin",
+"term": "phuuqqin",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuckin\""
+},
+{
+"id": "spell.en.phuuqqer",
+"term": "phuuqqer",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucker\""
+},
+{
+"id": "spell.en.phuuqqers",
+"term": "phuuqqers",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuckers\""
+},
+{
+"id": "spell.en.phuuqqed",
+"term": "phuuqqed",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucked\""
+},
+{
+"id": "spell.en.phuuqqs",
+"term": "phuuqqs",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucks\""
+},
+{
+"id": "spell.en.phuuqqen",
+"term": "phuuqqen",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucken\""
+},
+{
+"id": "spell.en.phck",
+"term": "phck",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuck\""
+},
+{
+"id": "spell.en.phcking",
+"term": "phcking",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucking\""
+},
+{
+"id": "spell.en.phckin",
+"term": "phckin",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuckin\""
+},
+{
+"id": "spell.en.phcker",
+"term": "phcker",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucker\""
+},
+{
+"id": "spell.en.phcked",
+"term": "phcked",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucked\""
+},
+{
+"id": "spell.en.phking",
+"term": "phking",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucking\""
+},
+{
+"id": "spell.en.phkin",
+"term": "phkin",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuckin\""
+},
+{
+"id": "spell.en.phker",
+"term": "phker",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucker\""
+},
+{
+"id": "spell.en.phked",
+"term": "phked",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucked\""
+},
+{
+"id": "spell.en.phkk",
+"term": "phkk",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuck\""
+},
+{
+"id": "spell.en.phkking",
+"term": "phkking",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucking\""
+},
+{
+"id": "spell.en.phkkin",
+"term": "phkkin",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fuckin\""
+},
+{
+"id": "spell.en.phkker",
+"term": "phkker",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucker\""
+},
+{
+"id": "spell.en.phkked",
+"term": "phkked",
+"lang": "en",
+"category": "profanity",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"fucked\""
+},
+{
+"id": "spell.en.shited",
+"term": "shited",
+"lang": "en",
+"category": "profanity",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"shited\""
+},
+{
+"id": "spell.en.shitted",
+"term": "shitted",
+"lang": "en",
+"category": "profanity",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"shited\""
+},
+{
+"id": "spell.en.shitthole",
+"term": "shitthole",
+"lang": "en",
+"category": "profanity",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"shithole\""
+},
+{
+"id": "spell.en.shiithole",
+"term": "shiithole",
+"lang": "en",
+"category": "profanity",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"shithole\""
+},
+{
+"id": "spell.en.shiitted",
+"term": "shiitted",
+"lang": "en",
+"category": "profanity",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"shited\""
+},
+{
+"id": "spell.en.shiitthole",
+"term": "shiitthole",
+"lang": "en",
+"category": "profanity",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"shithole\""
+},
+{
+"id": "spell.en.shyt",
+"term": "shyt",
+"lang": "en",
+"category": "profanity",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"shit\""
+},
+{
+"id": "spell.en.shyty",
+"term": "shyty",
+"lang": "en",
+"category": "profanity",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"shity\""
+},
+{
+"id": "spell.en.shyts",
+"term": "shyts",
+"lang": "en",
+"category": "profanity",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"shits\""
+},
+{
+"id": "spell.en.shyting",
+"term": "shyting",
+"lang": "en",
+"category": "profanity",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"shiting\""
+},
+{
+"id": "spell.en.shyted",
+"term": "shyted",
+"lang": "en",
+"category": "profanity",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"shited\""
+},
+{
+"id": "spell.en.shythead",
+"term": "shythead",
+"lang": "en",
+"category": "profanity",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"shithead\""
+},
+{
+"id": "spell.en.shythole",
+"term": "shythole",
+"lang": "en",
+"category": "profanity",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"shithole\""
+},
+{
+"id": "spell.en.shytt",
+"term": "shytt",
+"lang": "en",
+"category": "profanity",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"shit\""
+},
+{
+"id": "spell.en.shytty",
+"term": "shytty",
+"lang": "en",
+"category": "profanity",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"shity\""
+},
+{
+"id": "spell.en.shytts",
+"term": "shytts",
+"lang": "en",
+"category": "profanity",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"shits\""
+},
+{
+"id": "spell.en.shytting",
+"term": "shytting",
+"lang": "en",
+"category": "profanity",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"shiting\""
+},
+{
+"id": "spell.en.shytted",
+"term": "shytted",
+"lang": "en",
+"category": "profanity",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"shited\""
+},
+{
+"id": "spell.en.shytthead",
+"term": "shytthead",
+"lang": "en",
+"category": "profanity",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"shithead\""
+},
+{
+"id": "spell.en.shytthole",
+"term": "shytthole",
+"lang": "en",
+"category": "profanity",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"shithole\""
+},
+{
+"id": "spell.en.shting",
+"term": "shting",
+"lang": "en",
+"category": "profanity",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"shiting\""
+},
+{
+"id": "spell.en.shted",
+"term": "shted",
+"lang": "en",
+"category": "profanity",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"shited\""
+},
+{
+"id": "spell.en.shthead",
+"term": "shthead",
+"lang": "en",
+"category": "profanity",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"shithead\""
+},
+{
+"id": "spell.en.shthole",
+"term": "shthole",
+"lang": "en",
+"category": "profanity",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"shithole\""
+},
+{
+"id": "spell.en.biches",
+"term": "biches",
+"lang": "en",
+"category": "insult",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"bitches\""
+},
+{
+"id": "spell.en.bichs",
+"term": "bichs",
+"lang": "en",
+"category": "insult",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"bitchs\""
+},
+{
+"id": "spell.en.bichin",
+"term": "bichin",
+"lang": "en",
+"category": "insult",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"bitchin\""
+},
+{
+"id": "spell.en.biching",
+"term": "biching",
+"lang": "en",
+"category": "insult",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"bitching\""
+},
+{
+"id": "spell.en.bitsh",
+"term": "bitsh",
+"lang": "en",
+"category": "insult",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"bitch\""
+},
+{
+"id": "spell.en.bitshes",
+"term": "bitshes",
+"lang": "en",
+"category": "insult",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"bitches\""
+},
+{
+"id": "spell.en.bitshs",
+"term": "bitshs",
+"lang": "en",
+"category": "insult",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"bitchs\""
+},
+{
+"id": "spell.en.bitshy",
+"term": "bitshy",
+"lang": "en",
+"category": "insult",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"bitchy\""
+},
+{
+"id": "spell.en.bitshin",
+"term": "bitshin",
+"lang": "en",
+"category": "insult",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"bitchin\""
+},
+{
+"id": "spell.en.bitshing",
+"term": "bitshing",
+"lang": "en",
+"category": "insult",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"bitching\""
+},
+{
+"id": "spell.en.bitc",
+"term": "bitc",
+"lang": "en",
+"category": "insult",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"bitch\""
+},
+{
+"id": "spell.en.bitces",
+"term": "bitces",
+"lang": "en",
+"category": "insult",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"bitches\""
+},
+{
+"id": "spell.en.bitcs",
+"term": "bitcs",
+"lang": "en",
+"category": "insult",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"bitchs\""
+},
+{
+"id": "spell.en.bitcy",
+"term": "bitcy",
+"lang": "en",
+"category": "insult",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"bitchy\""
+},
+{
+"id": "spell.en.bitcin",
+"term": "bitcin",
+"lang": "en",
+"category": "insult",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"bitchin\""
+},
+{
+"id": "spell.en.bitcing",
+"term": "bitcing",
+"lang": "en",
+"category": "insult",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"bitching\""
+},
+{
+"id": "spell.en.bithc",
+"term": "bithc",
+"lang": "en",
+"category": "insult",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"bitch\""
+},
+{
+"id": "spell.en.bithces",
+"term": "bithces",
+"lang": "en",
+"category": "insult",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"bitches\""
+},
+{
+"id": "spell.en.bithcs",
+"term": "bithcs",
+"lang": "en",
+"category": "insult",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"bitchs\""
+},
+{
+"id": "spell.en.bithcy",
+"term": "bithcy",
+"lang": "en",
+"category": "insult",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"bitchy\""
+},
+{
+"id": "spell.en.bithcin",
+"term": "bithcin",
+"lang": "en",
+"category": "insult",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"bitchin\""
+},
+{
+"id": "spell.en.bithcing",
+"term": "bithcing",
+"lang": "en",
+"category": "insult",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"bitching\""
+},
+{
+"id": "spell.en.bitchhs",
+"term": "bitchhs",
+"lang": "en",
+"category": "insult",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"bitchs\""
+},
+{
+"id": "spell.en.bitchhy",
+"term": "bitchhy",
+"lang": "en",
+"category": "insult",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"bitchy\""
+},
+{
+"id": "spell.en.bitchhin",
+"term": "bitchhin",
+"lang": "en",
+"category": "insult",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"bitchin\""
+},
+{
+"id": "spell.en.bytch",
+"term": "bytch",
+"lang": "en",
+"category": "insult",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"bitch\""
+},
+{
+"id": "spell.en.bytches",
+"term": "bytches",
+"lang": "en",
+"category": "insult",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"bitches\""
+},
+{
+"id": "spell.en.bytchs",
+"term": "bytchs",
+"lang": "en",
+"category": "insult",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"bitchs\""
+},
+{
+"id": "spell.en.bytchy",
+"term": "bytchy",
+"lang": "en",
+"category": "insult",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"bitchy\""
+},
+{
+"id": "spell.en.bytchin",
+"term": "bytchin",
+"lang": "en",
+"category": "insult",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"bitchin\""
+},
+{
+"id": "spell.en.bytching",
+"term": "bytching",
+"lang": "en",
+"category": "insult",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"bitching\""
+},
+{
+"id": "spell.en.byches",
+"term": "byches",
+"lang": "en",
+"category": "insult",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"bitches\""
+},
+{
+"id": "spell.en.bychs",
+"term": "bychs",
+"lang": "en",
+"category": "insult",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"bitchs\""
+},
+{
+"id": "spell.en.bychy",
+"term": "bychy",
+"lang": "en",
+"category": "insult",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"bitchy\""
+},
+{
+"id": "spell.en.bychin",
+"term": "bychin",
+"lang": "en",
+"category": "insult",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"bitchin\""
+},
+{
+"id": "spell.en.byching",
+"term": "byching",
+"lang": "en",
+"category": "insult",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"bitching\""
+},
+{
+"id": "spell.en.bytsh",
+"term": "bytsh",
+"lang": "en",
+"category": "insult",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"bitch\""
+},
+{
+"id": "spell.en.bytshes",
+"term": "bytshes",
+"lang": "en",
+"category": "insult",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"bitches\""
+},
+{
+"id": "spell.en.bytshs",
+"term": "bytshs",
+"lang": "en",
+"category": "insult",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"bitchs\""
+},
+{
+"id": "spell.en.bytshy",
+"term": "bytshy",
+"lang": "en",
+"category": "insult",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"bitchy\""
+},
+{
+"id": "spell.en.bytshin",
+"term": "bytshin",
+"lang": "en",
+"category": "insult",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"bitchin\""
+},
+{
+"id": "spell.en.bytshing",
+"term": "bytshing",
+"lang": "en",
+"category": "insult",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"bitching\""
+},
+{
+"id": "spell.en.bytc",
+"term": "bytc",
+"lang": "en",
+"category": "insult",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"bitch\""
+},
+{
+"id": "spell.en.bytces",
+"term": "bytces",
+"lang": "en",
+"category": "insult",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"bitches\""
+},
+{
+"id": "spell.en.bytcs",
+"term": "bytcs",
+"lang": "en",
+"category": "insult",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"bitchs\""
+},
+{
+"id": "spell.en.bytcy",
+"term": "bytcy",
+"lang": "en",
+"category": "insult",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"bitchy\""
+},
+{
+"id": "spell.en.bytcin",
+"term": "bytcin",
+"lang": "en",
+"category": "insult",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"bitchin\""
+},
+{
+"id": "spell.en.bytcing",
+"term": "bytcing",
+"lang": "en",
+"category": "insult",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"bitching\""
+},
+{
+"id": "spell.en.bythc",
+"term": "bythc",
+"lang": "en",
+"category": "insult",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"bitch\""
+},
+{
+"id": "spell.en.bythces",
+"term": "bythces",
+"lang": "en",
+"category": "insult",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"bitches\""
+},
+{
+"id": "spell.en.bythcs",
+"term": "bythcs",
+"lang": "en",
+"category": "insult",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"bitchs\""
+},
+{
+"id": "spell.en.bythcy",
+"term": "bythcy",
+"lang": "en",
+"category": "insult",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"bitchy\""
+},
+{
+"id": "spell.en.bythcin",
+"term": "bythcin",
+"lang": "en",
+"category": "insult",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"bitchin\""
+},
+{
+"id": "spell.en.bythcing",
+"term": "bythcing",
+"lang": "en",
+"category": "insult",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"bitching\""
+},
+{
+"id": "spell.en.bytchh",
+"term": "bytchh",
+"lang": "en",
+"category": "insult",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"bitch\""
+},
+{
+"id": "spell.en.bytchhes",
+"term": "bytchhes",
+"lang": "en",
+"category": "insult",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"bitches\""
+},
+{
+"id": "spell.en.bytchhs",
+"term": "bytchhs",
+"lang": "en",
+"category": "insult",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"bitchs\""
+},
+{
+"id": "spell.en.bytchhy",
+"term": "bytchhy",
+"lang": "en",
+"category": "insult",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"bitchy\""
+},
+{
+"id": "spell.en.bytchhin",
+"term": "bytchhin",
+"lang": "en",
+"category": "insult",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"bitchin\""
+},
+{
+"id": "spell.en.bytchhing",
+"term": "bytchhing",
+"lang": "en",
+"category": "insult",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"bitching\""
+},
+{
+"id": "spell.en.biitchs",
+"term": "biitchs",
+"lang": "en",
+"category": "insult",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"bitchs\""
+},
+{
+"id": "spell.en.biitchy",
+"term": "biitchy",
+"lang": "en",
+"category": "insult",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"bitchy\""
+},
+{
+"id": "spell.en.biitchin",
+"term": "biitchin",
+"lang": "en",
+"category": "insult",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"bitchin\""
+},
+{
+"id": "spell.en.biich",
+"term": "biich",
+"lang": "en",
+"category": "insult",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"bitch\""
+},
+{
+"id": "spell.en.biiches",
+"term": "biiches",
+"lang": "en",
+"category": "insult",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"bitches\""
+},
+{
+"id": "spell.en.biichs",
+"term": "biichs",
+"lang": "en",
+"category": "insult",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"bitchs\""
+},
+{
+"id": "spell.en.biichy",
+"term": "biichy",
+"lang": "en",
+"category": "insult",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"bitchy\""
+},
+{
+"id": "spell.en.biichin",
+"term": "biichin",
+"lang": "en",
+"category": "insult",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"bitchin\""
+},
+{
+"id": "spell.en.biiching",
+"term": "biiching",
+"lang": "en",
+"category": "insult",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"bitching\""
+},
+{
+"id": "spell.en.biitsh",
+"term": "biitsh",
+"lang": "en",
+"category": "insult",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"bitch\""
+},
+{
+"id": "spell.en.biitshes",
+"term": "biitshes",
+"lang": "en",
+"category": "insult",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"bitches\""
+},
+{
+"id": "spell.en.biitshs",
+"term": "biitshs",
+"lang": "en",
+"category": "insult",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"bitchs\""
+},
+{
+"id": "spell.en.biitshy",
+"term": "biitshy",
+"lang": "en",
+"category": "insult",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"bitchy\""
+},
+{
+"id": "spell.en.biitshin",
+"term": "biitshin",
+"lang": "en",
+"category": "insult",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"bitchin\""
+},
+{
+"id": "spell.en.biitshing",
+"term": "biitshing",
+"lang": "en",
+"category": "insult",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"bitching\""
+},
+{
+"id": "spell.en.biitc",
+"term": "biitc",
+"lang": "en",
+"category": "insult",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"bitch\""
+},
+{
+"id": "spell.en.biitces",
+"term": "biitces",
+"lang": "en",
+"category": "insult",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"bitches\""
+},
+{
+"id": "spell.en.biitcs",
+"term": "biitcs",
+"lang": "en",
+"category": "insult",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"bitchs\""
+},
+{
+"id": "spell.en.biitcy",
+"term": "biitcy",
+"lang": "en",
+"category": "insult",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"bitchy\""
+},
+{
+"id": "spell.en.biitcin",
+"term": "biitcin",
+"lang": "en",
+"category": "insult",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"bitchin\""
+},
+{
+"id": "spell.en.biitcing",
+"term": "biitcing",
+"lang": "en",
+"category": "insult",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"bitching\""
+},
+{
+"id": "spell.en.biithc",
+"term": "biithc",
+"lang": "en",
+"category": "insult",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"bitch\""
+},
+{
+"id": "spell.en.biithces",
+"term": "biithces",
+"lang": "en",
+"category": "insult",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"bitches\""
+},
+{
+"id": "spell.en.biithcs",
+"term": "biithcs",
+"lang": "en",
+"category": "insult",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"bitchs\""
+},
+{
+"id": "spell.en.biithcy",
+"term": "biithcy",
+"lang": "en",
+"category": "insult",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"bitchy\""
+},
+{
+"id": "spell.en.biithcin",
+"term": "biithcin",
+"lang": "en",
+"category": "insult",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"bitchin\""
+},
+{
+"id": "spell.en.biithcing",
+"term": "biithcing",
+"lang": "en",
+"category": "insult",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"bitching\""
+},
+{
+"id": "spell.en.biitchhs",
+"term": "biitchhs",
+"lang": "en",
+"category": "insult",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"bitchs\""
+},
+{
+"id": "spell.en.biitchhy",
+"term": "biitchhy",
+"lang": "en",
+"category": "insult",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"bitchy\""
+},
+{
+"id": "spell.en.biitchhin",
+"term": "biitchhin",
+"lang": "en",
+"category": "insult",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"bitchin\""
+},
+{
+"id": "spell.en.biatches",
+"term": "biatches",
+"lang": "en",
+"category": "insult",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"bitches\""
+},
+{
+"id": "spell.en.biatchs",
+"term": "biatchs",
+"lang": "en",
+"category": "insult",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"bitchs\""
+},
+{
+"id": "spell.en.biatchy",
+"term": "biatchy",
+"lang": "en",
+"category": "insult",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"bitchy\""
+},
+{
+"id": "spell.en.biatchin",
+"term": "biatchin",
+"lang": "en",
+"category": "insult",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"bitchin\""
+},
+{
+"id": "spell.en.biatching",
+"term": "biatching",
+"lang": "en",
+"category": "insult",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"bitching\""
+},
+{
+"id": "spell.en.biach",
+"term": "biach",
+"lang": "en",
+"category": "insult",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"bitch\""
+},
+{
+"id": "spell.en.biaches",
+"term": "biaches",
+"lang": "en",
+"category": "insult",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"bitches\""
+},
+{
+"id": "spell.en.biachs",
+"term": "biachs",
+"lang": "en",
+"category": "insult",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"bitchs\""
+},
+{
+"id": "spell.en.biachy",
+"term": "biachy",
+"lang": "en",
+"category": "insult",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"bitchy\""
+},
+{
+"id": "spell.en.biachin",
+"term": "biachin",
+"lang": "en",
+"category": "insult",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"bitchin\""
+},
+{
+"id": "spell.en.biaching",
+"term": "biaching",
+"lang": "en",
+"category": "insult",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"bitching\""
+},
+{
+"id": "spell.en.biatsh",
+"term": "biatsh",
+"lang": "en",
+"category": "insult",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"bitch\""
+},
+{
+"id": "spell.en.biatshes",
+"term": "biatshes",
+"lang": "en",
+"category": "insult",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"bitches\""
+},
+{
+"id": "spell.en.biatshs",
+"term": "biatshs",
+"lang": "en",
+"category": "insult",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"bitchs\""
+},
+{
+"id": "spell.en.biatshy",
+"term": "biatshy",
+"lang": "en",
+"category": "insult",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"bitchy\""
+},
+{
+"id": "spell.en.biatshin",
+"term": "biatshin",
+"lang": "en",
+"category": "insult",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"bitchin\""
+},
+{
+"id": "spell.en.biatshing",
+"term": "biatshing",
+"lang": "en",
+"category": "insult",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"bitching\""
+},
+{
+"id": "spell.en.biatc",
+"term": "biatc",
+"lang": "en",
+"category": "insult",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"bitch\""
+},
+{
+"id": "spell.en.biatces",
+"term": "biatces",
+"lang": "en",
+"category": "insult",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"bitches\""
+},
+{
+"id": "spell.en.biatcs",
+"term": "biatcs",
+"lang": "en",
+"category": "insult",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"bitchs\""
+},
+{
+"id": "spell.en.biatcy",
+"term": "biatcy",
+"lang": "en",
+"category": "insult",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"bitchy\""
+},
+{
+"id": "spell.en.biatcin",
+"term": "biatcin",
+"lang": "en",
+"category": "insult",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"bitchin\""
+},
+{
+"id": "spell.en.biatcing",
+"term": "biatcing",
+"lang": "en",
+"category": "insult",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"bitching\""
+},
+{
+"id": "spell.en.biathc",
+"term": "biathc",
+"lang": "en",
+"category": "insult",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"bitch\""
+},
+{
+"id": "spell.en.biathces",
+"term": "biathces",
+"lang": "en",
+"category": "insult",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"bitches\""
+},
+{
+"id": "spell.en.biathcs",
+"term": "biathcs",
+"lang": "en",
+"category": "insult",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"bitchs\""
+},
+{
+"id": "spell.en.biathcy",
+"term": "biathcy",
+"lang": "en",
+"category": "insult",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"bitchy\""
+},
+{
+"id": "spell.en.biathcin",
+"term": "biathcin",
+"lang": "en",
+"category": "insult",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"bitchin\""
+},
+{
+"id": "spell.en.biathcing",
+"term": "biathcing",
+"lang": "en",
+"category": "insult",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"bitching\""
+},
+{
+"id": "spell.en.biatchhes",
+"term": "biatchhes",
+"lang": "en",
+"category": "insult",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"bitches\""
+},
+{
+"id": "spell.en.biatchhs",
+"term": "biatchhs",
+"lang": "en",
+"category": "insult",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"bitchs\""
+},
+{
+"id": "spell.en.biatchhy",
+"term": "biatchhy",
+"lang": "en",
+"category": "insult",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"bitchy\""
+},
+{
+"id": "spell.en.biatchhin",
+"term": "biatchhin",
+"lang": "en",
+"category": "insult",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"bitchin\""
+},
+{
+"id": "spell.en.biatchhing",
+"term": "biatchhing",
+"lang": "en",
+"category": "insult",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"bitching\""
+},
+{
+"id": "spell.en.biotch",
+"term": "biotch",
+"lang": "en",
+"category": "insult",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"bitch\""
+},
+{
+"id": "spell.en.biotches",
+"term": "biotches",
+"lang": "en",
+"category": "insult",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"bitches\""
+},
+{
+"id": "spell.en.biotchs",
+"term": "biotchs",
+"lang": "en",
+"category": "insult",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"bitchs\""
+},
+{
+"id": "spell.en.biotchy",
+"term": "biotchy",
+"lang": "en",
+"category": "insult",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"bitchy\""
+},
+{
+"id": "spell.en.biotchin",
+"term": "biotchin",
+"lang": "en",
+"category": "insult",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"bitchin\""
+},
+{
+"id": "spell.en.biotching",
+"term": "biotching",
+"lang": "en",
+"category": "insult",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"bitching\""
+},
+{
+"id": "spell.en.bioch",
+"term": "bioch",
+"lang": "en",
+"category": "insult",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"bitch\""
+},
+{
+"id": "spell.en.bioches",
+"term": "bioches",
+"lang": "en",
+"category": "insult",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"bitches\""
+},
+{
+"id": "spell.en.biochs",
+"term": "biochs",
+"lang": "en",
+"category": "insult",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"bitchs\""
+},
+{
+"id": "spell.en.biochy",
+"term": "biochy",
+"lang": "en",
+"category": "insult",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"bitchy\""
+},
+{
+"id": "spell.en.biochin",
+"term": "biochin",
+"lang": "en",
+"category": "insult",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"bitchin\""
+},
+{
+"id": "spell.en.bioching",
+"term": "bioching",
+"lang": "en",
+"category": "insult",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"bitching\""
+},
+{
+"id": "spell.en.biotsh",
+"term": "biotsh",
+"lang": "en",
+"category": "insult",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"bitch\""
+},
+{
+"id": "spell.en.biotshes",
+"term": "biotshes",
+"lang": "en",
+"category": "insult",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"bitches\""
+},
+{
+"id": "spell.en.biotshs",
+"term": "biotshs",
+"lang": "en",
+"category": "insult",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"bitchs\""
+},
+{
+"id": "spell.en.biotshy",
+"term": "biotshy",
+"lang": "en",
+"category": "insult",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"bitchy\""
+},
+{
+"id": "spell.en.biotshin",
+"term": "biotshin",
+"lang": "en",
+"category": "insult",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"bitchin\""
+},
+{
+"id": "spell.en.biotshing",
+"term": "biotshing",
+"lang": "en",
+"category": "insult",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"bitching\""
+},
+{
+"id": "spell.en.biotc",
+"term": "biotc",
+"lang": "en",
+"category": "insult",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"bitch\""
+},
+{
+"id": "spell.en.biotces",
+"term": "biotces",
+"lang": "en",
+"category": "insult",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"bitches\""
+},
+{
+"id": "spell.en.biotcs",
+"term": "biotcs",
+"lang": "en",
+"category": "insult",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"bitchs\""
+},
+{
+"id": "spell.en.biotcy",
+"term": "biotcy",
+"lang": "en",
+"category": "insult",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"bitchy\""
+},
+{
+"id": "spell.en.biotcin",
+"term": "biotcin",
+"lang": "en",
+"category": "insult",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"bitchin\""
+},
+{
+"id": "spell.en.biotcing",
+"term": "biotcing",
+"lang": "en",
+"category": "insult",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"bitching\""
+},
+{
+"id": "spell.en.biothc",
+"term": "biothc",
+"lang": "en",
+"category": "insult",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"bitch\""
+},
+{
+"id": "spell.en.biothces",
+"term": "biothces",
+"lang": "en",
+"category": "insult",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"bitches\""
+},
+{
+"id": "spell.en.biothcs",
+"term": "biothcs",
+"lang": "en",
+"category": "insult",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"bitchs\""
+},
+{
+"id": "spell.en.biothcy",
+"term": "biothcy",
+"lang": "en",
+"category": "insult",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"bitchy\""
+},
+{
+"id": "spell.en.biothcin",
+"term": "biothcin",
+"lang": "en",
+"category": "insult",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"bitchin\""
+},
+{
+"id": "spell.en.biothcing",
+"term": "biothcing",
+"lang": "en",
+"category": "insult",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"bitching\""
+},
+{
+"id": "spell.en.biotchh",
+"term": "biotchh",
+"lang": "en",
+"category": "insult",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"bitch\""
+},
+{
+"id": "spell.en.biotchhes",
+"term": "biotchhes",
+"lang": "en",
+"category": "insult",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"bitches\""
+},
+{
+"id": "spell.en.biotchhs",
+"term": "biotchhs",
+"lang": "en",
+"category": "insult",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"bitchs\""
+},
+{
+"id": "spell.en.biotchhy",
+"term": "biotchhy",
+"lang": "en",
+"category": "insult",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"bitchy\""
+},
+{
+"id": "spell.en.biotchhin",
+"term": "biotchhin",
+"lang": "en",
+"category": "insult",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"bitchin\""
+},
+{
+"id": "spell.en.biotchhing",
+"term": "biotchhing",
+"lang": "en",
+"category": "insult",
+"severity": 2,
+"match": "word",
+"meaning": "a street spelling of \"bitching\""
+},
+{
+"id": "spell.en.cunty",
+"term": "cunty",
+"lang": "en",
+"category": "insult",
+"severity": 3,
+"match": "word",
+"meaning": "a street spelling of \"cunty\""
+},
+{
+"id": "spell.en.cvnt",
+"term": "cvnt",
+"lang": "en",
+"category": "insult",
+"severity": 3,
+"match": "word",
+"meaning": "a street spelling of \"cunt\""
+},
+{
+"id": "spell.en.cvnts",
+"term": "cvnts",
+"lang": "en",
+"category": "insult",
+"severity": 3,
+"match": "word",
+"meaning": "a street spelling of \"cunts\""
+},
+{
+"id": "spell.en.cvnty",
+"term": "cvnty",
+"lang": "en",
+"category": "insult",
+"severity": 3,
+"match": "word",
+"meaning": "a street spelling of \"cunty\""
+},
+{
+"id": "spell.en.kunty",
+"term": "kunty",
+"lang": "en",
+"category": "insult",
+"severity": 3,
+"match": "word",
+"meaning": "a street spelling of \"cunty\""
+},
+{
+"id": "spell.en.kvnt",
+"term": "kvnt",
+"lang": "en",
+"category": "insult",
+"severity": 3,
+"match": "word",
+"meaning": "a street spelling of \"cunt\""
+},
+{
+"id": "spell.en.kvnts",
+"term": "kvnts",
+"lang": "en",
+"category": "insult",
+"severity": 3,
+"match": "word",
+"meaning": "a street spelling of \"cunts\""
+},
+{
+"id": "spell.en.kvnty",
+"term": "kvnty",
+"lang": "en",
+"category": "insult",
+"severity": 3,
+"match": "word",
+"meaning": "a street spelling of \"cunty\""
+}
+]
+}

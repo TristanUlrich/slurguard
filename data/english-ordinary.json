@@ -1,0 +1,539 @@
+{
+"what": "entries of other languages that are a common English word with no offensive sense in English (FrequencyWords, Wiktionary): ordinary in English",
+"entries": {
+"chat.de.33": [
+"en"
+],
+"chat.es.6": [
+"en"
+],
+"chat.pl.6.fa21d36": [
+"en"
+],
+"native.cs.1e9ea244cb": [
+"en"
+],
+"native.cs.7daae70a99": [
+"en"
+],
+"native.cs.9756bf3419": [
+"en"
+],
+"native.cs.9c347cffa8": [
+"en"
+],
+"native.cs.b0a8ee5c5b": [
+"en"
+],
+"native.cs.d1f30ba13f": [
+"en"
+],
+"native.cs.e190e0cf1c": [
+"en"
+],
+"native.de.05949d53f2": [
+"en"
+],
+"native.de.1144d9be7f": [
+"en"
+],
+"native.de.1b1d44095d.f7994eb": [
+"en"
+],
+"native.de.235a702998": [
+"en"
+],
+"native.de.42080650b8": [
+"en"
+],
+"native.de.47a1a811d1": [
+"en"
+],
+"native.de.4cf47d0cc8": [
+"en"
+],
+"native.de.5c4e9a681c": [
+"en"
+],
+"native.de.6a1b2ecb68": [
+"en"
+],
+"native.de.79ff5bd1b6": [
+"en"
+],
+"native.de.7fcea80110": [
+"en"
+],
+"native.de.9958c6a949.fb7257d": [
+"en"
+],
+"native.de.9dda9aa776": [
+"en"
+],
+"native.de.a2ce23a218": [
+"en"
+],
+"native.de.b0677a6619": [
+"en"
+],
+"native.de.b67052bdf8": [
+"en"
+],
+"native.de.bceee15371": [
+"en"
+],
+"native.de.c1173b1f93": [
+"en"
+],
+"native.de.d82b7e45c1": [
+"en"
+],
+"native.de.db866831c3": [
+"en"
+],
+"native.de.e1ed43f543": [
+"en"
+],
+"native.es.1c404c691e": [
+"en"
+],
+"native.es.2030abee0f": [
+"en"
+],
+"native.es.2152f5af0a": [
+"en"
+],
+"native.es.3e02d94d96": [
+"en"
+],
+"native.es.476999d007": [
+"en"
+],
+"native.es.48ad01da55": [
+"en"
+],
+"native.es.4c232b8aac": [
+"en"
+],
+"native.es.56815506e7": [
+"en"
+],
+"native.es.5e1e5ee985": [
+"en"
+],
+"native.es.65585f72bf": [
+"en"
+],
+"native.es.68caafb2fa": [
+"en"
+],
+"native.es.6efe3d6c7a": [
+"en"
+],
+"native.es.7167eb22b8": [
+"en"
+],
+"native.es.73662ab7be": [
+"en"
+],
+"native.es.8331d05969": [
+"en"
+],
+"native.es.861d6f0879": [
+"en"
+],
+"native.es.898cea3ec0": [
+"en"
+],
+"native.es.90885ea023": [
+"en"
+],
+"native.es.920dd8184a": [
+"en"
+],
+"native.es.a0b1f5fd97": [
+"en"
+],
+"native.es.a349baa23a": [
+"en"
+],
+"native.es.aa07259ed9": [
+"en"
+],
+"native.es.ad4ba4cc53": [
+"en"
+],
+"native.es.add564b592": [
+"en"
+],
+"native.es.b6204a75b3": [
+"en"
+],
+"native.es.bc857eee7c": [
+"en"
+],
+"native.es.bf914dd52f": [
+"en"
+],
+"native.es.c724191395": [
+"en"
+],
+"native.es.cc2e234a41": [
+"en"
+],
+"native.es.d4cad4e3fb": [
+"en"
+],
+"native.es.da687fa2af": [
+"en"
+],
+"native.es.df04a101c1": [
+"en"
+],
+"native.es.f135f3d5ee": [
+"en"
+],
+"native.es.f2e2d844b3": [
+"en"
+],
+"native.es.f91a8ee646": [
+"en"
+],
+"native.es.fa49d12b5c": [
+"en"
+],
+"native.es.fb882d5b89": [
+"en"
+],
+"native.es.v21b7c6ddf": [
+"en"
+],
+"native.es.v3e2bf5faa": [
+"en"
+],
+"native.es.v4502fa7bc": [
+"en"
+],
+"native.es.v52c1e6cb3": [
+"en"
+],
+"native.es.v5f00f7a0a": [
+"en"
+],
+"native.es.v99d803fbf": [
+"en"
+],
+"native.es.v9d14874e4": [
+"en"
+],
+"native.es.v9f1285ce7": [
+"en"
+],
+"native.es.vaaa83eac6": [
+"en"
+],
+"native.es.vb03592806": [
+"en"
+],
+"native.es.vcca24a83b": [
+"en"
+],
+"native.es.vd80e6fda1": [
+"en"
+],
+"native.es.vf13950128": [
+"en"
+],
+"native.es.vf93cb607c": [
+"en"
+],
+"native.fr.096deddac2": [
+"en"
+],
+"native.fr.0dd089b8ad": [
+"en"
+],
+"native.fr.0f3e066ca1": [
+"en"
+],
+"native.fr.1a852b5e2b": [
+"en"
+],
+"native.fr.26912edce3": [
+"en"
+],
+"native.fr.26912edce3.f646191": [
+"en"
+],
+"native.fr.31be9f98c5": [
+"en"
+],
+"native.fr.3ba40535a3": [
+"en"
+],
+"native.fr.3ba40535a3.fcc84f7": [
+"en"
+],
+"native.fr.3e02d94d96": [
+"en"
+],
+"native.fr.4462f2eb5b": [
+"en"
+],
+"native.fr.471df23460": [
+"en"
+],
+"native.fr.486b5354ca": [
+"en"
+],
+"native.fr.52aa189827": [
+"en"
+],
+"native.fr.54a83e5ea2": [
+"en"
+],
+"native.fr.666434c9a3": [
+"en"
+],
+"native.fr.6e67cd6685": [
+"en"
+],
+"native.fr.70df746e99": [
+"en"
+],
+"native.fr.746650689d": [
+"en"
+],
+"native.fr.75dda37d2b": [
+"en"
+],
+"native.fr.8a4df969da": [
+"en"
+],
+"native.fr.8caf03772d": [
+"en"
+],
+"native.fr.9650ac50b2": [
+"en"
+],
+"native.fr.a00191c823": [
+"en"
+],
+"native.fr.a30dea72d9": [
+"en"
+],
+"native.fr.a6817b8a5c": [
+"en"
+],
+"native.fr.ab44614f88": [
+"en"
+],
+"native.fr.b45334ee63": [
+"en"
+],
+"native.fr.b7935dab2b": [
+"en"
+],
+"native.fr.bb58b640ed": [
+"en"
+],
+"native.fr.d1943bb3e1": [
+"en"
+],
+"native.fr.d4cad4e3fb": [
+"en"
+],
+"native.fr.d75f6b6a28": [
+"en"
+],
+"native.fr.f5c2887051": [
+"en"
+],
+"native.fr.v86c21f21d": [
+"en"
+],
+"native.fr.vf0d521a5d": [
+"en"
+],
+"native.it.1e993f54b7": [
+"en"
+],
+"native.it.2664ac13c6": [
+"en"
+],
+"native.it.271c41b1d8.f21e9d6": [
+"en"
+],
+"native.it.2de6ba12d3": [
+"en"
+],
+"native.it.b147eb5ad9": [
+"en"
+],
+"native.it.va16358be6": [
+"en"
+],
+"native.nl.01b7dbc753": [
+"en"
+],
+"native.nl.1aa3f96b4f": [
+"en"
+],
+"native.nl.30c2df06f9": [
+"en"
+],
+"native.nl.62fdfbd55d": [
+"en"
+],
+"native.nl.79b333c96e": [
+"en"
+],
+"native.nl.7a8f709739": [
+"en"
+],
+"native.nl.7d962a0040": [
+"en"
+],
+"native.nl.830a38f1d4": [
+"en"
+],
+"native.nl.a15dd1e544": [
+"en"
+],
+"native.nl.bb3ba88acf": [
+"en"
+],
+"native.nl.c39dbd446c.f48a111": [
+"en"
+],
+"native.nl.d56c82a0ab": [
+"en"
+],
+"native.nl.f56c1b3f54": [
+"en"
+],
+"native.nl.v64ee4e737": [
+"en"
+],
+"native.pl.77cc7c19b2": [
+"en"
+],
+"native.pl.v513d74946": [
+"en"
+],
+"native.pt.df04a101c1": [
+"en"
+],
+"native.pt.v2f87990a7": [
+"en"
+],
+"native.pt.v88cacb305": [
+"en"
+],
+"veille.bg.w60c6328f": [
+"en"
+],
+"veille.de.eda6cc10.f72a4b6": [
+"en"
+],
+"veille.de.eda6cc10.f7ee201": [
+"en"
+],
+"veille.de.eda6cc10.fad7513": [
+"en"
+],
+"veille.es.14d01277": [
+"en"
+],
+"veille.es.2cd8805f": [
+"en"
+],
+"veille.es.42d44d95": [
+"en"
+],
+"veille.es.e074138d": [
+"en"
+],
+"veille.es.e4278d4e": [
+"en"
+],
+"veille.fr.w581e9fdb": [
+"en"
+],
+"veille.hi.0de4b80a": [
+"en"
+],
+"veille.hi.1afb4e7d": [
+"en"
+],
+"veille.hi.5831e361": [
+"en"
+],
+"veille.hi.wac6cde01": [
+"en"
+],
+"veille.hi.wf828eccf": [
+"en"
+],
+"veille.id.w4cb080fc": [
+"en"
+],
+"veille.it.05012800": [
+"en"
+],
+"veille.it.893a6a67": [
+"en"
+],
+"veille.it.e6efbd8a": [
+"en"
+],
+"veille.ja.wc5d5d09a": [
+"en"
+],
+"veille.nl.2c82c223": [
+"en"
+],
+"veille.nl.910d810b": [
+"en"
+],
+"veille.pt.c0b3f2cd": [
+"en"
+],
+"wikt.ceb.0b50756d82": [
+"en"
+],
+"wikt.es.7a97328cab": [
+"en"
+],
+"wikt.fr.3329b7c8ec": [
+"en"
+],
+"wikt.fr.f85761a407": [
+"en"
+],
+"wikt.nn.4765daea25": [
+"en"
+],
+"wikt.pl.1512bf7f76": [
+"en"
+],
+"wikt.pl.65a1cf73bb": [
+"en"
+],
+"wikt.sq.27883af4ce": [
+"en"
+],
+"wikt.sv.4a05fde683": [
+"en"
+],
+"wikt.tl.1e5df5d003": [
+"en"
+],
+"wikt.ur.b215142c4a": [
+"en"
+],
+"wikt.zh.5e44318282": [
+"en"
+]
+}
+}

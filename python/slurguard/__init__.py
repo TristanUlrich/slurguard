@@ -491,7 +491,7 @@ def _tokenize(items):
     return tokens
 
 
-def _readings(items, a, b, t, max_variants=MAX_VARIANTS, with_above=False):
+def _readings(items, a, b, t, max_variants=MAX_VARIANTS, with_above=False, numbers_too=False):
     acc = [['', []]]
     forced = False
     # two digits or more at the start or the end of a word are a number, read as digits, not as
@@ -501,9 +501,9 @@ def _readings(items, a, b, t, max_variants=MAX_VARIANTS, with_above=False):
         lead += 1
     while tail > a and items[tail - 1]['d09']:
         tail -= 1
-    if lead - a < 2:
+    if lead - a < 2 or numbers_too:
         lead = a
-    if b - tail < 2:
+    if b - tail < 2 or numbers_too:
         tail = b
     for k in range(a, b):
         x = items[k]
@@ -888,6 +888,8 @@ def _merge_policy(raw, data):
 # languages that write every noun with a capital (einen guten Fick): where such a language is declared,
 # a capital says nothing of a name (on a guess the capital still keeps Stoffel asleep: measured)
 _NOUN_CAPS = {'de', 'lb', 'bar', 'gsw', 'nds', 'ksh', 'pfl', 'swg', 'vmf', 'sli'}
+# the English endings an apostrophe opens (it's, I'd, I'm, we'll, I've, don't; not "re": wh're)
+_APOS_TAILS = {'s', 't', 'd', 'm', 'll', 've'}
 
 
 def _word_awake(e, policy, capital):
@@ -971,10 +973,41 @@ def _flag_runs(text, t):
     return runs
 
 
-def _phrase_excused(c, s, seams, p):
+def _phrase_cuts(c, t):
+    """Where the words of a phrase entry meet, counted in letters of its bare form; None when the
+    words read alone do not add up to the whole."""
+    if 'cuts' in c:
+        return c['cuts']
+    words = c['term'].split()
+    cuts, n = [], 0
+    for w in words[:-1]:
+        n += len(_bare_term(w, t))
+        cuts.append(n)
+    n += len(_bare_term(words[-1], t)) if words else 0
+    c['cuts'] = cuts if len(words) > 1 and n == len(c['bare']) and all(0 < k < n for k in cuts) else None
+    return c['cuts']
+
+
+def _phrase_excused(c, s, seams, p, t, spaces, tails):
     """An exception of a phrase entry is a longer phrase written out around it, whole words only
     ("Uncle Tom's Cabin", the novel)."""
     bare = c['bare']
+    if p in tails:     # starting on the end of a word cut by an apostrophe (it's not rocket)
+        return True
+    # the phrase read across words cut elsewhere: "a shell" is not "as hell".
+    # The text's seams inside the phrase must be none (glued) or
+    # hold every space of the phrase (spaced letters, "f u c k you")
+    cuts = _phrase_cuts(c, t)
+    if cuts:
+        inner = [k for k in seams if p < k < p + len(bare)]
+        if inner and not all(p + k in seams for k in cuts):
+            return True
+        # a phrase written only with a hyphen (a-hole, hard-on), here written as words apart: ordinary words
+        if c['entry'].get('hyphen_only') and len(inner) == len(cuts) and all(p + k in spaces for k in cuts):
+            return True
+    # the phrase written as one real word ("doubled", not "double D"): no seam inside it
+    if bare in c['excuses'] and not any(p < k < p + len(bare) for k in seams):
+        return True
     for x in c['excuses']:
         if len(x) <= len(bare):
             continue
@@ -1185,8 +1218,16 @@ def _find(text, compiled, policy, t, flag_letters=False):
                 a_ch, b_ch = text[items[rs[0]['at'][q - 1]]['i']], text[items[rs[0]['at'][q]]['i']]
                 if 'a' <= a_ch <= 'z' and 'A' <= b_ch <= 'Z':
                     caps = (caps or []) + [q]
+        # two digits or more at an end of the word were read as a number (john1982): the word is
+        # also read with them as letters (f49907, tr4nn135), compared only as a whole, held for a person
+        f0, t0 = tok['from'], tok['to']
+        numeric = None
+        if not long_ and rs[0]['s'] != '' and t0 - f0 <= 24 and (
+                (items[f0]['d09'] and f0 + 1 < len(items) and items[f0 + 1]['d09']) or
+                (items[t0 - 1]['d09'] and t0 - 2 >= 0 and items[t0 - 2]['d09'])):
+            numeric = _readings(items, f0, t0, t, MAX_VARIANTS, False, True)
         views.append({'tok': tok, 'all': all_r, 'primary': rs[0], 'how': how, 'special': special,
-                      'styledExact': styled_exact, 'caps': caps})
+                      'styledExact': styled_exact, 'caps': caps, 'numeric': numeric})
 
     words = list(views)
     a = 0
@@ -1214,6 +1255,9 @@ def _find(text, compiled, policy, t, flag_letters=False):
         if x['L'] or x['D'] or x['c'].isspace() or len(a_['primary']['s']) + len(b_['primary']['s']) + 1 > 40:
             continue
         if len(a_['primary']['s']) + len(b_['primary']['s']) < 4 or re.search('[^a-z]', a_['primary']['s'] + b_['primary']['s']):
+            continue
+        # an apostrophe before an English ending is the ending, not a hidden letter ("Islam's" is not islamos)
+        if x['c'] in ("'", '\u2019') and b_['primary']['s'] in _APOS_TAILS:
             continue
         r = {'s': a_['primary']['s'] + '*' + b_['primary']['s'],
              'at': a_['primary']['at'] + [a_['tok']['to']] + b_['primary']['at'], 'sepMask': len(a_['primary']['s'])}
@@ -1343,6 +1387,14 @@ def _find(text, compiled, policy, t, flag_letters=False):
         return seen_per_entry.get(c['id'], 0) >= MAX_HITS_PER_ENTRY or \
             tried_per_entry.get(c['id'], 0) >= 4 * MAX_HITS_PER_ENTRY
 
+    # a strong word found inside a word (entry.inside) counts only written in plain letters there: "(until"
+    # is no disguised cunt; alone, or at the edge of a word, the usual disguises still count
+    def plain_inside(at):
+        src = '' if text is None else str(text)
+        a, b = items[at[0]]['i'], items[at[-1]]['j']
+        in_word = (a > 0 and src[a - 1].isalpha()) or (b < len(src) and src[b].isalpha())
+        return not in_word or (b > a and src[a:b].isalpha())
+
     def hit(c, at, how, pass_, cap=None):
         if not at or full(c):
             return
@@ -1386,8 +1438,14 @@ def _find(text, compiled, policy, t, flag_letters=False):
         # then a name word stays asleep even where its language is declared
         ch1 = raw[k + 1:k + 2]
         capital = ch0 != '' and ch0.lower() != ch0
+        # ...or opening it, for a mild word that is itself a first name (Richard, Karen: the dictionary writes
+        # it with a capital, so a capital says nothing more at the start of a sentence; "Moron!" still counts)
+        term = c.get('term') or ''
+        titled = (len(term) > 1 and unicodedata.category(term[0]) == 'Lu'
+                  and all(unicodedata.category(ch) == 'Ll' for ch in term[1:])
+                  and c['entry'].get('category') not in _HATE_CODE and (c['entry'].get('severity') or 4) <= 2)
         named = (capital and ch1.lower() == ch1 and ch1.upper() != ch1
-                 and not re.search(r'(^|[.!?¿¡:…"“«])$', raw[:k].rstrip()))
+                 and (titled or not re.search(r'(^|[.!?¿¡:…"“«])$', raw[:k].rstrip())))
         action = _action_for(c, policy, exact, 2 if named else 1 if capital else 0)
         if cap and RANK[action] > RANK[cap]:
             action = cap
@@ -1470,7 +1528,33 @@ def _find(text, compiled, policy, t, flag_letters=False):
         return any(covers(r, p, n_x, first, last) for r, p, n_x in occ)
 
     glued, glued_at, seams = '', [], {0}
-    for v in views:
+
+    # a slash between two words means "or" (he/she, and/or): no phrase runs across it
+    def or_join(a, b):
+        x, y = (a, b) if a['tok']['from'] < b['tok']['from'] else (b, a)
+        return y['tok']['from'] - x['tok']['to'] == 1 and items[x['tok']['to']]['c'] == '/'
+
+    def across_or(ors, p, n_):
+        return any(p < k < p + n_ for k in ors)
+
+    # ...and where a space, not a hyphen, stands between two words (a hyphen_only phrase: "a hole" is not a-hole)
+    def space_join(a, b):
+        x, y = (a, b) if a['tok']['from'] < b['tok']['from'] else (b, a)
+        return any(z['c'] in ' \t\n\r' for z in items[x['tok']['to']:y['tok']['from']])
+
+    # ...and where an apostrophe alone joins them: the end of "it's" is no word to start a phrase (snot rocket)
+    def tail_join(a, b):
+        x, y = (a, b) if a['tok']['from'] < b['tok']['from'] else (b, a)
+        return y['tok']['from'] - x['tok']['to'] == 1 and items[x['tok']['to']]['c'] in "'\u2019"
+
+    or_seams, space_seams, tail_seams = set(), set(), set()
+    for n, v in enumerate(views):
+        if n and or_join(views[n - 1], v):
+            or_seams.add(len(glued))
+        if n and space_join(views[n - 1], v):
+            space_seams.add(len(glued))
+        if n and tail_join(views[n - 1], v):
+            tail_seams.add(len(glued))
         glued += v['primary']['s']
         glued_at.extend(v['primary']['at'])
         seams.add(len(glued))
@@ -1481,9 +1565,15 @@ def _find(text, compiled, policy, t, flag_letters=False):
         if not any(fam in v['special'] for v in views):
             continue
         order = list(reversed(views)) if fam == 'rev' else views
-        g = {'s': '', 'at': [], 'seams': {0}}
-        for v in order:
+        g = {'s': '', 'at': [], 'seams': {0}, 'ors': set(), 'spaces': set(), 'tails': set()}
+        for n, v in enumerate(order):
             r = v['special'].get(fam) or v['primary']
+            if n and or_join(order[n - 1], v):
+                g['ors'].add(len(g['s']))
+            if n and space_join(order[n - 1], v):
+                g['spaces'].add(len(g['s']))
+            if n and tail_join(order[n - 1], v):
+                g['tails'].add(len(g['s']))
             g['s'] += r['s']
             g['at'].extend(r['at'])
             g['seams'].add(len(g['s']))
@@ -1601,7 +1691,9 @@ def _find(text, compiled, policy, t, flag_letters=False):
         if g3 is None:
             g3 = c['grams'] = _grams_of(bare, folded)
         bare_may = grams.issuperset(g3[0])
-        if m == 'anywhere' and len(bare) >= MIN_ANYWHERE:
+        # a strong word of four letters is sought inside words too when the real words that hold it are its
+        # exceptions (entry.inside, from tools/inside_words.py: cyberfuck, assfukka)
+        if m == 'anywhere' and len(bare) >= (4 if c['entry'].get('inside') else MIN_ANYWHERE):
             in_bare = bare_may and bare in hay
             in_fold = not c['entry'].get('nofold') and len(folded) >= MIN_ANYWHERE and grams.issuperset(g3[1]) and \
                 folded in fold_hay
@@ -1631,11 +1723,12 @@ def _find(text, compiled, policy, t, flag_letters=False):
                             r = fold_pool[i] = _fold_runs(pool[i])
                     at = r['at'][p:p + len(needle)]
                     first = r['ends'][p] if r.get('ends') else at[0]
-                    if not excused(c, first, at[-1]):
+                    if not excused(c, first, at[-1]) and (not c['entry'].get('inside') or plain_inside(at)):
                         hit(c, at, None, pass_)
                     P = h.find(needle, P + 1)
         elif m == 'phrase':
-            for r_, w_ in exact.get(bare, ()):
+            # (not when the phrase glued is a real word of its language: doubled is not "double D")
+            for r_, w_ in (exact.get(bare, ()) if bare not in c['excuses'] else ()):
                 hit(c, r_['at'], w_['how'] + ['glued-words'], 'phrase')
             if len(bare) >= MIN_GLUED_PHRASE and bare_may and bare in hay:
                 # all_readings ends pool: search hay from the first of them
@@ -1725,14 +1818,16 @@ def _find(text, compiled, policy, t, flag_letters=False):
         if m == 'phrase' and bare and bare_may and bare in glued:
             p = glued.find(bare)
             while p != -1 and not full(c):
-                if p in seams and p + len(bare) in seams and not _phrase_excused(c, glued, seams, p):
+                if p in seams and p + len(bare) in seams and not across_or(or_seams, p, len(bare)) \
+                        and not _phrase_excused(c, glued, seams, p, t, space_seams, tail_seams):
                     hit(c, glued_at[p:p + len(bare)], None, 'phrase')
                 p = glued.find(bare, p + 1)
         if m == 'phrase' and bare and bare_may:
             for g in glued_alts:
                 p = g['s'].find(bare)
                 while p != -1 and not full(c):
-                    if p in g['seams'] and p + len(bare) in g['seams'] and not _phrase_excused(c, g['s'], g['seams'], p):
+                    if p in g['seams'] and p + len(bare) in g['seams'] and not across_or(g['ors'], p, len(bare)) \
+                            and not _phrase_excused(c, g['s'], g['seams'], p, t, g['spaces'], g['tails']):
                         hit(c, g['at'][p:p + len(bare)], None, 'phrase')
                     p = g['s'].find(bare, p + 1)
 
@@ -1747,6 +1842,7 @@ def _find(text, compiled, policy, t, flag_letters=False):
     # Each variant keeps only its string; where it lies and how it was disguised are worked out
     # only when it matches something (most never do).
     variants = []
+    swaps = []   # kept apart, so that the many swaps of a long message never crowd out the rest
     for v in views:
         if len(variants) >= 256:
             break
@@ -1772,6 +1868,17 @@ def _find(text, compiled, policy, t, flag_letters=False):
                     break
                 variants.append({'s': b[-k:] + b[:-k], 'r': r, 'v': v, 'tag': 'pig-latin', 'pig': k, 'min': 4,
                                  'exactOnly': True, 'cap': 'review', 'sure': True})
+        # two neighbouring letters swapped (ngiger), on a word of six letters or more in a message and
+        # seven in a name (where real names live): read only as the reversed six-letter words are, held
+        # for a person
+        rs_ = r['s']
+        if (6 if policy['mode'] == 'text' else 7) <= len(rs_) <= 24 and re.fullmatch('[a-z]+', rs_):
+            for i in range(len(rs_) - 1):
+                if rs_[i] == rs_[i + 1]:
+                    continue
+                if len(swaps) < 256:
+                    swaps.append({'s': rs_[:i] + rs_[i + 1] + rs_[i] + rs_[i + 2:], 'r': r, 'v': v, 'tag': 'letters-swapped',
+                                  'swap': i, 'min': 6, 'exactOnly': True, 'cap': 'review', 'sure': True})
         # a whole-word entry glued to a usual word, in front or behind (iamdog, dogboy, xXdogXx)
         n_r = len(r['s'])
         if n_r >= 4:
@@ -1805,6 +1912,13 @@ def _find(text, compiled, policy, t, flag_letters=False):
                 else:
                     variants.append({'s': core, 'r': r, 'v': v, 'tag': 'one-letter-off', 'typo': True, 'cap': 'review',
                                      'cut': 0, 'end': len(core)})
+        # digits at an end read as letters too (f49907, 7un73): whole word, hate words only (a
+        # contextual one still wakes only where it would undisguised, a word of the bulk vocabulary
+        # only where its language is declared), held
+        for n in v['numeric'] or ():
+            if re.fullmatch('[a-z]{4,}', n['s']):
+                variants.append({'s': n['s'], 'r': n, 'v': v, 'tag': None if 'leetspeak' in v['how'] else 'leetspeak',
+                                 'min': 4, 'exactOnly': True, 'cap': 'review', 'hateOnly': True})
         # a word of a real writing system read through fancy-text fonts: whole word, held at most
         if v['styledExact']:
             variants.append({'s': v['styledExact']['s'], 'r': v['styledExact'], 'v': v, 'tag': 'styled-letters',
@@ -1826,7 +1940,7 @@ def _find(text, compiled, policy, t, flag_letters=False):
                     w['at'].append(r['at'][k])
                     k += 1
             variants.append({'s': w['s'], 'r': w, 'v': v, 'tag': 'letters-run-together', 'min': 4, 'exactOnly': True,
-                             'cap': 'review'})
+                             'cap': 'review', 'typed': r['s']})
         # a word whose letters come from one other alphabet (Latin letters may be mixed in for the
         # rough lookalikes; transliteration and keyboard layout need the whole word in that alphabet)
         script, one_, latin = None, True, False
@@ -1869,9 +1983,17 @@ def _find(text, compiled, policy, t, flag_letters=False):
                 if ok and len(w['s']) >= mn and w['s'] != r['s']:
                     variants.append({'s': w['s'], 'r': w, 'v': v, 'tag': how, 'min': mn,
                                      'cap': None if (kind == 'rough' and latin) else 'review'})
+    # the end of a word after its apostrophe ("Hawaii's", "it's", "we'll") is no piece of the next one:
+    # "it's past time" must not read Spast (measured on Civil Comments, 17 December 2026)
+    def after_apostrophe(vw):
+        at = items[vw['tok']['from']]['i']
+        return vw['tok']['to'] - vw['tok']['from'] <= 2 and at >= 2 and text[at - 1] in "'\u2019\u02bc\u2018`\u00b4" \
+            and text[at - 2].isalpha()
     for n in range(len(views) - 1):
         if len(variants) >= 256:
             break
+        if after_apostrophe(views[n]):
+            continue
         # two pieces of a word, with a lone digit between them ("tur 6 tle") or not
         gap = n + 2 < len(views) and views[n + 1]['tok']['to'] - views[n + 1]['tok']['from'] == 1 and \
             items[views[n + 1]['tok']['from']]['D']
@@ -1883,7 +2005,7 @@ def _find(text, compiled, policy, t, flag_letters=False):
         if not a_['s'] or not b_['s'] or not 3 <= len(a_['s']) + len(b_['s']) <= 24:
             continue
         variants.append({'s': a_['s'] + b_['s'], 'pair': (a_, b_), 'tag': 'split-word', 'min': 3, 'capShort': True})
-    for v in variants[:256]:
+    for v in variants[:256] + swaps:
         found = {}
         if v.get('skeleton'):
             for c in skeleton.get(v['s'], ()):
@@ -1916,9 +2038,14 @@ def _find(text, compiled, policy, t, flag_letters=False):
             # names (the Czech negryni, one letter from Negroni)
             e = c['entry']
             # ...and two words are glued back together only for those words too: "ca va" is two words of
-            # French, not the contextual cava
+            # French, not the contextual cava; nor for a street spelling, itself a disguise ("5 hits" is not shitts)
             if (v.get('typo') or v.get('tag') == 'split-word') and (e.get('requires_locale') or e.get('ambiguous') or e.get('polysemous')
-                                  or str(c['id']).startswith(('wikt.', 'veille.', 'native.'))):
+                                  or str(c['id']).startswith(('wikt.', 'veille.', 'native.', 'spell.'))):
+                continue
+            # ...and a word of the bulk vocabulary only where its language is declared (ji69 read jigg)
+            if v.get('hateOnly') and (not (e.get('category') in _HATE_CODE or e.get('category') == 'custom') or
+                                      (str(c['id']).startswith(('wikt.', 'veille.', 'native.'))
+                                       and str(e.get('lang')) not in policy['locale'])):
                 continue
             if v.get('sure') and (e.get('requires_locale') or e.get('ambiguous') or e.get('polysemous') or e.get('ordinary_in')
                                   or str(c['id']).startswith(('wikt.', 'veille.', 'native.'))
@@ -1928,6 +2055,9 @@ def _find(text, compiled, policy, t, flag_letters=False):
                 continue
             # a word excused as a whole is not cut to find the entry again (therapist is not "the" + rapist)
             if v.get('r') and (v['r']['s'] in c['excuses'] or v['r']['s'] in policy['allowBare']):
+                continue
+            # a real word read as its letters running together is no disguise (click is not dick)
+            if v.get('typed') and v['typed'] in c['excuses']:
                 continue
             cap = v.get('cap') or ('review' if v.get('capShort') and len(c['bare']) < MIN_ANYWHERE else None)
             if v.get('pair') and policy['mode'] == 'text':
@@ -1942,6 +2072,9 @@ def _find(text, compiled, policy, t, flag_letters=False):
             else:
                 if v.get('rev'):
                     at = list(reversed(v['r']['at']))
+                elif v.get('swap') is not None:
+                    a, i = v['r']['at'], v['swap']
+                    at = a[:i] + [a[i + 1], a[i]] + a[i + 2:]
                 elif v.get('pig'):
                     a, k = v['r']['at'], v['pig']
                     at = a[-2 - k:-2] + a[:-2 - k]
@@ -1949,7 +2082,7 @@ def _find(text, compiled, policy, t, flag_letters=False):
                     at = v['r']['at'][v.get('cut') or 0:v['end'] if v.get('end') is not None else len(v['r']['at'])]
                 else:
                     at = v['r']['at']
-                how = v['v']['how'] + [v['tag']]
+                how = v['v']['how'] + ([v['tag']] if v['tag'] else [])
             hit(c, at, how, 'variant', cap)
 
     if compiled['script'] and any(x['SL'] and not x['az'] for x in items):
@@ -2329,7 +2462,7 @@ _PHRASE_CODE = {'threat': 'THREAT', 'sexual-threat': 'SEXUAL_THREAT', 'self-harm
                 'intimidation': 'INTIMIDATION', 'dehumanization': 'DEHUMANIZATION', 'identity-attack': 'IDENTITY_ATTACK',
                 'harassment': 'INSULT', 'grooming': 'GROOMING'}
 _DISGUISES = {'leetspeak', 'mixed-scripts', 'invisible-characters', 'styled-letters', 'letter-separators',
-              'masked-letters', 'upside-down', 'spelled-letters', 'right-to-left', 'symbols-for-letters', 'reversed', 'pig-latin',
+              'masked-letters', 'upside-down', 'spelled-letters', 'right-to-left', 'symbols-for-letters', 'reversed', 'pig-latin', 'letters-swapped',
               'transliterated', 'keyboard-layout', 'vowels-removed', 'letters-run-together', 'split-word', 'one-letter-off'}
 # (compared without case, "_" or "-": first_name, firstName, First-Name are one field)
 _NAME_FIELDS = {'username', 'user', 'login', 'handle', 'name', 'displayname', 'nickname', 'nick', 'gamertag', 'tag',

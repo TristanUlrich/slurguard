@@ -196,6 +196,10 @@ _ordinary = os.path.join(ROOT, 'data', 'ordinary-words.json')
 ORDINARY_WORDS = json.load(open(_ordinary, encoding='utf-8'))['words'] if os.path.exists(_ordinary) else {}
 _primary = os.path.join(ROOT, 'data', 'primary-senses.json')
 PRIMARY = set(json.load(open(_primary, encoding='utf-8'))) if os.path.exists(_primary) else set()
+_pages = os.path.join(ROOT, 'data', 'ordinary-pages.json')
+ORDINARY_PAGES = set(json.load(open(_pages, encoding='utf-8'))) if os.path.exists(_pages) else set()
+_forms = os.path.join(ROOT, 'data', 'common-forms.json')
+COMMON_FORMS = set(json.load(open(_forms, encoding='utf-8'))) if os.path.exists(_forms) else set()
 
 
 # a category or severity decided by a person for a dictionary entry (data/recategorised.json: a word
@@ -231,12 +235,20 @@ for name in ('dsojevic.json', 'wiktionary.json', 'romanized.json'):
                 e['requires_locale'] = True
             # 4. a word its own language mostly uses innocently (apple, banana, artistic) is
             #    never active by default, even with the language declared: option `polysemous`.
+            # ...and so is one whose ordinary word has its own Wiktionary record, with at least three
+            # ordinary senses for each offensive one (tools/ordinary_pages.py): heap, gammon, dozen
+            if e['id'] in ORDINARY_PAGES:
+                e['polysemous'] = True
             if e.get('polysemous') or 'also has an ordinary sense' in e.get('collides_with', ''):
                 e['polysemous'] = True
             # ...unless its offensive sense is the FIRST sense Wiktionary gives (tools/primary_senses.py):
             # then it is a slur first, and it stays contextual instead of switched off.
             # (an inflected form or variant follows its lemma: "Huren" like "Hure")
-            if e.get('polysemous') and (e['id'] in PRIMARY or e.get('form_of') in PRIMARY):
+            # ...but not when another record of the word is a form of one of the commonest innocent words
+            # of its language (tools/common_forms.py): "cans" is first the plural of "can"
+            if e['id'] in COMMON_FORMS:
+                e['polysemous'] = True
+            elif e.get('polysemous') and (e['id'] in PRIMARY or e.get('form_of') in PRIMARY):
                 del e['polysemous']
                 e['requires_locale'] = True
             # 5. a group guessed from the English gloss, or a word only "possibly derogatory": held for a
@@ -275,6 +287,15 @@ for e in NATIVE['entries']:
     e = {k: v for k, v in e.items() if k != 'from'}
     e['source'] = e.get('source') or NATIVE['source']      # the Polish words of SGJP name their own
     CHAT['entries'].append(e)
+# the street spellings of the commonest English swear words (fvck, fcking, phuck, bytch), from spelling
+# rules, the real words of any language left out (data/sources/spellings.json, from tools/spellings.py)
+_sp = os.path.join(SRC, 'spellings.json')
+if os.path.exists(_sp):
+    SPELLINGS = json.load(open(_sp, encoding='utf-8'))
+    for e in SPELLINGS['entries']:
+        e = {k: v for k, v in e.items() if k != 'meaning'}
+        e['source'] = SPELLINGS['source']
+        CHAT['entries'].append(e)
 # the swear words of the same nine Wiktionaries (14 December 2026): every sense marked vulgar; read only
 # in a message of their language, declared or guessed
 VULGAR = json.load(open(os.path.join(SRC, 'native-vulgar.json'), encoding='utf-8'))
@@ -424,11 +445,71 @@ if os.path.exists(path):
             e['requires_locale'] = True
             e['collides_with'] = (e.get('collides_with', '') + '; real name: ' + ', '.join(found[:4])).strip('; ')
 
+# 4b. A dictionary word whose ordinary sense is in its own language, written "ordinary in en:flip"
+# or "among the 50,000 most frequent words of its language" rather than "also has an ordinary
+# sense", is polysemous too (rule 4): Flip, Moose, Richard, engineering, cancer were woken by a
+# declared language alone and held innocent comments. A slur first stays contextual (PRIMARY).
+def _own_ordinary(e):
+    if not re.match(r'(wikt|veille|native)\.', e['id']) or not e.get('ambiguous') or e.get('polysemous'):
+        return False
+    lang, coll = str(e.get('lang') or ''), str(e.get('collides_with') or '')
+    # the term without its apostrophe is another, ordinary word of its language ("dog's" and dogs,
+    # "'skimo" and skimo): what the page of the term says first does not speak for that other word
+    plain = re.sub(r"['\u2019]", '', e['term'])
+    if plain != e['term'] and re.search(r'(^|[ ,;])%s:%s($|[,;])' % (re.escape(lang), re.escape(plain)), coll, re.I):
+        return True
+    if e['id'] in PRIMARY or e.get('form_of') in PRIMARY:
+        return False
+    # "en:of:Muzzie" says a form of another word, here the slur itself: not an ordinary sense
+    # ...nor "en:proper name" alone: a capital already tells a name (Muzzie, a slur, is also a name)
+    # ...nor an acronym for a word that is none, nor a form with digits or a slash (ABO, A/B/O, 4-8-0 for
+    # abo, a slur in Australia; POS stays asleep beside its own collisions)
+    words = [m.group(2) for m in re.finditer(r'(^|[ ,;])%s:((?!of:|proper name)[^,;]+)' % re.escape(lang), coll)]
+    # ...nor a word that differs only by its accents (Norwegian fån for fan, the swear word): who means it
+    # types the accent, while a capital is often left out (mat for Mat)
+    bare_ = lambda x: ''.join(ch for ch in unicodedata.normalize('NFD', x.lower()) if not unicodedata.combining(ch))
+    words = [w for w in words if not (bare_(w) == bare_(e['term']) and w.lower() != e['term'].lower())]
+    caps = lambda x: x == x.upper() and x != x.lower() and len(x) > 1
+    return any(not re.search(r'[\d/]', w) and not (caps(w) and not caps(e['term'])) for w in words) \
+        or (lang == 'en' and 'most frequent words of its language' in coll)
+_own = 0
+for e in entries:
+    if _own_ordinary(e):
+        e['polysemous'] = True
+        _own += 1
+print(_own, 'dictionary words ordinary in their own language made polysemous')
+
+# A phrase Wiktionary writes only with a hyphen (a-hole, hard-on) is matched as the words written apart
+# only when one of them is itself an awake entry of its language (cock-up: "cock up" still counts);
+# otherwise "a hole in the road" and "hard on crime" are ordinary English (the engine reads hyphen_only)
+_awake_words = {(str(e.get('lang')), unicodedata.normalize('NFC', e['term']).lower())
+                for e in entries if not e.get('polysemous') and ' ' not in e['term'].strip()}
+_hy = 0
+for e in entries:
+    if e.get('hyphen_only'):
+        if any((str(e.get('lang')), unicodedata.normalize('NFC', w).lower()) in _awake_words for w in e['term'].split()):
+            del e['hyphen_only']
+        else:
+            _hy += 1
+print(_hy, 'phrases matched only written together or with a hyphen')
+
 # An inflected form or variant carries its lemma's doubts: when "Pike" or "Fritz" is a real name or an
 # ordinary word somewhere, "Pikes" and "Fritzen" are contextual too, whatever their own spelling.
 by_id = {e['id']: e for e in entries}
+# ...but a form that is also a form of another slur, awake, follows that one: "muzzies" is the plural of
+# muzzy (blurry, asleep by its ordinary record) and of Muzzie, the slur
+_awake = {(str(e.get('lang')), e['term'].lower()) for e in entries if not e.get('polysemous')}
+def _form_of_awake_slur(e):
+    lang = str(e.get('lang') or '')
+    return any((lang, m.group(1).lower()) in _awake
+               for m in re.finditer(r'%s:of:([^,;]+)' % re.escape(lang), str(e.get('collides_with') or '')))
 for e in entries:
+    lemma_id = e.get('form_of')
     lemma = by_id.get(e.pop('form_of', None))      # the lemma's id spells the lemma: never shipped
+    if lemma is not None and lemma.get('polysemous') and not e.get('polysemous') and e['id'] not in PRIMARY \
+            and lemma_id not in PRIMARY and re.match(r'(wikt|veille|native)\.', e['id']) \
+            and not (lemma_id in ORDINARY_PAGES and _form_of_awake_slur(e)):
+        e['polysemous'] = True     # Mormons like Mormon
     if lemma is not None and lemma.get('requires_locale') and not e.get('requires_locale'):
         e['ambiguous'] = 'high'
         e['requires_locale'] = True
@@ -503,8 +584,21 @@ print(_moved, 'entries in a non-Latin script now sought in their script')
 # Exceptions: real words that contain an entry. Each excuses only that word, written out.
 EXCEPTIONS = {'nigger': list(dict.fromkeys(sixfingers['allowed']))}
 accepted = json.load(open(os.path.join(ROOT, 'data', 'exceptions.json'), encoding='utf-8'))['accepted']
+# real words that a disguise reading turns into an entry (click, doubled): data/real-words.json, from
+# tools/real_words.py, which reads the built data (opaque ids)
+_rw = os.path.join(ROOT, 'data', 'real-words.json')
+REAL_WORDS = json.load(open(_rw, encoding='utf-8'))['entries'] if os.path.exists(_rw) else {}
+# strong words read inside other words (cyberfucked, camslut), each with the real words that hold it as
+# exceptions: data/inside-words.json, from tools/inside_words.py, which reads the built data (opaque ids)
+_iw = os.path.join(ROOT, 'data', 'inside-words.json')
+INSIDE = json.load(open(_iw, encoding='utf-8'))['entries'] if os.path.exists(_iw) and os.environ.get('SG_INSIDE', '1') != '0' else {}
 for e in entries:
     exc = list(EXCEPTIONS.get(e['term'], [])) + list(e.get('exceptions', [])) + list(accepted.get(e['id'], [])) + list(accepted.get(opaque(e), []))   # a source id or the built one
+    exc += REAL_WORDS.get(opaque(e), [])
+    if opaque(e) in INSIDE and e.get('match') == 'word':
+        e['match'] = 'anywhere'
+        e['inside'] = True
+        exc += INSIDE[opaque(e)]
     if exc:
         e['exceptions'] = list(dict.fromkeys(exc))
 
@@ -901,6 +995,13 @@ OWN_COMMON = json.load(open(_oc, encoding='utf-8'))['entries'] if os.path.exists
 for e in entries:
     if e['id'] in OWN_COMMON:
         e['ordinary_in'] = sorted(set(e.get('ordinary_in') or []) | set(OWN_COMMON[e['id']]))
+# an entry of another language that is a common, plain English word is ordinary in English
+# (data/english-ordinary.json, from tools/english_ordinary.py: German Packs, rabble, is "six packs of beer")
+_eo = os.path.join(SRC, '..', 'english-ordinary.json')
+ENGLISH_ORDINARY = json.load(open(_eo, encoding='utf-8'))['entries'] if os.path.exists(_eo) else {}
+for e in entries:
+    if e['id'] in ENGLISH_ORDINARY:
+        e['ordinary_in'] = sorted(set(e.get('ordinary_in') or []) | set(ENGLISH_ORDINARY[e['id']]))
 _nw = os.path.join(SRC, '..', 'name-words.json')
 NAME_WORDS = set(json.load(open(_nw, encoding='utf-8'))['words']) if os.path.exists(_nw) else set()
 for e in entries:

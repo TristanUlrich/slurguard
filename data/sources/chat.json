@@ -46,7 +46,7 @@
     {"id": "chat.fr.13", "term": "salope", "lang": "fr", "category": "insult", "severity": 3, "match": "word", "meaning": "sexual insult aimed at women"},
     {"id": "chat.fr.14", "term": "pute", "lang": "fr", "category": "insult", "severity": 3, "match": "word", "meaning": "sexual insult aimed at women", "ordinary_in": ["de"], "collides_with": "\"turkey\" (Pute) in German"},
     {"id": "chat.fr.15", "term": "pétasse", "lang": "fr", "category": "insult", "severity": 2, "match": "word", "meaning": "insult aimed at a woman"},
-    {"id": "chat.fr.16", "term": "pd", "lang": "fr", "category": "homophobia", "severity": 3, "match": "word", "meaning": "homophobic slur (\"pédé\")", "ambiguous": "high", "collides_with": "PD: police department, an abbreviation in English"},
+    {"id": "chat.fr.16", "term": "pd", "lang": "fr", "category": "homophobia", "severity": 3, "match": "word", "meaning": "homophobic slur (\"pédé\")", "ambiguous": "high", "collides_with": "PD: police department, an abbreviation in English", "ordinary_in": ["en"]},
     {"id": "chat.fr.17", "term": "tapette", "lang": "fr", "category": "homophobia", "severity": 3, "match": "word", "meaning": "homophobic slur", "ambiguous": "high", "collides_with": "a flyswatter, a mousetrap"},
     {"id": "chat.fr.18", "term": "tarlouze", "lang": "fr", "category": "homophobia", "severity": 4, "match": "anywhere", "meaning": "homophobic slur"},
     {"id": "chat.fr.19", "term": "gouine", "lang": "fr", "category": "homophobia", "severity": 3, "match": "word", "meaning": "lesbophobic slur", "ambiguous": "low", "collides_with": "a family name and a town (Wikidata, GeoNames)"},

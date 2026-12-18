@@ -127,6 +127,16 @@ const filters = {};
     filters['slurguard (' + p + ')'] = (t) => g.check(t).verdict !== 'allow';
     filters['slurguard (' + p + ', refusals only)'] = (t) => g.check(t).verdict === 'refuse';
   }
+  // the standard preset with the language of each case declared, as an application that knows its
+  // language sets it (the other filters take no language per text; their widest settings are above)
+  const langOf = new Map();
+  try {
+    const d = JSON.parse(readFileSync(new URL('./data/cases.json', import.meta.url), 'utf8'));
+    for (const c of d.cases ?? d) if (c.lang && !langOf.has(c.text)) langOf.set(c.text, c.lang);
+  } catch { /* no cases file: the filter reads like the standard preset */ }
+  const byLang = new Map();
+  const guardFor = (l) => { if (!byLang.has(l)) byLang.set(l, sg.createGuard(l ? { preset: 'standard', locale: l } : { preset: 'standard' })); return byLang.get(l); };
+  filters['slurguard (standard, language declared)'] = (t) => guardFor(langOf.get(t)).check(t).verdict !== 'allow';
 }
 
 // FILTERS=pattern: only run the filters whose name contains this pattern.

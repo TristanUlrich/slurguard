@@ -40,6 +40,8 @@ never inside a word, and some only ever hold a name for a person:
 | two pieces split by a space, or glued behind a word people put in front (`iam`, `the`, `lil`) | `d og`, `iamdog` | hold when the entry is short |
 | written backwards, seven letters or more; six for the hate words written by hand and the words you add, when they have no ordinary sense anywhere | `elppaenip`, `reggin` | hold (real surnames spell slurs backwards: Haggin, Gaff; `sorgen`, worries, is negros backwards) |
 | pig latin: one to three consonants and `ay` at the end, read against the same words as six-letter backwards words | `urtletay` | hold |
+| two neighbouring letters swapped, from six letters in a message and seven in a name, against the same words | `ngiger` | hold |
+| two digits or more at an end of the word read as letters too (they are read as a number first, so `John1995` stays a name), against the hate words; a contextual one wakes only where it would undisguised, and a word of the bulk vocabulary only where its language is declared | `f49907` for *faggot*, `7un73` for *Tunte* | hold |
 | every vowel removed, for hate entries | `pnppl` | hold |
 
 A mask may stand for more than one letter in four when every masked letter is a vowel

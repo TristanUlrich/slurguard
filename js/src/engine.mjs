@@ -264,7 +264,7 @@ function tokenize(items) {
 
 // The readings of a run of stream items: every leetspeak choice, letters a to z only,
 // masks kept as '*'. Each reading keeps, for each of its letters, the stream index.
-function readings(items, from, to, t, maxVariants = MAX_VARIANTS, withAbove = false) {
+function readings(items, from, to, t, maxVariants = MAX_VARIANTS, withAbove = false, numbersToo = false) {
   let acc = [{ s: '', at: [] }];
   let forced = false;
   // two digits or more at the start or the end of a word are a number, read as digits, not as
@@ -272,8 +272,8 @@ function readings(items, from, to, t, maxVariants = MAX_VARIANTS, withAbove = fa
   let lead = from, tail = to;
   while (lead < to && items[lead].d09) lead++;
   while (tail > from && items[tail - 1].d09) tail--;
-  if (lead - from < 2) lead = from;
-  if (to - tail < 2) tail = to;
+  if (lead - from < 2 || numbersToo) lead = from;
+  if (to - tail < 2 || numbersToo) tail = to;
   for (let k = from; k < to; k++) {
     const x = items[k];
     if (k < lead || k >= tail) { for (const a of acc) { a.s += x.c; a.at.push(k); } continue; }
@@ -371,6 +371,19 @@ function scriptOf(ch) {
   const cp = cpOf(ch);
   for (const name of SCRIPT_NAMES) if (inRanges(cp, U.scripts[name])) return name;
   return 'other';
+}
+
+// where the words of a phrase entry meet, counted in letters of its bare form; null when the words
+// read alone do not add up to the whole
+function phraseCuts(c, t) {
+  if (c.cuts !== undefined) return c.cuts;
+  const words = c.term.trim().split(/\s+/);
+  const cuts = [];
+  let n = 0;
+  for (const w of words.slice(0, -1)) { n += bareTerm(w, t).length; cuts.push(n); }
+  n += bareTerm(words[words.length - 1], t).length;
+  c.cuts = words.length > 1 && n === c.bare.length && cuts.every((k) => k > 0 && k < n) ? cuts : null;
+  return c.cuts;
 }
 
 function bareTerm(term, t) {
@@ -680,6 +693,8 @@ function categoryRule(c, policy) {
 // languages that write every noun with a capital (einen guten Fick): where such a language is declared,
 // a capital says nothing of a name (on a guess the capital still keeps Stoffel asleep: measured)
 const NOUN_CAPS = new Set(['de', 'lb', 'bar', 'gsw', 'nds', 'ksh', 'pfl', 'swg', 'vmf', 'sli']);
+// the English endings an apostrophe opens (it's, I'd, I'm, we'll, I've, don't; not "re": wh're)
+const APOS_TAILS = new Set(['s', 't', 'd', 'm', 'll', 've']);
 
 function wordAwake(e, policy, capital) {
   const l = String(e.lang);
@@ -943,7 +958,12 @@ function find(text, compiled, policy, t, flagLetters = false) {
         if (a >= 'a' && a <= 'z' && b >= 'A' && b <= 'Z') (caps ??= []).push(q);
       }
     }
-    return { tok, all, primary: rs[0], how, special, styledExact, caps };
+    // two digits or more at an end of the word were read as a number (john1982): the word is also
+    // read with them as letters (f49907, tr4nn135), compared only as a whole, held for a person
+    const numeric = !long && rs[0].s !== '' && ((items[tok.from].d09 && items[tok.from + 1]?.d09) ||
+      (items[tok.to - 1].d09 && items[tok.to - 2]?.d09)) && tok.to - tok.from <= 24
+      ? readings(items, tok.from, tok.to, t, MAX_VARIANTS, false, true) : null;
+    return { tok, all, primary: rs[0], how, special, styledExact, caps, numeric };
   });
 
   // runs of three or more single letters, spaced or dotted apart: "s l u r"
@@ -968,6 +988,8 @@ function find(text, compiled, policy, t, flagLetters = false) {
     const x = items[a.tok.to];
     if (x.L || x.D || /\s/.test(x.c) || a.primary.s.length + b.primary.s.length + 1 > 40) continue;
     if (a.primary.s.length + b.primary.s.length < 4 || /[^a-z]/.test(a.primary.s + b.primary.s)) continue;
+    // an apostrophe before an English ending is the ending, not a hidden letter ("Islam's" is not islamos)
+    if ((x.c === "'" || x.c === '\u2019') && APOS_TAILS.has(b.primary.s)) continue;
     const r = { s: a.primary.s + '*' + b.primary.s, at: [...a.primary.at, a.tok.to, ...b.primary.at], sepMask: a.primary.s.length };
     words.push({ all: [r], primary: r, how: ['masked-letters'], tok: { from: a.tok.from, to: b.tok.to } });
   }
@@ -1068,6 +1090,15 @@ function find(text, compiled, policy, t, flagLetters = false) {
   const triedPerEntry = new Map();
   // 32 occurrences kept per entry; and at most 128 tried, kept or not, which bounds the work
   const full = (c) => (seenPerEntry.get(c.id) ?? 0) >= MAX_HITS_PER_ENTRY || (triedPerEntry.get(c.id) ?? 0) >= 4 * MAX_HITS_PER_ENTRY;
+  // a strong word found inside a word (entry.inside) counts only written in plain letters there: "(until"
+  // is no disguised cunt; alone, or at the edge of a word, the usual disguises still count
+  const plainInside = (at) => {
+    const src = String(text ?? ''), a = items[at[0]].i, b = items[at[at.length - 1]].j;
+    const before = a > 0 ? String.fromCodePoint(src.codePointAt(a - (a > 1 && /[\udc00-\udfff]/.test(src[a - 1]) ? 2 : 1))) : '';
+    const after = b < src.length ? String.fromCodePoint(src.codePointAt(b)) : '';
+    const inWord = /\p{L}/u.test(before) || /\p{L}/u.test(after);
+    return !inWord || /^\p{L}+$/u.test(src.slice(a, b));
+  };
   const hit = (c, at, how, pass, cap) => {
     if (!at.length || full(c)) return;
     triedPerEntry.set(c.id, (triedPerEntry.get(c.id) ?? 0) + 1);
@@ -1102,8 +1133,11 @@ function find(text, compiled, policy, t, flagLetters = false) {
     const at0 = start0 - before.length, src = String(text ?? '');
     const ch1 = at0 + ch0.length < src.length ? String.fromCodePoint(src.codePointAt(at0 + ch0.length)) : '';
     const capital = ch0 !== '' && ch0.toLowerCase() !== ch0;
+    // ...or opening it, for a mild word that is itself a first name (Richard, Karen: the dictionary writes
+    // it with a capital, so a capital says nothing more at the start of a sentence; "Moron!" still counts)
+    const titled = /^\p{Lu}\p{Ll}+$/u.test(String(c.term ?? "")) && !HATE_CODE.has(c.entry.category) && (c.entry.severity ?? 4) <= 2;
     const named = capital && ch1.toLowerCase() === ch1 && ch1.toUpperCase() !== ch1 &&
-      !/(^|[.!?¿¡:…"“«])$/u.test(src.slice(0, at0).trimEnd());
+      (titled || !/(^|[.!?¿¡:…"“«])$/u.test(src.slice(0, at0).trimEnd()));
     let action = actionFor(c, policy, exact, named ? 2 : capital ? 1 : 0);
     if (cap && RANK[action] > RANK[cap]) action = cap;
     // already reported here: a stricter reading of the same place wins (a typo held, then the
@@ -1187,7 +1221,20 @@ function find(text, compiled, policy, t, flagLetters = false) {
 
   // an exception of a phrase entry is a longer phrase written out around it, whole words only
   // ("Uncle Tom's Cabin", the novel)
-  const phraseExcused = (c, s, sm, p) => {
+  const phraseExcused = (c, s, sm, p, sp, tl) => {
+    if (tl.has(p)) return true;     // starting on the end of a word cut by an apostrophe (it's not rocket)
+    // the phrase read across words cut elsewhere: "a shell" is not "as hell".
+    // The text's seams inside the phrase must be none (glued) or
+    // hold every space of the phrase (spaced letters, "f u c k you")
+    const cuts = phraseCuts(c, t);
+    if (cuts) {
+      const inner = [...sm].filter((k) => p < k && k < p + c.bare.length);
+      if (inner.length && !cuts.every((k) => sm.has(p + k))) return true;
+      // a phrase written only with a hyphen (a-hole, hard-on), here written as words apart: ordinary words
+      if (c.entry.hyphen_only && inner.length === cuts.length && cuts.every((k) => sp.has(p + k))) return true;
+    }
+    // the phrase written as one real word ("doubled", not "double D"): no seam inside it
+    if (c.excuses.includes(c.bare) && ![...sm].some((k) => p < k && k < p + c.bare.length)) return true;
     for (const x of c.excuses) {
       if (x.length <= c.bare.length) continue;
       let q = s.indexOf(x);
@@ -1201,15 +1248,44 @@ function find(text, compiled, policy, t, flagLetters = false) {
   // glued view for names: every word stuck together, seams remembered
   let glued = '';
   const gluedAt = [], seams = new Set([0]);
-  for (const v of views) { glued += v.primary.s; for (const k of v.primary.at) gluedAt.push(k); seams.add(glued.length); }
+  // a slash between two words means "or" (he/she, and/or): no phrase runs across it
+  const orJoin = (a, b) => {
+    const [x, y] = a.tok.from < b.tok.from ? [a, b] : [b, a];
+    return y.tok.from - x.tok.to === 1 && items[x.tok.to].c === '/';
+  };
+  // ...and where a space, not a hyphen, stands between two words (a hyphen_only phrase: "a hole" is not a-hole)
+  const spaceJoin = (a, b) => {
+    const [x, y] = a.tok.from < b.tok.from ? [a, b] : [b, a];
+    return items.slice(x.tok.to, y.tok.from).some((z) => z.c === ' ' || z.c === '\t' || z.c === '\n' || z.c === '\r');
+  };
+  // ...and where an apostrophe alone joins them: the end of "it's" is no word to start a phrase (snot rocket)
+  const tailJoin = (a, b) => {
+    const [x, y] = a.tok.from < b.tok.from ? [a, b] : [b, a];
+    return y.tok.from - x.tok.to === 1 && (items[x.tok.to].c === "'" || items[x.tok.to].c === '\u2019');
+  };
+  const orSeams = new Set(), spaceSeams = new Set(), tailSeams = new Set();
+  for (let n = 0; n < views.length; n++) {
+    const v = views[n];
+    if (n && orJoin(views[n - 1], v)) orSeams.add(glued.length);
+    if (n && spaceJoin(views[n - 1], v)) spaceSeams.add(glued.length);
+    if (n && tailJoin(views[n - 1], v)) tailSeams.add(glued.length);
+    glued += v.primary.s; for (const k of v.primary.at) gluedAt.push(k); seams.add(glued.length);
+  }
+  const acrossOr = (ors, p, L) => [...ors].some((k) => p < k && k < p + L);
   // the same, word by word, through each disguise that rewrites every word: stretched letters,
   // doubled letters, and text shown backwards (whose words also come in reverse order)
   const gluedAlts = [];
   for (const fam of ['sq', 'half', 'rev']) {
     if (!views.some((v) => v.special[fam])) continue;
     const order = fam === 'rev' ? [...views].reverse() : views;
-    const g = { s: '', at: [], seams: new Set([0]) };
-    for (const v of order) { const r = v.special[fam] ?? v.primary; g.s += r.s; g.at.push(...r.at); g.seams.add(g.s.length); }
+    const g = { s: '', at: [], seams: new Set([0]), ors: new Set(), spaces: new Set(), tails: new Set() };
+    for (let n = 0; n < order.length; n++) {
+      const v = order[n], r = v.special[fam] ?? v.primary;
+      if (n && orJoin(order[n - 1], v)) g.ors.add(g.s.length);
+      if (n && spaceJoin(order[n - 1], v)) g.spaces.add(g.s.length);
+      if (n && tailJoin(order[n - 1], v)) g.tails.add(g.s.length);
+      g.s += r.s; g.at.push(...r.at); g.seams.add(g.s.length);
+    }
     gluedAlts.push(g);
   }
   const allReadings = [];
@@ -1307,7 +1383,9 @@ function find(text, compiled, policy, t, flagLetters = false) {
     // cannot be in it: checked on the set of pieces before scanning the whole text
     const g3 = (c.grams ??= gramsOf(c.bare, c.folded));
     const bareMay = hasAll(grams, g3[0]);
-    if (m === 'anywhere' && c.bare.length >= MIN_ANYWHERE) {
+    // a strong word of four letters is sought inside words too when the real words that hold it are its
+    // exceptions (entry.inside, from tools/inside_words.py: cyberfuck, assfukka)
+    if (m === 'anywhere' && c.bare.length >= (c.entry.inside ? 4 : MIN_ANYWHERE)) {
       const inBare = bareMay && hay.includes(c.bare);
       const inFold = !c.entry.nofold && c.folded.length >= MIN_ANYWHERE && hasAll(grams, g3[1]) && foldHay.includes(c.folded);
       // the occurrences are found in the joined text, then traced back to their reading, in the
@@ -1324,13 +1402,14 @@ function find(text, compiled, policy, t, flagLetters = false) {
           if (pass === 'folded') { const f = foldPool.get(i); if (f) r = f; else foldPool.set(i, (r = foldRuns(r))); }
           const at = r.at.slice(p, p + needle.length);
           const first = r.ends ? r.ends[p] : at[0];
-          if (!excused(c, first, at[at.length - 1])) hit(c, at, null, pass);
+          if (!excused(c, first, at[at.length - 1]) && (!c.entry.inside || plainInside(at))) hit(c, at, null, pass);
           P = h.indexOf(needle, P + 1);
         }
       }
     } else if (m === 'phrase') {
       // a slogan glued into one word: "whitepower", "xX_whitepower_Xx", "whitepower1999"
-      for (const e of exact.get(c.bare) ?? []) hit(c, e.r.at, [...e.w.how, 'glued-words'], 'phrase');
+      // (not when the phrase glued is a real word of its language: doubled is not "double D")
+      if (!c.excuses.includes(c.bare)) for (const e of exact.get(c.bare) ?? []) hit(c, e.r.at, [...e.w.how, 'glued-words'], 'phrase');
       // a long slogan inside a word: "iamwhitepower". Short ones never (race war, race warmup).
       if (c.bare.length >= MIN_GLUED_PHRASE && bareMay && hay.includes(c.bare)) {
         // allReadings ends pool: search hay from the first of them
@@ -1411,7 +1490,7 @@ function find(text, compiled, policy, t, flagLetters = false) {
     if (m === 'phrase' && c.bare && bareMay && glued.includes(c.bare)) {
       let p = glued.indexOf(c.bare);
       while (p !== -1 && !full(c)) {
-        if (seams.has(p) && seams.has(p + c.bare.length) && !phraseExcused(c, glued, seams, p)) hit(c, gluedAt.slice(p, p + c.bare.length), null, 'phrase');
+        if (seams.has(p) && seams.has(p + c.bare.length) && !acrossOr(orSeams, p, c.bare.length) && !phraseExcused(c, glued, seams, p, spaceSeams, tailSeams)) hit(c, gluedAt.slice(p, p + c.bare.length), null, 'phrase');
         p = glued.indexOf(c.bare, p + 1);
       }
     }
@@ -1419,7 +1498,7 @@ function find(text, compiled, policy, t, flagLetters = false) {
       for (const g of gluedAlts) {
         let p = g.s.indexOf(c.bare);
         while (p !== -1 && !full(c)) {
-          if (g.seams.has(p) && g.seams.has(p + c.bare.length) && !phraseExcused(c, g.s, g.seams, p)) hit(c, g.at.slice(p, p + c.bare.length), null, 'phrase');
+          if (g.seams.has(p) && g.seams.has(p + c.bare.length) && !acrossOr(g.ors, p, c.bare.length) && !phraseExcused(c, g.s, g.seams, p, g.spaces, g.tails)) hit(c, g.at.slice(p, p + c.bare.length), null, 'phrase');
           p = g.s.indexOf(c.bare, p + 1);
         }
       }
@@ -1437,6 +1516,7 @@ function find(text, compiled, policy, t, flagLetters = false) {
   // Each variant keeps only its string; where it lies and how it was disguised are worked out
   // only when it matches something (most never do, and building them for every word cost time).
   const variants = [];
+  const swaps = [];   // kept apart, so that the many swaps of a long message never crowd out the rest
   const fold = (x) => x.replace(/(.)\1+/g, '$1');
   for (const v of views) {
     if (variants.length >= 256) break;
@@ -1457,6 +1537,15 @@ function find(text, compiled, policy, t, flagLetters = false) {
       for (let k = 1; k <= 3 && b.length - k >= 3; k++) {
         if (/[aeiouy]/.test(b.slice(-k))) break;
         variants.push({ s: b.slice(-k) + b.slice(0, -k), r, v, tag: 'pig-latin', pig: k, min: 4, exactOnly: true, cap: 'review', sure: true });
+      }
+    }
+    // two neighbouring letters swapped (ngiger), on a word of six letters or more in a message and
+    // seven in a name (where real names live): read only as the reversed six-letter words are, held
+    // for a person
+    if (r.s.length >= (policy.mode === 'text' ? 6 : 7) && r.s.length <= 24 && /^[a-z]+$/.test(r.s)) {
+      for (let i = 0; i + 1 < r.s.length; i++) {
+        if (r.s[i] === r.s[i + 1]) continue;
+        if (swaps.length < 256) swaps.push({ s: r.s.slice(0, i) + r.s[i + 1] + r.s[i] + r.s.slice(i + 2), r, v, tag: 'letters-swapped', swap: i, min: 6, exactOnly: true, cap: 'review', sure: true });
       }
     }
     // a whole-word entry glued to a usual word, in front or behind (iamdog, dogboy, xXdogXx)
@@ -1489,6 +1578,10 @@ function find(text, compiled, policy, t, flagLetters = false) {
         variants.push(core === r.s ? { s: r.s, r, v, tag: 'one-letter-off', typo: true, cap: 'review' }
           : { s: core, r, v, tag: 'one-letter-off', typo: true, cap: 'review', cut: 0, end: core.length });
     }
+    // digits at an end read as letters too (f49907, 7un73): whole word, hate words only (a
+    // contextual one still wakes only where it would undisguised, a word of the bulk vocabulary
+    // only where its language is declared), held
+    if (v.numeric) for (const n of v.numeric) if (/^[a-z]{4,}$/.test(n.s)) variants.push({ s: n.s, r: n, v, tag: v.how.includes('leetspeak') ? null : 'leetspeak', min: 4, exactOnly: true, cap: 'review', hateOnly: true });
     // a word of a real writing system read through fancy-text fonts: whole word, held at most
     if (v.styledExact) variants.push({ s: v.styledExact.s, r: v.styledExact, v, tag: 'styled-letters', min: 3, cap: 'review' });
     // letters that run together on screen: rn for m, cl for d, vv for w, ri for n
@@ -1500,7 +1593,7 @@ function find(text, compiled, policy, t, flagLetters = false) {
         const one = two === 'rn' ? 'm' : two === 'cl' ? 'd' : two === 'vv' ? 'w' : null;
         if (one) { w.s += one; w.at.push(r.at[k]); k++; } else { w.s += r.s[k]; w.at.push(r.at[k]); }
       }
-      variants.push({ s: w.s, r: w, v, tag: 'letters-run-together', min: 4, exactOnly: true, cap: 'review' });
+      variants.push({ s: w.s, r: w, v, tag: 'letters-run-together', min: 4, exactOnly: true, cap: 'review', typed: r.s });
     }
     // a word whose letters come from one other alphabet (Latin letters may be mixed in for the
     // rough lookalikes; transliteration and keyboard layout need the whole word in that alphabet)
@@ -1532,7 +1625,15 @@ function find(text, compiled, policy, t, flagLetters = false) {
       }
     }
   }
+  // the end of a word after its apostrophe ("Hawaii's", "it's", "we'll") is no piece of the next one:
+  // "it's past time" must not read Spast (measured on Civil Comments, 17 December 2026)
+  const afterApostrophe = (vw) => {
+    const at = items[vw.tok.from].i;
+    return vw.tok.to - vw.tok.from <= 2 && at >= 2 && /['\u2019\u02bc\u2018`\u00b4]/.test(text[at - 1]) &&
+      /\p{L}$/u.test(text.slice(Math.max(0, at - 3), at - 1));
+  };
   for (let n = 0; n + 1 < views.length && variants.length < 256; n++) {
+    if (afterApostrophe(views[n])) continue;
     // two pieces of a word, with a lone digit between them ("tur 6 tle") or not
     const gap = n + 2 < views.length && views[n + 1].tok.to - views[n + 1].tok.from === 1 && items[views[n + 1].tok.from].D;
     if (gap) {
@@ -1546,7 +1647,7 @@ function find(text, compiled, policy, t, flagLetters = false) {
     variants.push({ s: a.s + b.s, pair: [a, b], tag: 'split-word', min: 3, capShort: true });
   }
   const index = compiled.index;
-  for (const v of variants.slice(0, 256)) {
+  for (const v of [...variants.slice(0, 256), ...swaps]) {
     let found = null;
     const add = (list) => { if (list) for (const c of list) (found ??= new Set()).add(c); };
     if (v.skeleton) add(index.skeleton.get(v.s));
@@ -1571,13 +1672,18 @@ function find(text, compiled, policy, t, flagLetters = false) {
       // nor against the bulk Wiktionary vocabulary, whose inflections are one letter from real
       // names (the Czech negryni, one letter from Negroni)
       // ...and two words are glued back together only for those words too: "ça va" is two words of
-      // French, not the contextual cava
-      if ((v.typo || v.tag === 'split-word') && (c.entry.requires_locale || c.entry.ambiguous || c.entry.polysemous || /^(wikt|veille|native)\./.test(String(c.id)))) continue;
+      // French, not the contextual cava; nor for a street spelling, itself a disguise ("5 hits" is not shitts)
+      if ((v.typo || v.tag === 'split-word') && (c.entry.requires_locale || c.entry.ambiguous || c.entry.polysemous || /^(wikt|veille|native|spell)\./.test(String(c.id)))) continue;
+      // ...and a word of the bulk vocabulary only where its language is declared (ji69 read jigg)
+      if (v.hateOnly && (!(HATE_CODE.has(c.entry.category) || c.entry.category === 'custom') ||
+        (/^(wikt|veille|native)\./.test(String(c.id)) && !policy.locale.includes(String(c.entry.lang))))) continue;
       if (v.sure && (c.entry.requires_locale || c.entry.ambiguous || c.entry.polysemous || c.entry.ordinary_in ||
         /^(wikt|veille|native)\./.test(String(c.id)) || !(HATE_CODE.has(c.entry.category) || c.entry.category === 'custom'))) continue;
       if (c.excuses.includes(v.s) || policy.allowBare.includes(v.s)) continue;
       // a word excused as a whole is not cut to find the entry again (therapist is not "the" + rapist)
       if (v.r && (c.excuses.includes(v.r.s) || policy.allowBare.includes(v.r.s))) continue;
+      // a real word read as its letters running together is no disguise (click is not dick)
+      if (v.typed && c.excuses.includes(v.typed)) continue;
       let cap = v.cap ?? (v.capShort && c.bare.length < MIN_ANYWHERE ? 'review' : undefined);
       if (v.pair && policy.mode === 'text') {
         // in a message, two ordinary words glued are not a slur cut in two ("in dogs",
@@ -1585,8 +1691,8 @@ function find(text, compiled, policy, t, flagLetters = false) {
         if (v.s === c.bare && (c.entry.split_ordinary ?? []).includes(v.pair[0].s.length)) continue;
         cap = 'review';
       }
-      const at = v.pair ? [...v.pair[0].at, ...v.pair[1].at] : v.rev ? [...v.r.at].reverse() : v.pig ? [...v.r.at.slice(-2 - v.pig, -2), ...v.r.at.slice(0, -2 - v.pig)] : (v.cut || v.end) ? v.r.at.slice(v.cut ?? 0, v.end ?? v.r.at.length) : v.r.at;
-      const how = v.pair ? [v.tag] : [...v.v.how, v.tag];
+      const at = v.pair ? [...v.pair[0].at, ...v.pair[1].at] : v.rev ? [...v.r.at].reverse() : v.pig ? [...v.r.at.slice(-2 - v.pig, -2), ...v.r.at.slice(0, -2 - v.pig)] : v.swap != null ? [...v.r.at.slice(0, v.swap), v.r.at[v.swap + 1], v.r.at[v.swap], ...v.r.at.slice(v.swap + 2)] : (v.cut || v.end) ? v.r.at.slice(v.cut ?? 0, v.end ?? v.r.at.length) : v.r.at;
+      const how = v.pair ? [v.tag] : v.tag ? [...v.v.how, v.tag] : [...v.v.how];
       hit(c, at, how, 'variant', cap);
     }
   }
@@ -1894,7 +2000,7 @@ const HATE_CODE = new Set(['racism', 'antisemitism', 'religious', 'homophobia', 
 const PHRASE_CODE = { threat: 'THREAT', 'sexual-threat': 'SEXUAL_THREAT', 'self-harm': 'SELF_HARM_INCITEMENT',
   intimidation: 'INTIMIDATION', dehumanization: 'DEHUMANIZATION', 'identity-attack': 'IDENTITY_ATTACK', harassment: 'INSULT', grooming: 'GROOMING' };
 const DISGUISES = new Set(['leetspeak', 'mixed-scripts', 'invisible-characters', 'styled-letters', 'letter-separators',
-  'masked-letters', 'upside-down', 'spelled-letters', 'right-to-left', 'symbols-for-letters', 'reversed', 'pig-latin', 'transliterated',
+  'masked-letters', 'upside-down', 'spelled-letters', 'right-to-left', 'symbols-for-letters', 'reversed', 'pig-latin', 'letters-swapped', 'transliterated',
   'keyboard-layout', 'vowels-removed', 'letters-run-together', 'split-word', 'one-letter-off']);
 
 // One code per verdict, for logs, metrics and the message shown to the user: why, never which word.

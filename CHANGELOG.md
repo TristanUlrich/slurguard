@@ -2,6 +2,197 @@
 
 ## Unreleased
 
+- **A strong word is read inside a word nobody listed.** "cyberfucked", "clitfuck", "buttfucka" went
+  through: a whole-word entry was caught alone or glued to a known word, and no list holds every
+  compound people make up. The rule is turned around: a strong word (a hateful category, an insult or
+  profanity, severity 3 or 4, never in doubt) that hides inside few real words is sought anywhere,
+  four letters and up, and every real word that holds it is an exception of the entry
+  (`tools/inside_words.py`, `data/inside-words.json`). Real words: the commonest words of every
+  language, Webster's with its regular endings (jigging, tinkered), the places of GeoNames and the
+  names of Wikidata ("Scunthorpe"). A word that forms across the seam of two common English words
+  stays a whole word ("saltwater" and "smartwatch" hold twat), and so does one that more than 40 real
+  words hold. Inside a word it counts only in plain letters ("(until" is no cunt). The language packs
+  give only their words of six letters or more at severity 4: their shorter words sit inside ordinary
+  compounds (Transmenschen, discapacitados). Measured: the lines to catch of rustrict go from 45.5 % to
+  47.9 % (open half) and 44.8 % to 47.3 % (counted half), its innocent lines from 1.4 to 1.5 %; the
+  disguised HateCheck slurs of the counted half from 2095 to 2110 of 4044; real names and places
+  stopped by mistake: 1 more of 233,614; Civil Comments and the neutral phrases unchanged.
+
+- **The street spellings of the commonest swear words are read.** "fvck", "fcking", "fcuk", "fuxk",
+  "phuck", "shyt", "bytch", "biotch", "kvnt" were let through: leetspeak reads digits and symbols, not
+  one letter typed for another, and no list holds them all. `tools/spellings.py` writes them from
+  spelling rules for fuck, shit, bitch and cunt (ph for f, v for u, a vowel left out only where a k
+  sound stays whole, k, q, x or cc for ck, the usual endings) and leaves out every form that is a real
+  word somewhere: Webster's, the commonest words of the other languages (English subtitles hold the
+  street spellings themselves), the larger places of GeoNames, or a real word with an ending
+  ("beaching", "faxs"). 756 entries in `data/sources/spellings.json`, read only as written: never glued
+  back from two words ("4 or 5 hits" is not "shitts"). Measured on the test suite of rustrict, an open
+  filter in Rust (MIT): its lines to catch go from 43.1 % to 45.5 % on one half and 41.9 % to 44.8 % on
+  the other, its innocent lines do not change. Civil Comments, English declared, text mode: four more
+  insulting comments held on the open half ("f**k", "a$$"), innocent comments unchanged; the insulting
+  sentences and HateCheck slurs do not change.
+
+- **A mild word "slur first" that is also a form of a very common word is mostly innocent.** "cans"
+  and "balls" stayed awake because Wiktionary gives their offensive sense first, though they are first
+  the plurals of "can" and "ball": "cans of beer", "golf balls" and "curve balls" were masked.
+  `tools/common_forms.py` lists the entries whose offensive sense comes first but one of whose senses is
+  a plain form (no diminutive: mujerzuela, rarito) of one of the 1,000 commonest words of the language,
+  a word with no offensive sense or one the vocabulary already holds mostly innocent (can, ball), and
+  only for a mild word that hates no group (chienne stays): 14 entries, made polysemous (woken by the
+  `polysemous` option). Innocent Civil Comments held, English declared, text mode: 18 fewer on the open
+  half (1.7 % to 1.6 %), 1.5 % on the sealed half. Cost: insulting comments held only for "balls" pass
+  too (insults 11.3 % to 11.1 % on the sealed half), one of them crude ("balls deep in your mouth").
+  The insulting sentences and HateCheck slurs do not change.
+
+- **A word of another language that is a common, plain English word is ordinary in English.** German
+  "Packs" (rabble) and Spanish "fifa" were read in English comments: "six packs of beer", "the FIFA
+  world cup". `tools/english_ordinary.py` lists the entries of other languages whose word is among the
+  50,000 commonest of English (FrequencyWords), has an English Wiktionary record with no offensive
+  sense (nor is a form of a word that has one: retards, negros) and has no English entry of its own
+  (retard, negro stay): 178 entries, made ordinary in English. Where their own language is declared
+  they are read as before ("eres una fifa"). Innocent Civil Comments held, English declared, text
+  mode: 6 fewer on the open half, 1.6 % to 1.5 % on the sealed half. Three insulting comments on the
+  open half said only "nitwits", caught by the Dutch entry: they pass now, as "idiots" and "morons"
+  already did in text mode. The insulting sentences and HateCheck slurs do not change.
+
+- **An apostrophe before an English ending is not a hidden letter, and an English word is no glued
+  disguise.** "Islam's" was read with its apostrophe as a masked letter, "islamos", a Spanish slur,
+  and refused; an apostrophe followed by s, t, d, m, ll or ve is now the ending it opens ("wh're"
+  is still masked: "re" is left out). And the reading of a short entry glued to a word people put in
+  front or behind ("thebitch", "dogboy") turned real words into entries: "thefts" was "the fts",
+  "Uranus" "ur anus". `tools/real_words.py` now makes every English word spelled so (FrequencyWords
+  and Webster) an exception of the entry it falls on: 337 words. Innocent Civil Comments held, English
+  declared, text mode: 7 fewer on the open half, 1.6 % on the sealed half; the hostile comments held
+  only for such a reading are no longer (identity attacks 17.4 % to 17.3 % on the sealed half). The
+  insulting sentences and HateCheck slurs do not change.
+
+- **A phrase written only with a hyphen is not read in words written apart.** "a-hole" and "hard-on"
+  became the phrases "a hole" and "hard on", which held "a hole in the road" and "hard on crime".
+  An entry whose Wiktionary word exists only with a hyphen is marked `hyphen_only` (894 of them,
+  carried into `data/sources/wiktionary.json`; `tools/build_wiktionary.py` writes it from now on). It
+  is no longer read in the same words separated by spaces, unless one of them is itself an awake entry
+  of its language ("cock up" is still masked): 685 keep the mark. Written with a hyphen, glued or in spaced letters it is
+  read as before. And a phrase no longer starts on the end of a word cut by an apostrophe: "it's not
+  rocket science" is not "snot rocket". Innocent Civil Comments held, English declared, text mode:
+  19 fewer on the open half, one of them a real insult ("what an a hole you are"), 1.6 % on the sealed
+  half; the hostile comments held only for such a phrase are no longer (insults 11.4 % to 11.3 % on
+  the sealed half). The insulting sentences and HateCheck slurs do not change.
+
+- **A mild word that is itself a first name is a name at the start of a sentence too.** A word that
+  is also a name, written with a capital in the middle of a sentence, already stayed asleep where its
+  language is declared. When the dictionary itself writes the word with a capital ("Richard", "Karen",
+  "Fred") and it is not a hateful one (severity 2 or less), the capital opening a sentence is read the
+  same way: "Richard, you are right" and "Richard Nixon" pass; "you are a richard" is still masked;
+  a slur written as a name, or a word the dictionary writes small ("Moron!"), is unchanged. Innocent
+  Civil Comments held, English declared, text mode: 14 fewer on the open half (all "Richard"),
+  1.7 % to 1.6 % on the sealed half; the hostile comments held only for a "Richard" in them are no
+  longer (insults 11.5 % to 11.4 %, identity attacks 17.6 % to 17.4 % on the sealed half). The
+  insulting sentences and HateCheck slurs do not change.
+
+- **A phrase is not read across words cut elsewhere.** In the glued view, where a text's words are
+  read stuck together, "a shell" was read as "as hell". The text's word breaks inside a phrase must
+  now be none (written glued) or hold every space of the phrase (spaced letters, "f u c k you").
+  Innocent Civil Comments held, English declared, text mode: 3 fewer on the open half (all "a shell
+  game"), one insulting comment held only for that phrase is no longer; the insulting sentences and
+  HateCheck slurs do not change.
+
+- **An ordinary word with its own Wiktionary record is asleep.** The build counted the ordinary
+  senses of a record that also carries the offensive one; when Wiktionary gives the ordinary word a
+  record of its own ("heap", the noun, beside "heap", the slur), those senses were never seen, and the
+  entry stayed awake once English was declared. `tools/ordinary_pages.py` counts every record of the
+  word and lists in `data/ordinary-pages.json` the 88 entries with at least three ordinary senses in
+  use (not obsolete, archaic or rare) for each offensive one: heap, bummer, ding, gin, slate, Karen.
+  They are polysemous (rule 4). A slur whose offensive sense comes first stays as it was, and so do
+  slurs with few ordinary senses (homo, mong, hillbilly: 3 against 2). A form that is also a form of
+  another, awake slur keeps following it ("muzzies", plural of muzzy and of Muzzie). One real loss:
+  "trollop", whose ordinary record is a verb, is asleep too (the `polysemous` option wakes it).
+  Innocent Civil Comments held, English declared, text mode: 2.0 % to 1.9 % on the open half, 1.9 %
+  to 1.7 % on the sealed half. The insulting sentences and HateCheck slurs do not change; the hostile
+  comments held only for "bummer", "ding dong" or "tossing" are no longer (insults 11.7 % to 11.5 % on
+  the sealed half).
+- **The collision note keeps the word's own language.** The note of the other words an entry collides
+  with is cut after eight; the ordinary words of the entry's own language now come first
+  (`tools/build_wiktionary.py`; the 210 entries it changes are carried into `data/sources/wiktionary.json`).
+  Rule 4b of the build read "Mat" (with "mat"), "Les" (with "les") and "Pat" as awake slurs because the
+  English word had been cut off. Rule 4b no longer counts a word that differs only by its accents
+  (Norwegian "fån" no longer puts the swear word "fan" to sleep; "cộng" in Vietnamese wakes), nor an
+  acronym for a word that is none ("ABO" for "abo", a slur in Australia, which stays awake), nor a form
+  with digits or a slash ("/pos": "POS" wakes). Innocent Civil Comments held, English declared, text
+  mode: 15 fewer on the open half, 6 more, all calling someone a POS; insults caught 11.4 % to 11.7 %
+  on the sealed half, identity attacks 17.4 % to 17.6 %.
+
+- **Two more real words that were read as disguises.** An entry searched inside words is also sought
+  with its doubled letters squeezed ("titties" as "tities"); the real words that hold the squeezed form
+  but not the entry (entities, quantities, identities, utilities, abdomen, domestic) are now its
+  exceptions, from the same lists as above (`tools/real_words.py`). And "dog's", a profanity in
+  Wiktionary, held every "dogs": an entry whose term without its apostrophe is another ordinary word
+  of its language is polysemous, whatever its own page says first ("dog's", "'skimo"). Innocent Civil
+  Comments held, English declared, text mode: 2.3 % to 2.0 % on the open half, 2.2 % to 1.9 % on the
+  sealed half. The insulting sentences and HateCheck slurs do not change; the hostile comments that
+  were held only for "dogs" or "identities" are no longer (insults 11.9 % to 11.4 % on the sealed half).
+
+- **A slash between two words means "or".** No phrase is read across it: "he/she" and "she/he"
+  were read as the transphobic slur "he-she", the commonest wrong hold left on innocent comments.
+  The slur written with a hyphen or a space is still held, and a slash standing for a letter
+  inside a word (n/gger) is still read. Innocent Civil Comments held, English declared, text mode:
+  2.4 % to 2.3 % on the open half, 2.3 % to 2.2 % on the sealed half; one identity attack of the
+  open half that lists "he/she" among other words is no longer held, the sealed half does not change.
+
+- **A real word is no disguise.** Three readings made for disguises fell on ordinary English:
+  the end of a word after its apostrophe glued to the next word ("it's past time", "Hawaii's past"
+  read the German slur Spast), letters running together ("click", "clicking", "cling" read dick,
+  dicking, ding) and a phrase glued into one word ("doubled" read "double D"). The first is no
+  longer read; for the two others, the real words that fall on an entry are its exceptions
+  (`data/real-words.json`, from `tools/real_words.py`: the 50,000 commonest words of each language
+  in FrequencyWords, and Webster's for a phrase glued; never a word of the vocabulary, nor a phrase
+  glued that holds one, such as "sonofabitch"). "pd" is ordinary with English declared (PD, a
+  police department). Innocent Civil Comments held, English declared, text mode: 2.7 % to 2.5 % on
+  the open half, 2.5 % to 2.3 % on the sealed half; the insulting sentences, HateCheck slurs and
+  refusals of hateful comments do not change.
+
+- **Dictionary words that are ordinary in their own language stay asleep when the language is
+  declared** (rule 4 of the build, polysemous), whatever way the dictionary says it: "ordinary in
+  en:flip" or "among the 50,000 most frequent words of its language" now count like "also has an
+  ordinary sense". 215 words (Flip, Moose, GRID, cancer, engineering, -pot, Mormons...), and their
+  forms; a word whose first sense is the slur stays contextual, and "en:of:" (a form of another
+  word) or "proper name" alone do not count. Innocent Civil Comments held, English declared, text
+  mode: 4.2 % to 2.7 % on the open half (24,907 comments), 4.1 % to 2.5 % on the sealed half
+  (24,879). Cost: insulting sentences of the benchmark 1,104 to 1,100 (1,101 to 1,096 with the
+  language declared: Jihadi), HateCheck slurs with the language declared 253 to 252; refusals of
+  hateful comments do not change. `polysemous: true` wakes them again.
+
+- **The parity check between JavaScript and Python also declares languages**: German, Spanish,
+  Arabic and Hindi in a name, English, French and Croatian in a message, on top of the four presets.
+  Many readings depend on the declared language, and none of them was compared before. 24,012 texts
+  under 11 settings: no difference.
+
+- **Digits at the end read as letters reach every hate word** (`7un73` for Tunte, `m0n90`,
+  `m4r1c45`), not only the ones written by hand: a contextual word still wakes only where it would
+  undisguised, and a word of the bulk vocabulary only where its language is declared (`ji69` read
+  as a Wiktionary slur was held otherwise). Disguised HateCheck slurs without a language: 1,571 to
+  1,577 on the open half, 2,089 to 2,095 on the sealed half; with the language declared: 1,841 to
+  1,862 and 2,460 to 2,488; SIXFINGERS disguises 1,436 to 1,446. None of 426,778 usernames is held
+  in name mode, text mode, or with German, Spanish, Portuguese or Italian declared, and the
+  benchmark's real names do not change.
+
+- **Two neighbouring letters swapped are read** (`ngiger`, `fagogt`), from six letters in a message
+  and seven in a name, against the hate words written by hand with no ordinary sense anywhere, held
+  for a person. Disguised HateCheck slurs in name mode: 1,557 to 1,571 on the open half, 2,079 to
+  2,089 on the sealed half (text mode 1,397 to 1,412 and 1,908 to 1,919); SIXFINGERS disguises 1,426
+  to 1,436 (text mode 1,432 to 1,446); independent set 1,062 to 1,065 on its sealed half. Real words
+  that are a slur with two letters swapped, found in the learning sources, are excused (debile,
+  Deibel, Deibele, drakey, inglet, forcie, spasit). Cost: no real name of the benchmark in name
+  mode; in text mode, 2 more of 233,614 held for a person. Six-letter names are not read this way,
+  as two of them would be held.
+
+- **Leetspeak that ends in digits is read** (`f49907` for faggot). Two digits or more at an end of a
+  word are read as a number, so that a birth year (`John1995`) stays a name; the word is now also
+  read with them as letters, compared as a whole against the hate words written by hand, with no
+  ordinary sense anywhere, and held for a person. Disguised HateCheck slurs: 1,552 to 1,557 on the
+  open half, 2,072 to 2,079 on the sealed half; SIXFINGERS disguises 1,420 to 1,426. None of
+  426,778 usernames built from real names and common words with a year or a number is held, and
+  the benchmark's real names do not change.
+
 - **Pig latin is read** (`iggernay`, `urtletay`): a word ending in `ay` is tried with its last one to
   three consonants moved back to the front, against the hate words written by hand and the words a
   project adds, with no ordinary sense anywhere. Held for a person, never refused. Independent set:

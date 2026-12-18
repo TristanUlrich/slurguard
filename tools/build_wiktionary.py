@@ -355,6 +355,8 @@ def main():
             continue
         cat, sev, hate, explicit, held = classify(c)
         e = make(word, code, c, cat, sev, hate, explicit, held)
+        if e['match'] == 'phrase' and '-' in word.strip('-') and (word.replace('-', ' '), code) not in cand:
+            e['hyphen_only'] = True     # a-hole, hard-on: never written apart in Wiktionary (build_data.py decides)
         if compact(word) not in already:            # written by hand: only its forms are added
             prev = entries.get(e['id'])
             # two spellings, one id ("homo" and the suffix "-homo"): the plain word wins, then the more serious
@@ -470,7 +472,9 @@ def main():
     output, stats = [], Counter()
     for e in entries.values():
         if ordinary_elsewhere.get(e['id']):
-            langs = sorted(ordinary_elsewhere[e['id']])
+            # the word's own language first (en:mat for Mat): the note is cut after eight, and the
+            # build reads an ordinary sense in its own language from it (rule 4b of build_data.py)
+            langs = sorted(ordinary_elsewhere[e['id']], key=lambda x: (x.split(':')[0] != e['lang'], x))
             e['ambiguous'] = 'high'
             e['ordinary_in'] = sorted({x.split(':')[0] for x in langs if ':' not in x})[:40]
             e['collides_with'] = (e.get('collides_with', '') + '; ordinary in ' + ', '.join(langs[:8])).strip(' ;')
