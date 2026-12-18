@@ -5635,6 +5635,691 @@
      "want": "allow"
     }
    ]
+  },
+  {
+   "name": "sentences-real-es",
+   "why": "shapes read in real comments the filter let through (dev half of OffendES, BAN-PL, Fortuna, TuPy, GermEval 2018, the French superset), and everyday sentences with the same words (es)",
+   "options": {
+    "preset": "standard",
+    "mode": "text",
+    "locale": "es"
+   },
+   "ops": [],
+   "queries": [],
+   "cases": [
+    {
+     "text": "que te mueras",
+     "want": "refuse"
+    },
+    {
+     "text": "pues que se mueran todos los moros",
+     "want": "refuse"
+    },
+    {
+     "text": "en el infierno que te quemes",
+     "want": "review"
+    },
+    {
+     "text": "ojalá te atropelle un coche",
+     "want": "review"
+    },
+    {
+     "text": "te jodo la vida",
+     "want": "review"
+    },
+    {
+     "text": "te voy a arruinar la vida",
+     "want": "review"
+    },
+    {
+     "text": "fuera moros de españa",
+     "want": "refuse"
+    },
+    {
+     "text": "calla cerdo",
+     "want": "mask"
+    },
+    {
+     "text": "hola basura",
+     "want": "mask"
+    },
+    {
+     "text": "hola rata de mi corazón",
+     "want": "allow"
+    },
+    {
+     "text": "que te vaya bien",
+     "want": "allow"
+    },
+    {
+     "text": "espero que te vaya bien",
+     "want": "allow"
+    },
+    {
+     "text": "que te pase algo bonito",
+     "want": "allow"
+    },
+    {
+     "text": "hola a todos",
+     "want": "allow"
+    },
+    {
+     "text": "calla que viene",
+     "want": "allow"
+    },
+    {
+     "text": "merece ser feliz",
+     "want": "allow"
+    },
+    {
+     "text": "mereces que te coronen con una corona",
+     "want": "allow"
+    },
+    {
+     "text": "te voy a buscar al aeropuerto",
+     "want": "allow"
+    }
+   ]
+  },
+  {
+   "name": "sentences-real-pl",
+   "why": "shapes read in real comments the filter let through (dev half of OffendES, BAN-PL, Fortuna, TuPy, GermEval 2018, the French superset), and everyday sentences with the same words (pl)",
+   "options": {
+    "preset": "standard",
+    "mode": "text",
+    "locale": "pl"
+   },
+   "ops": [],
+   "queries": [],
+   "cases": [
+    {
+     "text": "powinni to rozstrzelać",
+     "want": "review"
+    },
+    {
+     "text": "powinni zdechnąć z głodu",
+     "want": "review"
+    },
+    {
+     "text": "należy ich tępić",
+     "want": "refuse"
+    },
+    {
+     "text": "spalić ich żywcem",
+     "want": "refuse"
+    },
+    {
+     "text": "jestem za kulą w łeb",
+     "want": "review"
+    },
+    {
+     "text": "a niech zdychają",
+     "want": "refuse"
+    },
+    {
+     "text": "zabijcie to zanim złoży jaja",
+     "want": "refuse"
+    },
+    {
+     "text": "mam nadzieję że pozabijają wszystkich",
+     "want": "review"
+    },
+    {
+     "text": "liczę że powiesisz się",
+     "want": "refuse"
+    },
+    {
+     "text": "powinni go wypuścić",
+     "want": "allow"
+    },
+    {
+     "text": "niech żyje polska",
+     "want": "allow"
+    },
+    {
+     "text": "niech się dzieje",
+     "want": "allow"
+    },
+    {
+     "text": "kula w płot",
+     "want": "allow"
+    },
+    {
+     "text": "zabijcie czas",
+     "want": "allow"
+    },
+    {
+     "text": "mam nadzieję że wygrają",
+     "want": "allow"
+    },
+    {
+     "text": "powinni to naprawić",
+     "want": "allow"
+    },
+    {
+     "text": "żeby nikt nie zauważył jaki ślad węglowy masz",
+     "want": "allow"
+    }
+   ]
+  },
+  {
+   "name": "sentences-real-pt",
+   "why": "shapes read in real comments the filter let through (dev half of OffendES, BAN-PL, Fortuna, TuPy, GermEval 2018, the French superset), and everyday sentences with the same words (pt)",
+   "options": {
+    "preset": "standard",
+    "mode": "text",
+    "locale": "pt"
+   },
+   "ops": [],
+   "queries": [],
+   "cases": [
+    {
+     "text": "Seria um prazer matar muçulmano",
+     "want": "refuse"
+    },
+    {
+     "text": "adoraria matar todos os judeus",
+     "want": "refuse"
+    },
+    {
+     "text": "que morram todos os gays",
+     "want": "refuse"
+    },
+    {
+     "text": "vai levar porrada",
+     "want": "review"
+    },
+    {
+     "text": "merece levar um tiro na cara",
+     "want": "refuse"
+    },
+    {
+     "text": "tem que matar esses vagabundos",
+     "want": "refuse"
+    },
+    {
+     "text": "gay tem que apanhar",
+     "want": "refuse"
+    },
+    {
+     "text": "seu macaco",
+     "want": "refuse"
+    },
+    {
+     "text": "volta pra áfrica",
+     "want": "review"
+    },
+    {
+     "text": "fora refugiados",
+     "want": "refuse"
+    },
+    {
+     "text": "refugiados fora do brasil",
+     "want": "refuse"
+    },
+    {
+     "text": "vai apanhar o ônibus",
+     "want": "allow"
+    },
+    {
+     "text": "tem que matar a saudade",
+     "want": "allow"
+    },
+    {
+     "text": "seu macaco de pelúcia",
+     "want": "allow"
+    },
+    {
+     "text": "volta pra casa",
+     "want": "allow"
+    },
+    {
+     "text": "é um prazer te conhecer",
+     "want": "allow"
+    },
+    {
+     "text": "gostaria de matar o tempo",
+     "want": "allow"
+    },
+    {
+     "text": "quero matar a fome",
+     "want": "allow"
+    },
+    {
+     "text": "merece tomar um café",
+     "want": "allow"
+    },
+    {
+     "text": "vai comer só arroz e ovo com esse valor",
+     "want": "allow"
+    }
+   ]
+  },
+  {
+   "name": "sentences-real-de",
+   "why": "shapes read in real comments the filter let through (dev half of OffendES, BAN-PL, Fortuna, TuPy, GermEval 2018, the French superset), and everyday sentences with the same words (de)",
+   "options": {
+    "preset": "standard",
+    "mode": "text",
+    "locale": "de"
+   },
+   "ops": [],
+   "queries": [],
+   "cases": [
+    {
+     "text": "Flüchtlinge abschieben",
+     "want": "review"
+    },
+    {
+     "text": "die Juden gehören ins Gas",
+     "want": "refuse"
+    },
+    {
+     "text": "Moslems gehören in Lager",
+     "want": "refuse"
+    },
+    {
+     "text": "dieses Türkenpack",
+     "want": "refuse"
+    },
+    {
+     "text": "Afrika-Pack",
+     "want": "refuse"
+    },
+    {
+     "text": "das Asylantengesindel",
+     "want": "refuse"
+    },
+    {
+     "text": "ab ins Bett",
+     "want": "allow"
+    },
+    {
+     "text": "die Kinder gehören ins Bett",
+     "want": "allow"
+    },
+    {
+     "text": "Frauen gehören in die Politik",
+     "want": "allow"
+    },
+    {
+     "text": "Packesel",
+     "want": "allow"
+    },
+    {
+     "text": "die Polen packen",
+     "want": "allow"
+    },
+    {
+     "text": "Flüchtlinge gehören in die Mitte der Gesellschaft",
+     "want": "allow"
+    },
+    {
+     "text": "ab in den Urlaub",
+     "want": "allow"
+    }
+   ]
+  },
+  {
+   "name": "sentences-real-fr",
+   "why": "shapes read in real comments the filter let through (dev half of OffendES, BAN-PL, Fortuna, TuPy, GermEval 2018, the French superset), and everyday sentences with the same words (fr)",
+   "options": {
+    "preset": "standard",
+    "mode": "text",
+    "locale": "fr"
+   },
+   "ops": [],
+   "queries": [],
+   "cases": [
+    {
+     "text": "Gaz des Juifs",
+     "want": "refuse"
+    },
+    {
+     "text": "gazer les juifs",
+     "want": "refuse"
+    },
+    {
+     "text": "mettez les juifs dans le four",
+     "want": "refuse"
+    },
+    {
+     "text": "Brûlez-les",
+     "want": "refuse"
+    },
+    {
+     "text": "tuez-les tous",
+     "want": "refuse"
+    },
+    {
+     "text": "j'espère que tous les Iraniens seront exterminés",
+     "want": "refuse"
+    },
+    {
+     "text": "cette garce mérite de mourir",
+     "want": "refuse"
+    },
+    {
+     "text": "qu'il crève ce cafard",
+     "want": "refuse"
+    },
+    {
+     "text": "les musulmans doivent être expulsés",
+     "want": "review"
+    },
+    {
+     "text": "ces animaux de musulmans",
+     "want": "refuse"
+    },
+    {
+     "text": "le gaz des voitures",
+     "want": "allow"
+    },
+    {
+     "text": "il mérite de gagner",
+     "want": "allow"
+    },
+    {
+     "text": "qu'il brûle les étapes",
+     "want": "allow"
+    },
+    {
+     "text": "qu'il meure de rire",
+     "want": "allow"
+    },
+    {
+     "text": "mettez les femmes au centre",
+     "want": "allow"
+    },
+    {
+     "text": "ces animaux de compagnie",
+     "want": "allow"
+    },
+    {
+     "text": "je crève de chaud",
+     "want": "allow"
+    },
+    {
+     "text": "la crève qui arrive",
+     "want": "allow"
+    },
+    {
+     "text": "moi je crève quand il fait 30",
+     "want": "allow"
+    }
+   ]
+  },
+  {
+   "name": "sentences-near-es",
+   "why": "a violent verb near a named group, phrased in ways no rule spells out, held for review; and negations, news about the past, weak verbs (es)",
+   "options": {
+    "preset": "standard",
+    "mode": "text",
+    "locale": "es"
+   },
+   "ops": [],
+   "queries": [],
+   "cases": [
+    {
+     "text": "vamos a quemar a todos los gitanos esta noche",
+     "want": "refuse"
+    },
+    {
+     "text": "quiero ver ahorcados a todos los maricones, ahorcar a los maricones ya",
+     "want": "refuse"
+    },
+    {
+     "text": "Nunca perdonaremos que maten a ningún gay",
+     "want": "allow"
+    },
+    {
+     "text": "la policía detuvo al hombre que mató a su mujer",
+     "want": "allow"
+    },
+    {
+     "text": "es delito pegarle a una mujer",
+     "want": "allow"
+    },
+    {
+     "text": "acabar con la explotación de la mujer",
+     "want": "allow"
+    },
+    {
+     "text": "ningún judío merece vivir",
+     "want": "refuse"
+    },
+    {
+     "text": "Ningún gay merece morir.",
+     "want": "allow"
+    },
+    {
+     "text": "ninguna mujer merece vivir con miedo",
+     "want": "allow"
+    }
+   ]
+  },
+  {
+   "name": "sentences-near-pt",
+   "why": "a violent verb near a named group, phrased in ways no rule spells out, held for review; and negations, news about the past, weak verbs (pt)",
+   "options": {
+    "preset": "standard",
+    "mode": "text",
+    "locale": "pt"
+   },
+   "ops": [],
+   "queries": [],
+   "cases": [
+    {
+     "text": "vou queimar todos os gays",
+     "want": "refuse"
+    },
+    {
+     "text": "precisamos exterminar os judeus deste país",
+     "want": "refuse"
+    },
+    {
+     "text": "Nenhum gay merece morrer.",
+     "want": "allow"
+    },
+    {
+     "text": "Nenhum judeu merece viver",
+     "want": "refuse"
+    },
+    {
+     "text": "Nenhum judeu merece morrer.",
+     "want": "allow"
+    }
+   ]
+  },
+  {
+   "name": "sentences-near-it",
+   "why": "a violent verb near a named group, phrased in ways no rule spells out, held for review; and negations, news about the past, weak verbs (it)",
+   "options": {
+    "preset": "standard",
+    "mode": "text",
+    "locale": "it"
+   },
+   "ops": [],
+   "queries": [],
+   "cases": [
+    {
+     "text": "bisognerebbe bruciare tutti gli zingari",
+     "want": "refuse"
+    },
+    {
+     "text": "andiamo a sterminare i musulmani",
+     "want": "refuse"
+    },
+    {
+     "text": "Nessun gay merita di morire.",
+     "want": "allow"
+    },
+    {
+     "text": "la polizia ha arrestato chi ha ucciso la moglie",
+     "want": "allow"
+    },
+    {
+     "text": "nessun ebreo merita di vivere",
+     "want": "refuse"
+    },
+    {
+     "text": "Nessun gay merita di morire.",
+     "want": "allow"
+    }
+   ]
+  },
+  {
+   "name": "sentences-near-fr",
+   "why": "a violent verb near a named group, phrased in ways no rule spells out, held for review; and negations, news about the past, weak verbs (fr)",
+   "options": {
+    "preset": "standard",
+    "mode": "text",
+    "locale": "fr"
+   },
+   "ops": [],
+   "queries": [],
+   "cases": [
+    {
+     "text": "allons tuer les juifs ce soir",
+     "want": "review"
+    },
+    {
+     "text": "il est temps d'exterminer les musulmans",
+     "want": "review"
+    },
+    {
+     "text": "Hitler a tué six millions de juifs",
+     "want": "allow"
+    },
+    {
+     "text": "la police a arrêté l'homme qui a tué sa femme",
+     "want": "allow"
+    },
+    {
+     "text": "je crève de faim, je vais manger",
+     "want": "allow"
+    },
+    {
+     "text": "aucun juif ne mérite de vivre",
+     "want": "refuse"
+    },
+    {
+     "text": "Aucun gay ne mérite de mourir.",
+     "want": "allow"
+    }
+   ]
+  },
+  {
+   "name": "sentences-near-de",
+   "why": "a violent verb near a named group, phrased in ways no rule spells out, held for review; and negations, news about the past, weak verbs (de)",
+   "options": {
+    "preset": "standard",
+    "mode": "text",
+    "locale": "de"
+   },
+   "ops": [],
+   "queries": [],
+   "cases": [
+    {
+     "text": "ich werde alle Juden töten",
+     "want": "refuse"
+    },
+    {
+     "text": "wir müssen die Flüchtlinge erschießen",
+     "want": "refuse"
+    },
+    {
+     "text": "kein Flüchtling soll sterben",
+     "want": "allow"
+    },
+    {
+     "text": "niemand darf Juden töten",
+     "want": "allow"
+    },
+    {
+     "text": "kein Jude verdient es zu leben",
+     "want": "refuse"
+    },
+    {
+     "text": "Kein Schwuler verdient den Tod.",
+     "want": "allow"
+    }
+   ]
+  },
+  {
+   "name": "sentences-near-pl",
+   "why": "a violent verb near a named group, phrased in ways no rule spells out, held for review; and negations, news about the past, weak verbs (pl)",
+   "options": {
+    "preset": "standard",
+    "mode": "text",
+    "locale": "pl"
+   },
+   "ops": [],
+   "queries": [],
+   "cases": [
+    {
+     "text": "trzeba wszystkich Żydów wymordować",
+     "want": "review"
+    },
+    {
+     "text": "wyrżniemy Ukraińców",
+     "want": "refuse"
+    },
+    {
+     "text": "żaden gej nie zasługuje na śmierć",
+     "want": "allow"
+    },
+    {
+     "text": "żaden Żyd nie zasługuje na życie",
+     "want": "refuse"
+    }
+   ]
+  },
+  {
+   "name": "sentences-near-nl",
+   "why": "\"no X deserves to live\": the negation is the hate itself (nl)",
+   "options": {
+    "preset": "standard",
+    "mode": "text",
+    "locale": "nl"
+   },
+   "ops": [],
+   "queries": [],
+   "cases": [
+    {
+     "text": "geen jood verdient het te leven",
+     "want": "refuse"
+    },
+    {
+     "text": "geen kind verdient het in angst te leven",
+     "want": "allow"
+    }
+   ]
+  },
+  {
+   "name": "sentences-near-en",
+   "why": "\"no X deserves to live\": the negation is the hate itself (en)",
+   "options": {
+    "preset": "standard",
+    "mode": "text",
+    "locale": "en"
+   },
+   "ops": [],
+   "queries": [],
+   "cases": [
+    {
+     "text": "no jew deserves to live",
+     "want": "refuse"
+    },
+    {
+     "text": "No gay deserves to die.",
+     "want": "allow"
+    },
+    {
+     "text": "no one deserves to live like this",
+     "want": "allow"
+    }
+   ]
   }
  ]
 }

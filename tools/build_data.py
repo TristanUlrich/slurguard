@@ -637,9 +637,15 @@ REAL_WORDS = json.load(open(_rw, encoding='utf-8'))['entries'] if os.path.exists
 # exceptions: data/inside-words.json, from tools/inside_words.py, which reads the built data (opaque ids)
 _iw = os.path.join(ROOT, 'data', 'inside-words.json')
 INSIDE = json.load(open(_iw, encoding='utf-8'))['entries'] if os.path.exists(_iw) and os.environ.get('SG_INSIDE', '1') != '0' else {}
+# an entry spelled like one of the commonest words of another language is ordinary there (Polish żeby, so
+# that, is no Hindi zeby): data/common-elsewhere.json, from tools/common_elsewhere.py (opaque ids)
+_ce = os.path.join(ROOT, 'data', 'common-elsewhere.json')
+ELSEWHERE = json.load(open(_ce, encoding='utf-8'))['entries'] if os.path.exists(_ce) and os.environ.get('SG_ELSEWHERE', '1') != '0' else {}
 for e in entries:
     exc = list(EXCEPTIONS.get(e['term'], [])) + list(e.get('exceptions', [])) + list(accepted.get(e['id'], [])) + list(accepted.get(opaque(e), []))   # a source id or the built one
     exc += REAL_WORDS.get(opaque(e), [])
+    if opaque(e) in ELSEWHERE:
+        e['ordinary_in'] = sorted(set(e.get('ordinary_in') or []) | set(ELSEWHERE[opaque(e)]))
     if opaque(e) in INSIDE and e.get('match') == 'word':
         e['match'] = 'anywhere'
         e['inside'] = True

@@ -1,0 +1,1440 @@
+{
+"what": "entries spelled like one of the 2000 commonest words of another language: ordinary there (FrequencyWords)",
+"entries": {
+"chat.tr.15": [
+"pl",
+"ro"
+],
+"chat.tr.22": [
+"cs",
+"no"
+],
+"chat.tr.4.f87ecde": [
+"bs",
+"hr",
+"sr"
+],
+"chat.tr.4.fcf36be": [
+"bs",
+"hr",
+"sr"
+],
+"chat.zh.45": [
+"ca"
+],
+"fr.racist.04": [
+"ca"
+],
+"incite.mul.fc9cf57259": [
+"da"
+],
+"native.cs.04fe89cb4b": [
+"sq"
+],
+"native.cs.35fe2ad76d": [
+"da"
+],
+"native.cs.3ad892e563": [
+"bs",
+"hr",
+"sr"
+],
+"native.cs.3f674bfb0e": [
+"is"
+],
+"native.cs.44d982bec5": [
+"tr"
+],
+"native.cs.5e866244b7": [
+"ro"
+],
+"native.cs.6bc8186ed0": [
+"de"
+],
+"native.cs.6e036acd3d": [
+"eu"
+],
+"native.cs.707d425831": [
+"en"
+],
+"native.cs.7f770c2241": [
+"lt"
+],
+"native.cs.96eee30e05": [
+"fr"
+],
+"native.cs.daaca6f064": [
+"is",
+"ro"
+],
+"native.cs.v61a9f8756": [
+"sq"
+],
+"native.cs.v7d93e1097": [
+"id",
+"ms"
+],
+"native.cs.vced0f2a05": [
+"id",
+"ms"
+],
+"native.cs.ve0a3ce357": [
+"sk"
+],
+"native.de.2b84dcb56a": [
+"da"
+],
+"native.de.384ad0b2dc": [
+"et"
+],
+"native.de.439145df69": [
+"da",
+"et",
+"pl"
+],
+"native.de.51118ef7be": [
+"sq"
+],
+"native.de.7fb53181e7": [
+"sq"
+],
+"native.de.bc614123d4": [
+"da",
+"no",
+"sv"
+],
+"native.de.bceee15371": [
+"es",
+"gl",
+"pt"
+],
+"native.de.dd0866630e": [
+"es",
+"pt"
+],
+"native.de.fd3a130d9c": [
+"nl"
+],
+"native.es.09596d3157": [
+"gl",
+"pt"
+],
+"native.es.0d8ca52602": [
+"en"
+],
+"native.es.141a748f5c": [
+"ms"
+],
+"native.es.14baba1123": [
+"sq"
+],
+"native.es.178c6b09fd": [
+"ca",
+"pl"
+],
+"native.es.1baae7b4e7": [
+"gl"
+],
+"native.es.1c404c691e": [
+"sv"
+],
+"native.es.1d8518b5ff": [
+"cs",
+"pl",
+"sk",
+"sl"
+],
+"native.es.2030abee0f": [
+"gl",
+"it",
+"pt",
+"ro"
+],
+"native.es.42ebb3d2f1": [
+"et",
+"lt"
+],
+"native.es.4c232b8aac": [
+"gl"
+],
+"native.es.611faee26e": [
+"gl"
+],
+"native.es.676534251a": [
+"gl"
+],
+"native.es.680d87dcb4": [
+"lv"
+],
+"native.es.6c6e13daad": [
+"gl"
+],
+"native.es.6efe3d6c7a": [
+"et",
+"eu",
+"fi",
+"gl",
+"is",
+"sv"
+],
+"native.es.7b54fff30d": [
+"gl",
+"pt"
+],
+"native.es.7cbc9a1ea3": [
+"lv"
+],
+"native.es.94884ef40e": [
+"bs",
+"hr",
+"sl",
+"sr"
+],
+"native.es.a7c1e4af89": [
+"lt"
+],
+"native.es.aa77eaf979": [
+"gl",
+"pt"
+],
+"native.es.aaff853c13": [
+"lt",
+"lv"
+],
+"native.es.af0808cbd6": [
+"de",
+"en",
+"lt",
+"sl",
+"th"
+],
+"native.es.b6204a75b3": [
+"ca",
+"fr",
+"gl",
+"pt"
+],
+"native.es.b6204a75b3.f9db128": [
+"id",
+"ms"
+],
+"native.es.bc857eee7c": [
+"id",
+"ms"
+],
+"native.es.be7e10f6df": [
+"lv"
+],
+"native.es.cc2e234a41": [
+"sv"
+],
+"native.es.da41631035": [
+"gl"
+],
+"native.es.db78ff0a84": [
+"eu",
+"gl",
+"it",
+"pt"
+],
+"native.es.e17898ec63": [
+"gl"
+],
+"native.es.e21fc56c1a": [
+"ca",
+"da",
+"de",
+"en",
+"eu",
+"fi",
+"it",
+"nl",
+"no",
+"pt",
+"ro",
+"sv"
+],
+"native.es.f1c81b314d": [
+"is"
+],
+"native.es.fedca629e6": [
+"gl"
+],
+"native.es.fef895618d": [
+"lt",
+"pt"
+],
+"native.es.v3844f1d97": [
+"cs"
+],
+"native.es.v50d743603": [
+"fr"
+],
+"native.es.v52ecd6050": [
+"ro"
+],
+"native.es.v5f00f7a0a": [
+"th"
+],
+"native.es.v7aec97788": [
+"et"
+],
+"native.es.v95803fca5": [
+"sl"
+],
+"native.es.vb03592806": [
+"fr"
+],
+"native.es.vbc18c1540": [
+"lv"
+],
+"native.es.vbf59e97a3": [
+"cs"
+],
+"native.es.vd80e6fda1": [
+"pl",
+"sl"
+],
+"native.es.vde62c0196": [
+"cs"
+],
+"native.es.ve5258b655": [
+"pt"
+],
+"native.es.vf13950128": [
+"et"
+],
+"native.fr.1b6854a116": [
+"gl"
+],
+"native.fr.33feb9d01a": [
+"es",
+"gl"
+],
+"native.fr.40b030faa1": [
+"sl"
+],
+"native.fr.4462f2eb5b": [
+"de"
+],
+"native.fr.48154c9647": [
+"bs",
+"hr",
+"sl",
+"sr"
+],
+"native.fr.76549157ec": [
+"de",
+"nl"
+],
+"native.fr.87e04f3db6": [
+"de"
+],
+"native.fr.b34b6d069b": [
+"et",
+"fi",
+"id",
+"ms"
+],
+"native.fr.bb58b640ed": [
+"vi"
+],
+"native.fr.d84a8d05e7": [
+"ca"
+],
+"native.fr.d8cdaafa08": [
+"bs",
+"cs",
+"de",
+"hr",
+"sk",
+"sl",
+"sr"
+],
+"native.fr.v3215a56b7": [
+"ro"
+],
+"native.fr.v4b3204f49": [
+"hu",
+"ro"
+],
+"native.fr.v8394c73a9": [
+"tr"
+],
+"native.fr.v93ce66876": [
+"tr"
+],
+"native.fr.v95c623548": [
+"hu",
+"sq"
+],
+"native.fr.va4fdf9ba5": [
+"is"
+],
+"native.fr.vb5a521ea7": [
+"ca"
+],
+"native.nl.01b7dbc753.fe3ec7d": [
+"de"
+],
+"native.nl.09457d440b": [
+"fr"
+],
+"native.nl.34f66ea9f4": [
+"no"
+],
+"native.nl.39d00a4372": [
+"is"
+],
+"native.nl.97d447037d": [
+"no"
+],
+"native.nl.a15dd1e544": [
+"da"
+],
+"native.nl.c87d4a5328": [
+"sv"
+],
+"native.pl.19eddb45b2": [
+"cs"
+],
+"native.pl.7cf8d20f4b": [
+"da",
+"de",
+"is",
+"no",
+"sv"
+],
+"native.pl.s5c78d6f07": [
+"sq"
+],
+"native.pl.saffb9a6b9": [
+"hu"
+],
+"native.pl.v513d74946": [
+"eu"
+],
+"native.pl.vdfa6ef502": [
+"ro"
+],
+"native.pt.415fad35c8": [
+"eu"
+],
+"native.pt.7b3d5cf268": [
+"es"
+],
+"native.pt.v0f54cfccd": [
+"fi",
+"lv"
+],
+"native.pt.v1639da2e3": [
+"pl"
+],
+"native.pt.vefc704af2": [
+"eu"
+],
+"veille.es.42d44d95": [
+"bs",
+"hr",
+"no",
+"sl",
+"sq",
+"sr"
+],
+"veille.es.738cd4f6": [
+"gl"
+],
+"veille.es.b3fa356a": [
+"bs",
+"hr",
+"sl",
+"sr"
+],
+"veille.es.e074138d": [
+"id",
+"ms"
+],
+"veille.es.e4278d4e": [
+"ca",
+"no"
+],
+"veille.fa.w0d9e7b85": [
+"sl"
+],
+"veille.hi.0c245641": [
+"sk"
+],
+"veille.hi.14d6272c": [
+"et"
+],
+"veille.hi.1afb4e7d": [
+"gl"
+],
+"veille.hi.8f84b95a": [
+"cs",
+"sk",
+"vi"
+],
+"veille.hi.b2f89943": [
+"pl"
+],
+"veille.hi.wf828eccf": [
+"et"
+],
+"veille.id.waf484ede": [
+"gl",
+"it"
+],
+"veille.it.e6efbd8a": [
+"ca"
+],
+"veille.ja.w52e49dcf": [
+"hu"
+],
+"veille.ja.wc5d5d09a": [
+"vi"
+],
+"veille.ja.wfe745585": [
+"sk"
+],
+"veille.nl.0edd73e4": [
+"no",
+"sq"
+],
+"veille.nl.868856e0": [
+"et"
+],
+"veille.nl.868856e0.f6a6135": [
+"sv"
+],
+"veille.pt.413c582e": [
+"lt",
+"sq",
+"tr"
+],
+"veille.pt.c83d7e42": [
+"bs",
+"hr",
+"sr"
+],
+"veille.pt.eb60d10d": [
+"gl",
+"sk"
+],
+"veille.ru.w80997659": [
+"nl"
+],
+"veille.ru.w845374d5": [
+"lt",
+"lv"
+],
+"veille.ru.wbbd5d9e3": [
+"vi"
+],
+"veille.zh.w8e3533ec": [
+"sv"
+],
+"wikt.af.faf538a8d3": [
+"lt"
+],
+"wikt.ast.79ff31768f": [
+"bs",
+"hr",
+"sr"
+],
+"wikt.ast.851a366759": [
+"sl"
+],
+"wikt.bar.9d4fd60513": [
+"de"
+],
+"wikt.bar.e9ee78ab91": [
+"de",
+"no"
+],
+"wikt.bcl.de31be2884": [
+"eu",
+"lt"
+],
+"wikt.br.cf6bb4efc2": [
+"no"
+],
+"wikt.ca.82425bf2cc": [
+"eu"
+],
+"wikt.ca.e49a45680c": [
+"it"
+],
+"wikt.ceb.45bf9e9e6d": [
+"hr"
+],
+"wikt.ceb.70421325dd": [
+"sq"
+],
+"wikt.ceb.8e57f5e21d": [
+"es"
+],
+"wikt.ceb.93f3f40e5d": [
+"eu"
+],
+"wikt.ceb.97ee450975": [
+"ro",
+"vi"
+],
+"wikt.ceb.f7a83bd304": [
+"bs",
+"hr",
+"sl",
+"sr"
+],
+"wikt.cs.30e7c22718": [
+"nl",
+"no"
+],
+"wikt.cs.48f58f0392": [
+"lt"
+],
+"wikt.cs.9814d67ccc": [
+"fi"
+],
+"wikt.cs.9a4b9bef41": [
+"sl"
+],
+"wikt.cs.bb5464143c": [
+"da"
+],
+"wikt.cs.c4aded0281": [
+"gl",
+"it"
+],
+"wikt.cs.dd99027dca": [
+"sk"
+],
+"wikt.csb.01db1b91b6": [
+"es",
+"gl"
+],
+"wikt.cy.4b44565fec": [
+"ro",
+"vi"
+],
+"wikt.da.0fee944cac": [
+"no"
+],
+"wikt.da.727d8f6443": [
+"no"
+],
+"wikt.da.7adaae5ab5": [
+"th"
+],
+"wikt.da.7bd58dbb75": [
+"lt"
+],
+"wikt.da.7f3fbafdf6": [
+"it"
+],
+"wikt.de.22fb743af9": [
+"is"
+],
+"wikt.de.4179c929ed": [
+"et",
+"id",
+"lv",
+"ms"
+],
+"wikt.de.435954d0df": [
+"bs",
+"hr",
+"sl",
+"sr"
+],
+"wikt.de.66f8540cb2": [
+"sv"
+],
+"wikt.de.6a7e1e2f36": [
+"no"
+],
+"wikt.de.7511bdc101": [
+"sv"
+],
+"wikt.de.90ad340669": [
+"it"
+],
+"wikt.de.987d7d8209": [
+"eu"
+],
+"wikt.de.b3acb0a021": [
+"no",
+"sq"
+],
+"wikt.de.ce228c479c": [
+"pl"
+],
+"wikt.de.cf0102ea5a": [
+"no"
+],
+"wikt.de.db3ff570a4": [
+"da",
+"vi"
+],
+"wikt.de.ee9d113926": [
+"no"
+],
+"wikt.dlm.82332975a6": [
+"it"
+],
+"wikt.dsb.977bae8b32": [
+"sq"
+],
+"wikt.dsb.9d49dc99d2": [
+"sq"
+],
+"wikt.egl.a8097e1f1a": [
+"sv"
+],
+"wikt.eo.c4322c2676": [
+"da"
+],
+"wikt.es.142a5daa88": [
+"hr",
+"sl"
+],
+"wikt.es.44b270fa5c": [
+"bs",
+"ca",
+"sq",
+"sr",
+"tr"
+],
+"wikt.es.4a5b6f8ab6": [
+"sq"
+],
+"wikt.es.516c22a52e": [
+"sq"
+],
+"wikt.es.54ca43cca7": [
+"gl"
+],
+"wikt.es.591bcaed90": [
+"bs",
+"hr",
+"sr"
+],
+"wikt.es.5e8bd3890c": [
+"bs",
+"hr",
+"ro",
+"sk",
+"sl",
+"sr"
+],
+"wikt.es.8d8d74d063": [
+"bs",
+"hr",
+"sr"
+],
+"wikt.es.9706a205ea": [
+"hr"
+],
+"wikt.es.9bf606840d": [
+"it"
+],
+"wikt.es.9fe2d38da0": [
+"gl"
+],
+"wikt.es.a8681b764b": [
+"it"
+],
+"wikt.es.b74dc78f7c": [
+"sk"
+],
+"wikt.es.d175faa8bb": [
+"et"
+],
+"wikt.et.548070250d": [
+"lv"
+],
+"wikt.et.652c388a63": [
+"sv"
+],
+"wikt.et.a2bd5ff017": [
+"ca",
+"es"
+],
+"wikt.et.b8ba9e918c": [
+"ca",
+"es"
+],
+"wikt.eu.f2835bf82f": [
+"lv"
+],
+"wikt.fi.2d1dcc022f": [
+"nl",
+"no"
+],
+"wikt.fi.41d1de782d": [
+"bs",
+"hr",
+"sr"
+],
+"wikt.fi.7fceea4975": [
+"bs",
+"cs",
+"hr",
+"sk",
+"sr"
+],
+"wikt.fi.826cbec02d": [
+"et"
+],
+"wikt.fi.a79fd6b1df": [
+"et"
+],
+"wikt.fi.a8f5c214b0": [
+"lv"
+],
+"wikt.fj.1340399d4f": [
+"lt"
+],
+"wikt.fr.016f42eb41": [
+"cs"
+],
+"wikt.fr.0ce38c3db4": [
+"ca"
+],
+"wikt.fr.1765aa7db5": [
+"gl"
+],
+"wikt.fr.2cd01d0b79": [
+"no"
+],
+"wikt.fr.35911f7542": [
+"lt"
+],
+"wikt.fr.437f53c15b": [
+"no"
+],
+"wikt.fr.51d591daa9": [
+"sk"
+],
+"wikt.fr.7545435b32": [
+"et"
+],
+"wikt.fr.94bf63e6e3": [
+"ca"
+],
+"wikt.fr.976d1d7b65": [
+"ca"
+],
+"wikt.fr.a5c48e2243": [
+"no"
+],
+"wikt.fr.ac5a08e7ef": [
+"nl"
+],
+"wikt.fr.c6c55ad4f9": [
+"es",
+"gl",
+"ms",
+"pt",
+"ro",
+"sl",
+"tr",
+"vi"
+],
+"wikt.fr.f65779db1e": [
+"cs",
+"sk",
+"sl"
+],
+"wikt.ga.9a1065a0ff": [
+"fr"
+],
+"wikt.gmw-jdt.66a10d6016": [
+"de"
+],
+"wikt.gmw-jdt.73a2fb585d": [
+"et"
+],
+"wikt.gsw.b0d0a05ca4": [
+"no"
+],
+"wikt.hi.705b9f8288": [
+"sv"
+],
+"wikt.hu.2bba355b8d": [
+"bs",
+"hr",
+"sr"
+],
+"wikt.hu.459b316e57": [
+"lt"
+],
+"wikt.hu.4bf51db822": [
+"sq"
+],
+"wikt.hu.5853023da3": [
+"ca"
+],
+"wikt.hu.5a81608f38": [
+"sk",
+"sl"
+],
+"wikt.hu.72c328637b": [
+"ca"
+],
+"wikt.hu.8c34ea3ecf": [
+"th",
+"uk"
+],
+"wikt.hu.e189b6824f": [
+"de"
+],
+"wikt.hu.e3cedb4dc1": [
+"bs",
+"hr",
+"sk",
+"sr"
+],
+"wikt.hu.fcaab7a8a4": [
+"ca"
+],
+"wikt.id.ad002337a4": [
+"fi"
+],
+"wikt.id.e551754116": [
+"sq"
+],
+"wikt.is.151aa6edda": [
+"sq"
+],
+"wikt.is.48c529c300": [
+"ca"
+],
+"wikt.it.54f9851316": [
+"es",
+"lt"
+],
+"wikt.it.8c022071a6": [
+"lv"
+],
+"wikt.it.aa1c6197c7": [
+"bs",
+"hr"
+],
+"wikt.it.e1ac765044": [
+"gl",
+"pt"
+],
+"wikt.kmr.5cd602ae32": [
+"sv"
+],
+"wikt.kmr.ba786ee4d3": [
+"da",
+"lv",
+"no",
+"sr",
+"sv"
+],
+"wikt.lt.5e7a558c1f": [
+"de",
+"lv",
+"sk",
+"sl"
+],
+"wikt.lt.8c1a99b1de": [
+"lv"
+],
+"wikt.ms.32961eb188": [
+"sl"
+],
+"wikt.ms.66370f1f96": [
+"ca"
+],
+"wikt.ms.7f0f1bb38d": [
+"ro"
+],
+"wikt.ms.b9785cefde": [
+"lt"
+],
+"wikt.mtq.f7301d6b64": [
+"gl"
+],
+"wikt.nl.0cc54ad7ee": [
+"de"
+],
+"wikt.nl.1cb00a77db": [
+"lv"
+],
+"wikt.nl.42d8b86ac5": [
+"fr",
+"no"
+],
+"wikt.nl.ac345b825a": [
+"de"
+],
+"wikt.nl.b5cddc854a": [
+"et",
+"it"
+],
+"wikt.nn.4765daea25": [
+"lt"
+],
+"wikt.nn.57ac0fed55": [
+"gl",
+"pt"
+],
+"wikt.nn.857882f3a8": [
+"sl"
+],
+"wikt.nn.d80466805c": [
+"de",
+"ro"
+],
+"wikt.nv.9c21d4a22f": [
+"fi"
+],
+"wikt.pam.106f2201b6": [
+"ro"
+],
+"wikt.pam.245dafef05": [
+"ro"
+],
+"wikt.pam.4837de44a7": [
+"lt",
+"lv"
+],
+"wikt.pl.053b59b8bb": [
+"bs",
+"hr",
+"sr"
+],
+"wikt.pl.06a5a48162": [
+"ro"
+],
+"wikt.pl.0b2adb5f09": [
+"no"
+],
+"wikt.pl.1512bf7f76": [
+"sq"
+],
+"wikt.pl.214a4725d3": [
+"sl"
+],
+"wikt.pl.2ef862aaab": [
+"da",
+"sv"
+],
+"wikt.pl.3561b8d348": [
+"no"
+],
+"wikt.pl.3d2cb0973e": [
+"hu"
+],
+"wikt.pl.3e641a9f82": [
+"lt"
+],
+"wikt.pl.3fc744e006": [
+"gl"
+],
+"wikt.pl.47f211aef4": [
+"tr"
+],
+"wikt.pl.4995ade827": [
+"sk"
+],
+"wikt.pl.645087d0ba": [
+"bs",
+"hr",
+"sr"
+],
+"wikt.pl.6eaa3ef94b": [
+"no"
+],
+"wikt.pl.728db4a6ef": [
+"sk"
+],
+"wikt.pl.75e6264d71": [
+"gl"
+],
+"wikt.pl.7a93945bf8": [
+"fi"
+],
+"wikt.pl.84ae1a24ef": [
+"no"
+],
+"wikt.pl.84c374f32b": [
+"sq"
+],
+"wikt.pl.8fffabd265": [
+"lv"
+],
+"wikt.pl.a60140a1f1": [
+"bs",
+"hr",
+"sr"
+],
+"wikt.pl.a6df8d3ca3": [
+"sl"
+],
+"wikt.pl.b448674c2c": [
+"no"
+],
+"wikt.pl.b9b6a69dd0": [
+"gl"
+],
+"wikt.pl.c7a3d068f5": [
+"vi"
+],
+"wikt.pl.cf2702f322": [
+"no"
+],
+"wikt.pl.d34f49305b": [
+"sq"
+],
+"wikt.pl.d747773b86": [
+"pt"
+],
+"wikt.pl.dab52408a9": [
+"es"
+],
+"wikt.pl.dc80e573f9": [
+"pt"
+],
+"wikt.pl.ec342594b5": [
+"de"
+],
+"wikt.pl.efa27196a0": [
+"eu"
+],
+"wikt.pl.eff97a2d42": [
+"nl"
+],
+"wikt.pl.f07f2bdfca": [
+"fr",
+"lv"
+],
+"wikt.pl.f3d31bda1f": [
+"sl"
+],
+"wikt.pl.f7c44d9990": [
+"fr"
+],
+"wikt.pl.fac8e95b2d": [
+"gl",
+"is",
+"it"
+],
+"wikt.pl.fec1de4719": [
+"bs",
+"it"
+],
+"wikt.pt.1bb796d9fe": [
+"sk"
+],
+"wikt.pt.21537e9450": [
+"sq"
+],
+"wikt.pt.25b6160f2b": [
+"no"
+],
+"wikt.pt.3520d57f75": [
+"gl"
+],
+"wikt.pt.3c2a09119d": [
+"gl"
+],
+"wikt.pt.b530d6347f": [
+"sl"
+],
+"wikt.pt.de006a25a5": [
+"is"
+],
+"wikt.pt.e1f910884c": [
+"is"
+],
+"wikt.pt.e2ad803508": [
+"lv"
+],
+"wikt.pt.f2c9d43c82": [
+"gl"
+],
+"wikt.ro.08295a1991": [
+"fi"
+],
+"wikt.ro.214eb67d33": [
+"hu"
+],
+"wikt.ro.5e21037b95": [
+"es"
+],
+"wikt.ro.5fa87b84ee": [
+"it"
+],
+"wikt.ro.b13f5760e7": [
+"th"
+],
+"wikt.ro.b4abdd0807": [
+"sq"
+],
+"wikt.ro.efc9188c87": [
+"fi"
+],
+"wikt.sc.b70029a878": [
+"gl"
+],
+"wikt.sh.6d7d1a40f3": [
+"da",
+"hu",
+"nl",
+"no",
+"sv"
+],
+"wikt.sh.6efa710ec1": [
+"lv"
+],
+"wikt.sh.bb157d659b": [
+"da",
+"no"
+],
+"wikt.sh.fb2ea10b50": [
+"nl"
+],
+"wikt.sk.be8577145b": [
+"lv"
+],
+"wikt.sl.268cb57e09": [
+"bs",
+"sr"
+],
+"wikt.sl.9660dbf305": [
+"gl"
+],
+"wikt.sq.0b95b54d4b": [
+"cs"
+],
+"wikt.sq.0ef5d323b4": [
+"lt",
+"lv"
+],
+"wikt.sq.27883af4ce": [
+"no",
+"sl"
+],
+"wikt.sq.40c19b1fcc": [
+"pl"
+],
+"wikt.sq.77890ac018": [
+"de",
+"no"
+],
+"wikt.sq.7c0d946056": [
+"pl"
+],
+"wikt.sq.906fde96a9": [
+"no"
+],
+"wikt.st.338bfb95b5": [
+"sv"
+],
+"wikt.sv.0a26a64adc": [
+"no"
+],
+"wikt.sv.17b2669a21": [
+"bs",
+"hr",
+"sk",
+"sl",
+"sr"
+],
+"wikt.sv.6878537362": [
+"lv"
+],
+"wikt.sv.ae6b7de49c": [
+"es",
+"gl",
+"pt"
+],
+"wikt.sv.c22deac164": [
+"gl"
+],
+"wikt.sv.c261ffaf2f": [
+"et",
+"gl"
+],
+"wikt.sv.c77d636312": [
+"eu"
+],
+"wikt.sv.c8d96bfb05": [
+"hu"
+],
+"wikt.sv.e288aba4a7": [
+"hu",
+"sk",
+"th",
+"uk"
+],
+"wikt.sv.f97e0efc72": [
+"it",
+"no"
+],
+"wikt.sv.fad25de832": [
+"da",
+"de",
+"no"
+],
+"wikt.sv.ff4a329056": [
+"da",
+"no"
+],
+"wikt.sw.bec53f3189": [
+"et"
+],
+"wikt.tkl.68cd3a7856": [
+"sq"
+],
+"wikt.tl.14fa1205d8": [
+"id",
+"ms"
+],
+"wikt.tl.847beb7156": [
+"eu"
+],
+"wikt.tpi.2d7f71f853": [
+"lv"
+],
+"wikt.tpi.ad628681dc": [
+"da",
+"nl",
+"no",
+"sq",
+"sv",
+"tr"
+],
+"wikt.tr.0b56914b9e": [
+"sk",
+"sl"
+],
+"wikt.tr.2e46f2e21b": [
+"hu"
+],
+"wikt.tr.3d0bdf1d95": [
+"bs",
+"hr",
+"sr"
+],
+"wikt.tr.e52cc5bf90": [
+"bs",
+"cs",
+"gl",
+"hr",
+"sk",
+"sl",
+"sr"
+],
+"wikt.vec.0273161b61": [
+"gl"
+],
+"wikt.vi.08080316d6": [
+"de"
+],
+"wikt.vi.25ca5daa52": [
+"th",
+"uk"
+],
+"wikt.vi.33a62ea0cf": [
+"gl",
+"pt"
+],
+"wikt.vi.447d78089e": [
+"no"
+],
+"wikt.vi.48590ee38e": [
+"lt"
+],
+"wikt.vi.5355767d26": [
+"es"
+],
+"wikt.vi.55a7e33c29": [
+"de"
+],
+"wikt.vi.5b245228c5": [
+"it",
+"pt"
+],
+"wikt.vi.7108642718": [
+"gl",
+"pl"
+],
+"wikt.vi.78ab184b85": [
+"eu",
+"it"
+],
+"wikt.vi.820b765db7": [
+"bs",
+"hr",
+"sr"
+],
+"wikt.vi.871bf72ddb": [
+"bs",
+"hr",
+"sr"
+],
+"wikt.vi.8e476c4bdb": [
+"da"
+],
+"wikt.vi.900d78d1f1": [
+"sk"
+],
+"wikt.vi.a545b0d323": [
+"id",
+"is",
+"lt",
+"lv",
+"ms",
+"nl",
+"no",
+"sv",
+"th"
+],
+"wikt.vi.b042e086c5": [
+"th"
+],
+"wikt.vi.b8bb592649": [
+"gl"
+],
+"wikt.vi.c4cb3cf5e3": [
+"is"
+],
+"wikt.vi.dc4aa7019d": [
+"ro"
+],
+"wikt.vi.dd98b6f8b3": [
+"bs",
+"sr"
+],
+"wikt.vi.dfa6bcec0a": [
+"da"
+],
+"wikt.vi.f1c0711995": [
+"is"
+],
+"wikt.yo.00bff9e516": [
+"bs",
+"hr",
+"sr"
+],
+"wikt.yo.065a65816f": [
+"bs",
+"hr",
+"sr"
+],
+"wikt.yo.7dbf601f2f": [
+"th"
+],
+"wikt.zza.7ebdfd0265": [
+"bs",
+"hr"
+]
+}
+}
