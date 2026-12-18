@@ -1574,13 +1574,17 @@ function find(text, compiled, policy, t, flagLetters = false) {
       }
     }
     // a whole-word entry glued to a usual word, in front or behind (iamdog, dogboy, xXdogXx)
-    if (r.s.length >= 4) {
-      const heads = [0, ...t.glue.filter((g) => r.s.length - g.length >= 3 && r.s.startsWith(g)).map((g) => g.length)];
+    // (a number at the end of a username is left out first: dykeboy1999)
+    const mD = /[0-9]{2,}$/.exec(r.s);
+    for (const nG of mD ? [r.s.length, mD.index] : [r.s.length]) {
+      if (nG < 4) continue;
+      const sG = r.s.slice(0, nG);
+      const heads = [0, ...t.glue.filter((g) => nG - g.length >= 3 && sG.startsWith(g)).map((g) => g.length)];
       for (const h of heads) {
-        const tails = [0, ...t.glueEnd.filter((g) => r.s.length - h - g.length >= 3 && r.s.endsWith(g)).map((g) => g.length)];
+        const tails = [0, ...t.glueEnd.filter((g) => nG - h - g.length >= 3 && sG.endsWith(g)).map((g) => g.length)];
         for (const e of tails) {
           if (!h && !e) continue;
-          variants.push({ s: r.s.slice(h, r.s.length - e), r, v, tag: 'glued-words', cut: h, end: r.s.length - e, min: 3, exactOnly: true, capShort: true });
+          variants.push({ s: sG.slice(h, nG - e), r, v, tag: 'glued-words', cut: h, end: nG - e, min: 3, exactOnly: true, capShort: true });
         }
       }
     }

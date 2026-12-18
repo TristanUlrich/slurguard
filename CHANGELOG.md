@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- **A short slur glued to a word of violence or contempt is read**: faghead, spickiller, killkikes,
+  and with a number at the end, kikekiller99, dykeboy1999. Held for a person. Real names, places
+  and neutral phrases measured unchanged; Hangman, Burnham, Hunter1987 pass.
+
 ## 0.2.1 (18 December 2026)
 
 - **On npm too**: 0.2.0 reached PyPI only, because the release workflow named the npm tarball

@@ -1914,16 +1914,21 @@ def _find(text, compiled, policy, t, flag_letters=False):
                     swaps.append({'s': rs_[:i] + rs_[i + 1] + rs_[i] + rs_[i + 2:], 'r': r, 'v': v, 'tag': 'letters-swapped',
                                   'swap': i, 'min': 6, 'exactOnly': True, 'cap': 'review', 'sure': True})
         # a whole-word entry glued to a usual word, in front or behind (iamdog, dogboy, xXdogXx)
+        # (a number at the end of a username is left out first: dykeboy1999)
         n_r = len(r['s'])
-        if n_r >= 4:
-            heads = [0] + [len(g) for g in t.glue if n_r - len(g) >= 3 and r['s'].startswith(g)]
+        m_d = re.search(r'[0-9]{2,}$', r['s'])
+        for n_g in ([n_r] + ([m_d.start()] if m_d else [])):
+            if n_g < 4:
+                continue
+            s_g = r['s'][:n_g]
+            heads = [0] + [len(g) for g in t.glue if n_g - len(g) >= 3 and s_g.startswith(g)]
             for h in heads:
-                tails = [0] + [len(g) for g in t.glue_end if n_r - h - len(g) >= 3 and r['s'].endswith(g)]
+                tails = [0] + [len(g) for g in t.glue_end if n_g - h - len(g) >= 3 and s_g.endswith(g)]
                 for e in tails:
                     if not h and not e:
                         continue
-                    variants.append({'s': r['s'][h:n_r - e], 'r': r, 'v': v, 'tag': 'glued-words', 'cut': h,
-                                     'end': n_r - e, 'min': 3, 'exactOnly': True, 'capShort': True})
+                    variants.append({'s': s_g[h:n_g - e], 'r': r, 'v': v, 'tag': 'glued-words', 'cut': h,
+                                     'end': n_g - e, 'min': 3, 'exactOnly': True, 'capShort': True})
         # capitals inside a word mark where glued words meet (LordDog, ProudDog)
         if n_r >= 6 and v.get('caps'):
             frm = 0
