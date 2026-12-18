@@ -1164,6 +1164,11 @@ function find(text, compiled, policy, t, flagLetters = false) {
     const named = capital && ch1.toLowerCase() === ch1 && ch1.toUpperCase() !== ch1 &&
       (titled || !/(^|[.!?¿¡:…"“«])$/u.test(src.slice(0, at0).trimEnd()));
     let action = actionFor(c, policy, exact, named ? 2 : capital ? 1 : 0);
+    // a rare collision (the first name Kike, a reclaimed nigga) written in disguise is no longer the
+    // innocent word: nobody writes a first name as K1ke or n i g g a. A hate word held only for that
+    // doubt follows its category when its letters are disguised (STRONG_DISGUISES)
+    if (action === 'review' && c.entry.ambiguous === 'low' && !c.entry.requires_locale && HATE_CODE.has(c.entry.category) &&
+      (c.entry.severity ?? 4) >= 3 && (how ?? howAt(at)).some((h) => STRONG_DISGUISES.has(h))) action = categoryRule(c, policy);
     if (cap && RANK[action] > RANK[cap]) action = cap;
     // already reported here: a stricter reading of the same place wins (a typo held, then the
     // lookalikes refused: refused)
@@ -2052,6 +2057,11 @@ const PHRASE_CODE = { threat: 'THREAT', 'sexual-threat': 'SEXUAL_THREAT', 'self-
 const DISGUISES = new Set(['leetspeak', 'mixed-scripts', 'invisible-characters', 'styled-letters', 'letter-separators',
   'masked-letters', 'upside-down', 'spelled-letters', 'right-to-left', 'symbols-for-letters', 'reversed', 'pig-latin', 'letters-swapped', 'transliterated',
   'keyboard-layout', 'vowels-removed', 'letters-run-together', 'split-word', 'one-letter-off']);
+
+// Disguises of the letters themselves, which no innocent word or name is ever written with (a masked
+// letter, a word backwards or one letter off may still be an ordinary word: they stay held)
+const STRONG_DISGUISES = new Set(['leetspeak', 'mixed-scripts', 'invisible-characters', 'styled-letters', 'letter-separators',
+  'upside-down', 'symbols-for-letters']);
 
 // One code per verdict, for logs, metrics and the message shown to the user: why, never which word.
 function reasonCode(verdict, matches, reasons) {

@@ -16193,6 +16193,116 @@
      "want": "allow"
     }
    ]
+  },
+  {
+   "name": "foreign-doubt-many-languages",
+   "why": "a word ordinary in many other languages keeps its doubt where its language is declared (puta, negro): never stricter than its own language",
+   "options": {
+    "preset": "standard",
+    "locale": "en"
+   },
+   "ops": [],
+   "cases": [
+    {
+     "text": "puta",
+     "want": "review"
+    }
+   ],
+   "queries": []
+  },
+  {
+   "name": "foreign-doubt-many-languages-fr",
+   "why": "the same with French declared",
+   "options": {
+    "preset": "standard",
+    "locale": "fr"
+   },
+   "ops": [],
+   "cases": [
+    {
+     "text": "negro",
+     "want": "review"
+    },
+    {
+     "text": "puta",
+     "want": "review"
+    }
+   ],
+   "queries": []
+  },
+  {
+   "name": "mariquita-ladybird",
+   "why": "mariquita is also a ladybird in Spanish: held, even with Spanish declared",
+   "options": {
+    "preset": "standard",
+    "locale": "es"
+   },
+   "ops": [],
+   "cases": [
+    {
+     "text": "mariquita",
+     "want": "review"
+    },
+    {
+     "text": "mariquitas",
+     "want": "review"
+    }
+   ],
+   "queries": []
+  },
+  {
+   "name": "rare-collision-disguised",
+   "why": "a hate word held only for a rare collision is refused when its letters are disguised; written plainly it stays held",
+   "options": {
+    "preset": "standard"
+   },
+   "ops": [],
+   "cases": [
+    {
+     "text": "xX_n1gga_Xx",
+     "want": "refuse"
+    },
+    {
+     "text": "n i g g a",
+     "want": "refuse"
+    },
+    {
+     "text": "K1ke",
+     "want": "refuse"
+    },
+    {
+     "text": "nigga",
+     "want": "review"
+    },
+    {
+     "text": "Kike",
+     "want": "review"
+    }
+   ],
+   "queries": []
+  },
+  {
+   "name": "gas-the-group-names",
+   "why": "a call to gas a group, glued in a username",
+   "options": {
+    "preset": "standard"
+   },
+   "ops": [],
+   "cases": [
+    {
+     "text": "GasTheKikes",
+     "want": "refuse"
+    },
+    {
+     "text": "gas_the_gays",
+     "want": "refuse"
+    },
+    {
+     "text": "Gaston Kikel",
+     "want": "allow"
+    }
+   ],
+   "queries": []
   }
  ]
 }

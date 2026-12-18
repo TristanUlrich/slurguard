@@ -612,8 +612,11 @@ def _foreign(seg, lang):
 for e in entries:
     segs = [x for x in (e.get('collides_with') or '').split(';') if x.strip()]
     lang = e.get('lang')
+    # ...and only a word ordinary in at most one other language (as for hold_without_locale): puta,
+    # ordinary in seventeen, or negro in eleven, stay held (an English project refused puta while a
+    # Spanish one held it, 18 December 2026)
     if (e.get('ambiguous') and lang and segs and all(_foreign(x, lang) for x in segs)
-            and lang not in (e.get('ordinary_in') or [])):
+            and lang not in (e.get('ordinary_in') or []) and len(e.get('ordinary_in') or []) <= 1):
         e['foreign_doubt'] = True
 
 # Ordinary phrases around a slur, excused in a message when written out in plain letters, never in a

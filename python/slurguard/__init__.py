@@ -1481,6 +1481,14 @@ def _find(text, compiled, policy, t, flag_letters=False):
         named = (capital and ch1.lower() == ch1 and ch1.upper() != ch1
                  and (titled or not re.search(r'(^|[.!?¿¡:…"“«])$', raw[:k].rstrip())))
         action = _action_for(c, policy, exact, 2 if named else 1 if capital else 0)
+        # a rare collision (the first name Kike, a reclaimed nigga) written in disguise is no longer the
+        # innocent word: nobody writes a first name as K1ke or n i g g a. A hate word held only for that
+        # doubt follows its category when its letters are disguised (_STRONG_DISGUISES)
+        ce = c['entry']
+        if (action == 'review' and ce.get('ambiguous') == 'low' and not ce.get('requires_locale')
+                and ce['category'] in _HATE_CODE and ce.get('severity', 4) >= 3
+                and any(h in _STRONG_DISGUISES for h in (how if how is not None else how_at(at)))):
+            action = _category_rule(c, policy)
         if cap and RANK[action] > RANK[cap]:
             action = cap
         # already reported here: a stricter reading of the same place wins (a typo held, then the
@@ -2530,6 +2538,10 @@ _HATE_CODE = {'racism', 'antisemitism', 'religious', 'homophobia', 'transphobia'
 _PHRASE_CODE = {'threat': 'THREAT', 'sexual-threat': 'SEXUAL_THREAT', 'self-harm': 'SELF_HARM_INCITEMENT',
                 'intimidation': 'INTIMIDATION', 'dehumanization': 'DEHUMANIZATION', 'identity-attack': 'IDENTITY_ATTACK',
                 'harassment': 'INSULT', 'grooming': 'GROOMING'}
+# Disguises of the letters themselves, which no innocent word or name is ever written with (a masked
+# letter, a word backwards or one letter off may still be an ordinary word: they stay held)
+_STRONG_DISGUISES = {'leetspeak', 'mixed-scripts', 'invisible-characters', 'styled-letters', 'letter-separators',
+                     'upside-down', 'symbols-for-letters'}
 _DISGUISES = {'leetspeak', 'mixed-scripts', 'invisible-characters', 'styled-letters', 'letter-separators',
               'masked-letters', 'upside-down', 'spelled-letters', 'right-to-left', 'symbols-for-letters', 'reversed', 'pig-latin', 'letters-swapped',
               'transliterated', 'keyboard-layout', 'vowels-removed', 'letters-run-together', 'split-word', 'one-letter-off'}
