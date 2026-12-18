@@ -2,6 +2,18 @@
 
 ## Unreleased
 
+- **A mild word "slur first" that is also a form of a very common word is mostly innocent.** "cans"
+  and "balls" stayed awake because Wiktionary gives their offensive sense first, though they are first
+  the plurals of "can" and "ball": "cans of beer", "golf balls" and "curve balls" were masked.
+  `tools/common_forms.py` lists the entries whose offensive sense comes first but one of whose senses is
+  a plain form (no diminutive: mujerzuela, rarito) of one of the 1,000 commonest words of the language,
+  a word with no offensive sense or one the vocabulary already holds mostly innocent (can, ball), and
+  only for a mild word that hates no group (chienne stays): 14 entries, made polysemous (woken by the
+  `polysemous` option). Innocent Civil Comments held, English declared, text mode: 18 fewer on the open
+  half (1.7 % to 1.6 %), 1.5 % on the sealed half. Cost: insulting comments held only for "balls" pass
+  too (insults 11.3 % to 11.1 % on the sealed half), one of them crude ("balls deep in your mouth").
+  The insulting sentences and HateCheck slurs do not change.
+
 - **A word of another language that is a common, plain English word is ordinary in English.** German
   "Packs" (rabble) and Spanish "fifa" were read in English comments: "six packs of beer", "the FIFA
   world cup". `tools/english_ordinary.py` lists the entries of other languages whose word is among the

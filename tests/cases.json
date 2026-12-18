@@ -14911,6 +14911,45 @@
      "want": "mask"
     }
    ]
+  },
+  {
+   "name": "slur-first-but-common-form",
+   "why": "A mild word whose first sense is offensive but which is also a form of one of the commonest innocent words is polysemous: cans of beer",
+   "options": {
+    "preset": "standard",
+    "mode": "text",
+    "locale": "en"
+   },
+   "ops": [],
+   "queries": [],
+   "cases": [
+    {
+     "text": "cans of beer",
+     "want": "allow"
+    },
+    {
+     "text": "golf balls",
+     "want": "allow"
+    }
+   ]
+  },
+  {
+   "name": "slur-first-but-common-form-polysemous",
+   "why": "...and is woken by the polysemous option, like any mostly innocent word",
+   "options": {
+    "preset": "standard",
+    "mode": "text",
+    "locale": "en",
+    "polysemous": true
+   },
+   "ops": [],
+   "queries": [],
+   "cases": [
+    {
+     "text": "nice cans",
+     "want": "mask"
+    }
+   ]
   }
  ]
 }

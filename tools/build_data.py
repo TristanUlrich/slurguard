@@ -198,6 +198,8 @@ _primary = os.path.join(ROOT, 'data', 'primary-senses.json')
 PRIMARY = set(json.load(open(_primary, encoding='utf-8'))) if os.path.exists(_primary) else set()
 _pages = os.path.join(ROOT, 'data', 'ordinary-pages.json')
 ORDINARY_PAGES = set(json.load(open(_pages, encoding='utf-8'))) if os.path.exists(_pages) else set()
+_forms = os.path.join(ROOT, 'data', 'common-forms.json')
+COMMON_FORMS = set(json.load(open(_forms, encoding='utf-8'))) if os.path.exists(_forms) else set()
 
 
 # a category or severity decided by a person for a dictionary entry (data/recategorised.json: a word
@@ -242,7 +244,11 @@ for name in ('dsojevic.json', 'wiktionary.json', 'romanized.json'):
             # ...unless its offensive sense is the FIRST sense Wiktionary gives (tools/primary_senses.py):
             # then it is a slur first, and it stays contextual instead of switched off.
             # (an inflected form or variant follows its lemma: "Huren" like "Hure")
-            if e.get('polysemous') and (e['id'] in PRIMARY or e.get('form_of') in PRIMARY):
+            # ...but not when another record of the word is a form of one of the commonest innocent words
+            # of its language (tools/common_forms.py): "cans" is first the plural of "can"
+            if e['id'] in COMMON_FORMS:
+                e['polysemous'] = True
+            elif e.get('polysemous') and (e['id'] in PRIMARY or e.get('form_of') in PRIMARY):
                 del e['polysemous']
                 e['requires_locale'] = True
             # 5. a group guessed from the English gloss, or a word only "possibly derogatory": held for a
