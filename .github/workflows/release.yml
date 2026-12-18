@@ -75,4 +75,4 @@ jobs:
           if npm view "slurguard@${GITHUB_REF_NAME#v}" version 2>/dev/null | grep -q .; then
             echo "slurguard ${GITHUB_REF_NAME#v} is already on npm"; exit 0
           fi
-          npm stage publish dist/slurguard-*.tgz --provenance --access public
+          npm stage publish ./dist/slurguard-*.tgz --provenance --access public
