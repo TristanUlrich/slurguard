@@ -1190,6 +1190,19 @@ def _find(text, compiled, policy, t, flag_letters=False):
                     elif styled_exact is None:
                         styled_exact = r
         special = {}
+        # a capital I standing for l ("go to heII"): the reading with every one of them an l, for phrases
+        if not long_:
+            p0 = rs[0]
+
+            def il_(r):
+                return len(r['at']) == len(p0['at']) and r['s'] != p0['s'] and all(
+                    ch == p0['s'][k] or (ch == 'l' and p0['s'][k] == 'i' and r['at'][k] == p0['at'][k] and items[p0['at'][k]]['alt'])
+                    for k, ch in enumerate(r['s']))
+            for r in rs:
+                if il_(r) and all(not (ch == 'i' and 'l' in (items[p0['at'][k]]['alt'] or ())) or r['s'][k] == 'l'
+                                  for k, ch in enumerate(p0['s'])):
+                    special['il'] = r
+                    break
         if flipped and not long_:
             for r in list(all_r):
                 at = list(reversed(r['at']))
@@ -1582,7 +1595,7 @@ def _find(text, compiled, policy, t, flag_letters=False):
     # the same, word by word, through each disguise that rewrites every word: stretched letters,
     # doubled letters, and text shown backwards (whose words also come in reverse order)
     glued_alts = []
-    for fam in ('sq', 'half', 'rev'):
+    for fam in ('sq', 'half', 'rev', 'il'):
         if not any(fam in v['special'] for v in views):
             continue
         order = list(reversed(views)) if fam == 'rev' else views

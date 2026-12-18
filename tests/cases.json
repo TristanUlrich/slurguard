@@ -16135,6 +16135,64 @@
      "want": "allow"
     }
    ]
+  },
+  {
+   "name": "phrase-capital-i-for-l",
+   "why": "a capital I standing for l is read as l in a phrase entry too, as it already was in sentence rules",
+   "options": {
+    "preset": "standard",
+    "mode": "text",
+    "locale": "en"
+   },
+   "ops": [],
+   "queries": [],
+   "cases": [
+    {
+     "text": "go to heII",
+     "want": "mask"
+    },
+    {
+     "text": "go to heIl",
+     "want": "mask"
+    },
+    {
+     "text": "I like Illinois",
+     "want": "allow"
+    },
+    {
+     "text": "SHELL OIL",
+     "want": "allow"
+    },
+    {
+     "text": "Il Divo",
+     "want": "allow"
+    }
+   ]
+  },
+  {
+   "name": "cyrillic-ghe-stroke-for-f",
+   "why": "the Cyrillic ғ is drawn like an f",
+   "options": {
+    "preset": "standard",
+    "mode": "text",
+    "locale": "en"
+   },
+   "ops": [],
+   "queries": [],
+   "cases": [
+    {
+     "text": "ғuck you",
+     "want": "mask"
+    },
+    {
+     "text": "ғaggot",
+     "want": "refuse"
+    },
+    {
+     "text": "ғабрика",
+     "want": "allow"
+    }
+   ]
   }
  ]
 }

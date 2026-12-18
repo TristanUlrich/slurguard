@@ -727,7 +727,8 @@ for cp in list(range(0x00C0, 0x0250)) + list(range(0x0250, 0x02B0)) + list(range
 FOLD.update({'ɛ': 'e', 'ɔ': 'o', 'ɩ': 'i', 'ʃ': 's', 'ɑ': 'a', 'ɒ': 'a', 'ʋ': 'u', 'ɣ': 'y'})
 # letters of other scripts and symbols that stand for a Latin letter in disguises
 lookalikes.update({k: v for k, v in {'Λ': 'a', 'И': 'n', 'π': 'n', 'Я': 'r', 'ㅇ': 'o', 'μ': 'u', 'ӏ': 'l', 'Ӏ': 'l',
-                                      'ꓲ': 'l', 'ⲁ': 'a', 'ⲇ': 'd', 'ⲉ': 'e', 'ⲟ': 'o', 'ⲣ': 'p', 'ѳ': 'o'}.items()
+                                      'ꓲ': 'l', 'ⲁ': 'a', 'ⲇ': 'd', 'ⲉ': 'e', 'ⲟ': 'o', 'ⲣ': 'p', 'ѳ': 'o',
+                                      'ғ': 'f', 'Ғ': 'f'}.items()
                    if k not in lookalikes})
 # I drawn like l: the capital I and everything whose compatibility form is I, and the other way round
 IL_LIKE = {c: ['i', 'l'] for c in ['I', 'Ι', 'Ɩ', 'ǀ', 'ꓲ', 'Ӏ', 'ӏ', 'ɩ', 'ı'] + UNICODE['capitalI']}
