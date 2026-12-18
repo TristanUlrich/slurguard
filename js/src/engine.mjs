@@ -927,6 +927,14 @@ function find(text, compiled, policy, t, flagLetters = false) {
     }
     // upside-down text is also read backwards, and its plain u, n, p, d, b, q are each other turned over
     const special = {};
+    // a capital I standing for l ("go to heII"): the reading with every one of them an l, for phrases
+    if (!long) {
+      const p = rs[0];
+      const il = (r) => r.at.length === p.at.length && r.s !== p.s && [...r.s].every((ch, k) =>
+        ch === p.s[k] || (ch === 'l' && p.s[k] === 'i' && r.at[k] === p.at[k] && items[p.at[k]].alt));
+      const f = rs.find((r) => il(r) && [...p.s].every((ch, k) => !(ch === 'i' && items[p.at[k]].alt?.includes('l')) || r.s[k] === 'l'));
+      if (f) special.il = f;
+    }
     if (flipped && !long) {
       for (const r of all.slice()) {
         const at = [...r.at].reverse();
@@ -1292,7 +1300,7 @@ function find(text, compiled, policy, t, flagLetters = false) {
   // the same, word by word, through each disguise that rewrites every word: stretched letters,
   // doubled letters, and text shown backwards (whose words also come in reverse order)
   const gluedAlts = [];
-  for (const fam of ['sq', 'half', 'rev']) {
+  for (const fam of ['sq', 'half', 'rev', 'il']) {
     if (!views.some((v) => v.special[fam])) continue;
     const order = fam === 'rev' ? [...views].reverse() : views;
     const g = { s: '', at: [], seams: new Set([0]), ors: new Set(), spaces: new Set(), tails: new Set() };

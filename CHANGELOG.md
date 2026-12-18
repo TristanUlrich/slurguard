@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- **A capital I standing for l is read in a phrase entry too**: "go to heII" is "go to hell", as
+  "kiII yourself" already was for the sentence rules. Illinois, Il Divo and SHELL OIL pass.
+- **The Cyrillic ғ reads f**: "ғuck you", "ғaggot".
+
 ## 0.2.0 (18 December 2026)
 
 - **A word spelled like one of the commonest words of the declared language is that word.** Polish
