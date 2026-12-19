@@ -17,7 +17,16 @@ const MATCH_KINDS = new Set(['anywhere', 'word', 'phrase', 'script', 'code', 'sy
 const MAX_INPUT = 4096;         // code points; past this only the beginning is judged
 const MAX_CENSOR = 65536;       // characters censor() accepts in one call
 const CENSOR_WINDOW = 64;       // characters read on each side of a cut between two pieces in censor()
-const MIN_ANYWHERE = 5;         // below this, a run of letters hides in too many words
+const MIN_ANYWHERE = 5;
+// A short hate word glued to a usual word (kikekiller, kikeking) is refused, not held, when the
+// entry is hand-written in the core (not a word a project added), without any doubt and of the gravest level: the doubt that holds short
+// glued words is a collision inside an ordinary word, and such an entry has none.
+function gluedSure(v, c) {
+  const e = c.entry;
+  return v.tag === 'glued-words' && !v.pair && HATE_CODE.has(e.category) && (e.severity ?? 4) >= 4 &&
+    !e.ambiguous && !e.requires_locale && !e.polysemous && !e.ordinary_in && !e.foreign_doubt &&
+    !/^(wikt|veille|native|custom)\./.test(String(c.id));
+}         // below this, a run of letters hides in too many words
 const MAX_VARIANTS = 8;         // leetspeak readings tried per word
 const MIN_GLUED_PHRASE = 9;      // a slogan this long is sought inside words too
 const MAX_HITS_PER_ENTRY = 32;  // occurrences of one entry worth reporting
@@ -1718,7 +1727,7 @@ function find(text, compiled, policy, t, flagLetters = false) {
       if (v.r && (c.excuses.includes(v.r.s) || policy.allowBare.includes(v.r.s))) continue;
       // a real word read as its letters running together is no disguise (click is not dick)
       if (v.typed && c.excuses.includes(v.typed)) continue;
-      let cap = v.cap ?? (v.capShort && c.bare.length < MIN_ANYWHERE ? 'review' : undefined);
+      let cap = v.cap ?? (v.capShort && c.bare.length < MIN_ANYWHERE && !gluedSure(v, c) ? 'review' : undefined);
       if (v.pair && policy.mode === 'text') {
         // in a message, two ordinary words glued are not a slur cut in two ("in dogs",
         // "white skin"): not tried; anything else is held for a person, never refused

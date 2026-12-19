@@ -31,6 +31,18 @@ MAX_INPUT = 4096          # code points; past this only the beginning is judged
 MAX_CENSOR = 65536        # characters censor() accepts in one call
 CENSOR_WINDOW = 64        # characters read on each side of a cut between two pieces in censor()
 MIN_ANYWHERE = 5          # below this, a run of letters hides in too many words
+
+
+def _glued_sure(v, c):
+    """A short hate word glued to a usual word (kikekiller) is refused when the entry is
+    hand-written, without doubt and of the gravest level (same rule as gluedSure in JS)."""
+    e = c['entry']
+    return (v.get('tag') == 'glued-words' and not v.get('pair') and e.get('category') in _HATE_CODE
+            and (e.get('severity') if e.get('severity') is not None else 4) >= 4
+            and not e.get('ambiguous') and not e.get('requires_locale') and not e.get('polysemous')
+            and not e.get('ordinary_in') and not e.get('foreign_doubt')
+            and not re.match(r'^(wikt|veille|native|custom)\.', str(c['id'])))
+
 MAX_VARIANTS = 8          # leetspeak readings tried per word
 MIN_GLUED_PHRASE = 9      # a slogan this long is sought inside words too
 MAX_HITS_PER_ENTRY = 32   # occurrences of one entry worth reporting
@@ -2106,7 +2118,7 @@ def _find(text, compiled, policy, t, flag_letters=False):
             # a real word read as its letters running together is no disguise (click is not dick)
             if v.get('typed') and v['typed'] in c['excuses']:
                 continue
-            cap = v.get('cap') or ('review' if v.get('capShort') and len(c['bare']) < MIN_ANYWHERE else None)
+            cap = v.get('cap') or ('review' if v.get('capShort') and len(c['bare']) < MIN_ANYWHERE and not _glued_sure(v, c) else None)
             if v.get('pair') and policy['mode'] == 'text':
                 # in a message, two ordinary words glued are not a slur cut in two ("in dogs",
                 # "white skin"): not tried; anything else is held for a person, never refused

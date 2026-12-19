@@ -6512,7 +6512,7 @@
     },
     {
      "text": "kikekiller99",
-     "want": "review"
+     "want": "refuse"
     },
     {
      "text": "dykeboy1999",
@@ -6539,6 +6539,49 @@
      "want": "allow"
     }
    ]
+  },
+  {
+   "name": "kike-glued",
+   "why": "kike glued to a usual word, with or without a number, is refused like kike alone (maintainer decision, 18 December 2026); a short word with a doubt glued stays held",
+   "options": {
+    "preset": "standard"
+   },
+   "ops": [],
+   "cases": [
+    {
+     "text": "kikekiller99",
+     "want": "refuse"
+    },
+    {
+     "text": "kikekiller",
+     "want": "refuse"
+    },
+    {
+     "text": "Kikeking",
+     "want": "refuse"
+    },
+    {
+     "text": "kikes4ever",
+     "want": "refuse"
+    },
+    {
+     "text": "kikes4life",
+     "want": "refuse"
+    },
+    {
+     "text": "fagking",
+     "want": "review"
+    },
+    {
+     "text": "dog4ever",
+     "want": "allow"
+    },
+    {
+     "text": "Michaelife",
+     "want": "allow"
+    }
+   ],
+   "queries": []
   }
  ]
 }
