@@ -13,9 +13,9 @@
   language, plainly and disguised (K1ke). *Neger* stays held in standard, because it is also a
   surname. The strict and kids presets refuse all of them.
 - **"gas the kikes / gays / muslims / blacks / gypsies"** is refused in usernames too.
-- **A short slur glued to a word of violence or contempt is read**: faghead, spickiller, killkikes
-  (refused, by the decision above), and with a number at the end, kikekiller99, dykeboy1999, held
-  for a person. Hangman, Burnham, Hunter1987 pass.
+- **A short slur glued to a word of violence or contempt is read**: faghead, spickiller, and with a
+  number at the end, dykeboy1999, held for a person. kike glued to a word or a number is refused
+  (killkikes, kikekiller99, kikes4ever), by the decision above. Hangman, Burnham, Hunter1987 pass.
 - Real names, places and identity usernames measured unchanged (about 230,000 texts, standard,
   strict and standard with Spanish declared).
 
