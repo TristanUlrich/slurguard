@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.2.2 (19 December 2026)
+## 0.2.2 (21 December 2026)
 
 - **A slur behind a strong disguise is refused, not held**: digits for letters, spaced or mixed
   alphabets, fancy or upside-down letters (`xX_n1gga_Xx`, `n i g g a`). Written plainly, a word held
@@ -19,8 +19,10 @@
 - **A dictionary word with an ordinary sense is no longer cut out of a glued username**: with English
   declared, the Wiktionary noun *transgender* held transgendergirl, TheTransgenderDad and
   transgender4life. They pass, and so do a dozen US surnames (Berkman, Langerman, Hoeman).
-- Real names, places and identity usernames measured unchanged otherwise (about 230,000 texts, standard,
-  strict and standard with Spanish declared).
+- Real names and places, measured against 0.2.1 on the benchmark: unchanged with no language
+  declared. With the language declared they move toward passing (Boche, Nip, Tard and seven other
+  US surnames held instead of refused, a dozen held now pass), except one town newly held: San
+  Sebastián de Mariquita, in Colombia, now that *mariquita* is held.
 
 ## 0.2.1 (18 December 2026)
 

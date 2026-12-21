@@ -31,7 +31,7 @@ for a person. Every filter runs at its widest documented setting, and the whole 
 again with one command; the [Benchmark](#benchmark) section explains how to read it, and what it
 does not prove.
 
-> **Status.** Version 0.2.2 (19 December 2026) is on npm and PyPI: the `mask` verdict, sentence
+> **Status.** Version 0.2.2 (21 December 2026) is on npm and PyPI: the `mask` verdict, sentence
 > rules in ten languages, the language guessed from a message, words from fourteen more
 > Wiktionaries, street spellings and strong words read inside words; see
 > [CHANGELOG.md](CHANGELOG.md). Of the slurs it has never seen, it stops 58 % and refuses 28 %
