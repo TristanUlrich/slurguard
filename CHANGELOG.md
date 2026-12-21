@@ -16,7 +16,10 @@
 - **A short slur glued to a word of violence or contempt is read**: faghead, spickiller, and with a
   number at the end, dykeboy1999, held for a person. kike glued to a word or a number is refused
   (killkikes, kikekiller99, kikes4ever), by the decision above. Hangman, Burnham, Hunter1987 pass.
-- Real names, places and identity usernames measured unchanged (about 230,000 texts, standard,
+- **A dictionary word with an ordinary sense is no longer cut out of a glued username**: with English
+  declared, the Wiktionary noun *transgender* held transgendergirl, TheTransgenderDad and
+  transgender4life. They pass, and so do a dozen US surnames (Berkman, Langerman, Hoeman).
+- Real names, places and identity usernames measured unchanged otherwise (about 230,000 texts, standard,
   strict and standard with Spanish declared).
 
 ## 0.2.1 (18 December 2026)

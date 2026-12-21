@@ -17,7 +17,7 @@ const MATCH_KINDS = new Set(['anywhere', 'word', 'phrase', 'script', 'code', 'sy
 const MAX_INPUT = 4096;         // code points; past this only the beginning is judged
 const MAX_CENSOR = 65536;       // characters censor() accepts in one call
 const CENSOR_WINDOW = 64;       // characters read on each side of a cut between two pieces in censor()
-const MIN_ANYWHERE = 5;
+const MIN_ANYWHERE = 5;         // below this, a run of letters hides in too many words
 // A short hate word glued to a usual word (kikekiller, kikeking) is refused, not held, when the
 // entry is hand-written in the core (not a word a project added), without any doubt and of the gravest level: the doubt that holds short
 // glued words is a collision inside an ordinary word, and such an entry has none.
@@ -26,7 +26,7 @@ function gluedSure(v, c) {
   return v.tag === 'glued-words' && !v.pair && HATE_CODE.has(e.category) && (e.severity ?? 4) >= 4 &&
     !e.ambiguous && !e.requires_locale && !e.polysemous && !e.ordinary_in && !e.foreign_doubt &&
     !/^(wikt|veille|native|custom)\./.test(String(c.id));
-}         // below this, a run of letters hides in too many words
+}
 const MAX_VARIANTS = 8;         // leetspeak readings tried per word
 const MIN_GLUED_PHRASE = 9;      // a slogan this long is sought inside words too
 const MAX_HITS_PER_ENTRY = 32;  // occurrences of one entry worth reporting
@@ -1717,6 +1717,9 @@ function find(text, compiled, policy, t, flagLetters = false) {
       // ...and two words are glued back together only for those words too: "ça va" is two words of
       // French, not the contextual cava; nor for a street spelling, itself a disguise ("5 hits" is not shitts)
       if ((v.typo || v.tag === 'split-word') && (c.entry.requires_locale || c.entry.ambiguous || c.entry.polysemous || /^(wikt|veille|native|spell)\./.test(String(c.id)))) continue;
+      // ...nor cut out of glued words when it is a bulk-vocabulary word with an ordinary sense: the
+      // Wiktionary noun "transgender" is not hate inside transgendergirl or transgender4life
+      if (v.tag === 'glued-words' && /^(wikt|veille|native)\./.test(String(c.id)) && (c.entry.requires_locale || c.entry.ambiguous === 'high')) continue;
       // ...and a word of the bulk vocabulary only where its language is declared (ji69 read jigg)
       if (v.hateOnly && (!(HATE_CODE.has(c.entry.category) || c.entry.category === 'custom') ||
         (/^(wikt|veille|native)\./.test(String(c.id)) && !policy.locale.includes(String(c.entry.lang))))) continue;

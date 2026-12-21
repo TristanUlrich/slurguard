@@ -6582,6 +6582,42 @@
     }
    ],
    "queries": []
+  },
+  {
+   "name": "identity-glued-ordinary-sense",
+   "why": "a bulk-vocabulary word with an ordinary sense is not cut out of a glued username: the Wiktionary noun transgender is not hate in transgendergirl (found 21 December 2026)",
+   "options": {
+    "preset": "standard",
+    "locale": "en"
+   },
+   "ops": [],
+   "cases": [
+    {
+     "text": "transgender4life",
+     "want": "allow"
+    },
+    {
+     "text": "transgendergirl",
+     "want": "allow"
+    },
+    {
+     "text": "transgenderboy",
+     "want": "allow"
+    },
+    {
+     "text": "transgender4ever",
+     "want": "allow"
+    },
+    {
+     "text": "trannyboy",
+     "want": "review"
+    },
+    {
+     "text": "kikekiller99",
+     "want": "refuse"
+    }
+   ],
+   "queries": []
   }
  ]
 }
