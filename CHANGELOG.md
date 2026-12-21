@@ -18,10 +18,10 @@
   (killkikes, kikekiller99, kikes4ever), by the decision above. Hangman, Burnham, Hunter1987 pass.
 - **A dictionary word with an ordinary sense is no longer cut out of a glued username**: with English
   declared, the Wiktionary noun *transgender* held transgendergirl, TheTransgenderDad and
-  transgender4life. They pass, and so do a dozen US surnames (Berkman, Langerman, Hoeman).
+  transgender4life. They pass.
 - Real names and places, measured against 0.2.1 on the benchmark: unchanged with no language
   declared. With the language declared they move toward passing (Boche, Nip, Tard and seven other
-  US surnames held instead of refused, a dozen held now pass), except one town newly held: San
+  US surnames held instead of refused), except one town newly held: San
   Sebastián de Mariquita, in Colombia, now that *mariquita* is held.
 
 ## 0.2.1 (18 December 2026)
