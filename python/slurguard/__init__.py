@@ -2101,10 +2101,11 @@ def _find(text, compiled, policy, t, flag_letters=False):
             if (v.get('typo') or v.get('tag') == 'split-word') and (e.get('requires_locale') or e.get('ambiguous') or e.get('polysemous')
                                   or str(c['id']).startswith(('wikt.', 'veille.', 'native.', 'spell.'))):
                 continue
-            # ...nor cut out of glued words when it is a bulk-vocabulary word with an ordinary sense: the
-            # Wiktionary noun "transgender" is not hate inside transgendergirl or transgender4life
+            # ...nor cut out of glued words when it is a bulk-vocabulary word with an ordinary sense in its
+            # own language, once that language is declared: with English declared, the Wiktionary noun
+            # "transgender" is not hate inside transgendergirl or transgender4life
             if (v.get('tag') == 'glued-words' and str(c['id']).startswith(('wikt.', 'veille.', 'native.'))
-                    and (e.get('requires_locale') or e.get('ambiguous') == 'high')):
+                    and 'ordinary sense' in (e.get('collides_with') or '') and str(e.get('lang')) in policy['locale']):
                 continue
             # ...and a word of the bulk vocabulary only where its language is declared (ji69 read jigg)
             if v.get('hateOnly') and (not (e.get('category') in _HATE_CODE or e.get('category') == 'custom') or

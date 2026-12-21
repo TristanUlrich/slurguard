@@ -1717,9 +1717,10 @@ function find(text, compiled, policy, t, flagLetters = false) {
       // ...and two words are glued back together only for those words too: "ça va" is two words of
       // French, not the contextual cava; nor for a street spelling, itself a disguise ("5 hits" is not shitts)
       if ((v.typo || v.tag === 'split-word') && (c.entry.requires_locale || c.entry.ambiguous || c.entry.polysemous || /^(wikt|veille|native|spell)\./.test(String(c.id)))) continue;
-      // ...nor cut out of glued words when it is a bulk-vocabulary word with an ordinary sense: the
-      // Wiktionary noun "transgender" is not hate inside transgendergirl or transgender4life
-      if (v.tag === 'glued-words' && /^(wikt|veille|native)\./.test(String(c.id)) && (c.entry.requires_locale || c.entry.ambiguous === 'high')) continue;
+      // ...nor cut out of glued words when it is a bulk-vocabulary word with an ordinary sense in its
+      // own language, once that language is declared: with English declared, the Wiktionary noun
+      // "transgender" is not hate inside transgendergirl or transgender4life
+      if (v.tag === 'glued-words' && /^(wikt|veille|native)\./.test(String(c.id)) && /ordinary sense/.test(c.entry.collides_with ?? '') && policy.locale.includes(String(c.entry.lang))) continue;
       // ...and a word of the bulk vocabulary only where its language is declared (ji69 read jigg)
       if (v.hateOnly && (!(HATE_CODE.has(c.entry.category) || c.entry.category === 'custom') ||
         (/^(wikt|veille|native)\./.test(String(c.id)) && !policy.locale.includes(String(c.entry.lang))))) continue;
