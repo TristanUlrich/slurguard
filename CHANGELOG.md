@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.2.2 (22 December 2026)
 
 - **Vocabulary, from the open half of HateCheck**: 26 entries, each from Wiktionary. *mogólico* and
   its forms are refused. *cholo* (an ordinary word in the Andes), *chudail* and its spellings (a
@@ -14,8 +14,6 @@
 - **A v reads u and an l reads i in a word already disguised by two symbols or more** (tv|2t1€):
   on plain words these readings held or refused real surnames (Bloch, Villagran), so they stay off
   there. Independent set, open half: 1,118 to 1,119 of 1,308; sealed half and real names unchanged.
-
-## 0.2.2 (21 December 2026)
 
 - **A slur behind a strong disguise is refused, not held**: digits for letters, spaced or mixed
   alphabets, fancy or upside-down letters (`xX_n1gga_Xx`, `n i g g a`). Written plainly, a word held
