@@ -6729,6 +6729,49 @@
     }
    ],
    "queries": []
+  },
+  {
+   "name": "vocab-lot5-hi-mulla",
+   "why": "mulle and mullo, forms of मुल्ला (a religious slur in its second sense), are held where Hindi is declared, like Mulla itself: with the language declared a capital alone does not make a name (the surname Mulle is held, never refused, and passes without Hindi)",
+   "options": {
+    "preset": "standard",
+    "locale": "hi"
+   },
+   "ops": [],
+   "cases": [
+    {
+     "text": "mulle",
+     "want": "review"
+    },
+    {
+     "text": "mullo",
+     "want": "review"
+    },
+    {
+     "text": "Mulle",
+     "want": "review"
+    }
+   ],
+   "queries": []
+  },
+  {
+   "name": "vocab-lot5-hi-mulla-no-language",
+   "why": "without Hindi declared, the surname Mulle passes",
+   "options": {
+    "preset": "standard"
+   },
+   "ops": [],
+   "cases": [
+    {
+     "text": "Mulle",
+     "want": "allow"
+    },
+    {
+     "text": "mullo",
+     "want": "allow"
+    }
+   ],
+   "queries": []
   }
  ]
 }
