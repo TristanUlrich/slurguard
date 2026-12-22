@@ -44,14 +44,15 @@ BY_WORD = {
 }
 # Words that collide with real names or ordinary words, but rarely. `strict` refuses them
 # (the SIXFINGERS setting, chosen knowingly on 17 September 2026), `standard` holds them.
-RARE = {'nigga', 'niggas', 'yid', 'yids', 'kike', 'kikes', 'dyke', 'dykes', 'fag', 'fags',
+RARE = {'nigga', 'niggas', 'yid', 'yids', 'dyke', 'dykes', 'fag', 'fags',
         'negro', 'negros', 'macaco', 'macacos', 'negre', 'negres', 'bamboula', 'bamboulas',
         'retard', 'retards', 'zyd'}
 # Languages where the word is ORDINARY, not an insult: a project that declares one lets it through.
 ORDINARY = {
     'negro': ['es', 'pt'], 'negros': ['es', 'pt'], 'macaco': ['pt', 'es'], 'macacos': ['pt', 'es'],
     'retard': ['fr'], 'retards': ['fr'], 'zyd': ['pl'],
-    'kike': ['es'],          # Kike, the Spanish nickname for Enrique
+    # kike is NOT ordinary in Spanish here: Tristan chose on 18 December 2026 to refuse it
+    # everywhere, even though Kike is also a nickname for Enrique.
     'paki': ['sl'],          # "ob Paki", by the river Paka, in Slovenian
 }
 COLLIDES = {
@@ -612,8 +613,11 @@ def _foreign(seg, lang):
 for e in entries:
     segs = [x for x in (e.get('collides_with') or '').split(';') if x.strip()]
     lang = e.get('lang')
+    # ...and only a word ordinary in at most one other language (as for hold_without_locale): puta,
+    # ordinary in seventeen, or negro in eleven, stay held (an English project refused puta while a
+    # Spanish one held it, 18 December 2026)
     if (e.get('ambiguous') and lang and segs and all(_foreign(x, lang) for x in segs)
-            and lang not in (e.get('ordinary_in') or [])):
+            and lang not in (e.get('ordinary_in') or []) and len(e.get('ordinary_in') or []) <= 1):
         e['foreign_doubt'] = True
 
 # Ordinary phrases around a slur, excused in a message when written out in plain letters, never in a
@@ -699,7 +703,8 @@ GLUE = ['im', 'iam', 'ur', 'youre', 'the', 'big', 'lil', 'little', 'real', 'nott
         'kill', 'killall', 'gas', 'hang', 'burn', 'hate', 'nuke']
 # ... and behind it (dogboy, xXdogXx): the same idea at the end of the word
 GLUE_END = ['boy', 'boi', 'lord', 'king', 'man', 'girl', 'gang', 'lover', 'xx', 'x', '69', '420', 'tv', 'yt', 'ttv',
-            'killer', 'killers', 'killa', 'slayer', 'hunter', 'hater', 'head', 'face', 'burner', 'basher']
+            'killer', 'killers', 'killa', 'slayer', 'hunter', 'hater', 'head', 'face', 'burner', 'basher',
+            'forever', 'aever', 'alife']   # kikes4ever: the 4 is read as an a (found 19 December 2026)
 
 FOLD = {'ß': 'ss', 'æ': 'ae', 'œ': 'oe', 'ø': 'o', 'đ': 'd', 'ð': 'd', 'ł': 'l', 'ħ': 'h',
         'ŧ': 't', 'ı': 'i', 'ŋ': 'n', 'ĸ': 'k'}   # letters NFD does not decompose

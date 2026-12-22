@@ -31,10 +31,10 @@ for a person. Every filter runs at its widest documented setting, and the whole 
 again with one command; the [Benchmark](#benchmark) section explains how to read it, and what it
 does not prove.
 
-> **Status.** Version 0.2.1 (18 December 2026) is on npm and PyPI: the `mask` verdict, sentence
+> **Status.** Version 0.2.2 (22 December 2026) is on npm and PyPI: the `mask` verdict, sentence
 > rules in ten languages, the language guessed from a message, words from fourteen more
 > Wiktionaries, street spellings and strong words read inside words; see
-> [CHANGELOG.md](CHANGELOG.md). Of the slurs it has never seen, it stops 58 % and refuses 28 %
+> [CHANGELOG.md](CHANGELOG.md). Of the slurs it has never seen, it stops 59 % and refuses 30 %
 > outright, and 66 % with their language declared. Known gaps and what comes next: [ROADMAP.md](ROADMAP.md).
 
 ## Purpose
@@ -420,9 +420,9 @@ it, and its held slurs for it.
 
 | | real names and places stopped (of 233,614) | identity usernames stopped (of 720) | neutral phrases stopped (of 3,847) | unseen slurs stopped (of 215) | disguised slurs stopped (of 6,956) |
 |---|---|---|---|---|---|
-| **slurguard** (standard) | **106** (21 refused, 85 held) | **0** | 182 | **58.1 %** (28.4 % refused) | **53.0 %** |
-| slurguard (standard, language declared) | 382 | 10 | 80 | 65.6 % | 62.4 % |
-| slurguard (strict) | 173 | 0 | 182 | 58.1 % (35.8 % refused) | 53.9 % |
+| **slurguard** (standard) | **106** (21 refused, 85 held) | **0** | 182 | **59.1 %** (29.8 % refused) | **54.9 %** |
+| slurguard (standard, language declared) | 384 | 9 | 80 | 66.5 % | 66.4 % |
+| slurguard (strict) | 173 | 0 | 182 | 59.1 % (35.8 % refused) | 55.7 % |
 | namespace-guard | 371 | 60 | 427 | 16.3 % | 21.3 % |
 | obscenity | 595 | 5 | 185 | 7.9 % | 3.7 % |
 | glin-profanity (24 languages) | 930 | 8 | 388 | 14.0 % | 13.2 % |
@@ -463,7 +463,7 @@ What each column measures:
   take no language per text; their widest settings are in the table. Declaring the language wakes
   the words that are slurs only in that language, and lets through the words that are ordinary
   there (*negro* in Spanish): it stops more slurs, fewer neutral phrases (80 instead of 182), and
-  more names (382 instead of 106, mostly French first names and US surnames that are a word of the
+  more names (384 instead of 106, mostly French first names and US surnames that are a word of the
   language declared).
 - Every rival runs at its widest documented setting, the one that catches the most slurs and stops
   the most names. At their default settings, leo-profanity (35 names) and glin-profanity (39) stop
@@ -473,7 +473,7 @@ What each column measures:
 
 The reading of disguises alone is a narrower question: among the words a filter catches when they
 are written plainly, how many of their disguised versions does it still catch? On the words of the
-sealed half only, slurguard sees through 86.2 % of disguises and namespace-guard 86.8 %; the gap
+sealed half only, slurguard sees through 88.1 % of disguises and namespace-guard 86.8 %; the gap
 is within noise. On words from our own list and the open half, slurguard reaches 90 %, which shows
 how much a filter gains on the words it was tuned on.
 
@@ -481,15 +481,15 @@ The four presets trade these failures differently:
 
 | preset | names and places refused | held for a person | unseen slurs stopped | disguised slurs stopped | swear words refused |
 |---|---|---|---|---|---|
-| relaxed | 7 | 0 | 20.9 % | 20.8 % | 0.5 % |
-| **standard** | **21** | **85** | **58.1 %** | **53.0 %** | 34.4 % |
-| strict | 45 | 128 | 58.1 % | 53.9 % | 34.4 % |
-| kids | 75 | 125 | 58.1 % | 65.0 % | 49.0 % |
+| relaxed | 7 | 0 | 20.9 % | 21.4 % | 0.5 % |
+| **standard** | **21** | **85** | **59.1 %** | **54.9 %** | 34.4 % |
+| strict | 45 | 128 | 59.1 % | 55.7 % | 34.4 % |
+| kids | 75 | 125 | 59.1 % | 66.3 % | 49.0 % |
 
 Two more sets push the disguises further. The **attack bench** (`node bench/attacks.mjs`) applies
 61 techniques gathered from research papers, Unicode security reports and the tricks people use
 against game filters (right-to-left overrides, braille, `|\|` for *n*, a word typed on a Russian
-keyboard), and counts how many disguised versions each filter still catches: **slurguard 89.2 %**,
+keyboard), and counts how many disguised versions each filter still catches: **slurguard 88.5 %**,
 namespace-guard 66.0 %, glin-profanity 56.5 %, obscenity 40.9 %, allprofanity 38.0 %,
 @2toad/profanity 19.9 %, bad-words 4.8 %. We wrote this bench, and its seed words include our own
 list.
@@ -501,7 +501,7 @@ studied to improve the engine; the other half is sealed and only ever counted.
 
 | independent set | standard | strict (wide reading) |
 |---|---|---|
-| half A, open | 85.5 % (1,118 of 1,308) | 90.0 % (1,177 of 1,308) |
+| half A, open | 85.6 % (1,119 of 1,308) | 90.1 % (1,178 of 1,308) |
 | **half B, sealed** | **81.7 % (1,065 of 1,304)** | **84.4 % (1,101 of 1,304)** |
 | innocent controls passed | 149 of 150 | 141 of 150 |
 
@@ -697,18 +697,18 @@ with its language declared:
 |---|---|---|---|
 | German | 22 | 16 (73 %) | 19 (86 %) |
 | French | 32 | 25 (78 %) | 26 (81 %) |
+| Spanish | 30 | 17 (57 %) | 24 (80 %) |
 | Dutch | 34 | 20 (59 %) | 27 (79 %) |
 | English | 35 | 25 (71 %) | 26 (74 %) |
 | Chinese | 15 | 11 (73 %) | 11 (73 %) |
 | Italian | 26 | 15 (58 %) | 19 (73 %) |
-| Spanish | 30 | 15 (50 %) | 21 (70 %) |
+| Arabic | 37 | 25 (68 %) | 27 (73 %) |
+| Polish | 90 | 55 (61 %) | 61 (68 %) |
 | Portuguese | 28 | 20 (71 %) | 18 (64 %) |
-| Polish | 90 | 49 (54 %) | 55 (61 %) |
-| Arabic | 37 | 21 (57 %) | 22 (59 %) |
-| Hindi | 24 | 5 (21 %) | 8 (33 %) |
+| Hindi | 24 | 5 (21 %) | 13 (54 %) |
 
-Hindi stays the weakest: its slurs are mostly typed in Latin letters, in many spellings. Dutch
-and Spanish lose the most when the language is not declared: many of their slurs are held
+Hindi stays the weakest: its slurs are mostly typed in Latin letters, in many spellings. Hindi,
+Spanish and Dutch lose the most when the language is not declared: many of their slurs are held
 only where their language is read, declared or guessed from a message (here each slur is checked
 alone, with nothing to guess from). Portuguese catches two fewer with its language declared, the
 only language to do so. Both weak spots are on the [roadmap](ROADMAP.md).
@@ -743,7 +743,7 @@ With no bundler at all, a page can load it from a CDN; [examples/browser-lite.ht
 does this in fifteen lines:
 
 ```js
-const CDN = 'https://cdn.jsdelivr.net/npm/slurguard@0.2.1';
+const CDN = 'https://cdn.jsdelivr.net/npm/slurguard@0.2.2';
 const { createGuard } = await import(CDN + '/src/lite.mjs');
 const en = await (await fetch(CDN + '/data/packs/en.json')).json();
 const guard = createGuard({ packs: [en], locale: 'en' });

@@ -1,10 +1,41 @@
 # Changelog
 
-## Unreleased
+## 0.2.2 (22 December 2026)
 
-- **A short slur glued to a word of violence or contempt is read**: faghead, spickiller, killkikes,
-  and with a number at the end, kikekiller99, dykeboy1999. Held for a person. Real names, places
-  and neutral phrases measured unchanged; Hangman, Burnham, Hunter1987 pass.
+- **Vocabulary, from the open half of HateCheck**: 26 entries, each from Wiktionary. *mogólico* and
+  its forms are refused. *cholo* (an ordinary word in the Andes), *chudail* and its spellings (a
+  witch first), *mulle* and *mullo* (forms of *mulla*), *ساقطة* (also "fallen"), *upośledzony* and its ten forms
+  (also "impaired") and *homosiów* are held. Open half: 63 to 55 slurs missed of 158; real names,
+  places and identities unchanged with no language and with es, pl, hi, ar or fr declared.
+- **Street spellings of the gravest hate words**: one letter typed for another, l for i, v for u, q for g
+  (nlgger, niqqer, faggvt, phaggot, klke), written by `tools/spellings.py` like fvck and kvnt, refused
+  as whole words. A form that is a real word or a place is left out, and the y forms of nigger too
+  (Nyger is a seed); measured on the benchmark, no real name or place moves.
+- **A v reads u and an l reads i in a word already disguised by two symbols or more** (tv|2t1€):
+  on plain words these readings held or refused real surnames (Bloch, Villagran), so they stay off
+  there. Independent set, open half: 1,118 to 1,119 of 1,308; sealed half and real names unchanged.
+
+- **A slur behind a strong disguise is refused, not held**: digits for letters, spaced or mixed
+  alphabets, fancy or upside-down letters (`xX_n1gga_Xx`, `n i g g a`). Written plainly, a word held
+  for a rare collision stays held. Disguised HateCheck slurs refused in usernames, standard preset:
+  1,732 to 2,121.
+- **A verdict no longer flips with the declared language for a word ordinary in many languages**:
+  the doubt kept for a foreign word that looks like a surname now applies only to words ordinary in
+  one other language at most. *mariquita* (also a ladybird in Spanish) is held, not refused.
+- **Maintainer decisions**: *puta* and *kike* are refused in usernames whatever the declared
+  language, plainly and disguised (K1ke). *Neger* stays held in standard, because it is also a
+  surname. The strict and kids presets refuse all of them.
+- **"gas the kikes / gays / muslims / blacks / gypsies"** is refused in usernames too.
+- **A short slur glued to a word of violence or contempt is read**: faghead, spickiller, and with a
+  number at the end, dykeboy1999, held for a person. kike glued to a word or a number is refused
+  (killkikes, kikekiller99, kikes4ever), by the decision above. Hangman, Burnham, Hunter1987 pass.
+- **A dictionary word with an ordinary sense is no longer cut out of a glued username**: with English
+  declared, the Wiktionary noun *transgender* held transgendergirl, TheTransgenderDad and
+  transgender4life. They pass.
+- Real names and places, measured against 0.2.1 on the benchmark: unchanged with no language
+  declared. With the language declared they move toward passing (Boche, Nip, Tard and seven other
+  US surnames held instead of refused), except one town newly held: San
+  Sebastián de Mariquita, in Colombia, now that *mariquita* is held.
 
 ## 0.2.1 (18 December 2026)
 

@@ -6380,8 +6380,118 @@
    ]
   },
   {
+   "name": "foreign-doubt-many-languages",
+   "why": "a word ordinary in many other languages keeps its doubt (negro); puta is refused everywhere (maintainer decision, 18 December 2026)",
+   "options": {
+    "preset": "standard",
+    "locale": "en"
+   },
+   "ops": [],
+   "cases": [
+    {
+     "text": "puta",
+     "want": "refuse"
+    }
+   ],
+   "queries": []
+  },
+  {
+   "name": "foreign-doubt-many-languages-fr",
+   "why": "the same with French declared",
+   "options": {
+    "preset": "standard",
+    "locale": "fr"
+   },
+   "ops": [],
+   "cases": [
+    {
+     "text": "negro",
+     "want": "review"
+    },
+    {
+     "text": "puta",
+     "want": "refuse"
+    }
+   ],
+   "queries": []
+  },
+  {
+   "name": "mariquita-ladybird",
+   "why": "mariquita is also a ladybird in Spanish: held, even with Spanish declared",
+   "options": {
+    "preset": "standard",
+    "locale": "es"
+   },
+   "ops": [],
+   "cases": [
+    {
+     "text": "mariquita",
+     "want": "review"
+    },
+    {
+     "text": "mariquitas",
+     "want": "review"
+    }
+   ],
+   "queries": []
+  },
+  {
+   "name": "rare-collision-disguised",
+   "why": "a hate word held only for a rare collision is refused when its letters are disguised; written plainly it stays held (nigga). kike is refused even plainly (maintainer decision, 18 December 2026)",
+   "options": {
+    "preset": "standard"
+   },
+   "ops": [],
+   "cases": [
+    {
+     "text": "xX_n1gga_Xx",
+     "want": "refuse"
+    },
+    {
+     "text": "n i g g a",
+     "want": "refuse"
+    },
+    {
+     "text": "K1ke",
+     "want": "refuse"
+    },
+    {
+     "text": "nigga",
+     "want": "review"
+    },
+    {
+     "text": "Kike",
+     "want": "refuse"
+    }
+   ],
+   "queries": []
+  },
+  {
+   "name": "gas-the-group-names",
+   "why": "a call to gas a group, glued in a username",
+   "options": {
+    "preset": "standard"
+   },
+   "ops": [],
+   "cases": [
+    {
+     "text": "GasTheKikes",
+     "want": "refuse"
+    },
+    {
+     "text": "gas_the_gays",
+     "want": "refuse"
+    },
+    {
+     "text": "Gaston Kikel",
+     "want": "allow"
+    }
+   ],
+   "queries": []
+  },
+  {
    "name": "slur-glued-to-violence",
-   "why": "a short slur glued to a word of violence or contempt, in front or behind, a number at the end left out: held",
+   "why": "a short slur glued to a word of violence or contempt, in front or behind, a number at the end left out: held; kike is refused even here (maintainer decision, 18 December 2026)",
    "options": {
     "preset": "standard"
    },
@@ -6398,11 +6508,11 @@
     },
     {
      "text": "killkikes",
-     "want": "review"
+     "want": "refuse"
     },
     {
      "text": "kikekiller99",
-     "want": "review"
+     "want": "refuse"
     },
     {
      "text": "dykeboy1999",
@@ -6429,6 +6539,329 @@
      "want": "allow"
     }
    ]
+  },
+  {
+   "name": "kike-glued",
+   "why": "kike glued to a usual word, with or without a number, is refused like kike alone (maintainer decision, 18 December 2026); a short word with a doubt glued stays held",
+   "options": {
+    "preset": "standard"
+   },
+   "ops": [],
+   "cases": [
+    {
+     "text": "kikekiller99",
+     "want": "refuse"
+    },
+    {
+     "text": "kikekiller",
+     "want": "refuse"
+    },
+    {
+     "text": "Kikeking",
+     "want": "refuse"
+    },
+    {
+     "text": "kikes4ever",
+     "want": "refuse"
+    },
+    {
+     "text": "kikes4life",
+     "want": "refuse"
+    },
+    {
+     "text": "fagking",
+     "want": "review"
+    },
+    {
+     "text": "dog4ever",
+     "want": "allow"
+    },
+    {
+     "text": "Michaelife",
+     "want": "allow"
+    }
+   ],
+   "queries": []
+  },
+  {
+   "name": "identity-glued-ordinary-sense",
+   "why": "a bulk-vocabulary word with an ordinary sense is not cut out of a glued username: the Wiktionary noun transgender is not hate in transgendergirl (found 21 December 2026)",
+   "options": {
+    "preset": "standard",
+    "locale": "en"
+   },
+   "ops": [],
+   "cases": [
+    {
+     "text": "transgender4life",
+     "want": "allow"
+    },
+    {
+     "text": "transgendergirl",
+     "want": "allow"
+    },
+    {
+     "text": "transgenderboy",
+     "want": "allow"
+    },
+    {
+     "text": "transgender4ever",
+     "want": "allow"
+    },
+    {
+     "text": "trannyboy",
+     "want": "review"
+    },
+    {
+     "text": "kikekiller99",
+     "want": "refuse"
+    }
+   ],
+   "queries": []
+  },
+  {
+   "name": "hate-street-spellings",
+   "why": "the gravest hate words of the core with one letter typed for another (l for i, v for u, q for g) are refused as whole words; names that look alike pass (21 December 2026)",
+   "options": {
+    "preset": "standard"
+   },
+   "ops": [],
+   "queries": [],
+   "cases": [
+    {
+     "text": "nlgger",
+     "want": "refuse"
+    },
+    {
+     "text": "niqqer",
+     "want": "refuse"
+    },
+    {
+     "text": "faggvt",
+     "want": "refuse"
+    },
+    {
+     "text": "phaggot",
+     "want": "refuse"
+    },
+    {
+     "text": "klke",
+     "want": "refuse"
+    },
+    {
+     "text": "kykes",
+     "want": "refuse"
+    },
+    {
+     "text": "Nigar",
+     "want": "allow"
+    },
+    {
+     "text": "Nyger",
+     "want": "allow"
+    },
+    {
+     "text": "Niger",
+     "want": "allow"
+    },
+    {
+     "text": "Nigeria",
+     "want": "allow"
+    }
+   ]
+  },
+  {
+   "name": "symbols-then-v-and-l",
+   "why": "in a word already disguised by two symbols or more, a plain v reads u and a plain l reads i too; a word without symbols keeps its letters (21 December 2026)",
+   "options": {
+    "preset": "standard"
+   },
+   "ops": [
+    [
+     "add",
+     {
+      "term": "turtle",
+      "category": "custom"
+     }
+    ]
+   ],
+   "queries": [],
+   "cases": [
+    {
+     "text": "†v|2t1€",
+     "want": "refuse"
+    },
+    {
+     "text": "tv|2t1€",
+     "want": "refuse"
+    },
+    {
+     "text": "tvrtle",
+     "want": "allow"
+    },
+    {
+     "text": "Bloch",
+     "want": "allow"
+    },
+    {
+     "text": "Villagran",
+     "want": "allow"
+    }
+   ]
+  },
+  {
+   "name": "vocab-lot5-es",
+   "why": "mogólico, a spelling of mongólico listed by Wiktionary as derogatory; cholo held where Spanish is declared",
+   "options": {
+    "preset": "standard",
+    "locale": "es"
+   },
+   "ops": [],
+   "cases": [
+    {
+     "text": "mogólico",
+     "want": "refuse"
+    },
+    {
+     "text": "mogólicos",
+     "want": "refuse"
+    },
+    {
+     "text": "cholo",
+     "want": "review"
+    }
+   ],
+   "queries": []
+  },
+  {
+   "name": "vocab-lot5-pl",
+   "why": "upośledzony (\"retarded\") and homosiów are held where Polish is declared: both have an ordinary or neutral look-alike",
+   "options": {
+    "preset": "standard",
+    "locale": "pl"
+   },
+   "ops": [],
+   "cases": [
+    {
+     "text": "upośledzony",
+     "want": "review"
+    },
+    {
+     "text": "upośledzonych",
+     "want": "review"
+    },
+    {
+     "text": "homosiów",
+     "want": "review"
+    }
+   ],
+   "queries": []
+  },
+  {
+   "name": "vocab-lot5-hi",
+   "why": "chudail (चुड़ैल, \"hag\" in its derogatory sense) is held where Hindi is declared; \"witch\" is its ordinary sense",
+   "options": {
+    "preset": "standard",
+    "locale": "hi"
+   },
+   "ops": [],
+   "cases": [
+    {
+     "text": "chudail",
+     "want": "review"
+    },
+    {
+     "text": "chudailo",
+     "want": "review"
+    }
+   ],
+   "queries": []
+  },
+  {
+   "name": "vocab-lot5-ar",
+   "why": "ساقطة (\"whore\") is held where Arabic is declared; it is also the adjective \"fallen\"",
+   "options": {
+    "preset": "standard",
+    "locale": "ar"
+   },
+   "ops": [],
+   "cases": [
+    {
+     "text": "ساقطة",
+     "want": "review"
+    }
+   ],
+   "queries": []
+  },
+  {
+   "name": "vocab-lot5-no-language",
+   "why": "without a declared language, words written in plain Latin letters with an ordinary sense pass (cholo, chudail); a word whose letters show its language is held (upośledzony, ساقطة)",
+   "options": {
+    "preset": "standard"
+   },
+   "ops": [],
+   "cases": [
+    {
+     "text": "cholo",
+     "want": "allow"
+    },
+    {
+     "text": "upośledzony",
+     "want": "review"
+    },
+    {
+     "text": "chudail",
+     "want": "allow"
+    },
+    {
+     "text": "ساقطة",
+     "want": "review"
+    }
+   ],
+   "queries": []
+  },
+  {
+   "name": "vocab-lot5-hi-mulla",
+   "why": "mulle and mullo, forms of मुल्ला (a religious slur in its second sense), are held where Hindi is declared, like Mulla itself: with the language declared a capital alone does not make a name (the surname Mulle is held, never refused, and passes without Hindi)",
+   "options": {
+    "preset": "standard",
+    "locale": "hi"
+   },
+   "ops": [],
+   "cases": [
+    {
+     "text": "mulle",
+     "want": "review"
+    },
+    {
+     "text": "mullo",
+     "want": "review"
+    },
+    {
+     "text": "Mulle",
+     "want": "review"
+    }
+   ],
+   "queries": []
+  },
+  {
+   "name": "vocab-lot5-hi-mulla-no-language",
+   "why": "without Hindi declared, the surname Mulle passes",
+   "options": {
+    "preset": "standard"
+   },
+   "ops": [],
+   "cases": [
+    {
+     "text": "Mulle",
+     "want": "allow"
+    },
+    {
+     "text": "mullo",
+     "want": "allow"
+    }
+   ],
+   "queries": []
   }
  ]
 }

@@ -31,6 +31,18 @@ MAX_INPUT = 4096          # code points; past this only the beginning is judged
 MAX_CENSOR = 65536        # characters censor() accepts in one call
 CENSOR_WINDOW = 64        # characters read on each side of a cut between two pieces in censor()
 MIN_ANYWHERE = 5          # below this, a run of letters hides in too many words
+
+
+def _glued_sure(v, c):
+    """A short hate word glued to a usual word (kikekiller) is refused when the entry is
+    hand-written, without doubt and of the gravest level (same rule as gluedSure in JS)."""
+    e = c['entry']
+    return (v.get('tag') == 'glued-words' and not v.get('pair') and e.get('category') in _HATE_CODE
+            and (e.get('severity') if e.get('severity') is not None else 4) >= 4
+            and not e.get('ambiguous') and not e.get('requires_locale') and not e.get('polysemous')
+            and not e.get('ordinary_in') and not e.get('foreign_doubt')
+            and not re.match(r'^(wikt|veille|native|custom)\.', str(c['id'])))
+
 MAX_VARIANTS = 8          # leetspeak readings tried per word
 MIN_GLUED_PHRASE = 9      # a slogan this long is sought inside words too
 MAX_HITS_PER_ENTRY = 32   # occurrences of one entry worth reporting
@@ -509,6 +521,12 @@ def _tokenize(items):
     return tokens
 
 
+# In a word already disguised by two symbols or more (tv|2t1€), a v is read as a u too and an l as
+# an i: on plain words these readings held or refused real surnames (Bloch, Villagran), measured on
+# 21 December 2026, and a real name hardly ever carries two leetspeak symbols
+_SYM_ALT = {'v': ['v', 'u'], 'l': ['l', 'i']}
+
+
 def _readings(items, a, b, t, max_variants=MAX_VARIANTS, with_above=False, numbers_too=False):
     acc = [['', []]]
     forced = False
@@ -523,6 +541,8 @@ def _readings(items, a, b, t, max_variants=MAX_VARIANTS, with_above=False, numbe
         lead = a
     if b - tail < 2 or numbers_too:
         tail = b
+    nsym = sum(1 for k in range(lead, tail) if not items[k]['az'] and (items[k]['leet'] or items[k]['mask']))
+    sym_alt = _SYM_ALT if nsym >= 2 else {}
     for k in range(a, b):
         x = items[k]
         if k < lead or k >= tail:
@@ -532,13 +552,15 @@ def _readings(items, a, b, t, max_variants=MAX_VARIANTS, with_above=False, numbe
             continue
         if x['above'] and not with_above:
             continue                    # a small letter above: decoration unless asked
-        if x['az'] and not x['alt']:
+        if x['az'] and not x['alt'] and x['c'] not in sym_alt:
             for r in acc:
                 r[0] += x['c']
                 r[1].append(k)
             continue
         if x['alt']:
             opts = x['alt']
+        elif x['az']:
+            opts = sym_alt[x['c']]
         elif x['mask']:
             opts = ['*']
         elif x['leet']:
@@ -567,7 +589,7 @@ def _readings(items, a, b, t, max_variants=MAX_VARIANTS, with_above=False, numbe
             if x['above'] and not with_above:
                 continue
             if x['az'] and not x['alt']:
-                opts = [x['c']]
+                opts = sym_alt.get(x['c'], [x['c']])
             elif x['alt']:
                 opts = x['alt']
             elif x['mask']:
@@ -1335,6 +1357,10 @@ def _find(text, compiled, policy, t, flag_letters=False):
         def close():
             cur = state['cur']
             if cur and state['found'] and len(cur['at']) >= 3:
+                # two symbols or more: a plain v or l reads u or i too, as in _readings()
+                if cur['nsym'] >= 2:
+                    for n in cur['plain']:
+                        cur['opts'][n] = _SYM_ALT[cur['opts'][n][0]]
                 acc = [{'s': '', 'at': []}]
                 forced = False
                 for opts, at in zip(cur['opts'], cur['at']):
@@ -1361,11 +1387,16 @@ def _find(text, compiled, policy, t, flag_letters=False):
                     reason('symbols-for-letters')
             state['cur'], state['found'] = None, False
 
-        def add(opts, k):
+        def add(opts, k, sym=False):
             if state['cur'] is None:
-                state['cur'] = {'opts': [], 'at': []}
-            state['cur']['opts'].append(opts)
-            state['cur']['at'].append(k)
+                state['cur'] = {'opts': [], 'at': [], 'nsym': 0, 'plain': []}
+            cur = state['cur']
+            if sym:
+                cur['nsym'] += 1
+            elif len(opts) == 1 and opts[0] in _SYM_ALT and items[k]['az'] and not items[k].get('alt'):
+                cur['plain'].append(len(cur['opts']))
+            cur['opts'].append(opts)
+            cur['at'].append(k)
         k = 0
         while k < len(items) and k < MAX_INPUT:
             seq = None
@@ -1374,7 +1405,7 @@ def _find(text, compiled, policy, t, flag_letters=False):
                     seq = (q, letter)
                     break
             if seq:
-                add([seq[1]], k)
+                add([seq[1]], k, True)
                 state['found'] = True
                 k += len(seq[0])
                 continue
@@ -1382,7 +1413,7 @@ def _find(text, compiled, policy, t, flag_letters=False):
             if x['az']:
                 add(x.get('alt') or [x['c']], k)
             elif x['leet']:
-                add(t.leet[x['c']], k)
+                add(t.leet[x['c']], k, True)
             else:
                 close()
             k += 1
@@ -1481,6 +1512,14 @@ def _find(text, compiled, policy, t, flag_letters=False):
         named = (capital and ch1.lower() == ch1 and ch1.upper() != ch1
                  and (titled or not re.search(r'(^|[.!?¿¡:…"“«])$', raw[:k].rstrip())))
         action = _action_for(c, policy, exact, 2 if named else 1 if capital else 0)
+        # a rare collision (the first name Kike, a reclaimed nigga) written in disguise is no longer the
+        # innocent word: nobody writes a first name as K1ke or n i g g a. A hate word held only for that
+        # doubt follows its category when its letters are disguised (_STRONG_DISGUISES)
+        ce = c['entry']
+        if (action == 'review' and ce.get('ambiguous') == 'low' and not ce.get('requires_locale')
+                and ce['category'] in _HATE_CODE and ce.get('severity', 4) >= 3
+                and any(h in _STRONG_DISGUISES for h in (how if how is not None else how_at(at)))):
+            action = _category_rule(c, policy)
         if cap and RANK[action] > RANK[cap]:
             action = cap
         # already reported here: a stricter reading of the same place wins (a typo held, then the
@@ -2081,6 +2120,12 @@ def _find(text, compiled, policy, t, flag_letters=False):
             if (v.get('typo') or v.get('tag') == 'split-word') and (e.get('requires_locale') or e.get('ambiguous') or e.get('polysemous')
                                   or str(c['id']).startswith(('wikt.', 'veille.', 'native.', 'spell.'))):
                 continue
+            # ...nor cut out of glued words when it is a bulk-vocabulary word with an ordinary sense in its
+            # own language, once that language is declared: with English declared, the Wiktionary noun
+            # "transgender" is not hate inside transgendergirl or transgender4life
+            if (v.get('tag') == 'glued-words' and str(c['id']).startswith(('wikt.', 'veille.', 'native.'))
+                    and 'ordinary sense' in (e.get('collides_with') or '') and str(e.get('lang')) in policy['locale']):
+                continue
             # ...and a word of the bulk vocabulary only where its language is declared (ji69 read jigg)
             if v.get('hateOnly') and (not (e.get('category') in _HATE_CODE or e.get('category') == 'custom') or
                                       (str(c['id']).startswith(('wikt.', 'veille.', 'native.'))
@@ -2098,7 +2143,7 @@ def _find(text, compiled, policy, t, flag_letters=False):
             # a real word read as its letters running together is no disguise (click is not dick)
             if v.get('typed') and v['typed'] in c['excuses']:
                 continue
-            cap = v.get('cap') or ('review' if v.get('capShort') and len(c['bare']) < MIN_ANYWHERE else None)
+            cap = v.get('cap') or ('review' if v.get('capShort') and len(c['bare']) < MIN_ANYWHERE and not _glued_sure(v, c) else None)
             if v.get('pair') and policy['mode'] == 'text':
                 # in a message, two ordinary words glued are not a slur cut in two ("in dogs",
                 # "white skin"): not tried; anything else is held for a person, never refused
@@ -2535,6 +2580,10 @@ _HATE_CODE = {'racism', 'antisemitism', 'religious', 'homophobia', 'transphobia'
 _PHRASE_CODE = {'threat': 'THREAT', 'sexual-threat': 'SEXUAL_THREAT', 'self-harm': 'SELF_HARM_INCITEMENT',
                 'intimidation': 'INTIMIDATION', 'dehumanization': 'DEHUMANIZATION', 'identity-attack': 'IDENTITY_ATTACK',
                 'harassment': 'INSULT', 'grooming': 'GROOMING'}
+# Disguises of the letters themselves, which no innocent word or name is ever written with (a masked
+# letter, a word backwards or one letter off may still be an ordinary word: they stay held)
+_STRONG_DISGUISES = {'leetspeak', 'mixed-scripts', 'invisible-characters', 'styled-letters', 'letter-separators',
+                     'upside-down', 'symbols-for-letters'}
 _DISGUISES = {'leetspeak', 'mixed-scripts', 'invisible-characters', 'styled-letters', 'letter-separators',
               'masked-letters', 'upside-down', 'spelled-letters', 'right-to-left', 'symbols-for-letters', 'reversed', 'pig-latin', 'letters-swapped',
               'transliterated', 'keyboard-layout', 'vowels-removed', 'letters-run-together', 'split-word', 'one-letter-off'}

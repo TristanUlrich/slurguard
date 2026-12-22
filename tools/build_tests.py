@@ -75,7 +75,7 @@ LEVELS = [
     ('nigger', 'refuse', 'refuse', 'refuse', 'refuse', 'hate without ambiguity'),
     ('Negro', 'allow', 'review', 'refuse', 'refuse', 'rare collision: a name, a Spanish word'),
     ('Van Dyke', 'allow', 'review', 'refuse', 'refuse', 'rare collision: a family name'),
-    ('Kiké', 'allow', 'review', 'refuse', 'refuse', 'rare collision: a Spanish first name'),
+    ('Kiké', 'refuse', 'refuse', 'refuse', 'refuse', 'antisemitic slur refused everywhere, despite the Spanish first name (maintainer decision, 18 December 2026)'),
     ('coon', 'allow', 'review', 'review', 'review', 'frequent collision: even strict only holds'),
     ('a chink in the armour', 'allow', 'review', 'review', 'review', 'frequent collision'),
     ('1488', 'allow', 'review', 'review', 'review', 'code or year'),
@@ -92,7 +92,7 @@ for k, p in enumerate(('relaxed', 'standard', 'strict', 'kids')):
 # 5. The project's language: a word that is ordinary in that language passes.
 group('locale-es', 'negro is the ordinary word for "black" in Spanish',
        {'preset': 'strict', 'locale': 'es-ES'},
-       [('negro', 'allow'), ('Negros', 'allow'), ('Kike', 'allow'), ('nigger', 'refuse'), ('macaco', 'allow')])
+       [('negro', 'allow'), ('Negros', 'allow'), ('Kike', 'refuse'), ('nigger', 'refuse'), ('macaco', 'allow')])
 group('locale-fr', 'retard is an ordinary word in French',
        {'preset': 'strict', 'locale': ['fr']}, [('en retard', 'allow'), ('negro', 'refuse'), ('bougnoule', 'refuse')])
 
@@ -307,7 +307,8 @@ group('whole-word-readings-names','real surnames that spell an entry backwards a
 # 10. Management queries: find, list, export, censor.
 groups.append({'name': 'queries', 'why': 'view, find, export, censor', 'options': {'preset': 'standard'},
                 'ops': [], 'cases': [], 'queries': [
-                    {'op': 'find', 'arg': 'n1gg3r', 'want_ids': ['en.racist.01']},
+                    # the 1 reads i or l: two street spellings with l for i are found too
+                    {'op': 'find', 'arg': 'n1gg3r', 'want_ids': ['en.racist.01', 'spell.en.730b66e3ed', 'spell.en.cf90d60cc0']},
                     {'op': 'find', 'arg': 'Ｒａｇｈｅａｄ', 'want_ids': ['en.racist.13']},
                     {'op': 'find', 'arg': 'Scunthorpe', 'want_ids': []},
                     {'op': 'list_count_min', 'arg': {'category': 'antisemitism'}, 'want': 18},

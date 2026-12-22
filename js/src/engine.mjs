@@ -18,6 +18,15 @@ const MAX_INPUT = 4096;         // code points; past this only the beginning is 
 const MAX_CENSOR = 65536;       // characters censor() accepts in one call
 const CENSOR_WINDOW = 64;       // characters read on each side of a cut between two pieces in censor()
 const MIN_ANYWHERE = 5;         // below this, a run of letters hides in too many words
+// A short hate word glued to a usual word (kikekiller, kikeking) is refused, not held, when the
+// entry is hand-written in the core (not a word a project added), without any doubt and of the gravest level: the doubt that holds short
+// glued words is a collision inside an ordinary word, and such an entry has none.
+function gluedSure(v, c) {
+  const e = c.entry;
+  return v.tag === 'glued-words' && !v.pair && HATE_CODE.has(e.category) && (e.severity ?? 4) >= 4 &&
+    !e.ambiguous && !e.requires_locale && !e.polysemous && !e.ordinary_in && !e.foreign_doubt &&
+    !/^(wikt|veille|native|custom)\./.test(String(c.id));
+}
 const MAX_VARIANTS = 8;         // leetspeak readings tried per word
 const MIN_GLUED_PHRASE = 9;      // a slogan this long is sought inside words too
 const MAX_HITS_PER_ENTRY = 32;  // occurrences of one entry worth reporting
@@ -264,6 +273,11 @@ function tokenize(items) {
 
 // The readings of a run of stream items: every leetspeak choice, letters a to z only,
 // masks kept as '*'. Each reading keeps, for each of its letters, the stream index.
+// In a word already disguised by two symbols or more (tv|2t1€), a v is read as a u too and an l as
+// an i: on plain words these readings held or refused real surnames (Bloch, Villagran), measured on
+// 21 December 2026, and a real name hardly ever carries two leetspeak symbols
+const SYM_ALT = Object.freeze(Object.assign(Object.create(null), { v: ['v', 'u'], l: ['l', 'i'] }));
+
 function readings(items, from, to, t, maxVariants = MAX_VARIANTS, withAbove = false, numbersToo = false) {
   let acc = [{ s: '', at: [] }];
   let forced = false;
@@ -274,13 +288,17 @@ function readings(items, from, to, t, maxVariants = MAX_VARIANTS, withAbove = fa
   while (tail > from && items[tail - 1].d09) tail--;
   if (lead - from < 2 || numbersToo) lead = from;
   if (to - tail < 2 || numbersToo) tail = to;
+  let nsym = 0;
+  for (let k = lead; k < tail; k++) if (!items[k].az && (items[k].leet || items[k].mask)) nsym++;
+  const symAlt = nsym >= 2 ? SYM_ALT : null;
   for (let k = from; k < to; k++) {
     const x = items[k];
     if (k < lead || k >= tail) { for (const a of acc) { a.s += x.c; a.at.push(k); } continue; }
     if (x.above && !withAbove) continue;              // a small letter above: decoration unless asked
     let opts;
-    if (x.az && !x.alt) { for (const a of acc) { a.s += x.c; a.at.push(k); } continue; }
+    if (x.az && !x.alt && !symAlt?.[x.c]) { for (const a of acc) { a.s += x.c; a.at.push(k); } continue; }
     if (x.alt) opts = x.alt;
+    else if (x.az) opts = symAlt[x.c];
     else if (x.mask) opts = ['*'];
     else if (x.leet) opts = t.leet.get(x.c);
     else continue;                                   // other scripts, other digits: not latin letters
@@ -302,7 +320,7 @@ function readings(items, from, to, t, maxVariants = MAX_VARIANTS, withAbove = fa
       const x = items[k];
       if (k < lead || k >= tail) { last.s += x.c; last.at.push(k); continue; }
       if (x.above && !withAbove) continue;
-      const opts = x.az && !x.alt ? [x.c] : x.alt ? x.alt : x.mask ? ['*'] : x.leet ? t.leet.get(x.c) : null;
+      const opts = x.az && !x.alt ? symAlt?.[x.c] ?? [x.c] : x.alt ? x.alt : x.mask ? ['*'] : x.leet ? t.leet.get(x.c) : null;
       if (!opts) continue;
       const o = opts[opts.length - 1];
       if (o) { last.s += o; last.at.push(k); }
@@ -1051,6 +1069,8 @@ function find(text, compiled, policy, t, flagLetters = false) {
     // up to MAX_VARIANTS combinations, then one more with the last value everywhere
     const close = () => {
       if (cur && found && cur.at.length >= 3) {
+        // two symbols or more: a plain v or l reads u or i too, as in readings()
+        if (cur.nsym >= 2) for (const n of cur.plain) cur.opts[n] = SYM_ALT[cur.opts[n][0]];
         let acc = [{ s: '', at: [] }];
         let forced = false;
         cur.opts.forEach((opts, n) => {
@@ -1077,7 +1097,12 @@ function find(text, compiled, policy, t, flagLetters = false) {
       }
       cur = null; found = false;
     };
-    const add = (opts, at) => { (cur ??= { opts: [], at: [] }).opts.push(opts); cur.at.push(at); };
+    const add = (opts, at, sym) => {
+      cur ??= { opts: [], at: [], nsym: 0, plain: [] };
+      if (sym) cur.nsym++;
+      else if (opts.length === 1 && SYM_ALT[opts[0]] && items[at].az && !items[at].alt) cur.plain.push(cur.opts.length);
+      cur.opts.push(opts); cur.at.push(at);
+    };
     while (k < items.length && k < MAX_INPUT) {
       let seq = null;
       for (const [q, letter] of t.sequences.get(items[k].s) ?? []) {
@@ -1085,10 +1110,10 @@ function find(text, compiled, policy, t, flagLetters = false) {
         for (let m = 0; ok && m < q.length; m++) if (items[k + m].s !== q[m]) ok = false;
         if (ok) { seq = [q, letter]; break; }
       }
-      if (seq) { add([seq[1]], k); found = true; k += seq[0].length; continue; }
+      if (seq) { add([seq[1]], k, true); found = true; k += seq[0].length; continue; }
       const x = items[k];
       if (x.az) add(x.alt?.length ? x.alt : [x.c], k);
-      else if (x.leet) add(t.leet.get(x.c), k);
+      else if (x.leet) add(t.leet.get(x.c), k, true);
       else close();
       k++;
     }
@@ -1164,6 +1189,11 @@ function find(text, compiled, policy, t, flagLetters = false) {
     const named = capital && ch1.toLowerCase() === ch1 && ch1.toUpperCase() !== ch1 &&
       (titled || !/(^|[.!?¿¡:…"“«])$/u.test(src.slice(0, at0).trimEnd()));
     let action = actionFor(c, policy, exact, named ? 2 : capital ? 1 : 0);
+    // a rare collision (the first name Kike, a reclaimed nigga) written in disguise is no longer the
+    // innocent word: nobody writes a first name as K1ke or n i g g a. A hate word held only for that
+    // doubt follows its category when its letters are disguised (STRONG_DISGUISES)
+    if (action === 'review' && c.entry.ambiguous === 'low' && !c.entry.requires_locale && HATE_CODE.has(c.entry.category) &&
+      (c.entry.severity ?? 4) >= 3 && (how ?? howAt(at)).some((h) => STRONG_DISGUISES.has(h))) action = categoryRule(c, policy);
     if (cap && RANK[action] > RANK[cap]) action = cap;
     // already reported here: a stricter reading of the same place wins (a typo held, then the
     // lookalikes refused: refused)
@@ -1703,6 +1733,10 @@ function find(text, compiled, policy, t, flagLetters = false) {
       // ...and two words are glued back together only for those words too: "ça va" is two words of
       // French, not the contextual cava; nor for a street spelling, itself a disguise ("5 hits" is not shitts)
       if ((v.typo || v.tag === 'split-word') && (c.entry.requires_locale || c.entry.ambiguous || c.entry.polysemous || /^(wikt|veille|native|spell)\./.test(String(c.id)))) continue;
+      // ...nor cut out of glued words when it is a bulk-vocabulary word with an ordinary sense in its
+      // own language, once that language is declared: with English declared, the Wiktionary noun
+      // "transgender" is not hate inside transgendergirl or transgender4life
+      if (v.tag === 'glued-words' && /^(wikt|veille|native)\./.test(String(c.id)) && /ordinary sense/.test(c.entry.collides_with ?? '') && policy.locale.includes(String(c.entry.lang))) continue;
       // ...and a word of the bulk vocabulary only where its language is declared (ji69 read jigg)
       if (v.hateOnly && (!(HATE_CODE.has(c.entry.category) || c.entry.category === 'custom') ||
         (/^(wikt|veille|native)\./.test(String(c.id)) && !policy.locale.includes(String(c.entry.lang))))) continue;
@@ -1713,7 +1747,7 @@ function find(text, compiled, policy, t, flagLetters = false) {
       if (v.r && (c.excuses.includes(v.r.s) || policy.allowBare.includes(v.r.s))) continue;
       // a real word read as its letters running together is no disguise (click is not dick)
       if (v.typed && c.excuses.includes(v.typed)) continue;
-      let cap = v.cap ?? (v.capShort && c.bare.length < MIN_ANYWHERE ? 'review' : undefined);
+      let cap = v.cap ?? (v.capShort && c.bare.length < MIN_ANYWHERE && !gluedSure(v, c) ? 'review' : undefined);
       if (v.pair && policy.mode === 'text') {
         // in a message, two ordinary words glued are not a slur cut in two ("in dogs",
         // "white skin"): not tried; anything else is held for a person, never refused
@@ -2056,6 +2090,11 @@ const PHRASE_CODE = { threat: 'THREAT', 'sexual-threat': 'SEXUAL_THREAT', 'self-
 const DISGUISES = new Set(['leetspeak', 'mixed-scripts', 'invisible-characters', 'styled-letters', 'letter-separators',
   'masked-letters', 'upside-down', 'spelled-letters', 'right-to-left', 'symbols-for-letters', 'reversed', 'pig-latin', 'letters-swapped', 'transliterated',
   'keyboard-layout', 'vowels-removed', 'letters-run-together', 'split-word', 'one-letter-off']);
+
+// Disguises of the letters themselves, which no innocent word or name is ever written with (a masked
+// letter, a word backwards or one letter off may still be an ordinary word: they stay held)
+const STRONG_DISGUISES = new Set(['leetspeak', 'mixed-scripts', 'invisible-characters', 'styled-letters', 'letter-separators',
+  'upside-down', 'symbols-for-letters']);
 
 // One code per verdict, for logs, metrics and the message shown to the user: why, never which word.
 function reasonCode(verdict, matches, reasons) {

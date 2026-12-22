@@ -1,4 +1,4 @@
-better_profanity: 334232.2 ms
-alt-profanity-check: 2066.8 ms
-slurguard Python (standard): 116592.1 ms
-SIXFINGERS (legacy, Python): 678845.7 ms
+better_profanity: 727313.4 ms
+alt-profanity-check: 2100.7 ms
+slurguard Python (standard): 150705.4 ms
+SIXFINGERS (legacy, Python): 746060.9 ms
