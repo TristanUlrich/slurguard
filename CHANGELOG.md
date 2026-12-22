@@ -2,9 +2,9 @@
 
 ## Unreleased
 
-- **Vocabulary, from the open half of HateCheck**: 25 entries, each from Wiktionary. *mogólico* and
+- **Vocabulary, from the open half of HateCheck**: 26 entries, each from Wiktionary. *mogólico* and
   its forms are refused. *cholo* (an ordinary word in the Andes), *chudail* and its spellings (a
-  witch first), *mulla* and its forms, *ساقطة* (also "fallen"), *upośledzony* and its ten forms
+  witch first), *mulle* and *mullo* (forms of *mulla*), *ساقطة* (also "fallen"), *upośledzony* and its ten forms
   (also "impaired") and *homosiów* are held. Open half: 63 to 55 slurs missed of 158; real names,
   places and identities unchanged with no language and with es, pl, hi, ar or fr declared.
 - **Street spellings of the gravest hate words**: one letter typed for another, l for i, v for u, q for g
