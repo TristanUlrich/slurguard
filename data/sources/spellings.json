@@ -6806,6 +6806,1491 @@
 "severity": 3,
 "match": "word",
 "meaning": "a street spelling of \"cunty\""
+},
+{
+"id": "spell.en.niggerz",
+"term": "niggerz",
+"lang": "en",
+"category": "racism",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"niggerz\""
+},
+{
+"id": "spell.en.niggurs",
+"term": "niggurs",
+"lang": "en",
+"category": "racism",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"niggers\""
+},
+{
+"id": "spell.en.niggurz",
+"term": "niggurz",
+"lang": "en",
+"category": "racism",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"niggerz\""
+},
+{
+"id": "spell.en.niggars",
+"term": "niggars",
+"lang": "en",
+"category": "racism",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"niggers\""
+},
+{
+"id": "spell.en.niggarz",
+"term": "niggarz",
+"lang": "en",
+"category": "racism",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"niggerz\""
+},
+{
+"id": "spell.en.nigggerz",
+"term": "nigggerz",
+"lang": "en",
+"category": "racism",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"niggerz\""
+},
+{
+"id": "spell.en.nigggurs",
+"term": "nigggurs",
+"lang": "en",
+"category": "racism",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"niggers\""
+},
+{
+"id": "spell.en.nigggurz",
+"term": "nigggurz",
+"lang": "en",
+"category": "racism",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"niggerz\""
+},
+{
+"id": "spell.en.nigggars",
+"term": "nigggars",
+"lang": "en",
+"category": "racism",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"niggers\""
+},
+{
+"id": "spell.en.nigggarz",
+"term": "nigggarz",
+"lang": "en",
+"category": "racism",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"niggerz\""
+},
+{
+"id": "spell.en.niqqer",
+"term": "niqqer",
+"lang": "en",
+"category": "racism",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"nigger\""
+},
+{
+"id": "spell.en.niqqers",
+"term": "niqqers",
+"lang": "en",
+"category": "racism",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"niggers\""
+},
+{
+"id": "spell.en.niqqerz",
+"term": "niqqerz",
+"lang": "en",
+"category": "racism",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"niggerz\""
+},
+{
+"id": "spell.en.niqqur",
+"term": "niqqur",
+"lang": "en",
+"category": "racism",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"nigger\""
+},
+{
+"id": "spell.en.niqqurs",
+"term": "niqqurs",
+"lang": "en",
+"category": "racism",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"niggers\""
+},
+{
+"id": "spell.en.niqqurz",
+"term": "niqqurz",
+"lang": "en",
+"category": "racism",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"niggerz\""
+},
+{
+"id": "spell.en.niqqar",
+"term": "niqqar",
+"lang": "en",
+"category": "racism",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"nigger\""
+},
+{
+"id": "spell.en.niqqars",
+"term": "niqqars",
+"lang": "en",
+"category": "racism",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"niggers\""
+},
+{
+"id": "spell.en.niqqarz",
+"term": "niqqarz",
+"lang": "en",
+"category": "racism",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"niggerz\""
+},
+{
+"id": "spell.en.niqquh",
+"term": "niqquh",
+"lang": "en",
+"category": "racism",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"nigger\""
+},
+{
+"id": "spell.en.niqquhs",
+"term": "niqquhs",
+"lang": "en",
+"category": "racism",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"niggers\""
+},
+{
+"id": "spell.en.niqquhz",
+"term": "niqquhz",
+"lang": "en",
+"category": "racism",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"niggerz\""
+},
+{
+"id": "spell.en.nlgger",
+"term": "nlgger",
+"lang": "en",
+"category": "racism",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"nigger\""
+},
+{
+"id": "spell.en.nlggers",
+"term": "nlggers",
+"lang": "en",
+"category": "racism",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"niggers\""
+},
+{
+"id": "spell.en.nlggerz",
+"term": "nlggerz",
+"lang": "en",
+"category": "racism",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"niggerz\""
+},
+{
+"id": "spell.en.nlggur",
+"term": "nlggur",
+"lang": "en",
+"category": "racism",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"nigger\""
+},
+{
+"id": "spell.en.nlggurs",
+"term": "nlggurs",
+"lang": "en",
+"category": "racism",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"niggers\""
+},
+{
+"id": "spell.en.nlggurz",
+"term": "nlggurz",
+"lang": "en",
+"category": "racism",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"niggerz\""
+},
+{
+"id": "spell.en.nlggar",
+"term": "nlggar",
+"lang": "en",
+"category": "racism",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"nigger\""
+},
+{
+"id": "spell.en.nlggars",
+"term": "nlggars",
+"lang": "en",
+"category": "racism",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"niggers\""
+},
+{
+"id": "spell.en.nlggarz",
+"term": "nlggarz",
+"lang": "en",
+"category": "racism",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"niggerz\""
+},
+{
+"id": "spell.en.nlgguh",
+"term": "nlgguh",
+"lang": "en",
+"category": "racism",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"nigger\""
+},
+{
+"id": "spell.en.nlgguhs",
+"term": "nlgguhs",
+"lang": "en",
+"category": "racism",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"niggers\""
+},
+{
+"id": "spell.en.nlgguhz",
+"term": "nlgguhz",
+"lang": "en",
+"category": "racism",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"niggerz\""
+},
+{
+"id": "spell.en.nlggger",
+"term": "nlggger",
+"lang": "en",
+"category": "racism",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"nigger\""
+},
+{
+"id": "spell.en.nlgggers",
+"term": "nlgggers",
+"lang": "en",
+"category": "racism",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"niggers\""
+},
+{
+"id": "spell.en.nlgggerz",
+"term": "nlgggerz",
+"lang": "en",
+"category": "racism",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"niggerz\""
+},
+{
+"id": "spell.en.nlgggur",
+"term": "nlgggur",
+"lang": "en",
+"category": "racism",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"nigger\""
+},
+{
+"id": "spell.en.nlgggurs",
+"term": "nlgggurs",
+"lang": "en",
+"category": "racism",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"niggers\""
+},
+{
+"id": "spell.en.nlgggurz",
+"term": "nlgggurz",
+"lang": "en",
+"category": "racism",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"niggerz\""
+},
+{
+"id": "spell.en.nlgggar",
+"term": "nlgggar",
+"lang": "en",
+"category": "racism",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"nigger\""
+},
+{
+"id": "spell.en.nlgggars",
+"term": "nlgggars",
+"lang": "en",
+"category": "racism",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"niggers\""
+},
+{
+"id": "spell.en.nlgggarz",
+"term": "nlgggarz",
+"lang": "en",
+"category": "racism",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"niggerz\""
+},
+{
+"id": "spell.en.nlggguh",
+"term": "nlggguh",
+"lang": "en",
+"category": "racism",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"nigger\""
+},
+{
+"id": "spell.en.nlggguhs",
+"term": "nlggguhs",
+"lang": "en",
+"category": "racism",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"niggers\""
+},
+{
+"id": "spell.en.nlggguhz",
+"term": "nlggguhz",
+"lang": "en",
+"category": "racism",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"niggerz\""
+},
+{
+"id": "spell.en.nlqqer",
+"term": "nlqqer",
+"lang": "en",
+"category": "racism",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"nigger\""
+},
+{
+"id": "spell.en.nlqqers",
+"term": "nlqqers",
+"lang": "en",
+"category": "racism",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"niggers\""
+},
+{
+"id": "spell.en.nlqqerz",
+"term": "nlqqerz",
+"lang": "en",
+"category": "racism",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"niggerz\""
+},
+{
+"id": "spell.en.nlqqur",
+"term": "nlqqur",
+"lang": "en",
+"category": "racism",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"nigger\""
+},
+{
+"id": "spell.en.nlqqurs",
+"term": "nlqqurs",
+"lang": "en",
+"category": "racism",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"niggers\""
+},
+{
+"id": "spell.en.nlqqurz",
+"term": "nlqqurz",
+"lang": "en",
+"category": "racism",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"niggerz\""
+},
+{
+"id": "spell.en.nlqqar",
+"term": "nlqqar",
+"lang": "en",
+"category": "racism",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"nigger\""
+},
+{
+"id": "spell.en.nlqqars",
+"term": "nlqqars",
+"lang": "en",
+"category": "racism",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"niggers\""
+},
+{
+"id": "spell.en.nlqqarz",
+"term": "nlqqarz",
+"lang": "en",
+"category": "racism",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"niggerz\""
+},
+{
+"id": "spell.en.nlqquh",
+"term": "nlqquh",
+"lang": "en",
+"category": "racism",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"nigger\""
+},
+{
+"id": "spell.en.nlqquhs",
+"term": "nlqquhs",
+"lang": "en",
+"category": "racism",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"niggers\""
+},
+{
+"id": "spell.en.nlqquhz",
+"term": "nlqquhz",
+"lang": "en",
+"category": "racism",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"niggerz\""
+},
+{
+"id": "spell.en.niiggerz",
+"term": "niiggerz",
+"lang": "en",
+"category": "racism",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"niggerz\""
+},
+{
+"id": "spell.en.niiggurs",
+"term": "niiggurs",
+"lang": "en",
+"category": "racism",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"niggers\""
+},
+{
+"id": "spell.en.niiggurz",
+"term": "niiggurz",
+"lang": "en",
+"category": "racism",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"niggerz\""
+},
+{
+"id": "spell.en.niiggars",
+"term": "niiggars",
+"lang": "en",
+"category": "racism",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"niggers\""
+},
+{
+"id": "spell.en.niiggarz",
+"term": "niiggarz",
+"lang": "en",
+"category": "racism",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"niggerz\""
+},
+{
+"id": "spell.en.niigggerz",
+"term": "niigggerz",
+"lang": "en",
+"category": "racism",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"niggerz\""
+},
+{
+"id": "spell.en.niigggurs",
+"term": "niigggurs",
+"lang": "en",
+"category": "racism",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"niggers\""
+},
+{
+"id": "spell.en.niigggurz",
+"term": "niigggurz",
+"lang": "en",
+"category": "racism",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"niggerz\""
+},
+{
+"id": "spell.en.niigggars",
+"term": "niigggars",
+"lang": "en",
+"category": "racism",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"niggers\""
+},
+{
+"id": "spell.en.niigggarz",
+"term": "niigggarz",
+"lang": "en",
+"category": "racism",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"niggerz\""
+},
+{
+"id": "spell.en.niiqqer",
+"term": "niiqqer",
+"lang": "en",
+"category": "racism",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"nigger\""
+},
+{
+"id": "spell.en.niiqqers",
+"term": "niiqqers",
+"lang": "en",
+"category": "racism",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"niggers\""
+},
+{
+"id": "spell.en.niiqqerz",
+"term": "niiqqerz",
+"lang": "en",
+"category": "racism",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"niggerz\""
+},
+{
+"id": "spell.en.niiqqur",
+"term": "niiqqur",
+"lang": "en",
+"category": "racism",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"nigger\""
+},
+{
+"id": "spell.en.niiqqurs",
+"term": "niiqqurs",
+"lang": "en",
+"category": "racism",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"niggers\""
+},
+{
+"id": "spell.en.niiqqurz",
+"term": "niiqqurz",
+"lang": "en",
+"category": "racism",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"niggerz\""
+},
+{
+"id": "spell.en.niiqqar",
+"term": "niiqqar",
+"lang": "en",
+"category": "racism",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"nigger\""
+},
+{
+"id": "spell.en.niiqqars",
+"term": "niiqqars",
+"lang": "en",
+"category": "racism",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"niggers\""
+},
+{
+"id": "spell.en.niiqqarz",
+"term": "niiqqarz",
+"lang": "en",
+"category": "racism",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"niggerz\""
+},
+{
+"id": "spell.en.niiqquh",
+"term": "niiqquh",
+"lang": "en",
+"category": "racism",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"nigger\""
+},
+{
+"id": "spell.en.niiqquhs",
+"term": "niiqquhs",
+"lang": "en",
+"category": "racism",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"niggers\""
+},
+{
+"id": "spell.en.niiqquhz",
+"term": "niiqquhz",
+"lang": "en",
+"category": "racism",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"niggerz\""
+},
+{
+"id": "spell.en.faggotz",
+"term": "faggotz",
+"lang": "en",
+"category": "homophobia",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"faggotz\""
+},
+{
+"id": "spell.en.faggut",
+"term": "faggut",
+"lang": "en",
+"category": "homophobia",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"faggot\""
+},
+{
+"id": "spell.en.fagguts",
+"term": "fagguts",
+"lang": "en",
+"category": "homophobia",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"faggots\""
+},
+{
+"id": "spell.en.faggutz",
+"term": "faggutz",
+"lang": "en",
+"category": "homophobia",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"faggotz\""
+},
+{
+"id": "spell.en.faggvt",
+"term": "faggvt",
+"lang": "en",
+"category": "homophobia",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"faggot\""
+},
+{
+"id": "spell.en.faggvts",
+"term": "faggvts",
+"lang": "en",
+"category": "homophobia",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"faggots\""
+},
+{
+"id": "spell.en.faggvtz",
+"term": "faggvtz",
+"lang": "en",
+"category": "homophobia",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"faggotz\""
+},
+{
+"id": "spell.en.faggitz",
+"term": "faggitz",
+"lang": "en",
+"category": "homophobia",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"faggotz\""
+},
+{
+"id": "spell.en.faggetz",
+"term": "faggetz",
+"lang": "en",
+"category": "homophobia",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"faggotz\""
+},
+{
+"id": "spell.en.faggiitz",
+"term": "faggiitz",
+"lang": "en",
+"category": "homophobia",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"faggotz\""
+},
+{
+"id": "spell.en.fagotz",
+"term": "fagotz",
+"lang": "en",
+"category": "homophobia",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"faggotz\""
+},
+{
+"id": "spell.en.fagut",
+"term": "fagut",
+"lang": "en",
+"category": "homophobia",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"faggot\""
+},
+{
+"id": "spell.en.faguts",
+"term": "faguts",
+"lang": "en",
+"category": "homophobia",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"faggots\""
+},
+{
+"id": "spell.en.fagutz",
+"term": "fagutz",
+"lang": "en",
+"category": "homophobia",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"faggotz\""
+},
+{
+"id": "spell.en.fagvt",
+"term": "fagvt",
+"lang": "en",
+"category": "homophobia",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"faggot\""
+},
+{
+"id": "spell.en.fagvts",
+"term": "fagvts",
+"lang": "en",
+"category": "homophobia",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"faggots\""
+},
+{
+"id": "spell.en.fagvtz",
+"term": "fagvtz",
+"lang": "en",
+"category": "homophobia",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"faggotz\""
+},
+{
+"id": "spell.en.fagitz",
+"term": "fagitz",
+"lang": "en",
+"category": "homophobia",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"faggotz\""
+},
+{
+"id": "spell.en.fagetz",
+"term": "fagetz",
+"lang": "en",
+"category": "homophobia",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"faggotz\""
+},
+{
+"id": "spell.en.fagiitz",
+"term": "fagiitz",
+"lang": "en",
+"category": "homophobia",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"faggotz\""
+},
+{
+"id": "spell.en.fagggotz",
+"term": "fagggotz",
+"lang": "en",
+"category": "homophobia",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"faggotz\""
+},
+{
+"id": "spell.en.fagggut",
+"term": "fagggut",
+"lang": "en",
+"category": "homophobia",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"faggot\""
+},
+{
+"id": "spell.en.faggguts",
+"term": "faggguts",
+"lang": "en",
+"category": "homophobia",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"faggots\""
+},
+{
+"id": "spell.en.fagggutz",
+"term": "fagggutz",
+"lang": "en",
+"category": "homophobia",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"faggotz\""
+},
+{
+"id": "spell.en.fagggvt",
+"term": "fagggvt",
+"lang": "en",
+"category": "homophobia",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"faggot\""
+},
+{
+"id": "spell.en.fagggvts",
+"term": "fagggvts",
+"lang": "en",
+"category": "homophobia",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"faggots\""
+},
+{
+"id": "spell.en.fagggvtz",
+"term": "fagggvtz",
+"lang": "en",
+"category": "homophobia",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"faggotz\""
+},
+{
+"id": "spell.en.fagggitz",
+"term": "fagggitz",
+"lang": "en",
+"category": "homophobia",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"faggotz\""
+},
+{
+"id": "spell.en.fagggetz",
+"term": "fagggetz",
+"lang": "en",
+"category": "homophobia",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"faggotz\""
+},
+{
+"id": "spell.en.fagggiitz",
+"term": "fagggiitz",
+"lang": "en",
+"category": "homophobia",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"faggotz\""
+},
+{
+"id": "spell.en.phaggot",
+"term": "phaggot",
+"lang": "en",
+"category": "homophobia",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"faggot\""
+},
+{
+"id": "spell.en.phaggots",
+"term": "phaggots",
+"lang": "en",
+"category": "homophobia",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"faggots\""
+},
+{
+"id": "spell.en.phaggotz",
+"term": "phaggotz",
+"lang": "en",
+"category": "homophobia",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"faggotz\""
+},
+{
+"id": "spell.en.phaggut",
+"term": "phaggut",
+"lang": "en",
+"category": "homophobia",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"faggot\""
+},
+{
+"id": "spell.en.phagguts",
+"term": "phagguts",
+"lang": "en",
+"category": "homophobia",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"faggots\""
+},
+{
+"id": "spell.en.phaggutz",
+"term": "phaggutz",
+"lang": "en",
+"category": "homophobia",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"faggotz\""
+},
+{
+"id": "spell.en.phaggvt",
+"term": "phaggvt",
+"lang": "en",
+"category": "homophobia",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"faggot\""
+},
+{
+"id": "spell.en.phaggvts",
+"term": "phaggvts",
+"lang": "en",
+"category": "homophobia",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"faggots\""
+},
+{
+"id": "spell.en.phaggvtz",
+"term": "phaggvtz",
+"lang": "en",
+"category": "homophobia",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"faggotz\""
+},
+{
+"id": "spell.en.phaggit",
+"term": "phaggit",
+"lang": "en",
+"category": "homophobia",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"faggot\""
+},
+{
+"id": "spell.en.phaggits",
+"term": "phaggits",
+"lang": "en",
+"category": "homophobia",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"faggots\""
+},
+{
+"id": "spell.en.phaggitz",
+"term": "phaggitz",
+"lang": "en",
+"category": "homophobia",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"faggotz\""
+},
+{
+"id": "spell.en.phaggetz",
+"term": "phaggetz",
+"lang": "en",
+"category": "homophobia",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"faggotz\""
+},
+{
+"id": "spell.en.phaggiit",
+"term": "phaggiit",
+"lang": "en",
+"category": "homophobia",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"faggot\""
+},
+{
+"id": "spell.en.phaggiits",
+"term": "phaggiits",
+"lang": "en",
+"category": "homophobia",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"faggots\""
+},
+{
+"id": "spell.en.phaggiitz",
+"term": "phaggiitz",
+"lang": "en",
+"category": "homophobia",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"faggotz\""
+},
+{
+"id": "spell.en.phagot",
+"term": "phagot",
+"lang": "en",
+"category": "homophobia",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"faggot\""
+},
+{
+"id": "spell.en.phagots",
+"term": "phagots",
+"lang": "en",
+"category": "homophobia",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"faggots\""
+},
+{
+"id": "spell.en.phagotz",
+"term": "phagotz",
+"lang": "en",
+"category": "homophobia",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"faggotz\""
+},
+{
+"id": "spell.en.phagut",
+"term": "phagut",
+"lang": "en",
+"category": "homophobia",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"faggot\""
+},
+{
+"id": "spell.en.phaguts",
+"term": "phaguts",
+"lang": "en",
+"category": "homophobia",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"faggots\""
+},
+{
+"id": "spell.en.phagutz",
+"term": "phagutz",
+"lang": "en",
+"category": "homophobia",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"faggotz\""
+},
+{
+"id": "spell.en.phagvt",
+"term": "phagvt",
+"lang": "en",
+"category": "homophobia",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"faggot\""
+},
+{
+"id": "spell.en.phagvts",
+"term": "phagvts",
+"lang": "en",
+"category": "homophobia",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"faggots\""
+},
+{
+"id": "spell.en.phagvtz",
+"term": "phagvtz",
+"lang": "en",
+"category": "homophobia",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"faggotz\""
+},
+{
+"id": "spell.en.phagit",
+"term": "phagit",
+"lang": "en",
+"category": "homophobia",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"faggot\""
+},
+{
+"id": "spell.en.phagits",
+"term": "phagits",
+"lang": "en",
+"category": "homophobia",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"faggots\""
+},
+{
+"id": "spell.en.phagitz",
+"term": "phagitz",
+"lang": "en",
+"category": "homophobia",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"faggotz\""
+},
+{
+"id": "spell.en.phagetz",
+"term": "phagetz",
+"lang": "en",
+"category": "homophobia",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"faggotz\""
+},
+{
+"id": "spell.en.phagiit",
+"term": "phagiit",
+"lang": "en",
+"category": "homophobia",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"faggot\""
+},
+{
+"id": "spell.en.phagiits",
+"term": "phagiits",
+"lang": "en",
+"category": "homophobia",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"faggots\""
+},
+{
+"id": "spell.en.phagiitz",
+"term": "phagiitz",
+"lang": "en",
+"category": "homophobia",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"faggotz\""
+},
+{
+"id": "spell.en.phagggot",
+"term": "phagggot",
+"lang": "en",
+"category": "homophobia",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"faggot\""
+},
+{
+"id": "spell.en.phagggots",
+"term": "phagggots",
+"lang": "en",
+"category": "homophobia",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"faggots\""
+},
+{
+"id": "spell.en.phagggotz",
+"term": "phagggotz",
+"lang": "en",
+"category": "homophobia",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"faggotz\""
+},
+{
+"id": "spell.en.phagggut",
+"term": "phagggut",
+"lang": "en",
+"category": "homophobia",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"faggot\""
+},
+{
+"id": "spell.en.phaggguts",
+"term": "phaggguts",
+"lang": "en",
+"category": "homophobia",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"faggots\""
+},
+{
+"id": "spell.en.phagggutz",
+"term": "phagggutz",
+"lang": "en",
+"category": "homophobia",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"faggotz\""
+},
+{
+"id": "spell.en.phagggvt",
+"term": "phagggvt",
+"lang": "en",
+"category": "homophobia",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"faggot\""
+},
+{
+"id": "spell.en.phagggvts",
+"term": "phagggvts",
+"lang": "en",
+"category": "homophobia",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"faggots\""
+},
+{
+"id": "spell.en.phagggvtz",
+"term": "phagggvtz",
+"lang": "en",
+"category": "homophobia",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"faggotz\""
+},
+{
+"id": "spell.en.phagggit",
+"term": "phagggit",
+"lang": "en",
+"category": "homophobia",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"faggot\""
+},
+{
+"id": "spell.en.phagggits",
+"term": "phagggits",
+"lang": "en",
+"category": "homophobia",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"faggots\""
+},
+{
+"id": "spell.en.phagggitz",
+"term": "phagggitz",
+"lang": "en",
+"category": "homophobia",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"faggotz\""
+},
+{
+"id": "spell.en.phagggetz",
+"term": "phagggetz",
+"lang": "en",
+"category": "homophobia",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"faggotz\""
+},
+{
+"id": "spell.en.phagggiit",
+"term": "phagggiit",
+"lang": "en",
+"category": "homophobia",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"faggot\""
+},
+{
+"id": "spell.en.phagggiits",
+"term": "phagggiits",
+"lang": "en",
+"category": "homophobia",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"faggots\""
+},
+{
+"id": "spell.en.phagggiitz",
+"term": "phagggiitz",
+"lang": "en",
+"category": "homophobia",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"faggotz\""
+},
+{
+"id": "spell.en.kikez",
+"term": "kikez",
+"lang": "en",
+"category": "antisemitism",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"kikez\""
+},
+{
+"id": "spell.en.klke",
+"term": "klke",
+"lang": "en",
+"category": "antisemitism",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"kike\""
+},
+{
+"id": "spell.en.klkes",
+"term": "klkes",
+"lang": "en",
+"category": "antisemitism",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"kikes\""
+},
+{
+"id": "spell.en.klkez",
+"term": "klkez",
+"lang": "en",
+"category": "antisemitism",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"kikez\""
+},
+{
+"id": "spell.en.kyke",
+"term": "kyke",
+"lang": "en",
+"category": "antisemitism",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"kike\""
+},
+{
+"id": "spell.en.kykes",
+"term": "kykes",
+"lang": "en",
+"category": "antisemitism",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"kikes\""
+},
+{
+"id": "spell.en.kykez",
+"term": "kykez",
+"lang": "en",
+"category": "antisemitism",
+"severity": 4,
+"match": "word",
+"meaning": "a street spelling of \"kikez\""
 }
 ]
 }

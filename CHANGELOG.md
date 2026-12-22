@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- **Street spellings of the gravest hate words**: one letter typed for another, l for i, v for u, q for g
+  (nlgger, niqqer, faggvt, phaggot, klke), written by `tools/spellings.py` like fvck and kvnt, refused
+  as whole words. A form that is a real word or a place is left out, and the y forms of nigger too
+  (Nyger is a seed); measured on the benchmark, no real name or place moves.
+
 ## 0.2.2 (21 December 2026)
 
 - **A slur behind a strong disguise is refused, not held**: digits for letters, spaced or mixed

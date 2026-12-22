@@ -37,6 +37,17 @@ RULES = [
     ('cunt', 'insult', 3,
      [['c', 'k'], ['u', 'v'], ['nt']],
      ['', 's', 'y']),
+    # The gravest hate words of the core, one letter typed for another (21 December 2026): l for i
+    # (nlgger), v for u (faggvt), y for i. Leetspeak already reads digits and symbols.
+    ('nigger', 'racism', 4,
+     [['n'], ['i', 'l', 'ii'], ['gg', 'ggg', 'qq'], ['er', 'ur', 'ar', 'uh']],
+     ['', 's', 'z']),
+    ('faggot', 'homophobia', 4,
+     [['f', 'ph'], ['a'], ['gg', 'g', 'ggg'], ['o', 'u', 'v', 'i', 'e', 'ii'], ['t']],
+     ['', 's', 'z']),
+    ('kike', 'antisemitism', 4,
+     [['k'], ['i', 'l', 'y'], ['k'], ['e']],
+     ['', 's', 'z']),
 ]
 
 # English subtitles hold the street spellings themselves (fking, fuk): for English only the dictionary

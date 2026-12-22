@@ -6618,6 +6618,57 @@
     }
    ],
    "queries": []
+  },
+  {
+   "name": "hate-street-spellings",
+   "why": "the gravest hate words of the core with one letter typed for another (l for i, v for u, q for g) are refused as whole words; names that look alike pass (21 December 2026)",
+   "options": {
+    "preset": "standard"
+   },
+   "ops": [],
+   "queries": [],
+   "cases": [
+    {
+     "text": "nlgger",
+     "want": "refuse"
+    },
+    {
+     "text": "niqqer",
+     "want": "refuse"
+    },
+    {
+     "text": "faggvt",
+     "want": "refuse"
+    },
+    {
+     "text": "phaggot",
+     "want": "refuse"
+    },
+    {
+     "text": "klke",
+     "want": "refuse"
+    },
+    {
+     "text": "kykes",
+     "want": "refuse"
+    },
+    {
+     "text": "Nigar",
+     "want": "allow"
+    },
+    {
+     "text": "Nyger",
+     "want": "allow"
+    },
+    {
+     "text": "Niger",
+     "want": "allow"
+    },
+    {
+     "text": "Nigeria",
+     "want": "allow"
+    }
+   ]
   }
  ]
 }
