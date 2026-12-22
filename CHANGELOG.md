@@ -6,6 +6,9 @@
   (nlgger, niqqer, faggvt, phaggot, klke), written by `tools/spellings.py` like fvck and kvnt, refused
   as whole words. A form that is a real word or a place is left out, and the y forms of nigger too
   (Nyger is a seed); measured on the benchmark, no real name or place moves.
+- **A v reads u and an l reads i in a word already disguised by two symbols or more** (tv|2t1€):
+  on plain words these readings held or refused real surnames (Bloch, Villagran), so they stay off
+  there. Independent set, open half: 1,118 to 1,119 of 1,308; sealed half and real names unchanged.
 
 ## 0.2.2 (21 December 2026)
 

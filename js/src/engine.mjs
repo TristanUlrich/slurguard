@@ -273,6 +273,11 @@ function tokenize(items) {
 
 // The readings of a run of stream items: every leetspeak choice, letters a to z only,
 // masks kept as '*'. Each reading keeps, for each of its letters, the stream index.
+// In a word already disguised by two symbols or more (tv|2t1€), a v is read as a u too and an l as
+// an i: on plain words these readings held or refused real surnames (Bloch, Villagran), measured on
+// 21 December 2026, and a real name hardly ever carries two leetspeak symbols
+const SYM_ALT = Object.freeze(Object.assign(Object.create(null), { v: ['v', 'u'], l: ['l', 'i'] }));
+
 function readings(items, from, to, t, maxVariants = MAX_VARIANTS, withAbove = false, numbersToo = false) {
   let acc = [{ s: '', at: [] }];
   let forced = false;
@@ -283,13 +288,17 @@ function readings(items, from, to, t, maxVariants = MAX_VARIANTS, withAbove = fa
   while (tail > from && items[tail - 1].d09) tail--;
   if (lead - from < 2 || numbersToo) lead = from;
   if (to - tail < 2 || numbersToo) tail = to;
+  let nsym = 0;
+  for (let k = lead; k < tail; k++) if (!items[k].az && (items[k].leet || items[k].mask)) nsym++;
+  const symAlt = nsym >= 2 ? SYM_ALT : null;
   for (let k = from; k < to; k++) {
     const x = items[k];
     if (k < lead || k >= tail) { for (const a of acc) { a.s += x.c; a.at.push(k); } continue; }
     if (x.above && !withAbove) continue;              // a small letter above: decoration unless asked
     let opts;
-    if (x.az && !x.alt) { for (const a of acc) { a.s += x.c; a.at.push(k); } continue; }
+    if (x.az && !x.alt && !symAlt?.[x.c]) { for (const a of acc) { a.s += x.c; a.at.push(k); } continue; }
     if (x.alt) opts = x.alt;
+    else if (x.az) opts = symAlt[x.c];
     else if (x.mask) opts = ['*'];
     else if (x.leet) opts = t.leet.get(x.c);
     else continue;                                   // other scripts, other digits: not latin letters
@@ -311,7 +320,7 @@ function readings(items, from, to, t, maxVariants = MAX_VARIANTS, withAbove = fa
       const x = items[k];
       if (k < lead || k >= tail) { last.s += x.c; last.at.push(k); continue; }
       if (x.above && !withAbove) continue;
-      const opts = x.az && !x.alt ? [x.c] : x.alt ? x.alt : x.mask ? ['*'] : x.leet ? t.leet.get(x.c) : null;
+      const opts = x.az && !x.alt ? symAlt?.[x.c] ?? [x.c] : x.alt ? x.alt : x.mask ? ['*'] : x.leet ? t.leet.get(x.c) : null;
       if (!opts) continue;
       const o = opts[opts.length - 1];
       if (o) { last.s += o; last.at.push(k); }
@@ -1060,6 +1069,8 @@ function find(text, compiled, policy, t, flagLetters = false) {
     // up to MAX_VARIANTS combinations, then one more with the last value everywhere
     const close = () => {
       if (cur && found && cur.at.length >= 3) {
+        // two symbols or more: a plain v or l reads u or i too, as in readings()
+        if (cur.nsym >= 2) for (const n of cur.plain) cur.opts[n] = SYM_ALT[cur.opts[n][0]];
         let acc = [{ s: '', at: [] }];
         let forced = false;
         cur.opts.forEach((opts, n) => {
@@ -1086,7 +1097,12 @@ function find(text, compiled, policy, t, flagLetters = false) {
       }
       cur = null; found = false;
     };
-    const add = (opts, at) => { (cur ??= { opts: [], at: [] }).opts.push(opts); cur.at.push(at); };
+    const add = (opts, at, sym) => {
+      cur ??= { opts: [], at: [], nsym: 0, plain: [] };
+      if (sym) cur.nsym++;
+      else if (opts.length === 1 && SYM_ALT[opts[0]] && items[at].az && !items[at].alt) cur.plain.push(cur.opts.length);
+      cur.opts.push(opts); cur.at.push(at);
+    };
     while (k < items.length && k < MAX_INPUT) {
       let seq = null;
       for (const [q, letter] of t.sequences.get(items[k].s) ?? []) {
@@ -1094,10 +1110,10 @@ function find(text, compiled, policy, t, flagLetters = false) {
         for (let m = 0; ok && m < q.length; m++) if (items[k + m].s !== q[m]) ok = false;
         if (ok) { seq = [q, letter]; break; }
       }
-      if (seq) { add([seq[1]], k); found = true; k += seq[0].length; continue; }
+      if (seq) { add([seq[1]], k, true); found = true; k += seq[0].length; continue; }
       const x = items[k];
       if (x.az) add(x.alt?.length ? x.alt : [x.c], k);
-      else if (x.leet) add(t.leet.get(x.c), k);
+      else if (x.leet) add(t.leet.get(x.c), k, true);
       else close();
       k++;
     }

@@ -521,6 +521,12 @@ def _tokenize(items):
     return tokens
 
 
+# In a word already disguised by two symbols or more (tv|2t1€), a v is read as a u too and an l as
+# an i: on plain words these readings held or refused real surnames (Bloch, Villagran), measured on
+# 21 December 2026, and a real name hardly ever carries two leetspeak symbols
+_SYM_ALT = {'v': ['v', 'u'], 'l': ['l', 'i']}
+
+
 def _readings(items, a, b, t, max_variants=MAX_VARIANTS, with_above=False, numbers_too=False):
     acc = [['', []]]
     forced = False
@@ -535,6 +541,8 @@ def _readings(items, a, b, t, max_variants=MAX_VARIANTS, with_above=False, numbe
         lead = a
     if b - tail < 2 or numbers_too:
         tail = b
+    nsym = sum(1 for k in range(lead, tail) if not items[k]['az'] and (items[k]['leet'] or items[k]['mask']))
+    sym_alt = _SYM_ALT if nsym >= 2 else {}
     for k in range(a, b):
         x = items[k]
         if k < lead or k >= tail:
@@ -544,13 +552,15 @@ def _readings(items, a, b, t, max_variants=MAX_VARIANTS, with_above=False, numbe
             continue
         if x['above'] and not with_above:
             continue                    # a small letter above: decoration unless asked
-        if x['az'] and not x['alt']:
+        if x['az'] and not x['alt'] and x['c'] not in sym_alt:
             for r in acc:
                 r[0] += x['c']
                 r[1].append(k)
             continue
         if x['alt']:
             opts = x['alt']
+        elif x['az']:
+            opts = sym_alt[x['c']]
         elif x['mask']:
             opts = ['*']
         elif x['leet']:
@@ -579,7 +589,7 @@ def _readings(items, a, b, t, max_variants=MAX_VARIANTS, with_above=False, numbe
             if x['above'] and not with_above:
                 continue
             if x['az'] and not x['alt']:
-                opts = [x['c']]
+                opts = sym_alt.get(x['c'], [x['c']])
             elif x['alt']:
                 opts = x['alt']
             elif x['mask']:
@@ -1347,6 +1357,10 @@ def _find(text, compiled, policy, t, flag_letters=False):
         def close():
             cur = state['cur']
             if cur and state['found'] and len(cur['at']) >= 3:
+                # two symbols or more: a plain v or l reads u or i too, as in _readings()
+                if cur['nsym'] >= 2:
+                    for n in cur['plain']:
+                        cur['opts'][n] = _SYM_ALT[cur['opts'][n][0]]
                 acc = [{'s': '', 'at': []}]
                 forced = False
                 for opts, at in zip(cur['opts'], cur['at']):
@@ -1373,11 +1387,16 @@ def _find(text, compiled, policy, t, flag_letters=False):
                     reason('symbols-for-letters')
             state['cur'], state['found'] = None, False
 
-        def add(opts, k):
+        def add(opts, k, sym=False):
             if state['cur'] is None:
-                state['cur'] = {'opts': [], 'at': []}
-            state['cur']['opts'].append(opts)
-            state['cur']['at'].append(k)
+                state['cur'] = {'opts': [], 'at': [], 'nsym': 0, 'plain': []}
+            cur = state['cur']
+            if sym:
+                cur['nsym'] += 1
+            elif len(opts) == 1 and opts[0] in _SYM_ALT and items[k]['az'] and not items[k].get('alt'):
+                cur['plain'].append(len(cur['opts']))
+            cur['opts'].append(opts)
+            cur['at'].append(k)
         k = 0
         while k < len(items) and k < MAX_INPUT:
             seq = None
@@ -1386,7 +1405,7 @@ def _find(text, compiled, policy, t, flag_letters=False):
                     seq = (q, letter)
                     break
             if seq:
-                add([seq[1]], k)
+                add([seq[1]], k, True)
                 state['found'] = True
                 k += len(seq[0])
                 continue
@@ -1394,7 +1413,7 @@ def _find(text, compiled, policy, t, flag_letters=False):
             if x['az']:
                 add(x.get('alt') or [x['c']], k)
             elif x['leet']:
-                add(t.leet[x['c']], k)
+                add(t.leet[x['c']], k, True)
             else:
                 close()
             k += 1

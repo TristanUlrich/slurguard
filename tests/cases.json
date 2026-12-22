@@ -16486,6 +16486,45 @@
      "want": "allow"
     }
    ]
+  },
+  {
+   "name": "symbols-then-v-and-l",
+   "why": "in a word already disguised by two symbols or more, a plain v reads u and a plain l reads i too; a word without symbols keeps its letters (21 December 2026)",
+   "options": {
+    "preset": "standard"
+   },
+   "ops": [
+    [
+     "add",
+     {
+      "term": "turtle",
+      "category": "custom"
+     }
+    ]
+   ],
+   "queries": [],
+   "cases": [
+    {
+     "text": "†v|2t1€",
+     "want": "refuse"
+    },
+    {
+     "text": "tv|2t1€",
+     "want": "refuse"
+    },
+    {
+     "text": "tvrtle",
+     "want": "allow"
+    },
+    {
+     "text": "Bloch",
+     "want": "allow"
+    },
+    {
+     "text": "Villagran",
+     "want": "allow"
+    }
+   ]
   }
  ]
 }
