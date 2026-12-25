@@ -1,7 +1,6 @@
 // Checks that the verdicts printed in README.md are the engine's real answers, so the page cannot
-// drift from the code: every `guard.check('...').verdict // '...'` line, every `chat.censor` line of
-// the recipes, and every row of the
-// tables in the Examples section.
+// drift from the code: every `guard.check('...').verdict // '...'` line, every answer printed in the
+// recipes, every row of the table of disguises, and every row of the tables in the Examples section.
 //
 //   node tests/readme.mjs
 import { readFileSync } from 'node:fs';
@@ -10,6 +9,7 @@ import { createGuard } from '../js/src/index.mjs';
 const readme = readFileSync(new URL('../README.md', import.meta.url), 'utf8');
 const name = createGuard({ maxLength: 64 });
 const text = createGuard({ maxLength: 64, mode: 'text' });
+const pineapple = createGuard({ maxLength: 64, add: [{ term: 'pineapple', category: 'custom' }] });
 const VERDICTS = new Set(['allow', 'review', 'refuse']);
 let checked = 0;
 const failures = [];
@@ -35,6 +35,28 @@ for (const m of readme.matchAll(/(\w+)\.censor\('([^']+)'\)\s*\/\/\s*'([^']*)'/g
   const g = censors[m[1]];
   const got = g ? g.censor(m[2]) : '(unknown guard ' + m[1] + ')';
   if (got !== m[3]) failures.push(`censor: ${JSON.stringify(m[2])} expected ${JSON.stringify(m[3])}, got ${JSON.stringify(got)}`);
+}
+
+// 1c. the recipes that name their guard: the settings are read from the page itself
+const recipes = readme.split('\n## Recipes')[1].split('\n## ')[0];
+for (const m of recipes.matchAll(/const (\w+) = createGuard\((\{[\s\S]*?\})\);\n/g)) {
+  const guard = createGuard(new Function(`return ${m[2]}`)());
+  for (const c of recipes.matchAll(new RegExp(`${m[1]}\\.check\\('([^']+)'\\)\\.(verdict|code)\\s*// '(\\w+)'`, 'g'))) {
+    checked++;
+    const got = guard.check(c[1])[c[2]];
+    if (got !== c[3]) failures.push(`recipe ${m[1]}: ${JSON.stringify(c[1])} expected ${c[3]}, got ${got}`);
+  }
+}
+
+// 1d. the table of disguises: the verdict and the `how` tags of the stand-in word
+const tags = readme.split('\n### What `how` can say')[1].split('\n## ')[0];
+for (const line of tags.split('\n')) {
+  if (!line.startsWith('| `')) continue;
+  const [typed, how, verdict] = line.split('|').slice(1, 4).map((c) => c.trim());
+  const r = pineapple.check(typed.slice(1, -1));
+  const got = (r.matches[0]?.how ?? []).join(','), want = [...how.matchAll(/`([^`]+)`/g)].map((m) => m[1]).join(',');
+  checked++;
+  if (r.verdict !== verdict || got !== want) failures.push(`how: ${typed} expected ${verdict} [${want}], got ${r.verdict} [${got}]`);
 }
 
 // 2. the Examples tables: first cell holds the texts, the verdict is the first known word of a
