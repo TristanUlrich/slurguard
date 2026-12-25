@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use slurguard, its vocabulary or its benchmark in research or in a product, please cite it as below."
-title: "slurguard: a slur filter for usernames and short text that does not refuse real names"
+title: "slurguard: a slur filter for usernames and short text that rarely refuses real names"
 type: software
 authors:
   - family-names: Ulrich
