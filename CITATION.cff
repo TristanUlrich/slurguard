@@ -11,8 +11,8 @@ abstract: >-
   slurguard keeps slurs out of usernames and short public text. It reads disguised letters the way
   a person sees them (Unicode lookalikes, leetspeak, invisible characters, fancy-text fonts) and
   records where each entry's letters are innocent (ordinary words in other languages, real names),
-  so that real names are not refused. JavaScript and Python engines with identical verdicts, no
-  dependencies, 49,066 entries in 325 languages, and a public benchmark against other filters.
+  so that real names are rarely refused. JavaScript and Python engines with identical verdicts, no
+  dependencies, 96,274 entries in 325 languages, and a public benchmark against other filters.
 keywords:
   - content moderation
   - slur filter
@@ -25,5 +25,5 @@ keywords:
 license:
   - MIT
   - CC-BY-SA-4.0
-version: "0.1.0"
-date-released: "2026-12-06"
+version: "0.2.2"
+date-released: "2026-12-22"
